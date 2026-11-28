@@ -66,6 +66,14 @@ public final class AgujeroCliente {
       AGUJEROS.addAll(p.agujeros());
    }
 
+   public static boolean activo() {
+      return activo;
+   }
+
+   public static java.util.List<AgujeroPayload.Agujero> agujeros() {
+      return java.util.List.copyOf(AGUJEROS);
+   }
+
    public static float nivel() {
       return nivel;
    }

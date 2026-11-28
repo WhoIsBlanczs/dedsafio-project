@@ -50,6 +50,7 @@ public final class ClienteJuego implements ClientModInitializer {
          MensajeZona.dibujar(g, g.guiWidth(), g.guiHeight());
       });
       registrarDibujos();
+      EfectosMundo.registrar();
       BurbujaCliente.registrar();
       ClientSetup.registrar();
       ClientEnganches.registrar();

@@ -649,4 +649,18 @@ public final class MeteoritosCliente {
          // efecto de dibujo pendiente de portar a 26.3
       }
    }
+
+   /** Tiñe el color de la niebla durante la lluvia de meteoritos (en 1.21.1 era ViewportEvent.ComputeFogColor). */
+   public static void tenirNiebla(float[] c) {
+      float k = fuerza() * 0.97F;
+      if (!(k <= 0.0F)) {
+         float fase = suave(segundos() / 14.0F);
+         float r = Mth.lerp(polvo, Mth.lerp(fase, 0.62F, 0.66F), 0.68F);
+         float g = Mth.lerp(polvo, Mth.lerp(fase, 0.1F, 0.04F), 0.12F);
+         float b = Mth.lerp(polvo, Mth.lerp(fase, 0.12F, 0.04F), 0.08F);
+         c[0] = Mth.lerp(k, c[0], r);
+         c[1] = Mth.lerp(k, c[1], g);
+         c[2] = Mth.lerp(k, c[2], b);
+      }
+   }
 }

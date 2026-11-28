@@ -450,6 +450,17 @@ public final class TornadoCliente {
       }
    }
 
+   /** Tornados conocidos por el cliente: {x, y, z, radio, alto, edad}. */
+   public static java.util.List<double[]> tornados(String dimension) {
+      java.util.List<double[]> r = new java.util.ArrayList<>();
+      for (Torn t : TORNADOS) {
+         if (t.dim == null || t.dim.equals(dimension)) {
+            r.add(new double[]{t.x, t.y, t.z, t.radio, t.alto, t.edad});
+         }
+      }
+      return r;
+   }
+
    private static final class Torn {
       int id;
       String dim;

@@ -41,6 +41,8 @@ public final class ClientEnganches {
          BurbujaCliente.Teclas.class,
          LinternaCliente.class,
          MeteoritosCliente.class,
+         net.ruleta.client.tornado.TornadoCliente.class,
+         net.ruleta.client.bunker.BunkerMarcador.class,
          PhoraCliente.class,
          PantallaAzul.Control.class,
          RadiationSoundHandler.class

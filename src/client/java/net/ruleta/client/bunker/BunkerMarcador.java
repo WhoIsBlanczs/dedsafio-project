@@ -34,6 +34,11 @@ public final class BunkerMarcador {
    private static List<Bunkers.Bunker> bunkers = new ArrayList<>();
    private static List<Bunkers.Bunker> todos = new ArrayList<>();
 
+   /** Bunkers que el servidor pidió marcar (durante un Momento Reviil del bunker). */
+   public static List<Bunkers.Bunker> marcados() {
+      return List.copyOf(bunkers);
+   }
+
    private BunkerMarcador() {
    }
 
