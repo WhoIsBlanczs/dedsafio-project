@@ -21,6 +21,8 @@ public final class ClienteEstado {
 	public static final Map<String, Double> AJUSTES = new LinkedHashMap<>(Ajustes.porDefecto());
 	public static final List<String> CAMBIOS = new ArrayList<>();
 	public static final List<JsonObject> BUNKERS = new ArrayList<>();
+	/** Misiones diarias de Hombrosafío (borradores y publicadas), para el editor del panel. */
+	public static com.google.gson.JsonArray misiones = new com.google.gson.JsonArray();
 	public static JsonObject casino = Servidor.casinoPorDefecto();
 	public static JsonObject pedestal = Servidor.pedestalPorDefecto();
 	public static boolean admin;
@@ -70,6 +72,7 @@ public final class ClienteEstado {
 				ClienteCasino.aplicar(casino);
 			}
 			case "pedestal" -> pedestal = json.getAsJsonObject();
+			case "misiones" -> misiones = json.getAsJsonArray();
 			case "anuncio" -> HudAnuncio.mostrar(json.getAsJsonObject());
 			case "detener" -> HudAnuncio.detener();
 			default -> {

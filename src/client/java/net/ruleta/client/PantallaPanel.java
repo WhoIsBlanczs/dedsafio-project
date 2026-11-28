@@ -35,7 +35,8 @@ public class PantallaPanel extends PantallaBase {
 		boton(g, "pedestal", px + 387, by, bw, bh, Tema.negrita("Pedestal de intercambio"), Estilo.AZUL, "Los comercios del Pedestal de canje de Hombrosafío",
 				() -> abrir(new PantallaPedestal(this)), a);
 
-		g.text(this.font, "Más opciones próximamente...", px + 18, py + 268, Tema.alfa(Tema.GRIS, a), false);
+		boton(g, "misiones", px + 19, by + 68, bw, bh, Tema.negrita("Misiones"), Estilo.AZUL, "Crea y edita las misiones diarias de Hombrosafío: borrador, objetivos y publicar",
+				() -> abrir(new PantallaMisiones(this)), a);
 		boton(g, "volver", px + 508, py + 260, 56, 22, Tema.negrita("Volver"), Estilo.TEXTO, null, this::onClose, a);
 	}
 }

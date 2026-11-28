@@ -391,6 +391,11 @@ public final class Servidor {
 				enviarATodos("detener", new JsonObject());
 			}
 			case "lanzar" -> lanzar(p, json);
+			case "misiones_pedir" -> enviar(p, "misiones", MisionesHS.lista(server));
+			case "misiones_accion" -> {
+				MisionesHS.accion(p, json);
+				enviar(p, "misiones", MisionesHS.lista(server));
+			}
 			default -> {
 			}
 		}
