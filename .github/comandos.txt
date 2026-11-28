@@ -16,6 +16,11 @@ setblock 6 100 2 ruletafanproject:cajero
 setblock 8 100 2 ruletafanproject:puerta_bunker
 setblock 10 100 2 ruletafanproject:ladrillo_bunker
 give @a ruletafanproject:linterna
+agujero 10 110 10
+tornado crear 30 100 30
+eclipse
+bunker list
+tornado stop
 reload
 kill @e[type=!player]
 say fin
