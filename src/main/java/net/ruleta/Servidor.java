@@ -121,7 +121,7 @@ public final class Servidor {
 	}
 
 	public static boolean cambioActivo(String id) {
-		return listaCambios().contains(id);
+		return CACHE_CAMBIOS.contains(id);
 	}
 
 	public static Double ajuste(String id) {
@@ -231,9 +231,12 @@ public final class Servidor {
 	}
 
 	private static String ultimosCambios = "";
+	/** Cambios activos (se recalcula cada 2 s); lo leen los mobs del mod en cada tick. */
+	private static volatile List<String> CACHE_CAMBIOS = List.of();
 
 	/** Si los cambios activos cambiaron (por ejemplo con /ruleta amarillo), los manda a todos. */
 	private static void revisarCambios() {
+		CACHE_CAMBIOS = List.copyOf(listaCambios());
 		String ahora = jsonCambios().toString();
 
 		if (!ahora.equals(ultimosCambios)) {
@@ -565,6 +568,7 @@ public final class Servidor {
 			}
 
 			guardarTodo();
+			CACHE_CAMBIOS = List.copyOf(listaCambios());
 			enviarATodos("cambios", jsonCambios());
 		}
 
