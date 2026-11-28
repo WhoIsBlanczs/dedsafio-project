@@ -1,5 +1,1 @@
-J=$(ls *.jar | tr "\n" ":")
-javap -p -cp $J net.minecraft.client.Camera | grep -iE 'zoom|distance'
-javap -p -cp $J net.minecraft.server.MinecraftServer | grep -iE 'loadLevel'
-javap -p -cp $J net.minecraft.client.multiplayer.ClientLevel | grep -iE 'sky'
-javap -p -cp $J net.minecraft.world.entity.projectile.arrow.AbstractArrow | grep -iE 'onHitEntity'
+for j in *.jar; do if unzip -l $j 2>/dev/null | grep -q 'data/minecraft/worldgen/configured_feature/oak.json'; then echo "JAR $j"; unzip -p $j data/minecraft/worldgen/configured_feature/oak.json | tr -d ' \n' | head -c 1500; echo; unzip -p $j data/minecraft/worldgen/configured_feature/dark_oak.json | tr -d ' \n' | head -c 600; echo; break; fi; done
