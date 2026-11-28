@@ -1,4 +1,4 @@
-# Ruleta – Menú G (Minecraft 26.3, Fabric)
+# Ruleta DEDsafío 4 completa (Minecraft 26.3, Fabric)
 
 Recreación del menú que se abre con la **G** en *DEDsafío 4 Ruleta Fan Project* (v1.3.0, para 1.21.1), hecha a partir del video de referencia para **Minecraft 26.3 + Fabric**.
 
@@ -44,6 +44,19 @@ En la ruleta roja, MENSAJE, ANIMACIÓN y CIELO se encienden y apagan por separad
 «Detener ruleta» cancela la ruleta de Hombrosafío y termina sus Momentos Revil y su cielo.
 
 Sin Hombrosafío, el menú funciona igual pero el aviso sale sin girar ninguna ruleta y los Momentos Revil no se activan.
+
+
+## Versión completa (rama ruleta-completa-26.3)
+
+Además del menú G, este mod trae el contenido del *DEDsafío 4 Ruleta Fan Project*: mobs (Herobrine, Creeper Nuclear, Creeper Rojo, Creeper de Pasto, Bomba Warden...), ítems, bloques (bunker, tragamonedas, estatua, cajero, candado...) y sus Momentos Reviil.
+
+- **Momentos Reviil del mod**: en la ruleta roja salen, después de los 14 de Hombrosafío, los 14 del mod original (gas tóxico, vida oculta, creepers eléctricos, luna, rayo mortal y búnker, agujeros negros, lluvia de meteoritos, tornados y eclipse). Gira la ruleta de Hombrosafío con su animación y, al pararse, se activan. «Detener ruleta» también los termina.
+- **Mobs nuevos**: al lanzar la casilla amarilla, el mob elegido empieza a aparecer de verdad (Herobrine, Bombas Warden, Creeper de Pasto, Creeper Rojo). Salen en «Cambios activos» y se quitan con «Desactivar».
+- **Ajustes**: los 112 ajustes del menú controlan el contenido (daño, meteoritos, agujeros, tornados, bunker...).
+- **Bunkers**: /bunker set y /bunker build los construyen; la pantalla Bunkers los muestra.
+- **Misiones** (Panel → Misiones): crea y edita las misiones diarias de Hombrosafío. Una misión nueva es un borrador; añádele objetos, ponle premios en el Pedestal de misiones diarias (con OP y en creativo) y publícala. También se renombran o borran borradores y se activan o desactivan las publicadas.
+- **/handbook**: la batería y la linterna salen en Industria y el candado en Otros, con sus recetas.
+- **Efectos**: meteoritos con estela, misiles de los Phora, agujeros negros con su disco, tornados, supernova, haz de la linterna, columna del bunker y cielo rojo de los meteoritos. Están rehechos para el dibujo de 26.3 (los shaders de 1.21.1 ya no existen), así que se parecen al original pero no son idénticos.
 
 ## Lo que no es idéntico
 
