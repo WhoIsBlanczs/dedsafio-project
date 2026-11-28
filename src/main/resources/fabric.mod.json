@@ -36,7 +36,8 @@
 			"environment": "client"
 		},
 		"ruletafanproject.mixins.json",
-		"ruletafanproject.compat.mixins.json"
+		"ruletafanproject.compat.mixins.json",
+		"ruleta.hombrosafio.mixins.json"
 	],
 	"suggests": {
 		"hombrosafio": "*",
