@@ -3,7 +3,7 @@ plugins {
 }
 
 base {
-	archivesName = 'ruleta-menu-g-26.3'
+	archivesName = 'ruleta-dedsafio4-26.3'
 }
 
 loom {

@@ -94,6 +94,11 @@ public final class Servidor {
 		PedestalDatos.aplicar(p != null && p.has("comercios") ? p : null);
 	}
 
+	/** Valor actual de un ajuste del menú (null si no existe). Lo usa el contenido del mod. */
+	public static Double ajuste(String id) {
+		return AJUSTES.get(id);
+	}
+
 	public static void guardarTodo() {
 		JsonObject aj = new JsonObject();
 		AJUSTES.forEach(aj::addProperty);

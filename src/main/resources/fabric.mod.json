@@ -2,8 +2,8 @@
 	"schemaVersion": 1,
 	"id": "ruleta",
 	"version": "${version}",
-	"name": "Ruleta - Menú G (26.3)",
-	"description": "Recreación para Minecraft 26.3 del menú de la tecla G del DEDsafío 4 Ruleta Fan Project, conectada con Hombrosafío y CasinoHS: ruleta, Momentos Revil, cambios de dificultad, casino y pedestal de intercambio. De fan para fans, sin fines de lucro.",
+	"name": "Ruleta DEDsafío 4 (26.3)",
+	"description": "Menú G de la Ruleta de DEDsafío 4 con todo su contenido (mobs, ítems, bloques y Momentos Reviil), conectado con Hombrosafío y CasinoHS. De fan para fans, sin fines de lucro.",
 	"authors": [
 		"DarkPlayer y colaboradores (obra original)",
 		"Adaptación 26.3"
@@ -12,10 +12,12 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"net.ruleta.RuletaMod"
+			"net.ruleta.RuletaMod",
+			"net.ruleta.RuletaInicio"
 		],
 		"client": [
-			"net.ruleta.client.RuletaClient"
+			"net.ruleta.client.RuletaClient",
+			"net.ruleta.client.ClienteJuego"
 		]
 	},
 	"depends": {
@@ -32,7 +34,9 @@
 		{
 			"config": "ruleta.client.mixins.json",
 			"environment": "client"
-		}
+		},
+		"ruletafanproject.mixins.json",
+		"ruletafanproject.compat.mixins.json"
 	],
 	"suggests": {
 		"hombrosafio": "*",
