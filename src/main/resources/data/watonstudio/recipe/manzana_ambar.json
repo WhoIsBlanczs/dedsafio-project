@@ -1,12 +1,8 @@
-﻿{
+{
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:golden_apple"
-    },
-    {
-      "item": "watonstudio:insecto"
-    }
+    "minecraft:golden_apple",
+    "watonstudio:insecto"
   ],
   "result": {
     "id": "watonstudio:manzana_ambar",

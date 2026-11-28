@@ -21,7 +21,7 @@
     "category": "master",
     "sounds": [
       {
-        "name": "eclipse:start",
+        "name": "watonstudio:start",
         "stream": true
       }
     ]
@@ -30,7 +30,7 @@
     "category": "master",
     "sounds": [
       {
-        "name": "eclipse:dark",
+        "name": "watonstudio:dark",
         "stream": true
       }
     ]
@@ -39,7 +39,7 @@
     "category": "master",
     "sounds": [
       {
-        "name": "eclipse:ambient",
+        "name": "watonstudio:ambient",
         "stream": true
       }
     ]
@@ -48,7 +48,7 @@
     "category": "master",
     "sounds": [
       {
-        "name": "eclipse:ring",
+        "name": "watonstudio:ring",
         "stream": true
       }
     ]
