@@ -90,11 +90,11 @@ public class NaveEntity extends Entity {
    }
 
    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput tag) {
-      if (tag.child("Fuel").isPresent()) {
+      if (!Float.isNaN(tag.getFloatOr("Fuel", Float.NaN))) {
          this.setFuel(tag.getFloatOr("Fuel", 0.0F));
       }
 
-      if (tag.child("HomeX").isPresent()) {
+      if (!Double.isNaN(tag.getDoubleOr("HomeX", Double.NaN))) {
          this.hasHome = true;
          this.homeX = tag.getDoubleOr("HomeX", 0.0);
          this.homeZ = tag.getDoubleOr("HomeZ", 0.0);
