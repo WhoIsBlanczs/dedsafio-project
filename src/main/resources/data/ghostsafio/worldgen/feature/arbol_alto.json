@@ -32,8 +32,9 @@
     "lower_size": 1,
     "upper_size": 2
   },
-  "dirt_provider": "minecraft:dirt",
   "decorators": [],
   "ignore_vines": true,
-  "force_dirt": false
+  "below_trunk_provider": {
+    "id": "minecraft:dirt"
+  }
 }

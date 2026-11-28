@@ -7,7 +7,9 @@
         "min_inclusive": 4,
         "max_inclusive": 14
       },
-      "provider": "minecraft:spruce_log"
+      "provider": {
+        "id": "minecraft:spruce_log"
+      }
     }
   ],
   "direction": "down",

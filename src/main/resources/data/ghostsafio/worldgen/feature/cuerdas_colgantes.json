@@ -7,7 +7,9 @@
         "min_inclusive": 5,
         "max_inclusive": 22
       },
-      "provider": "ghostsafio:cuerda"
+      "provider": {
+        "id": "ghostsafio:cuerda"
+      }
     }
   ],
   "direction": "down",

@@ -7,7 +7,9 @@
         "min_inclusive": 1,
         "max_inclusive": 3
       },
-      "provider": "ghostsafio:piedra_ruinas"
+      "provider": {
+        "id": "ghostsafio:piedra_ruinas"
+      }
     }
   ],
   "direction": "up",

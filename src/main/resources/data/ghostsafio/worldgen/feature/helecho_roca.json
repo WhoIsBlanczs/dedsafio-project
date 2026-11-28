@@ -1,4 +1,6 @@
 {
   "type": "minecraft:simple_block",
-  "to_place": "ghostsafio:helecho_roca"
+  "to_place": {
+    "id": "ghostsafio:helecho_roca"
+  }
 }
