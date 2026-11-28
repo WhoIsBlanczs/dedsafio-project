@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class BucketItemMixin extends Item {
    @Shadow
    @Final
-   private Fluid field_7905;
+   protected Fluid content;
 
    private BucketItemMixin(Properties propiedades) {
       super(propiedades);
@@ -34,7 +34,7 @@ public abstract class BucketItemMixin extends Item {
    private void ruleta$usarCubo(Level nivel, Player jugador, InteractionHand mano, CallbackInfoReturnable<InteractionResult> cir) {
       if (!nivel.isClientSide() && Bus.hayOyentes(FillBucketEvent.class)) {
          ItemStack cubo = jugador.getItemInHand(mano);
-         net.minecraft.world.level.ClipContext.Fluid modo = this.field_7905 == Fluids.EMPTY
+         net.minecraft.world.level.ClipContext.Fluid modo = this.content == Fluids.EMPTY
             ? net.minecraft.world.level.ClipContext.Fluid.SOURCE_ONLY
             : net.minecraft.world.level.ClipContext.Fluid.NONE;
          FillBucketEvent ev = new FillBucketEvent(jugador, cubo, nivel, getPlayerPOVHitResult(nivel, jugador, modo));

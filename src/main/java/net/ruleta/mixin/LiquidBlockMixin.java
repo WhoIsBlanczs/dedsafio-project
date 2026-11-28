@@ -22,11 +22,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class LiquidBlockMixin {
    @Shadow
    @Final
-   protected FlowingFluid field_11279;
+   protected FlowingFluid fluid;
 
    @Inject(method = "shouldSpreadLiquid", at = @At("HEAD"), cancellable = true, require = 0)
    private void ruleta$antesDeConvertir(Level nivel, BlockPos pos, BlockState estado, CallbackInfoReturnable<Boolean> cir) {
-      if (this.field_11279.is(FluidTags.LAVA) && Bus.hayOyentes(BlockEvent.FluidPlaceBlockEvent.class)) {
+      if (this.fluid.is(FluidTags.LAVA) && Bus.hayOyentes(BlockEvent.FluidPlaceBlockEvent.class)) {
          boolean tierraDeAlmas = nivel.getBlockState(pos.below()).is(Blocks.SOUL_SOIL);
          UnmodifiableIterator var6 = LiquidBlock.POSSIBLE_FLOW_DIRECTIONS.iterator();
 
