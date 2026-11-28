@@ -42,9 +42,21 @@ public final class Ruleta {
       };
    }
 
-   /** Sin el menú de la ruleta no hay cambios de dificultad activos. */
+   /** Cambios de dificultad activos del menú G (los propios de la Ruleta y los de Hombrosafío). */
    public static boolean cambioActivoPublico(String id) {
-      return false;
+      return Servidor.cambioActivo(id);
+   }
+
+   static boolean cambioActivo(String id) {
+      return cambioActivoPublico(id);
+   }
+
+   static DamageSource fuenteLetal(ServerPlayer p, String id, String frase) {
+      return fuenteLetalPublica(p, id, frase);
+   }
+
+   /** En el menú G la ruleta gira desde Mensajes.programar (ruleta de Hombrosafío); aquí no hace nada. */
+   public static void girar(net.minecraft.server.MinecraftServer server, RuletaColor color, String quien, boolean mini) {
    }
 
    public static boolean totemGastadoAhora(ServerPlayer p) {

@@ -95,6 +95,35 @@ public final class Servidor {
 	}
 
 	/** Valor actual de un ajuste del menú (null si no existe). Lo usa el contenido del mod. */
+	/** Bunkers construidos (con /bunker set y /bunker build) para la pantalla Bunkers. */
+	public static JsonArray jsonBunkers() {
+		JsonArray a = new JsonArray();
+
+		if (server != null) {
+			for (net.ruleta.bunker.Bunkers.Bunker b : net.ruleta.bunker.Bunkers.lista(server)) {
+				JsonObject o = new JsonObject();
+				o.addProperty("nombre", b.nombre());
+				o.addProperty("dim", b.dimension());
+				o.addProperty("x", (int) b.mx());
+				o.addProperty("y", (int) b.my());
+				o.addProperty("z", (int) b.mz());
+				a.add(o);
+			}
+		}
+
+		return a;
+	}
+
+	public static void enviarBunkers(ServerPlayer p) {
+		if (p != null) {
+			enviarATodos("bunkers", jsonBunkers());
+		}
+	}
+
+	public static boolean cambioActivo(String id) {
+		return CAMBIOS.contains(id) || PuenteHombrosafio.cambiosActivos().contains(id);
+	}
+
 	public static Double ajuste(String id) {
 		return AJUSTES.get(id);
 	}
@@ -244,7 +273,7 @@ public final class Servidor {
 		mandarPermiso(p);
 		enviar(p, "ajustes", jsonAjustes());
 		enviar(p, "cambios", jsonCambios());
-		enviar(p, "bunkers", new JsonArray());
+		enviar(p, "bunkers", jsonBunkers());
 		enviar(p, "casino", casino);
 		enviar(p, "pedestal", pedestal);
 	}
@@ -355,6 +384,60 @@ public final class Servidor {
 	private record Tirada(ServerPlayer quien, JsonObject json, List<ServerPlayer> destino, long desde) { }
 
 	private static final List<Tirada> TIRADAS = new ArrayList<>();
+
+	/** Tirada pedida por el propio mod (Momentos Reviil de la Ruleta: fases del eclipse, la luna...). */
+	private record Interna(JsonObject json, Runnable alSalir, boolean animacion, long[] desde) { }
+
+	private static final List<Interna> INTERNAS = new ArrayList<>();
+
+	/** Gira la ruleta de Hombrosafío del color pedido y, al pararse, muestra el aviso a todos y ejecuta alSalir. */
+	public static void tiradaInterna(int color, String titulo, String texto, int segundos, Runnable alSalir, boolean animacion) {
+		JsonObject j = new JsonObject();
+		j.addProperty("tipo", COLORES.get(Math.max(0, Math.min(COLORES.size() - 1, color))));
+		j.addProperty("titulo", titulo == null ? "" : titulo);
+		j.addProperty("mensaje", texto == null ? "" : texto);
+		j.addProperty("segundos", segundos);
+		INTERNAS.add(new Interna(j, alSalir, animacion, new long[]{-1L}));
+	}
+
+	public static boolean tiradaOcupada() {
+		return !INTERNAS.isEmpty() || !TIRADAS.isEmpty() || PuenteHombrosafio.girando();
+	}
+
+	private static void tickInternas() {
+		if (INTERNAS.isEmpty() || !TIRADAS.isEmpty()) {
+			return;
+		}
+
+		Interna i = INTERNAS.get(0);
+
+		if (i.desde()[0] < 0) {
+			if (PuenteHombrosafio.girando()) {
+				return;
+			}
+
+			i.desde()[0] = tick;
+
+			if (i.animacion() && PuenteHombrosafio.disponible()) {
+				PuenteHombrosafio.girar(server, COLORES.indexOf(i.json().get("tipo").getAsString()), textoRuleta(i.json()), false);
+			}
+
+			return;
+		}
+
+		if (tick - i.desde()[0] > 10 && (!PuenteHombrosafio.girando() || tick - i.desde()[0] > 400)) {
+			INTERNAS.remove(0);
+			enviarATodos("anuncio", i.json());
+
+			if (i.alSalir() != null) {
+				try {
+					i.alSalir().run();
+				} catch (RuntimeException e) {
+					RuletaMod.LOGGER.error("Error al terminar una tirada de la Ruleta", e);
+				}
+			}
+		}
+	}
 
 	private static String textoRuleta(JsonObject json) {
 		String t = json.has("mensaje") ? json.get("mensaje").getAsString() : "";
@@ -513,6 +596,7 @@ public final class Servidor {
 			}
 		}
 
+		tickInternas();
 		Iterator<Castigo> it = PENDIENTES.iterator();
 
 		while (it.hasNext()) {

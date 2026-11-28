@@ -101,4 +101,32 @@ public final class Compat {
    public static boolean teleport(Entity e, ServerLevel l, double x, double y, double z, float yaw, float pitch) {
       return e.teleportTo(l, x, y, z, Set.of(), yaw, pitch, true);
    }
+
+   /** Creeper cargado (en 1.21.1 se hacía con el NBT "powered"). */
+   public static void cargarCreeper(net.minecraft.world.entity.monster.Creeper c) {
+      try {
+         java.lang.reflect.Field f = net.minecraft.world.entity.monster.Creeper.class.getDeclaredField("DATA_IS_POWERED");
+         f.setAccessible(true);
+         @SuppressWarnings("unchecked")
+         net.minecraft.network.syncher.EntityDataAccessor<Boolean> a = (net.minecraft.network.syncher.EntityDataAccessor<Boolean>)f.get(null);
+         c.getEntityData().set(a, true);
+      } catch (ReflectiveOperationException e) {
+         net.ruleta.Ruleta.LOG.warn("No se pudo cargar el creeper", e);
+      }
+   }
+
+   public static float horaDelDia(net.minecraft.server.level.ServerLevel l) {
+      double d = net.minecraft.util.Mth.frac(Reloj.hora(l.getServer()) / 24000.0 - 0.25);
+      double e = 0.5 - Math.cos(d * Math.PI) / 2.0;
+      return (float)(d * 2.0 + e) / 3.0F;
+   }
+
+   public static void clima(net.minecraft.server.level.ServerLevel l, int despejado, int lluvia, boolean lloviendo, boolean tormenta) {
+      net.minecraft.world.level.saveddata.WeatherData c = l.getWeatherData();
+      c.setClearWeatherTime(despejado);
+      c.setRainTime(lluvia);
+      c.setThunderTime(lluvia);
+      c.setRaining(lloviendo);
+      c.setThundering(tormenta);
+   }
 }

@@ -1,0 +1,67 @@
+package net.ruleta.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+
+public final class TemporizadorHud {
+   static final int Y = 6;
+   private static long finNanos = -1L;
+   private static boolean saliendo;
+   private static final Fundido fundido = new Fundido(0.2F, 1.5F);
+
+   private TemporizadorHud() {
+   }
+
+   public static void poner(int segundos) {
+      if (segundos < 0) {
+         if (finNanos >= 0L) {
+            saliendo = true;
+         }
+      } else {
+         finNanos = System.nanoTime() + segundos * 1000000000L;
+         saliendo = false;
+      }
+   }
+
+   static void limpiar() {
+      finNanos = -1L;
+      saliendo = false;
+      fundido.cero();
+   }
+
+   public static boolean activo() {
+      return finNanos >= 0L;
+   }
+
+   public static boolean saliendo() {
+      return saliendo;
+   }
+
+   static void render(GuiGraphicsExtractor ctx, Font tr) {
+      if (finNanos >= 0L) {
+         if (!saliendo && System.nanoTime() >= finNanos) {
+            saliendo = true;
+         }
+
+         float k = fundido.avanzar(!saliendo && true);
+         if (saliendo && fundido.apagado()) {
+            limpiar();
+         } else {
+            int alfa = Math.round(k * 255.0F);
+            if (alfa >= 4) {
+               long quedanNs = finNanos - System.nanoTime();
+               int quedan = (int)Math.max(0L, (quedanNs + 999999999L) / 1000000000L);
+               String txt = quedan >= 3600
+                  ? String.format("%d:%02d:%02d", quedan / 3600, quedan / 60 % 60, quedan % 60)
+                  : String.format("%02d:%02d", quedan / 60, quedan % 60);
+               org.joml.Matrix3x2fStack m = ctx.pose();
+               m.pushMatrix();
+               m.translate((float)(0.0F), (float)(0.0F));
+               ctx.centeredText(tr, txt, ctx.guiWidth() / 2, 6, alfa << 24 | (quedan <= 10 ? 16733525 : 16777215));
+               m.popMatrix();
+            }
+         }
+      }
+   }
+}
