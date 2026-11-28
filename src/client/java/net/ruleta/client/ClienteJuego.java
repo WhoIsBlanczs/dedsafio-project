@@ -41,6 +41,14 @@ public final class ClienteJuego implements ClientModInitializer {
       ClientPlayNetworking.registerGlobalReceiver(CodigoRespuestaPayload.TYPE, (m, ctx) -> PantallaCodigo.respuesta(m.ok()));
       ClientPlayNetworking.registerGlobalReceiver(net.ruleta.nuclear.network.TotemActivatePacket.TYPE, (m, ctx) -> net.ruleta.nuclear.client.ClientTotemHooks.showActivation(m.stack()));
       net.ruleta.cajero.client.CajeroCliente.registrar();
+      ClientPlayNetworking.registerGlobalReceiver(net.ruleta.ZonaAvisoPayload.TYPE, (m, ctx) -> MensajeZona.mostrar(m.texto(), m.milisegundos()));
+      ClientPlayNetworking.registerGlobalReceiver(net.ruleta.tornado.TornadoPayload.TYPE, (m, ctx) -> net.ruleta.client.tornado.TornadoCliente.recibir(m));
+      ClientPlayNetworking.registerGlobalReceiver(net.ruleta.bunker.BunkerPayload.TYPE, (m, ctx) -> net.ruleta.client.bunker.BunkerMarcador.recibir(m));
+      net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(net.minecraft.resources.Identifier.fromNamespaceAndPath("ruletafanproject", "temporizador"), (g, delta) -> {
+         net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+         TemporizadorHud.render(g, mc.font);
+         MensajeZona.dibujar(g, g.guiWidth(), g.guiHeight());
+      });
       registrarDibujos();
       BurbujaCliente.registrar();
       ClientSetup.registrar();
@@ -70,6 +78,7 @@ public final class ClienteJuego implements ClientModInitializer {
          case "meteoritos" -> MeteoritosCliente.recibir(p.valor());
          case "meteorito_impacto" -> MeteoritosCliente.impacto(p.valor(), p.titulo().getString());
          case "impacto" -> PhoraCliente.impacto(p.valor(), p.titulo().getString());
+         case "temporizador" -> TemporizadorHud.poner(p.valor());
          default -> {
          }
       }

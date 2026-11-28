@@ -12,7 +12,7 @@ public final class MomentosHS {
 
 	public record Momento(String id, String enumHS, String titulo, String descripcion, Parametro parametro, int minutosPorDefecto, String grupo) { }
 
-	public static final List<Momento> TODOS = List.of(
+	public static final List<Momento> DE_HOMBROSAFIO = List.of(
 			new Momento("refugio", "REFUGE", "Refugio",
 					"El Momento Mico desató una catástrofe en todo el mundo: ¡tenemos que ir al refugio antes de que se agote el tiempo o morirán, incluso con tótem! Sigan las coordenadas de la barra.",
 					Parametro.REFUGIO, 5, "lugar"),
@@ -55,6 +55,9 @@ public final class MomentosHS {
 			new Momento("montana", "MOUNTAIN", "Todos a la montaña",
 					"El Momento Mico exige que todos estén en la montaña en 5 minutos.",
 					Parametro.MINUTOS, 5, "lugar"));
+
+	/** Los de Hombrosafío y, detrás, los del mod de la Ruleta. */
+	public static final List<Momento> TODOS = java.util.stream.Stream.concat(DE_HOMBROSAFIO.stream(), MomentosRuleta.TODOS.stream()).toList();
 
 	private MomentosHS() {
 	}

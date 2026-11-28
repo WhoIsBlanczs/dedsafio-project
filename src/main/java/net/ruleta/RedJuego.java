@@ -25,6 +25,9 @@ public final class RedJuego {
    public static void registrar() {
       PayloadTypeRegistry.clientboundPlay().register(ReviilPayload.TYPE, ReviilPayload.CODEC);
       PayloadTypeRegistry.clientboundPlay().register(AgujeroPayload.TYPE, AgujeroPayload.CODEC);
+      PayloadTypeRegistry.clientboundPlay().register(ZonaAvisoPayload.TYPE, ZonaAvisoPayload.CODEC);
+      PayloadTypeRegistry.clientboundPlay().register(net.ruleta.tornado.TornadoPayload.TYPE, net.ruleta.tornado.TornadoPayload.CODEC);
+      PayloadTypeRegistry.clientboundPlay().register(net.ruleta.bunker.BunkerPayload.TYPE, net.ruleta.bunker.BunkerPayload.CODEC);
       PayloadTypeRegistry.clientboundPlay().register(CodigoAbrirPayload.TYPE, CodigoAbrirPayload.CODEC);
       PayloadTypeRegistry.clientboundPlay().register(CodigoRespuestaPayload.TYPE, CodigoRespuestaPayload.CODEC);
       PayloadTypeRegistry.serverboundPlay().register(CodigoEnviarPayload.TYPE, CodigoEnviarPayload.CODEC);

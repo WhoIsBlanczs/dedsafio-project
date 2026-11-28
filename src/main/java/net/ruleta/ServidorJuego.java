@@ -44,7 +44,18 @@ public final class ServidorJuego {
       ServerLifecycleEvents.SERVER_STOPPED.register(MomentoMeteoritos::alApagar);
       ServerLifecycleEvents.SERVER_STOPPED.register(SupernovaAjustes::alApagar);
       ServerLifecycleEvents.SERVER_STOPPED.register(SupernovaRomper::alApagar);
+      ServerLifecycleEvents.SERVER_STOPPED.register(ComandoEclipse::alApagar);
+      ServerLifecycleEvents.SERVER_STOPPED.register(MomentosBunker::alApagar);
+      ServerLifecycleEvents.SERVER_STOPPED.register(MomentosReviil::alApagar);
+      ServerLifecycleEvents.SERVER_STOPPED.register(net.ruleta.bunker.Bunkers::alApagar);
+      ServerLifecycleEvents.SERVER_STOPPED.register(net.ruleta.tornado.ComandoTornado::alApagar);
+      ServerLifecycleEvents.SERVER_STOPPED.register(servidor -> MomentoReviil.limpiar());
       ServerLifecycleEvents.SERVER_STOPPED.register(servidor -> actual = null);
+      ServerTickEvents.END_SERVER_TICK.register(ComandoEclipse::alTick);
+      ServerTickEvents.END_SERVER_TICK.register(MomentosReviil::alTick);
+      ServerTickEvents.END_SERVER_TICK.register(MomentoReviil::tick);
+      ServerTickEvents.END_SERVER_TICK.register(net.ruleta.bunker.Bunkers::alTickServidor);
+      ServerTickEvents.END_SERVER_TICK.register(net.ruleta.tornado.ComandoTornado::alTick);
       ServerTickEvents.END_SERVER_TICK.register(HerobrineAparicion::alTick);
       ServerTickEvents.END_SERVER_TICK.register(MomentoPhora::alTick);
       ServerTickEvents.END_SERVER_TICK.register(ComandoAgujero::alTick);
@@ -55,6 +66,7 @@ public final class ServidorJuego {
       ServerTickEvents.END_SERVER_TICK.register(servidor -> {
          for (ServerPlayer jugador : List.copyOf(servidor.getPlayerList().getPlayers())) {
             TotemEvents.onPlayerTick(jugador);
+            net.ruleta.bunker.Bunkers.alTick(jugador);
          }
       });
       CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, entorno) -> {
@@ -63,6 +75,9 @@ public final class ServidorJuego {
          ComandoAgujero.alRegistrar(dispatcher);
          MomentoMeteoritos.alRegistrar(dispatcher);
          SupernovaCommand.onRegister(dispatcher);
+         ComandoEclipse.alRegistrar(dispatcher);
+         net.ruleta.bunker.Bunkers.alRegistrar(dispatcher);
+         net.ruleta.tornado.ComandoTornado.alRegistrar(dispatcher);
       });
       ServerPlayConnectionEvents.JOIN.register((handler, sender, servidor) -> {
          ServerPlayer jugador = handler.getPlayer();
@@ -71,6 +86,10 @@ public final class ServidorJuego {
          HeartEvents.onLogin(jugador);
          MomentoMeteoritos.alEntrar(jugador);
          SupernovaEvents.onLogin(jugador);
+         ComandoEclipse.alEntrar(jugador);
+         MomentosReviil.alEntrar(jugador);
+         net.ruleta.bunker.Bunkers.alEntrar(jugador);
+         net.ruleta.tornado.ComandoTornado.alEntrar(jugador);
       });
       ServerPlayConnectionEvents.DISCONNECT.register((handler, servidor) -> Luces.alSalir(handler.getPlayer()));
       ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register((jugador, origen, destino) -> {

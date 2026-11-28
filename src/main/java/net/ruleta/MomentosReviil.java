@@ -148,6 +148,76 @@ public final class MomentosReviil {
       }
    }
 
+   /**
+    * Activa desde la ruleta roja del menú G los Momentos Reviil elegidos (ids del mod original). Se llama cuando
+    * se detiene la ruleta de Hombrosafío. Devuelve los avisos de los que no se pudieron activar.
+    */
+   public static List<String> activarDesdeMenu(MinecraftServer server, List<String[]> elegidos, int duracion) {
+      List<String> fallos = new ArrayList<>();
+      for (String[] e : elegidos) {
+         String id = e[0];
+         Momentos.Momento momento = Momentos.porId(id);
+         if (momento == null) {
+            continue;
+         }
+
+         if ("creepers_negativas".equals(id) && !enEfecto("gas_abajo") && elegidos.stream().noneMatch(x -> x[0].equals("gas_abajo"))) {
+            fallos.add(momento.titulo() + ": primero tiene que estar en curso el Gas tóxico (bajar)");
+            continue;
+         }
+
+         if ("eclipse".equals(id) ? !ACTIVOS.isEmpty() || elegidos.size() > 1 : ACTIVOS.contains("eclipse") || ComandoEclipse.enMarcha()) {
+            fallos.add(momento.titulo() + ": el Eclipse va solo, no se junta con otros Momentos Reviil");
+            continue;
+         }
+
+         boolean choca = false;
+         for (String otro : ACTIVOS) {
+            if (Momentos.chocan(otro, id)) {
+               fallos.add(momento.titulo() + ": se contradice con «" + Momentos.porId(otro).titulo() + "»");
+               choca = true;
+               break;
+            }
+         }
+
+         if (choca) {
+            continue;
+         }
+
+         ACTIVOS.add(id);
+         SEGUNDOS.put(id, Math.max(0, Math.min(86400, parse(e, 1))));
+         SEGUNDOS2.put(id, Math.max(0, Math.min(86400, parse(e, 2))));
+         EXTRA.put(id, e.length > 3 && e[3] != null ? e[3] : "");
+      }
+
+      if (!ACTIVOS.isEmpty()) {
+         MomentoReviil.empezar(server, duracion, false, false);
+         lanzarElegidos(server);
+      }
+
+      sincronizar(server);
+      return fallos;
+   }
+
+   private static int parse(String[] e, int i) {
+      try {
+         return e.length > i && e[i] != null && !e[i].isEmpty() ? Integer.parseInt(e[i]) : 0;
+      } catch (NumberFormatException ex) {
+         return 0;
+      }
+   }
+
+   /** «Detener ruleta» del menú G: termina todos los Momentos Reviil del mod. */
+   public static void detenerTodo(MinecraftServer server) {
+      net.ruleta.phora.MomentoPhora.terminar(server);
+      net.ruleta.meteoritos.MomentoMeteoritos.terminar(server);
+      net.ruleta.tornado.ComandoTornado.pararTodo(server);
+      MomentoReviil.terminar(server);
+      if (hayArmados()) {
+         alTerminar(server);
+      }
+   }
+
    static void terminarUno(MinecraftServer server, String id) {
       desactivar(server, id);
       sincronizar(server);

@@ -56,6 +56,8 @@ public final class Datos {
 		List.of(
 			new Entrada("mob-creeper-nuclear-nieve", "Nuevo mob — El Creeper Nuclear", "Se ha visto una nueva criatura enviada por Reviil! El Creeper Nuclear. Una criatura que provoca grandes explosiones. La ÚNICA manera de sobrevivir a su explosión es utilizando un Escudo. Sólo sale en biomas de Nieve. IMPORTANTE: Es totalmente real. Si estás incluso a 40 bloques y no te cubres con el escudo, podría matarte. PD: El escudo se romperá si te cubres para evitar el daño de la explosión."),
 			new Entrada("mob-creeper-pasto", "Nuevo Mob — Creeper de Pasto", "Se ha visto una nueva criatura enviada por ReviiL: El Creeper de Pasto. Tiene probabilidad de salir al romperse: Bloques de Pasto, Pasto Alto, Pasto Bajo, Arbustos, entre otras hierbas. Son muy veloces y explotan al instante."),
+			new Entrada("herobrine", "Nuevo mob — Herobrine", "Added Herobrine. Si lo ves, utiliza la Linterna para hacerlo desaparecer. NO lo mires a los ojos."),
+			new Entrada("bombas-warden", "Nuevo mob — Bombas Warden Voladoras", "Reviil crea una nueva criatura: las Bombas Warden Voladoras, que ahora pueden aparecer naturalmente en el Deep Dark."),
 			new Entrada("mob-creeper-rojo", "Nuevo Mob — Creeper Rojo con Efectos Desconocidos", "Creeper Rojo con Efectos Desconocidos. Al explotar aplica un efecto desconocido.")
 		)
 	);

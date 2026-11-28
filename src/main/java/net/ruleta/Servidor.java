@@ -121,7 +121,7 @@ public final class Servidor {
 	}
 
 	public static boolean cambioActivo(String id) {
-		return CAMBIOS.contains(id) || PuenteHombrosafio.cambiosActivos().contains(id);
+		return listaCambios().contains(id);
 	}
 
 	public static Double ajuste(String id) {
@@ -207,7 +207,21 @@ public final class Servidor {
 	/** Cambios de dificultad activos: los de Hombrosafío si está, si no los guardados aquí. */
 	private static List<String> listaCambios() {
 		List<String> hs = PuenteHombrosafio.cambiosActivos();
-		return hs != null ? hs : CAMBIOS;
+
+		if (hs == null) {
+			return CAMBIOS;
+		}
+
+		// Con Hombrosafío: sus cambios y, además, los mobs nuevos del mod (que Hombrosafío no conoce).
+		List<String> r = new ArrayList<>(hs);
+
+		for (String c : CAMBIOS) {
+			if (!Datos.esCambio(c) && !r.contains(c)) {
+				r.add(c);
+			}
+		}
+
+		return r;
 	}
 
 	private static JsonArray jsonCambios() {
@@ -333,7 +347,7 @@ public final class Servidor {
 			case "desactivar_cambio" -> {
 				String id = json.get("nombre").getAsString();
 
-				if (!PuenteHombrosafio.desactivarCambio(server, id)) {
+				if (!Datos.esCambio(id) || !PuenteHombrosafio.desactivarCambio(server, id)) {
 					CAMBIOS.remove(id);
 				}
 
@@ -369,6 +383,8 @@ public final class Servidor {
 					PuenteHombrosafio.comando(server, "ruleta rojo finalizar cielo");
 				}
 
+				INTERNAS.clear();
+				MomentosReviil.detenerTodo(server);
 				enviarATodos("detener", new JsonObject());
 			}
 			case "lanzar" -> lanzar(p, json);
@@ -540,12 +556,51 @@ public final class Servidor {
 			enviarATodos("cambios", jsonCambios());
 		}
 
+		// Mobs nuevos: al salir el aviso, el mob empieza a aparecer (lo leen los mobs del mod con Ruleta.cambioActivo).
+		if (tipo.equals("mob") && json.has("mobs")) {
+			for (JsonElement e : json.getAsJsonArray("mobs")) {
+				if (!CAMBIOS.contains(e.getAsString())) {
+					CAMBIOS.add(e.getAsString());
+				}
+			}
+
+			guardarTodo();
+			enviarATodos("cambios", jsonCambios());
+		}
+
 		if (tipo.equals("reviil") && json.has("reviil") && json.get("reviil").getAsBoolean() && json.has("momentos")) {
+			List<String[]> deLaRuleta = new ArrayList<>();
+			int duracion = 0;
+
+			for (JsonElement e : json.getAsJsonArray("momentos")) {
+				JsonObject o = e.getAsJsonObject();
+				String id = o.get("id").getAsString();
+
+				if (id.startsWith(MomentosRuleta.PREFIJO)) {
+					int seg = o.has("segundos") ? o.get("segundos").getAsInt() : 0;
+					duracion = Math.max(duracion, seg);
+					deLaRuleta.add(new String[]{id.substring(MomentosRuleta.PREFIJO.length()), String.valueOf(seg),
+							String.valueOf(o.has("segundos2") ? o.get("segundos2").getAsInt() : 0), o.has("texto") ? o.get("texto").getAsString() : ""});
+				}
+			}
+
+			if (json.has("segundos") && json.get("segundos").isJsonPrimitive()) {
+				duracion = Math.max(duracion, json.get("segundos").getAsInt());
+			}
+
+			if (!deLaRuleta.isEmpty()) {
+				for (String fallo : MomentosReviil.activarDesdeMenu(server, deLaRuleta, duracion)) {
+					if (quien != null && !quien.hasDisconnected()) {
+						aviso(quien, "Momento Reviil no activado: " + fallo + ".");
+					}
+				}
+			}
+
 			for (JsonElement e : json.getAsJsonArray("momentos")) {
 				JsonObject o = e.getAsJsonObject();
 				MomentosHS.Momento m = MomentosHS.porId(o.get("id").getAsString());
 
-				if (m == null) {
+				if (m == null || MomentosRuleta.esDeLaRuleta(m.id())) {
 					continue;
 				}
 

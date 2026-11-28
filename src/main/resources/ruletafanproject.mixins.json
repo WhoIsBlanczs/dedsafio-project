@@ -10,7 +10,10 @@
     "PersistentEntitySectionManagerMixin",
     "MobMixin",
     "ExplosionMixin",
-    "PistonBaseBlockMixin"
+    "PistonBaseBlockMixin",
+    "BlockItemMixin",
+    "BucketItemMixin",
+    "LiquidBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 0

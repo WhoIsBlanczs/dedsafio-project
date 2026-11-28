@@ -45,8 +45,18 @@ public final class Enganches {
             CreeperRojo.Eventos.class,
             BombaWarden.Eventos.class,
             NuclearEvents.class,
-            TotemEvents.class
+            TotemEvents.class,
+            net.ruleta.bunker.Bunkers.class,
+            net.ruleta.MomentosBunker.class
          );
+         net.fabricmc.fabric.api.event.player.AttackBlockCallback.EVENT.register((jugador, nivel, mano, pos, cara) -> {
+            if (!Bus.hayOyentes(PlayerInteractEvent.LeftClickBlock.class)) {
+               return InteractionResult.PASS;
+            }
+
+            PlayerInteractEvent.LeftClickBlock ev = new PlayerInteractEvent.LeftClickBlock(jugador, mano, pos, cara, nivel);
+            return Bus.post(ev) ? resultado(ev) : InteractionResult.PASS;
+         });
          ServerEntityEvents.ENTITY_UNLOAD.register((entidad, nivel) -> {
             if (Bus.hayOyentes(EntityLeaveLevelEvent.class)) {
                Bus.post(new EntityLeaveLevelEvent(entidad, nivel));
