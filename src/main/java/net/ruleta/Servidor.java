@@ -94,6 +94,35 @@ public final class Servidor {
 		PedestalDatos.aplicar(p != null && p.has("comercios") ? p : null);
 	}
 
+	private static final java.util.Map<java.util.UUID, Long> ULTIMA_GUIA = new java.util.HashMap<>();
+
+	private static void guia(ServerPlayer p, String tipo, String texto) {
+		long ahora = p.level().getGameTime();
+		Long antes = ULTIMA_GUIA.get(p.getUUID());
+
+		// Evita que un cliente pida recetas sin parar (recorrer todas las recetas cuesta).
+		if (tipo.equals("guia_receta") && antes != null && ahora - antes < 3) {
+			return;
+		}
+
+		ULTIMA_GUIA.put(p.getUUID(), ahora);
+
+		switch (tipo) {
+			case "guia_mobs" -> enviar(p, "guia_mobs", GuiaServidor.mobs(server));
+			case "guia_misiones" -> enviar(p, "guia_misiones", GuiaServidor.misiones(p));
+			case "guia_receta" -> {
+				try {
+					String item = JsonParser.parseString(texto).getAsJsonObject().get("item").getAsString();
+					enviar(p, "guia_receta", GuiaServidor.recetas(server, item));
+				} catch (Exception e) {
+					// petición mal formada
+				}
+			}
+			default -> {
+			}
+		}
+	}
+
 	/** Valor actual de un ajuste del menú (null si no existe). Lo usa el contenido del mod. */
 	/** Bunkers construidos (con /bunker set y /bunker build) para la pantalla Bunkers. */
 	public static JsonArray jsonBunkers() {
@@ -308,6 +337,12 @@ public final class Servidor {
 
 		if (tipo.equals("pedir")) {
 			alEntrar(p);
+			return;
+		}
+
+		// La Guía (tecla M) la puede abrir cualquier jugador.
+		if (tipo.startsWith("guia_")) {
+			guia(p, tipo, texto);
 			return;
 		}
 

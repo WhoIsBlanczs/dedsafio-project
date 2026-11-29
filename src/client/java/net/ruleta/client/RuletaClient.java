@@ -18,6 +18,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 public final class RuletaClient implements ClientModInitializer {
 	public static final KeyMapping.Category CATEGORIA = KeyMapping.Category.register(RuletaMod.id("ruleta"));
 	public static KeyMapping TECLA;
+	public static KeyMapping GUIA;
 
 	@Override
 	public void onInitializeClient() {
@@ -27,7 +28,20 @@ public final class RuletaClient implements ClientModInitializer {
 				InputConstants.KEY_G,
 				CATEGORIA));
 
+		GUIA = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+				"key.ruleta.guia",
+				InputConstants.Type.KEYBOARD,
+				InputConstants.KEY_M,
+				CATEGORIA));
+
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			while (GUIA.consumeClick()) {
+				// La Guía la puede abrir cualquier jugador.
+				if (client.player != null && client.gui.screen() == null) {
+					client.gui.setScreen(new PantallaGuia());
+				}
+			}
+
 			while (TECLA.consumeClick()) {
 				// Solo los operadores ven la ruleta; a los demás la G no les hace nada.
 				if (client.player != null && ClienteEstado.admin) {

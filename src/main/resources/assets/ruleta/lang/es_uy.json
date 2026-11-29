@@ -1,5 +1,6 @@
 {
-  "key.ruleta.lanzador": "Abrir / Cerrar Ruleta",
-  "key.category.ruleta.ruleta": "Ruleta",
-  "key.categories.ruleta": "Ruleta"
+	"key.ruleta.lanzador": "Abrir / Cerrar Ruleta",
+	"key.category.ruleta.ruleta": "Ruleta",
+	"key.categories.ruleta": "Ruleta",
+	"key.ruleta.guia": "Guía (mobs, recetas, misiones y cambios)"
 }
