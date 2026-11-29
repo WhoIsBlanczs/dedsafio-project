@@ -267,4 +267,43 @@ public final class GuiaServidor {
 
 		return r;
 	}
+
+	/**
+	 * Objetos que el handbook de Hombrosafío tiene ocultos porque su categoría sigue bloqueada
+	 * (se desbloquea para todos con /handbook <categoría>, por ejemplo /handbook selva).
+	 * Sin Hombrosafío no hay nada oculto.
+	 */
+	public static JsonArray ocultos(ServerPlayer p) {
+		JsonArray r = new JsonArray();
+
+		try {
+			Class<?> c = Class.forName("ar.hombrosafio.handbook.HandbookCategories");
+			java.lang.reflect.Method m = c.getMethod("items", List.class, ServerPlayer.class);
+			List<String> todos = new ArrayList<>();
+
+			for (Item i : BuiltInRegistries.ITEM) {
+				todos.add(BuiltInRegistries.ITEM.getKey(i).toString());
+			}
+
+			@SuppressWarnings("unchecked")
+			Set<String> visibles = new java.util.HashSet<>((List<String>) m.invoke(null, todos, p));
+
+			for (String s : todos) {
+				if (!visibles.contains(s)) {
+					r.add(s);
+				}
+			}
+		} catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
+			// Hombrosafío no está o cambió: no se oculta nada
+		}
+
+		return r;
+	}
+
+	public static JsonObject sinRecetas(String item) {
+		JsonObject o = new JsonObject();
+		o.addProperty("item", item);
+		o.add("recetas", new JsonArray());
+		return o;
+	}
 }

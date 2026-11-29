@@ -256,6 +256,11 @@ public abstract class PantallaBase extends Screen {
 
 	protected abstract void dibujar(GuiGraphicsExtractor g, float a);
 
+	/** Las pantallas de la ruleta son de operadores; la Guía la puede abrir cualquiera. */
+	protected boolean soloOperadores() {
+		return true;
+	}
+
 	/** Se dibuja por encima de los campos de texto. */
 	protected void encima(GuiGraphicsExtractor g, float a) {
 	}
@@ -263,7 +268,7 @@ public abstract class PantallaBase extends Screen {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
 		// Si le quitan el op con el menú abierto, se cierra.
-		if (!net.ruleta.client.ClienteEstado.admin) {
+		if (soloOperadores() && !net.ruleta.client.ClienteEstado.admin) {
 			this.minecraft.gui.setScreen(null);
 			return;
 		}

@@ -110,10 +110,12 @@ public final class Servidor {
 		switch (tipo) {
 			case "guia_mobs" -> enviar(p, "guia_mobs", GuiaServidor.mobs(server));
 			case "guia_misiones" -> enviar(p, "guia_misiones", GuiaServidor.misiones(p));
+			case "guia_ocultos" -> enviar(p, "guia_ocultos", GuiaServidor.ocultos(p));
 			case "guia_receta" -> {
 				try {
 					String item = JsonParser.parseString(texto).getAsJsonObject().get("item").getAsString();
-					enviar(p, "guia_receta", GuiaServidor.recetas(server, item));
+					enviar(p, "guia_receta", GuiaServidor.ocultos(p).contains(new com.google.gson.JsonPrimitive(item))
+						? GuiaServidor.sinRecetas(item) : GuiaServidor.recetas(server, item));
 				} catch (Exception e) {
 					// petición mal formada
 				}
