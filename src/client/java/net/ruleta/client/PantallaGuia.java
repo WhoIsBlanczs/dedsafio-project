@@ -56,10 +56,10 @@ public class PantallaGuia extends PantallaBase {
 
 	/** Zona de contenido de las vistas con botones laterales. */
 	private static final int CX = 228;
-	private static final int CY = 36;
+	private static final int CY = 34;
 	private static final int CW = 1196 - CX;
-	private static final int CH = 664 - CY;
-	private static final int ALTO_FILA = 94;
+	private static final int CH = 666 - CY;
+	private static final int ALTO_FILA = 95;
 	private static final int TRANSPARENTE = 0x05000000;
 
 	/** Datos que manda el servidor. */
@@ -113,11 +113,11 @@ public class PantallaGuia extends PantallaBase {
 
 	@Override
 	protected void iniciar() {
-		buscadorMision = campo(busquedaMision, 108, 46, 420, s -> {
+		buscadorMision = campo(busquedaMision, 100, 50, 420, s -> {
 			busquedaMision = s;
 			scrolls.put(Vista.MISIONES, 0F);
 		});
-		buscador = campo(busqueda, 400, 46, 520, s -> {
+		buscador = campo(busqueda, 372, 48, 520, s -> {
 			busqueda = s;
 			scrolls.put(Vista.BUSCAR, 0F);
 		});
@@ -316,28 +316,46 @@ public class PantallaGuia extends PantallaBase {
 		return Tema.alfa(0xFF000000 | Mth.hsvToRgb(((h % 1) + 1) % 1, 0.75F, 1.0F), a);
 	}
 
-	/** Luces de colores animadas en las ranuras del marco. */
+	/** Luces de colores animadas dentro de las cápsulas del marco. */
 	private void luces(GuiGraphicsExtractor g, float a) {
 		float t = tiempo() * 0.35F;
-		int[][] horizontales = {{583, 10, 698, 21}, {487, 697, 584, 707}, {613, 697, 668, 707}, {697, 697, 794, 707}, {331, 699, 392, 707}, {889, 699, 950, 707}};
+		int[][] capsulas = {{590, 11, 692, 23}, {346, 685, 410, 695}, {506, 685, 590, 695}, {622, 685, 660, 695}, {696, 685, 780, 695},
+			{876, 685, 938, 695}, {54, 694, 86, 702}, {1196, 694, 1228, 702}, {13, 256, 25, 452}, {13, 578, 25, 640}, {1254, 256, 1266, 452}, {1254, 578, 1266, 640}};
 
-		for (int[] r : horizontales) {
-			for (int x = r[0]; x < r[2]; x += 3) {
-				g.fill(x, r[1], Math.min(r[2], x + 3), r[3], arcoiris(t + x / 160F, a * 0.95F));
-			}
-		}
+		for (int[] r : capsulas) {
+			boolean vertical = r[3] - r[1] > r[2] - r[0];
+			int largo = vertical ? r[3] - r[1] : r[2] - r[0];
 
-		int[][] verticales = {{11, 251, 20, 450}, {11, 561, 20, 640}, {1260, 251, 1269, 450}, {1260, 561, 1269, 640}};
+			for (int p = 2; p < largo - 2; p += 4) {
+				float h = t + (vertical ? r[1] + p : r[0] + p) / 140F;
+				int c = arcoiris(h, a);
 
-		for (int[] r : verticales) {
-			for (int y = r[1]; y < r[3]; y += 3) {
-				g.fill(r[0], y, r[2], Math.min(r[3], y + 3), arcoiris(t + y / 160F, a * 0.95F));
+				if (vertical) {
+					g.fill(r[0] + 2, r[1] + p, r[2] - 2, r[1] + p + 3, c);
+					g.fill(r[0] + 5, r[1] + p + 1, r[0] + 7, r[1] + p + 2, Tema.alfa(0xCCFFFFFF, a));
+				} else {
+					g.fill(r[0] + p, r[1] + 2, r[0] + p + 3, r[3] - 2, c);
+					g.fill(r[0] + p + 1, r[1] + 4, r[0] + p + 2, r[1] + 5, Tema.alfa(0xCCFFFFFF, a));
+				}
 			}
 		}
 	}
 
+	/** Cuadrícula azul tenue del fondo (solo en las páginas con botones). */
+	private void cuadricula(GuiGraphicsExtractor g, float a) {
+		int c = Tema.alfa(0xFF0C1A34, a);
+
+		for (int x = 36 + 52; x < 1244; x += 70) {
+			g.fill(x, 26, x + 1, 670, c);
+		}
+
+		for (int y = 26 + 40; y < 670; y += 70) {
+			g.fill(36, y, 1244, y + 1, c);
+		}
+	}
+
 	private void rueda(GuiGraphicsExtractor g, int x, int y, int lado, float a) {
-		g.blit(RenderPipelines.GUI_TEXTURED, RUEDA, x, y, 0, 0, lado, lado, 32, 32, 32, 32, Tema.alfa(0xFFFFFFFF, a));
+		g.blit(RenderPipelines.GUI_TEXTURED, RUEDA, x, y, 0, 0, lado, lado, 16, 16, 16, 16, Tema.alfa(0xFFFFFFFF, a));
 	}
 
 	private void botonCasa(GuiGraphicsExtractor g, int x, int y, Runnable accion, float a) {
@@ -352,16 +370,10 @@ public class PantallaGuia extends PantallaBase {
 	}
 
 	private void barra(GuiGraphicsExtractor g, int x, int y, int h, float s, int total, float a) {
-		g.fill(x, y, x + 3, y + h, Tema.alfa(0xFF1C1F28, a));
-
-		if (total <= h) {
-			g.fill(x, y, x + 3, y + h, Tema.alfa(0xFF5A606E, a));
-			return;
-		}
-
-		int alto = Math.max(24, h * h / total);
-		int pos = (int) ((h - alto) * (s / (total - h)));
-		g.fill(x, y + pos, x + 3, y + pos + alto, Tema.alfa(0xFF8C93A3, a));
+		int alto = total <= h ? h : Math.max(30, h * h / total);
+		int pos = total <= h ? 0 : (int) ((h - alto) * (s / (total - h)));
+		g.fill(x, y + pos, x + 5, y + pos + alto, Tema.alfa(0xFFC4C8D0, a));
+		g.fill(x + 4, y + pos, x + 5, y + pos + alto, Tema.alfa(0xFF8E939E, a));
 	}
 
 	private float scroll(int maximo) {
@@ -371,10 +383,10 @@ public class PantallaGuia extends PantallaBase {
 	}
 
 	private void campoBusqueda(GuiGraphicsExtractor g, EditBox e, String valor, String aviso, int x, int y, float a) {
-		objeto(g, new ItemStack(Items.SPYGLASS), x - 44, y - 6, 1.6F);
+		g.blit(RenderPipelines.GUI_TEXTURED, RuletaMod.id("textures/gui/guia/icono_lupa.png"), x - 46, y - 10, 0, 0, 32, 32, 32, 32, 32, 32, Tema.alfa(0xFFFFFFFF, a));
 		boolean vacio = valor.isEmpty();
 		String mostrado = vacio ? aviso : valor;
-		texto(g, mostrado, x, y, 2.0F, Tema.alfa(vacio ? 0xFF6E7280 : 0xFFE6E8EE, a));
+		texto(g, mostrado, x, y, 2.0F, Tema.alfa(vacio ? 0xFF5E626C : 0xFFE6E8EE, a));
 
 		if (e.isFocused() && ((int) (tiempo() * 2) % 2 == 0)) {
 			int cx = x + (int) (this.font.width(vacio ? "" : valor) * 2.0F) + 2;
@@ -391,6 +403,7 @@ public class PantallaGuia extends PantallaBase {
 
 		switch (vista) {
 			case MOBS, RECETAS -> {
+				cuadricula(g, a);
 				laterales(g, a);
 
 				if (vista == Vista.RECETAS && recetaDe != null) {
@@ -406,28 +419,28 @@ public class PantallaGuia extends PantallaBase {
 
 	private void laterales(GuiGraphicsExtractor g, float a) {
 		Object[][] b = {
-			{Vista.MOBS, Items.BOOK, "Cambios & Mobs"},
-			{Vista.RECETAS, Items.IRON_SWORD, "Recetas"},
-			{Vista.MISIONES, Items.PAPER, "Misiones"},
-			{Vista.BUSCAR, Items.SPYGLASS, "Buscar"}
+			{Vista.MOBS, "icono_libro", "Cambios & Mobs"},
+			{Vista.RECETAS, "icono_espada", "Recetas"},
+			{Vista.MISIONES, "icono_pergamino", "Misiones"},
+			{Vista.BUSCAR, "icono_lupa", "Buscar"}
 		};
+		int[] ys = {40, 201, 365, 527};
 
 		for (int i = 0; i < b.length; i++) {
-			int x = 58;
-			int y = 33 + i * 164;
+			int x = 60;
+			int y = ys[i];
 			Vista v = (Vista) b[i][0];
-			boolean hv = encima(x, y, 144, 144);
+			boolean hv = encima(x, y, 144, 140);
 			float k = anim("lat" + i, hv ? 1 : 0, 16);
-			int tinte = Tema.mezclar(0xFFFFFFFF, 0xFF7A7F8A, k);
-			g.blit(RenderPipelines.GUI_TEXTURED, BOTON, x, y, 0, 0, 144, 144, 144, 144, Tema.alfa(tinte, a));
-			objeto(g, new ItemStack((Item) b[i][1]), x + 32, y + 32, 5.0F);
+			g.blit(RenderPipelines.GUI_TEXTURED, BOTON, x, y, 0, 0, 144, 140, 144, 140, 144, 140, Tema.alfa(0xFFFFFFFF, a));
+			int tinte = Tema.mezclar(0xFFFFFFFF, 0xFF8A8F99, k);
+			g.blit(RenderPipelines.GUI_TEXTURED, RuletaMod.id("textures/gui/guia/" + b[i][1] + ".png"), x + 24, y + 22, 0, 0, 96, 96, 32, 32, 32, 32, Tema.alfa(tinte, a));
 
 			if (hv) {
-				g.fill(x + 14, y + 14, x + 130, y + 130, Tema.alfa(0x66101218, a * k));
 				tooltip((String) b[i][2]);
 			}
 
-			zona(x, y, 144, 144, () -> ir(v));
+			zona(x, y, 144, 140, () -> ir(v));
 		}
 	}
 
@@ -442,36 +455,25 @@ public class PantallaGuia extends PantallaBase {
 	}
 
 	private List<Fila> filasMobs() {
+		// Todo seguido como en el menú original: primero los cambios de dificultad activos y después los mobs.
+		List<Object> todo = new ArrayList<>(ClienteEstado.CAMBIOS);
+		todo.addAll(mobs());
 		List<Fila> f = new ArrayList<>();
-		// Primero los cambios de dificultad activos
-		partir(f, "Cambios de dificultad activos", new ArrayList<>(ClienteEstado.CAMBIOS), 8);
-		Map<String, List<EntityType<?>>> porMod = new LinkedHashMap<>();
-
-		for (EntityType<?> t : mobs()) {
-			porMod.computeIfAbsent(BuiltInRegistries.ENTITY_TYPE.getKey(t).getNamespace(), k -> new ArrayList<>()).add(t);
-		}
-
-		porMod.forEach((mod, l) -> partir(f, modDe(mod), l, 8));
+		partir(f, "Cambios & Mobs", todo, 8);
 		return f;
 	}
 
 	private List<Fila> filasObjetos() {
 		List<Fila> f = new ArrayList<>();
-		Map<String, List<Item>> porMod = new LinkedHashMap<>();
-
-		for (Item i : objetos("")) {
-			porMod.computeIfAbsent(BuiltInRegistries.ITEM.getKey(i).getNamespace(), k -> new ArrayList<>()).add(i);
-		}
-
-		porMod.forEach((mod, l) -> partir(f, modDe(mod), l, 8));
+		partir(f, "Recetas", objetos(""), 8);
 		return f;
 	}
 
 	private void filas(GuiGraphicsExtractor g, List<Fila> filas, int x, int y, int w, int h, float a) {
 		int total = filas.size() * ALTO_FILA;
 		float s = scroll(total - h);
-		int celdasX = x + 100;
-		int celda = (w - 100 - 14) / 8;
+		int celdasX = x + 102;
+		int celda = (w - 102 - 12) / 8;
 		g.enableScissor(x, y, x + w, y + h);
 
 		for (int i = 0; i < filas.size(); i++) {
@@ -482,26 +484,18 @@ public class PantallaGuia extends PantallaBase {
 			}
 
 			Fila fila = filas.get(i);
-			rueda(g, x + 6, fy + 7, 80, a);
-
-			if (encima(x + 6, fy + 7, 80, 80) && ratonY >= y && ratonY < y + h) {
-				tooltip(fila.rotulo());
-			}
+			rueda(g, x + 7, fy + 5, 85, a);
 
 			for (int j = 0; j < fila.cosas().size(); j++) {
 				int cx = celdasX + j * celda;
 				boolean hv = encima(cx, fy, celda, ALTO_FILA) && ratonY >= y && ratonY < y + h;
-
-				if (hv) {
-					g.fill(cx + 2, fy + 2, cx + celda - 2, fy + ALTO_FILA - 2, Tema.alfa(0x40FFFFFF, a));
-				}
 
 				celda(g, fila.cosas().get(j), cx, fy, celda, ALTO_FILA, hv, a);
 			}
 		}
 
 		g.disableScissor();
-		barra(g, x + w - 6, y + 4, h - 8, s, total, a);
+		barra(g, x + w + 4, y + 10, h - 20, s, total, a);
 	}
 
 	/** Dibuja una casilla según lo que contenga: mob, objeto, misión o cambio de dificultad. */
@@ -515,11 +509,10 @@ public class PantallaGuia extends PantallaBase {
 			}
 
 			if (e != null) {
-				float alto = Math.max(e.getBbHeight(), e.getBbWidth() * 0.85F);
-				int tam = (int) Mth.clamp(64.0F / Math.max(0.35F, alto), 6, 64);
+				int tam = (int) Mth.clamp(Math.min(80.0F / Math.max(0.3F, e.getBbHeight()), 92.0F / Math.max(0.3F, e.getBbWidth() * 1.4F)), 6, 80);
 
 				try {
-					InventoryScreen.extractEntityInInventoryFollowsMouse(g, x, y, x + w, y + h, tam, 0.0625F, x + w * 0.5F + 60, y + h * 0.5F + 10, e);
+					InventoryScreen.extractEntityInInventoryFollowsMouse(g, x - 6, y - 6, x + w + 6, y + h + 4, tam, 0.0625F, x + w * 0.5F + 45, y + h * 0.35F, e);
 				} catch (RuntimeException ex) {
 					// si un mob no se puede dibujar se muestra "?" en vez de cerrar el juego
 					modelos.put(t, null);
@@ -734,6 +727,10 @@ public class PantallaGuia extends PantallaBase {
 
 	// ---------- misiones ----------
 
+	private static String verbo(int c) {
+		return c > 1 ? "Junta " : "Consigue ";
+	}
+
 	private static String descripcion(JsonObject m) {
 		JsonArray obj = m.getAsJsonArray("objetivos");
 
@@ -744,22 +741,26 @@ public class PantallaGuia extends PantallaBase {
 		JsonObject o = obj.get(0).getAsJsonObject();
 		int c = o.get("cantidad").getAsInt();
 		String nombre = Objetos.nombre(o.get("item").getAsString(), "");
-		return "Junta §b" + (c > 1 ? c + " " : "") + nombre + "§f" + (obj.size() > 1 ? " y " + (obj.size() - 1) + " más" : "");
+		return verbo(c) + "§9" + (c > 1 ? c + " " : "") + nombre + "§f" + (obj.size() > 1 ? " y " + (obj.size() - 1) + " más" : "");
+	}
+
+	private static String tituloMision(JsonObject m, boolean principal) {
+		return (principal ? "★ " : "▤") + m.get("titulo").getAsString();
 	}
 
 	private void misiones(GuiGraphicsExtractor g, float a) {
-		campoBusqueda(g, buscadorMision, busquedaMision, "Buscar misión...", 108, 46, a);
+		campoBusqueda(g, buscadorMision, busquedaMision, "Buscar misión...", 100, 50, a);
 		List<JsonObject> l = misionesFiltradas(busquedaMision);
 		int x = 42;
-		int y = 128;
+		int y = 136;
 		int w = 594;
-		int h = 664 - y;
+		int h = 620 - y;
+		botonCasa(g, 619, 588, () -> ir(Vista.MOBS), a);
 
 		if (l.isEmpty()) {
 			textoCentrado(g, datosMisiones.isEmpty()
 				? (ClienteEstado.hombrosafio ? "Todavía no hay misiones activas." : "Las misiones son las diarias de Hombrosafío.")
-				: "Ninguna misión coincide.", 640, 340, 2.0F, Tema.alfa(0xFFB8BCC8, a));
-			botonCasa(g, 616, 600, () -> ir(Vista.MOBS), a);
+				: "Ninguna misión coincide.", 640, 276, 2.0F, Tema.alfa(0xFFC8CCD4, a));
 			return;
 		}
 
@@ -772,66 +773,68 @@ public class PantallaGuia extends PantallaBase {
 			JsonObject m = l.get(i);
 			int cy = y + i * paso - (int) s;
 
-			if (cy + 88 < y || cy > y + h) {
+			if (cy + 96 < y || cy > y + h) {
 				continue;
 			}
 
 			boolean sel = i == misionElegida;
-			boolean hv = encima(x, cy, w, 88) && ratonY >= y;
+			boolean hv = encima(x, cy, w, 96) && ratonY >= y && ratonY < y + h;
 			int[] p = progreso(m);
 			boolean hecha = p[1] > 0 && p[0] >= p[1];
+			boolean principal = i == 0 && busquedaMision.isBlank();
 			// tarjeta
-			g.fill(x, cy, x + w, cy + 88, Tema.alfa(sel ? 0xFFE8EAF0 : hv ? 0xFF8A8E98 : 0xFF5C606A, a));
-			g.fill(x + 2, cy + 2, x + w - 2, cy + 86, Tema.alfa(0xFF4A4D55, a));
-			g.fill(x + 2, cy + 2, x + 40, cy + 86, Tema.alfa(0xFF3A3D44, a));
+			g.fill(x, cy, x + w, cy + 96, Tema.alfa(sel ? 0xFFD8DADF : 0xFF2C2D31, a));
+			g.fill(x + 2, cy + 2, x + w - 2, cy + 94, Tema.alfa(sel ? 0xFF8E9096 : hv ? 0xFF5E6066 : 0xFF4B4C51, a));
+			g.fill(x + 40, cy + 2, x + 42, cy + 94, Tema.alfa(0xFF2A2B2F, a));
 			// estado y chincheta
-			g.fill(x + 15, cy + 14, x + 27, cy + 26, Tema.alfa(0xFF1A1C20, a));
-			g.fill(x + 16, cy + 15, x + 26, cy + 25, Tema.alfa(hecha ? 0xFF3BD24A : sel ? 0xFF58C85E : 0xFF6A6E78, a));
-			objeto(g, new ItemStack(Items.TRIPWIRE_HOOK), x + 11, cy + 52, 1.2F);
+			int gema = hecha || sel ? 0xFF3FD255 : 0xFF2E3034;
+			g.fill(x + 13, cy + 17, x + 27, cy + 31, Tema.alfa(0xFF141518, a));
+			g.fill(x + 15, cy + 19, x + 25, cy + 29, Tema.alfa(gema, a));
+			g.fill(x + 16, cy + 20, x + 19, cy + 23, Tema.alfa(sel || hecha ? 0xFFB8FFC4 : 0xFF55585E, a));
+			objeto(g, new ItemStack(Items.STONE_SWORD), x + 9, cy + 56, 1.4F);
 			// icono
-			g.fill(x + 50, cy + 10, x + 122, cy + 82, Tema.alfa(0xFF1B1D22, a));
+			g.fill(x + 53, cy + 10, x + 126, cy + 83, Tema.alfa(0xFF1D1E21, a));
+			g.fill(x + 54, cy + 11, x + 125, cy + 82, Tema.alfa(0xFF2C2D31, a));
 			JsonArray obj = m.getAsJsonArray("objetivos");
 			ItemStack icono = obj.isEmpty() ? new ItemStack(Items.PAPER) : Objetos.stack(obj.get(0).getAsJsonObject().get("item").getAsString());
-			objeto(g, icono, x + 62, cy + 22, 3.0F);
+			objeto(g, icono, x + 61, cy + 18, 3.5F);
 			// título
-			boolean principal = i == 0 && busquedaMision.isBlank();
-			g.fill(x + 138, cy + 6, x + w - 14, cy + 30, Tema.alfa(0xFF15171B, a));
-			String titulo = (principal ? "★ " : "▣ ") + m.get("titulo").getAsString() + (m.get("premios").getAsBoolean() ? "  §e✦" : "");
-			texto(g, this.font.plainSubstrByWidth(titulo, (w - 170) / 2), x + 144, cy + 10, 2.0F, Tema.alfa(principal ? 0xFFF7E26B : 0xFF7FE8C9, a));
-			texto(g, this.font.plainSubstrByWidth(descripcion(m), (w - 170) * 10 / 18), x + 144, cy + 38, 1.8F, Tema.alfa(0xFFE6E8EE, a));
+			g.fill(x + 139, cy + 11, x + 579, cy + 39, Tema.alfa(0xFF141416, a));
+			String titulo = tituloMision(m, principal) + (m.get("premios").getAsBoolean() ? " §e✦" : "");
+			texto(g, this.font.plainSubstrByWidth(titulo, 215), x + 144, cy + 16, 2.0F, Tema.alfa(principal ? 0xFFF7E85A : 0xFF5FE3D0, a));
+			texto(g, this.font.plainSubstrByWidth(descripcion(m), 240), x + 144, cy + 47, 1.8F, Tema.alfa(0xFFF0F0F0, a));
 			// progreso
-			g.fill(x + 138, cy + 64, x + w - 64, cy + 72, Tema.alfa(0xFF15171B, a));
+			g.fill(x + 139, cy + 74, x + 533, cy + 84, Tema.alfa(0xFF1C1C1F, a));
 
 			if (p[1] > 0 && p[0] > 0) {
-				g.fill(x + 138, cy + 64, x + 138 + (w - 202) * p[0] / p[1], cy + 72, Tema.alfa(0xFF3BD24A, a));
+				g.fill(x + 139, cy + 74, x + 139 + 394 * p[0] / p[1], cy + 84, Tema.alfa(0xFF3FD255, a));
 			}
 
-			String cuenta = p[0] + "/" + p[1];
-			texto(g, cuenta, x + w - 18 - this.font.width(cuenta) * 1.6F, cy + 62, 1.6F, Tema.alfa(0xFFE6E8EE, a));
+			texto(g, p[0] + "/" + p[1], x + 539, cy + 73, 1.4F, Tema.alfa(0xFFD0D2D8, a));
 			int idx = i;
+			int z0 = Math.max(cy, y);
+			int z1 = Math.min(cy + 96, y + h);
 
-			if (cy >= y - 10 && cy + 88 <= y + h + 10) {
-				zona(x, Math.max(cy, y), w, Math.min(cy + 88, y + h) - Math.max(cy, y), () -> misionElegida = idx);
+			if (z1 > z0) {
+				zona(x, z0, w, z1 - z0, () -> misionElegida = idx);
 			}
 		}
 
 		g.disableScissor();
-		barra(g, x + w + 6, y, h, s, total, a);
-		botonCasa(g, 616, 600, () -> ir(Vista.MOBS), a);
+		barra(g, x + w + 2, y, h, s, total, a);
 
 		// detalle de la misión elegida
 		misionElegida = Mth.clamp(misionElegida, 0, l.size() - 1);
 		JsonObject m = l.get(misionElegida);
 		boolean principal = misionElegida == 0 && busquedaMision.isBlank();
-		int dx = 968;
-		String titulo = (principal ? "★ " : "▣ ") + m.get("titulo").getAsString();
-		float esc = Math.min(3.0F, 460.0F / Math.max(1, this.font.width(titulo)));
-		textoCentrado(g, titulo, dx, 66, esc, Tema.alfa(principal ? 0xFFF7E26B : 0xFF7FE8C9, a));
+		String titulo = tituloMision(m, principal);
+		float esc = Math.min(3.0F, 490.0F / Math.max(1, this.font.width(titulo)));
+		texto(g, titulo, 1195 - this.font.width(titulo) * esc, 66, esc, Tema.alfa(principal ? 0xFFF7E85A : 0xFF5FE3D0, a));
 		JsonArray obj = m.getAsJsonArray("objetivos");
 
 		if (obj.isEmpty()) {
-			objeto(g, new ItemStack(Items.PAPER), dx - 80, 140, 10.0F);
-			textoCentrado(g, "Misión de evento", dx, 350, 2.0F, Tema.alfa(0xFFE6E8EE, a));
+			objeto(g, new ItemStack(Items.PAPER), 880, 150, 10.0F);
+			texto(g, "Misión de evento", 734, 343, 2.0F, Tema.alfa(0xFFF0F0F0, a));
 			return;
 		}
 
@@ -841,30 +844,26 @@ public class PantallaGuia extends PantallaBase {
 		int c = o.get("cantidad").getAsInt();
 		int t = Math.min(c, o.has("tiene") ? o.get("tiene").getAsInt() : 0);
 		ItemStack st = Objetos.stack(o.get("item").getAsString());
-		objeto(g, st, dx - 80, 140, 10.0F);
-		String desc = "Junta §b" + (c > 1 ? c + " " : "") + st.getHoverName().getString();
-		textoCentrado(g, desc, dx, 345, 2.0F, Tema.alfa(0xFFE6E8EE, a));
-		g.fill(736, 448, 1200, 456, Tema.alfa(0xFF2A2C32, a));
+		objeto(g, st, 880, 150, 10.0F);
+		texto(g, verbo(c) + "§9" + (c > 1 ? c + " " : "") + st.getHoverName().getString(), 734, 343, 2.0F, Tema.alfa(0xFFF0F0F0, a));
+		g.fill(736, 448, 1200, 456, Tema.alfa(0xFF1F2023, a));
 
 		if (t > 0) {
-			g.fill(736, 448, 736 + 464 * t / Math.max(1, c), 456, Tema.alfa(t >= c ? 0xFF3BD24A : 0xFF5D7DCD, a));
+			g.fill(736, 448, 736 + 464 * t / Math.max(1, c), 456, Tema.alfa(0xFF3FD255, a));
 		}
 
-		textoCentrado(g, t + "/" + c, dx, 466, 1.8F, Tema.alfa(0xFFE6E8EE, a));
+		textoCentrado(g, t + "/" + c, 966, 462, 1.6F, Tema.alfa(0xFFE6E8EE, a));
 
 		if (obj.size() > 1) {
-			textoCentrado(g, "Objetivo " + (k + 1) + " de " + obj.size(), dx, 500, 1.4F, Tema.alfa(0xFF8C93A3, a));
+			textoCentrado(g, "Objetivo " + (k + 1) + " de " + obj.size(), 966, 500, 1.3F, Tema.alfa(0xFF8C93A3, a));
 		}
-
-		textoCentrado(g, m.get("premios").getAsBoolean() ? "Tiene premios: entrégala en el pedestal de misiones." : "Sin premios configurados todavía.",
-			dx, 600, 1.2F, Tema.alfa(0xFF8C93A3, a));
 	}
 
 	// ---------- buscar ----------
 
 	private void buscar(GuiGraphicsExtractor g, float a) {
-		campoBusqueda(g, buscador, busqueda, "Buscar...", 400, 46, a);
-		botonCasa(g, 616, 600, () -> ir(Vista.MOBS), a);
+		campoBusqueda(g, buscador, busqueda, "Buscar...", 372, 48, a);
+		botonCasa(g, 619, 588, () -> ir(Vista.MOBS), a);
 		List<Fila> f = new ArrayList<>();
 
 		if (!busqueda.isBlank()) {
@@ -891,11 +890,11 @@ public class PantallaGuia extends PantallaBase {
 		}
 
 		if (f.isEmpty()) {
-			textoCentrado(g, busqueda.isBlank() ? "Todavía no hay nada en el Diario." : "No se encontró nada con «" + busqueda + "».", 640, 340, 2.0F, Tema.alfa(0xFFB8BCC8, a));
+			textoCentrado(g, busqueda.isBlank() ? "Todavía no hay nada en el Diario." : "No se encontró nada con «" + busqueda + "».", 638, 268, 2.0F, Tema.alfa(0xFFC8CCD4, a));
 			return;
 		}
 
-		filas(g, f, 120, 96, 1040, 490, a);
+		filas(g, f, 120, 96, 1080, 476, a);
 	}
 
 	@Override
