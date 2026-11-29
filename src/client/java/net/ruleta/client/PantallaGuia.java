@@ -195,6 +195,8 @@ public class PantallaGuia extends PantallaBase {
 		return r;
 	}
 
+	private static int siguienteId = -1000;
+
 	private LivingEntity modelo(EntityType<?> t) {
 		if (!modelos.containsKey(t)) {
 			LivingEntity v = null;
@@ -203,6 +205,8 @@ public class PantallaGuia extends PantallaBase {
 				Entity e = t.create(Minecraft.getInstance().level, EntitySpawnReason.LOAD);
 
 				if (e instanceof LivingEntity l) {
+					// sin id el renderizador de GeckoLib (y otros) falla
+					l.setId(siguienteId--);
 					v = l;
 				}
 			} catch (RuntimeException ex) {
@@ -361,7 +365,12 @@ public class PantallaGuia extends PantallaBase {
 			if (e != null) {
 				float alto = Math.max(e.getBbHeight(), e.getBbWidth());
 				int tam = (int) Mth.clamp(lado * 0.42F / Math.max(0.4F, alto), 3, 40);
-				InventoryScreen.extractEntityInInventoryFollowsMouse(gg, cx, cy, cx + lado, cy + lado, tam, 0.0625F, cx + lado / 2.0F, cy + lado / 3.0F, e);
+				try {
+					InventoryScreen.extractEntityInInventoryFollowsMouse(gg, cx, cy, cx + lado, cy + lado, tam, 0.0625F, cx + lado / 2.0F, cy + lado / 3.0F, e);
+				} catch (RuntimeException ex) {
+					// si un mob no se puede dibujar se muestra "?" en vez de cerrar el juego
+					modelos.put(t, null);
+				}
 			} else {
 				Tema.textoCentrado(gg, this.font, Component.literal("?"), cx + lado / 2, cy + lado / 2 - 4, Tema.alfa(Tema.GRIS, a), false);
 			}
