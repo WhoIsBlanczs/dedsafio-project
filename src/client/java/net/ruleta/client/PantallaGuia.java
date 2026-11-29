@@ -113,7 +113,32 @@ public class PantallaGuia extends PantallaBase {
 		return nombre.toLowerCase(Locale.ROOT).contains(b) || id.toLowerCase(Locale.ROOT).contains(b);
 	}
 
+	private String claveMobs = null;
+	private Map<String, List<EntityType<?>>> cacheMobs;
+	private String claveObjetos = null;
+	private Map<String, List<Item>> cacheObjetos;
+
 	private Map<String, List<EntityType<?>>> mobsPorMod() {
+		if (busqueda.equals(claveMobs)) {
+			return cacheMobs;
+		}
+
+		claveMobs = busqueda;
+		cacheMobs = calcularMobs();
+		return cacheMobs;
+	}
+
+	private Map<String, List<Item>> objetosPorMod() {
+		if (busqueda.equals(claveObjetos)) {
+			return cacheObjetos;
+		}
+
+		claveObjetos = busqueda;
+		cacheObjetos = calcularObjetos();
+		return cacheObjetos;
+	}
+
+	private Map<String, List<EntityType<?>>> calcularMobs() {
 		Map<String, List<EntityType<?>>> r = new LinkedHashMap<>();
 		List<EntityType<?>> todos = new ArrayList<>();
 
@@ -142,7 +167,7 @@ public class PantallaGuia extends PantallaBase {
 		return r;
 	}
 
-	private Map<String, List<Item>> objetosPorMod() {
+	private Map<String, List<Item>> calcularObjetos() {
 		Map<String, List<Item>> r = new LinkedHashMap<>();
 		List<Item> todos = new ArrayList<>();
 
