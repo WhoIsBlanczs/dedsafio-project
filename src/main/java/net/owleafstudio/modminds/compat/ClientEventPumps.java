@@ -144,6 +144,24 @@ public final class ClientEventPumps {
       }, new ItemLike[]{item});
    }
 
+   /**
+    * En 26.3 el HumanoidModel busca el "hat" dentro de la cabeza (antes iba aparte).
+    * Si la cabeza de la armadura no lo tiene, se envuelve en una pieza que sí lo tenga.
+    */
+   public static net.minecraft.client.model.geom.ModelPart cabeza(net.minecraft.client.model.geom.ModelPart head) {
+      if (head.hasChild("hat")) {
+         return head;
+      }
+
+      return new net.minecraft.client.model.geom.ModelPart(
+         java.util.List.of(),
+         Map.of(
+            "modelo", head,
+            "hat", new net.minecraft.client.model.geom.ModelPart(java.util.List.of(), Map.of())
+         )
+      );
+   }
+
    private static void copyPose(net.minecraft.client.model.geom.ModelPart from, net.minecraft.client.model.geom.ModelPart to) {
       to.loadPose(from.storePose());
    }
