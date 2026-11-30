@@ -1,3 +1,2 @@
-J=$(ls *.jar | tr "\n" ":")
-javap -p -cp $J net.minecraft.world.level.biome.Biome | grep -i mob
-javap -p -cp $J net.minecraft.world.level.biome.MobSpawnSettings | grep -iE 'getMobs|spawners'
+J=$(ls *.jar|tr "\n" ":")
+javap -p -c -cp "$J" net.minecraft.client.model.HumanoidModel | sed -n '/HumanoidModel(net.minecraft.client.model.geom.ModelPart, java.util.function.Function)/,/return/p' | grep -E "ldc|getChild|invoke"
