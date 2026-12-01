@@ -25,7 +25,7 @@ public final class CapturasPrueba {
       ClientTickEvents.END_CLIENT_TICK.register(mc -> {
          if (espera > 0 && --espera == 0) {
             espera = -1;
-            Screenshot.grab(mc.gameDirectory, mc.getMainRenderTarget(), c -> System.out.println("CAPTURA " + c.getString()));
+            Screenshot.grab(mc.gameDirectory, mc.mainRenderTarget(), c -> System.out.println("CAPTURA " + c.getString()));
          }
       });
    }
