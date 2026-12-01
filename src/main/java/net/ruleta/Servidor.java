@@ -564,12 +564,66 @@ public final class Servidor {
 		terminarTirada(quien, json, destino);
 	}
 
+	/** Cambia {bunker} por las coordenadas del búnker en todos los textos del aviso. */
+	private static void ponerCoordenadas(JsonElement e) {
+		if (e instanceof JsonObject o) {
+			for (String k : new ArrayList<>(o.keySet())) {
+				JsonElement v = o.get(k);
+
+				if (v.isJsonPrimitive() && v.getAsJsonPrimitive().isString() && v.getAsString().contains(Momentos.COORDS)) {
+					o.addProperty(k, MomentosBunker.conCoordenadas(v.getAsString()));
+				} else {
+					ponerCoordenadas(v);
+				}
+			}
+		} else if (e instanceof JsonArray a) {
+			for (int i = 0; i < a.size(); i++) {
+				JsonElement v = a.get(i);
+
+				if (v.isJsonPrimitive() && v.getAsJsonPrimitive().isString() && v.getAsString().contains(Momentos.COORDS)) {
+					a.set(i, new com.google.gson.JsonPrimitive(MomentosBunker.conCoordenadas(v.getAsString())));
+				} else {
+					ponerCoordenadas(v);
+				}
+			}
+		}
+	}
+
 	/** Lo que pasa cuando la ruleta se detiene (o enseguida si no gira). */
 	private static void terminarTirada(ServerPlayer quien, JsonObject json, List<ServerPlayer> destino) {
 		String tipo = json.get("tipo").getAsString();
 
 		if (tipo.equals("reviil") && !opcion(json, "ver_animacion")) {
 			PuenteHombrosafio.pararAnimacion(server);
+		}
+
+		// Momentos Reviil de la Ruleta con búnker (rayo, agujeros, meteoritos, tornados): hay que elegir
+		// o construir el búnker antes del aviso, para que salgan sus coordenadas y el momento pueda empezar.
+		if (tipo.equals("reviil") && json.has("momentos")) {
+			List<String> conBunker = new ArrayList<>();
+
+			for (JsonElement e : json.getAsJsonArray("momentos")) {
+				String id = e.getAsJsonObject().get("id").getAsString();
+
+				if (id.startsWith(MomentosRuleta.PREFIJO)) {
+					conBunker.add(id.substring(MomentosRuleta.PREFIJO.length()));
+				}
+			}
+
+			ServerPlayer admin = quien != null && !quien.hasDisconnected() ? quien
+				: server.getPlayerList().getPlayers().isEmpty() ? null : server.getPlayerList().getPlayers().get(0);
+
+			if (!conBunker.isEmpty() && admin != null) {
+				String coords = MomentosBunker.preparar(admin, conBunker);
+
+				if ("?".equals(coords) && quien != null) {
+					aviso(quien, "No se pudo preparar el búnker: los momentos con búnker no empezarán.");
+				}
+
+				if (coords != null) {
+					ponerCoordenadas(json);
+				}
+			}
 		}
 
 		if (!tipo.equals("reviil") || opcion(json, "ver_mensaje")) {
