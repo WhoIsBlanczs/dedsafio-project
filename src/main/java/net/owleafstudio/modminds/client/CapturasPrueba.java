@@ -17,7 +17,13 @@ public final class CapturasPrueba {
          return;
       }
 
+      System.out.println("CAPTURAS_ACTIVAS");
       ClientReceiveMessageEvents.GAME.register((mensaje, encima) -> {
+         if (mensaje.getString().contains("VISTA")) {
+            espera = 80;
+         }
+      });
+      ClientReceiveMessageEvents.CHAT.register((mensaje, firmado, quien, tipo, cuando) -> {
          if (mensaje.getString().contains("VISTA")) {
             espera = 80;
          }
@@ -26,6 +32,7 @@ public final class CapturasPrueba {
          if (espera > 0 && --espera == 0) {
             espera = -1;
             Screenshot.grab(mc, false);
+            System.out.println("CAPTURA_HECHA");
          }
       });
    }
