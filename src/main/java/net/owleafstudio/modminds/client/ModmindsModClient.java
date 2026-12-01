@@ -40,5 +40,6 @@ public class ModmindsModClient implements ClientModInitializer {
       ClientEventPumps.installClient();
       ClientTickPump.install();
       WorkQueue.setBooting(false);
+      CapturasPrueba.instalar();
    }
 }
