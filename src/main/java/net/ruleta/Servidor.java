@@ -92,6 +92,7 @@ public final class Servidor {
 		pedestal = p != null && p.has("comercios") ? p : pedestalPorDefecto();
 		CasinoDatos.aplicar(casino);
 		PedestalDatos.aplicar(p != null && p.has("comercios") ? p : null);
+		ComercianteHS.cargar();
 	}
 
 	private static final java.util.Map<java.util.UUID, Long> ULTIMA_GUIA = new java.util.HashMap<>();
@@ -177,7 +178,7 @@ public final class Servidor {
 		escribir("ruleta_pedestal_intercambio.json", pedestal);
 	}
 
-	private static JsonObject leer(String nombre) {
+	static JsonObject leer(String nombre) {
 		Path f = dir().resolve(nombre);
 
 		if (!Files.isRegularFile(f)) {
@@ -192,7 +193,7 @@ public final class Servidor {
 		}
 	}
 
-	private static void escribir(String nombre, JsonObject json) {
+	static void escribir(String nombre, JsonObject json) {
 		try {
 			Files.createDirectories(dir());
 			Files.writeString(dir().resolve(nombre), GSON.toJson(json), StandardCharsets.UTF_8);
@@ -429,6 +430,23 @@ public final class Servidor {
 			}
 			case "lanzar" -> lanzar(p, json);
 			case "misiones_pedir" -> enviar(p, "misiones", MisionesHS.lista(server));
+			case "comerciante_pedir" -> enviar(p, "comerciante", ComercianteHS.paraPanel());
+			case "comerciante_guardar" -> {
+				String problema = ComercianteHS.guardar(server, json);
+
+				if (problema != null) {
+					aviso(p, "No se guardó el Comerciante verde: " + problema + ".");
+				} else {
+					p.sendSystemMessage(Component.literal("Comerciante verde guardado: los comerciantes ya compran lo nuevo.").withStyle(ChatFormatting.GREEN));
+				}
+
+				enviar(p, "comerciante", ComercianteHS.paraPanel());
+			}
+			case "comerciante_restaurar" -> {
+				ComercianteHS.restaurar(server);
+				p.sendSystemMessage(Component.literal("Comerciante verde: vuelve a comprar lo original de Hombrosafío.").withStyle(ChatFormatting.GREEN));
+				enviar(p, "comerciante", ComercianteHS.paraPanel());
+			}
 			case "misiones_accion" -> {
 				MisionesHS.accion(p, json);
 				enviar(p, "misiones", MisionesHS.lista(server));

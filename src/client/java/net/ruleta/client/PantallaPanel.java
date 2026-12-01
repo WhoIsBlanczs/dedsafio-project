@@ -37,6 +37,8 @@ public class PantallaPanel extends PantallaBase {
 
 		boton(g, "misiones", px + 19, by + 68, bw, bh, Tema.negrita("Misiones"), Estilo.AZUL, "Crea y edita las misiones diarias de Hombrosafío: borrador, objetivos y publicar",
 				() -> abrir(new PantallaMisiones(this)), a);
+		boton(g, "comerciante", px + 203, by + 68, bw, bh, Tema.negrita("Comerciante verde"), Estilo.AZUL, "Lo que compra el Comerciante verde de Hombrosafío y el precio de lo que vende",
+				() -> abrir(new PantallaComerciante(this)), a);
 		boton(g, "volver", px + 508, py + 260, 56, 22, Tema.negrita("Volver"), Estilo.TEXTO, null, this::onClose, a);
 	}
 }
