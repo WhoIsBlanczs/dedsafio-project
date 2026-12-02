@@ -1,0 +1,17 @@
+
+xwininfo: Window id: 0x21f (the root window) (has no name)
+
+  Root window id: 0x21f (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     0 children.
+
+/usr/bin/xdotool
+total 1040
+drwxr-xr-x  2 runner runner   4096 Dec  2 01:40 .
+drwxr-xr-x 12 runner runner   4096 Dec  2 01:38 ..
+-rw-r--r--  1 runner runner 159414 Dec  2 01:38 2026-12-02_01.38.45.png
+-rw-r--r--  1 runner runner 208767 Dec  2 01:39 2026-12-02_01.39.05.png
+-rw-r--r--  1 runner runner 207966 Dec  2 01:39 2026-12-02_01.39.25.png
+-rw-r--r--  1 runner runner 157360 Dec  2 01:39 2026-12-02_01.39.45.png
+-rw-r--r--  1 runner runner 156727 Dec  2 01:40 2026-12-02_01.40.05.png
+-rw-r--r--  1 runner runner 157113 Dec  2 01:40 2026-12-02_01.40.25.png
