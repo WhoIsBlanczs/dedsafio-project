@@ -50,10 +50,10 @@ public class MenuMicosafio extends Screen {
 
 	/** Rectángulo de cada botón: x, y, ancho, alto (en coordenadas de la pantalla). */
 	private int[] caja(int i, float extra) {
-		float alto = Math.max(12, this.height * 0.034F) * (1 + extra * 0.12F);
+		float alto = Math.max(10, this.height * 0.027F) * (1 + extra * 0.07F);
 		float ancho = alto * TAM[i][0] / TAM[i][1];
 		float cx = this.width * 0.313F;
-		float cy = this.height * (0.47F + i * 0.09F);
+		float cy = this.height * (0.47F + i * 0.085F);
 		return new int[]{Math.round(cx - ancho / 2), Math.round(cy - alto / 2), Math.round(ancho), Math.round(alto)};
 	}
 
@@ -79,11 +79,20 @@ public class MenuMicosafio extends Screen {
 		// Fondo: el vídeo cubriendo toda la pantalla (sin deformarse)
 		g.fill(0, 0, this.width, this.height, 0xFF0A0614);
 
-		if (Fondo.actualizar()) {
+		Fondo.Imagen fondo = Fondo.actualizar();
+
+		if (fondo != null) {
 			float esc = Math.max(this.width / (float) Fondo.ANCHO, this.height / (float) Fondo.ALTO);
 			int w = Math.round(Fondo.ANCHO * esc);
 			int h = Math.round(Fondo.ALTO * esc);
-			g.blit(RenderPipelines.GUI_TEXTURED, Fondo.ID, (this.width - w) / 2, (this.height - h) / 2, 0, 0, w, h, Fondo.ANCHO, Fondo.ALTO, Fondo.ANCHO, Fondo.ALTO);
+			int x = (this.width - w) / 2;
+			int y = (this.height - h) / 2;
+			g.blit(RenderPipelines.GUI_TEXTURED, fondo.base(), x, y, 0, 0, w, h, Fondo.ANCHO, Fondo.ALTO, Fondo.ANCHO, Fondo.ALTO);
+
+			if (fondo.encima() != null) {
+				int alfa = Math.round(fondo.mezcla() * 255);
+				g.blit(RenderPipelines.GUI_TEXTURED, fondo.encima(), x, y, 0, 0, w, h, Fondo.ANCHO, Fondo.ALTO, Fondo.ANCHO, Fondo.ALTO, alfa << 24 | 0xFFFFFF);
+			}
 		}
 
 		// Logo arriba a la izquierda
@@ -95,9 +104,11 @@ public class MenuMicosafio extends Screen {
 		int sobre = encima(mx, my);
 
 		for (int i = 0; i < 3; i++) {
-			brillo[i] = Mth.clamp(brillo[i] + (i == sobre ? dt : -dt) * 8, 0, 1);
-			int[] c = caja(i, brillo[i]);
-			int gris = Math.round(Mth.lerp(brillo[i], 215, 255));
+			brillo[i] = Mth.clamp(brillo[i] + (i == sobre ? dt : -dt) * 5, 0, 1);
+			// zoom suave (sube y baja con curva, no de golpe)
+			float k = brillo[i] * brillo[i] * (3 - 2 * brillo[i]);
+			int[] c = caja(i, k);
+			int gris = Math.round(Mth.lerp(k, 220, 255));
 			int color = 0xFF000000 | gris << 16 | gris << 8 | gris;
 			g.blit(RenderPipelines.GUI_TEXTURED, BOTONES[i], c[0], c[1], 0, 0, c[2], c[3], TAM[i][0], TAM[i][1], TAM[i][0], TAM[i][1], color);
 		}
