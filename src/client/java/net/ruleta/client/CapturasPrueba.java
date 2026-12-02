@@ -10,6 +10,7 @@ public final class CapturasPrueba {
    private static int espera = -1;
    private static int abrirCajero = -1;
    private static int pasoCajero = -1;
+   private static com.google.gson.JsonArray misionesPrueba;
    /** Clics del cajero en coordenadas locales (176x176): Ingresar Dinero, 3 verdes, 4 azules, Ingresar, salir. */
    private static final int[][] CLICS = {{52, 140}, {87, 61}, {87, 61}, {87, 61}, {124, 61}, {124, 61}, {124, 61}, {124, 61}, {87, 148}};
 
@@ -59,6 +60,10 @@ public final class CapturasPrueba {
          }
 
          if (mensaje.getString().contains("MISIONES_ABRIR")) {
+            ClienteEstado.admin = true;
+            misionesPrueba = com.google.gson.JsonParser.parseString(
+               "[{\"numero\":2,\"titulo\":\"Minero\",\"estado\":\"borrador\",\"premios\":false,\"evento\":false,\"objetivos\":[{\"item\":\"minecraft:iron_ingot\",\"cantidad\":16},{\"item\":\"minecraft:diamond\",\"cantidad\":3}]},{\"numero\":3,\"titulo\":\"Leñador\",\"estado\":\"activa\",\"premios\":true,\"evento\":false,\"objetivos\":[{\"item\":\"minecraft:oak_log\",\"cantidad\":64}]}]"
+            ).getAsJsonArray();
             net.minecraft.client.Minecraft.getInstance().gui.setScreen(new PantallaMisiones(null));
             System.out.println("MISIONES_ABIERTAS");
          }
@@ -78,6 +83,11 @@ public final class CapturasPrueba {
                   break;
                }
             }
+         }
+      });
+      ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+         if (misionesPrueba != null && mc.gui.screen() instanceof PantallaMisiones) {
+            ClienteEstado.misiones = misionesPrueba;
          }
       });
       ClientTickEvents.END_CLIENT_TICK.register(mc -> {

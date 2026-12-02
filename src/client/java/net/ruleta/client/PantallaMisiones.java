@@ -310,6 +310,12 @@ public class PantallaMisiones extends PantallaBase {
 	}
 
 	private void detalle(GuiGraphicsExtractor g, float a) {
+		if (actual() == null && !ClienteEstado.misiones.isEmpty() && elegida == -1) {
+			// la primera, elegida de entrada (como en la Guía)
+			List<JsonObject> l = filtradas();
+			elegida = l.isEmpty() ? -1 : l.get(0).get("numero").getAsInt();
+		}
+
 		JsonObject m = actual();
 		boolean borrador = m != null && texto(m, "estado").equals("borrador");
 		renombre.visible = borrador;
