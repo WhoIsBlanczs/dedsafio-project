@@ -161,8 +161,15 @@ public final class MisionesHS {
 			}
 
 			Class<?> mc = Class.forName(MISION);
-			Constructor<?> k = mc.getConstructor(String.class, String.class, int.class, String.class, List.class, boolean.class, boolean.class);
-			Object nueva = k.newInstance(llamar(b, "id"), llamar(b, "date"), llamar(b, "day"), titulo, llamar(b, "items"), false, llamar(b, "manual"));
+			Object nueva;
+
+			try {
+				// Hombrosafío 0.33+: conserva el resto de datos de la misión (fichas, secundaria...)
+				nueva = mc.getMethod("withTitle", String.class).invoke(b, titulo);
+			} catch (NoSuchMethodException viejo) {
+				Constructor<?> k = mc.getConstructor(String.class, String.class, int.class, String.class, List.class, boolean.class, boolean.class);
+				nueva = k.newInstance(llamar(b, "id"), llamar(b, "date"), llamar(b, "day"), titulo, llamar(b, "items"), false, llamar(b, "manual"));
+			}
 			d.getClass().getMethod("putDraft", mc).invoke(d, nueva);
 			p.sendSystemMessage(Component.literal("Borrador renombrado: " + titulo + " (#" + n + ").").withStyle(ChatFormatting.GREEN));
 		} catch (ReflectiveOperationException | RuntimeException e) {

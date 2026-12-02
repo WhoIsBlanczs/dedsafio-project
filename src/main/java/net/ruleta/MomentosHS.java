@@ -52,6 +52,12 @@ public final class MomentosHS {
 			new Momento("agua_limbo_mortal", "LIMBO_WATER", "El agua del Limbo se volvió mortal",
 					"El Momento Mico envenenó el mar del Limbo: su agua quita 3 corazones por segundo, sin importar la armadura, y puede matar. Al terminar, vuelve a su efecto normal y deja de matar.",
 					Parametro.NINGUNO, 0, ""),
+			new Momento("lluvia_meteoritos_hs", "METEOR_SHOWER", "¡Lluvia de meteoritos sobre el mundo!",
+					"El Momento Mico desató una lluvia de meteoritos: rocas incandescentes caen cerca de cada jugador, destrozan el terreno y causan un daño letal al impactar.",
+					Parametro.NINGUNO, 0, ""),
+			new Momento("tornado_gigante", "GIANT_TORNADO", "¡Un tornado gigante arrasa el mundo!",
+					"El Momento Mico invocó un tornado gigante: destruye el terreno a su paso, arrastra a los jugadores hacia su vórtice y los lanza por los aires.",
+					Parametro.NINGUNO, 0, ""),
 			new Momento("montana", "MOUNTAIN", "Todos a la montaña",
 					"El Momento Mico exige que todos estén en la montaña en 5 minutos.",
 					Parametro.MINUTOS, 5, "lugar"));
