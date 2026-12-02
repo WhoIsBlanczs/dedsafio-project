@@ -83,6 +83,7 @@ public final class CapturasPrueba {
                Screenshot.grab(mc, false);
                System.out.println("CAJERO_FIN saldo=" + net.ruleta.cajero.client.CajeroCliente.saldo);
                pasoCajero = -1;
+               mc.gui.setScreen(null);
                return;
             }
 
