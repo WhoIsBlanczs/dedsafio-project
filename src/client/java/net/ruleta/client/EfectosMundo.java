@@ -94,11 +94,7 @@ public final class EfectosMundo {
       }
 
       // meteoritos, misiles, supernova, agujeros negros y tornados: los dibujan sus clases con los shaders originales (net.ruleta.client.fx)
-      for (Bunkers.Bunker b : BunkerMarcador.marcados()) {
-         if (b.dimension().equals(nivel.dimension().identifier().toString())) {
-            columna(m, new Vec3(b.mx(), b.my(), b.mz()).subtract(cam), t);
-         }
-      }
+      // el bunker marcado: BunkerMarcador.dibujarHud (pin como en el mod original)
 
       enviar(ctx.submitNodeCollector(), ctx.poseStack(), LUZ, m.luz);
       enviar(ctx.submitNodeCollector(), ctx.poseStack(), SOMBRA, m.sombra);

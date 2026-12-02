@@ -88,16 +88,97 @@ public final class BunkerMarcador {
       return b.nombre() + " (" + Math.round(d) + "m)";
    }
 
+   private static final Matrix4f PROY = new Matrix4f();
+   private static final Matrix4f VISTA = new Matrix4f();
+   private static Vec3 camara = Vec3.ZERO;
+   private static boolean matrices;
+
+   /** Guarda proyección, vista y cámara del fotograma: el marcador se dibuja después, encima del HUD (como antes: sin profundidad). */
+   @SubscribeEvent
    public static void alDibujarMundo(RenderLevelStageEvent e) {
-      // efecto de dibujo pendiente de portar a 26.3
+      if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
+         PROY.set(e.getProjectionMatrix());
+         VISTA.set(e.getModelViewMatrix());
+         camara = e.getCamera().position();
+         matrices = true;
+      }
+   }
+
+   /** El pin de cada bunker marcado, del mismo tamaño en pantalla a cualquier distancia, con su nombre y los metros. */
+   public static void dibujarHud(GuiGraphicsExtractor g) {
+      Minecraft mc = Minecraft.getInstance();
+      if (!matrices || mc.player == null || bunkers.isEmpty()) {
+         return;
+      }
+
+      int ancho = g.guiWidth();
+      int alto = g.guiHeight();
+
+      for (Bunkers.Bunker b : deAqui()) {
+         org.joml.Vector4f p = new org.joml.Vector4f((float)(b.mx() - camara.x), (float)(b.my() - camara.y), (float)(b.mz() - camara.z), 1.0F);
+         VISTA.transform(p);
+         PROY.transform(p);
+         if (p.w <= 0.05F) {
+            continue;
+         }
+
+         float x = (p.x / p.w * 0.5F + 0.5F) * ancho;
+         float y = (0.5F - p.y / p.w * 0.5F) * alto;
+         if (x < -40.0F || x > ancho + 40.0F || y < -40.0F || y > alto + 40.0F) {
+            continue;
+         }
+
+         dibujarPin(g, x, y, b);
+      }
    }
 
    private static void dibujar(Matrix4f m, String texto) {
-      // efecto de dibujo pendiente de portar a 26.3
    }
 
    public static void dibujarPin(GuiGraphicsExtractor g, float x, float y, Bunkers.Bunker b) {
-      // efecto de dibujo pendiente de portar a 26.3
+      g.pose().pushMatrix();
+      g.pose().translate(Math.round(x), Math.round(y));
+      pinPlano(g, 8.2F, -1728053248);
+      pinPlano(g, 7.0F, -1);
+      int gris = -13749704;
+      // casita: tejado, paredes y puerta
+      for (int i = 0; i <= 4; i++) {
+         g.fill(-i - 1, -19 + i, i + 1, -18 + i, gris);
+      }
+
+      g.fill(-4, -15, 4, -10, gris);
+      g.fill(-1, -13, 1, -10, -1);
+      net.minecraft.client.gui.Font f = Minecraft.getInstance().font;
+      String t = etiqueta(b);
+      int w = f.width(t);
+      g.pose().translate(0.0F, 3.0F);
+      g.pose().scale(0.75F, 0.75F);
+      g.fill(-w / 2 - 2, -1, w / 2 + 2, 9, 1996488704);
+      g.text(f, t, -w / 2, 0, -1, false);
+      g.pose().popMatrix();
+   }
+
+   /** El pin (círculo con punta hacia abajo) pintado por filas de un píxel. */
+   private static void pinPlano(GuiGraphicsExtractor g, float r, int color) {
+      float cy = -r * 2.0F;
+      int arriba = (int)Math.floor(cy - r);
+      for (int fy = arriba; fy < 0; fy++) {
+         float yc = fy + 0.5F;
+         float media = 0.0F;
+         float dy = yc - cy;
+         if (Math.abs(dy) <= r) {
+            media = (float)Math.sqrt(r * r - dy * dy);
+         }
+
+         float yPunta = cy + r * 0.69F;
+         if (yc >= yPunta) {
+            media = Math.max(media, r * 0.72F * (0.0F - yc) / (0.0F - yPunta));
+         }
+
+         if (media > 0.3F) {
+            g.fill(Math.round(-media), fy, Math.round(media), fy + 1, color);
+         }
+      }
    }
 
    private static void geometria(BufferBuilder bb, Matrix4f m) {

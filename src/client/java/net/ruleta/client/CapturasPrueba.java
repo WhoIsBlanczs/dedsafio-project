@@ -45,6 +45,15 @@ public final class CapturasPrueba {
 
       System.out.println("CAPTURAS_ACTIVAS");
       ClientReceiveMessageEvents.CHAT.register((mensaje, firmado, quien, tipo, cuando) -> {
+         if (mensaje.getString().contains("MARCADOR_PRUEBA")) {
+            net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+            net.minecraft.core.BlockPos c = mc.player.blockPosition();
+            net.ruleta.client.bunker.BunkerMarcador.recibir(new net.ruleta.bunker.BunkerPayload(new java.util.ArrayList<>(java.util.List.of(
+               new net.ruleta.bunker.Bunkers.Bunker("Refugio", mc.level.dimension().identifier().toString(), c.getX() - 48 + 6, c.getY() - 37, c.getZ() - 50 + 70)
+            )), false));
+            System.out.println("MARCADOR_PUESTO");
+         }
+
          if (mensaje.getString().contains("CAJERO_ABRIR")) {
             abrirCajero = 40;
          }

@@ -62,5 +62,6 @@ public final class RuletaClient implements ClientModInitializer {
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(ClienteEstado::reiniciar));
 
 		HudElementRegistry.addLast(RuletaMod.id("anuncio"), HudAnuncio::dibujar);
+		HudElementRegistry.addLast(RuletaMod.id("bunker_marcador"), (g, delta) -> net.ruleta.client.bunker.BunkerMarcador.dibujarHud(g));
 	}
 }

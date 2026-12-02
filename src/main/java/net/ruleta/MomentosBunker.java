@@ -131,8 +131,14 @@ public final class MomentosBunker {
 
       if (bunker == null || activo == null) {
          Bunkers.Bunker elegido = Bunkers.porClave(admin.level().getServer(), bunkerElegido(quien));
-         bunker = elegido != null ? elegido : Bunkers.elegirOConstruir(admin);
-         puerta = admin.getRandom().nextInt(Bunkers.PUERTAS.length);
+         if (elegido == null && net.ruleta.bunker.RefugioHS.asegurar(admin)) {
+            // Con Hombrosafío el búnker es su refugio (se construye si no hay)
+            bunker = net.ruleta.bunker.RefugioHS.comoBunker();
+            puerta = 0;
+         } else {
+            bunker = elegido != null ? elegido : Bunkers.elegirOConstruir(admin);
+            puerta = admin.getRandom().nextInt(Bunkers.PUERTAS.length);
+         }
       }
 
       if (bunker == null) {
@@ -189,6 +195,12 @@ public final class MomentosBunker {
    }
 
    private static void intentarPuerta(MinecraftServer server, @Nullable Bunkers.Bunker b, int i) {
+      if (puertaPedida != null && b != null && net.ruleta.bunker.RefugioHS.esRefugio(b)) {
+         net.ruleta.bunker.RefugioHS.puerta(server, puertaPedida);
+         puertaPedida = null;
+         return;
+      }
+
       if (puertaPedida != null && b != null && i >= 0) {
          ServerLevel nivel = Bunkers.nivel(server, b);
          if (nivel != null && PuertaBunkerBloque.ponerPuerta(nivel, Bunkers.puerta(b, i), puertaPedida)) {
@@ -359,7 +371,7 @@ public final class MomentosBunker {
    }
 
    private static boolean dentro(ServerPlayer p) {
-      return Bunkers.interiorDe(p.level(), p.blockPosition()) != null
+      return net.ruleta.bunker.RefugioHS.dentro(p) || Bunkers.interiorDe(p.level(), p.blockPosition()) != null
          || Bunkers.interiorDe(p.level(), BlockPos.containing(p.getEyePosition())) != null;
    }
 
@@ -431,8 +443,10 @@ public final class MomentosBunker {
          }
 
          cierreFinal = -1L;
-         puertaPedida = false;
-         intentarPuerta(server, bunkerFinal, puertaFinal);
+         if (!net.ruleta.bunker.RefugioHS.esRefugio(bunkerFinal)) {
+            puertaPedida = false;
+            intentarPuerta(server, bunkerFinal, puertaFinal);
+         }
       }
 
       if (tick % 40L == 0L && AjustesJuego.bool("bunker.expulsar")) {
