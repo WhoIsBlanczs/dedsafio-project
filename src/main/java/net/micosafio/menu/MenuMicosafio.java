@@ -24,8 +24,8 @@ public class MenuMicosafio extends Screen {
 	private static final Identifier LOGO = tex("logo");
 	private static final Identifier[] BOTONES = {tex("jugar"), tex("opciones"), tex("salir")};
 	private static final int[][] TAM = {{507, 96}, {729, 96}, {429, 96}};
-	private static final int LOGO_W = 800;
-	private static final int LOGO_H = 405;
+	private static final int LOGO_W = 1000;
+	private static final int LOGO_H = 546;
 
 	private final float[] brillo = new float[3];
 	private long ultimo = System.nanoTime();
@@ -50,10 +50,10 @@ public class MenuMicosafio extends Screen {
 
 	/** Rectángulo de cada botón: x, y, ancho, alto (en coordenadas de la pantalla). */
 	private int[] caja(int i, float extra) {
-		float alto = Math.max(10, this.height * 0.027F) * (1 + extra * 0.07F);
+		float alto = Math.max(10, this.height * 0.027F) * (1 + extra * 0.11F);
 		float ancho = alto * TAM[i][0] / TAM[i][1];
 		float cx = this.width * 0.313F;
-		float cy = this.height * (0.47F + i * 0.085F);
+		float cy = this.height * (0.50F + i * 0.105F);
 		return new int[]{Math.round(cx - ancho / 2), Math.round(cy - alto / 2), Math.round(ancho), Math.round(alto)};
 	}
 
@@ -96,9 +96,9 @@ public class MenuMicosafio extends Screen {
 		}
 
 		// Logo arriba a la izquierda
-		int lw = Math.round(this.width * 0.31F);
+		int lw = Math.round(this.width * 0.36F);
 		int lh = lw * LOGO_H / LOGO_W;
-		g.blit(RenderPipelines.GUI_TEXTURED, LOGO, Math.round(this.width * 0.313F) - lw / 2, Math.round(this.height * 0.015F), 0, 0, lw, lh, LOGO_W, LOGO_H, LOGO_W, LOGO_H);
+		g.blit(RenderPipelines.GUI_TEXTURED, LOGO, Math.round(this.width * 0.313F) - lw / 2, Math.round(this.height * 0.005F), 0, 0, lw, lh, LOGO_W, LOGO_H, LOGO_W, LOGO_H);
 
 		// Botones
 		int sobre = encima(mx, my);

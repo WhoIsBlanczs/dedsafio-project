@@ -25,8 +25,8 @@ import net.minecraft.util.Util;
  * Cada fotograma se descomprime aparte (fuera del hilo de dibujo) y se sube a una de las dos texturas.
  */
 public final class Fondo {
-	public static final int ANCHO = 1280;
-	public static final int ALTO = 708;
+	public static final int ANCHO = 1302;
+	public static final int ALTO = 720;
 	private static final int FPS = 12;
 
 	private static final List<byte[]> FOTOGRAMAS = new ArrayList<>();
@@ -70,7 +70,7 @@ public final class Fondo {
 
 		for (int i = 0; i < 2; i++) {
 			int n = i;
-			TEX[i] = new DynamicTexture(() -> "micosafio_fondo_" + n, ANCHO, ALTO, false);
+			TEX[i] = new TexturaSuave(() -> "micosafio_fondo_" + n, ANCHO, ALTO);
 			Minecraft.getInstance().getTextureManager().register(IDS[i], TEX[i]);
 		}
 
