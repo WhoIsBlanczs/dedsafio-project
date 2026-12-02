@@ -8,4 +8,4 @@ execute as @p at @s run summon minecraft:marker ~ ~ ~ {Tags:["o"]}
 execute as @p at @s run fill ~-6 ~ ~20 ~-4 ~6 ~22 minecraft:stone_bricks
 execute as @p at @s run fill ~4 ~ ~30 ~6 ~4 ~32 minecraft:oak_planks
 say MOBS_LISTOS
-schedule function prueba:e1 100t
+schedule function prueba:c1 100t

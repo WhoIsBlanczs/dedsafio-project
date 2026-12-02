@@ -44,6 +44,19 @@ jobs:
           (timeout 1500 ./gradlew runClient --console=plain --args="--quickPlaySingleplayer prueba" > client.log 2>&1) &
           for i in $(seq 1 460); do
             sleep 3
+            if grep -q "CAJERO_BOTONES MENU" client.log && [ ! -f capturas/cajero0.png ]; then
+              sleep 3; import -window root capturas/cajero0.png
+              L=$(grep "CAJERO_BOTONES MENU" client.log | tail -1); W=$(xdotool search --name 'Minecraft' | tail -1)
+              m=$(echo "$L" | sed -E 's/.*menu=([0-9]+),([0-9]+).*/\1 \2/'); echo "clic menu $m"
+              xdotool mousemove --window $W $m click 1; sleep 3
+              L=$(grep "CAJERO_BOTONES INGRESAR" client.log | tail -1); echo "$L"
+              a=$(echo "$L" | sed -E 's/.*arriba=([0-9]+),([0-9]+).*/\1 \2/'); b=$(echo "$L" | sed -E 's/.*arriba2=([0-9]+),([0-9]+).*/\1 \2/'); o=$(echo "$L" | sed -E 's/.*ok=([0-9]+),([0-9]+).*/\1 \2/')
+              for j in 1 2 3; do xdotool mousemove --window $W $a click 1; sleep 0.4; done
+              for j in 1 2 3 4; do xdotool mousemove --window $W $b click 1; sleep 0.4; done
+              sleep 1; import -window root capturas/cajero1.png
+              xdotool mousemove --window $W $o click 1; sleep 3; import -window root capturas/cajero2.png
+              xdotool key --window $W Escape; sleep 1; xdotool key --window $W Escape; sleep 3; import -window root capturas/cajero3.png
+            fi
             for k in 1 2 3 4 5 6 7 8; do if grep -q "VISTA$k" client.log && [ ! -f capturas/v$k.png ]; then sleep 8; foto v$k; fi; done
             [ -f capturas/v8.png ] && break
             [ $((i % 30)) -eq 0 ] && foto t$i
@@ -51,7 +64,7 @@ jobs:
           done
           (xwininfo -root -tree | head -20; xdotool search --name 'Minecraft'; which xdotool; ls -la run/screenshots) > capturas/diag.txt 2>&1
           foto final; pkill -f KnotClient; pkill -f gradle; sleep 5
-          sed -E 's/^\[[0-9:]+\] //' client.log | grep -vE 'DEBUG' | awk '!visto[$0]++' | grep -vE '^\s+at (java|jdk|net\.minecraft|com\.mojang|net\.fabricmc|org\.|sun\.)' | grep -E '\s+at |ERROR|WARN|Exception|Caused|Failed|ruletafanproject|VISTA|MOBS_LISTOS|Missing|Unable|Couldn|OpenGL|Backend|CAPTURA|Efecto|shader|Shader|pipeline' | grep -vE 'FabricLoader/Mixin' | head -500
+          sed -E 's/^\[[0-9:]+\] //' client.log | grep -vE 'DEBUG' | awk '!visto[$0]++' | grep -vE '^\s+at (java|jdk|net\.minecraft|com\.mojang|net\.fabricmc|org\.|sun\.)' | grep -E '\s+at |ERROR|WARN|Exception|Caused|Failed|ruletafanproject|VISTA|MOBS_LISTOS|Missing|Unable|Couldn|OpenGL|Backend|CAPTURA|CAJERO|Efecto|shader|Shader|pipeline' | grep -vE 'FabricLoader/Mixin' | head -500
       - name: subir capturas
         if: always()
         shell: bash {0}

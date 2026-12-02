@@ -102,22 +102,7 @@ public class PantallaCajero extends Screen {
          return 0;
       }
 
-      Item item = CajeroServidor.fichas()[i];
-      int n = 0;
-
-      for (ItemStack s : jugador.getInventory().getNonEquipmentItems()) {
-         if (s.is(item)) {
-            n += s.getCount();
-         }
-      }
-
-      for (ItemStack s : java.util.List.of(jugador.getInventory().getItem(net.minecraft.world.entity.player.Inventory.SLOT_OFFHAND))) {
-         if (s.is(item)) {
-            n += s.getCount();
-         }
-      }
-
-      return n;
+      return CajeroServidor.contarGrupo(jugador, i);
    }
 
    private int max(int i) {
@@ -238,6 +223,21 @@ public class PantallaCajero extends Screen {
       }
 
       g.pose().popMatrix();
+      if (Boolean.getBoolean("ruleta.capturas") && this.modo != this.modoAvisado) {
+         this.modoAvisado = this.modo;
+         System.out.println("CAJERO_BOTONES " + this.modo + " menu=" + this.px(52) + "," + this.py(140) + " arriba=" + this.px(COLX[1]) + "," + this.py(61)
+            + " arriba2=" + this.px(COLX[2]) + "," + this.py(61) + " ok=" + this.px(87) + "," + this.py(148));
+      }
+   }
+
+   private PantallaCajero.Modo modoAvisado;
+
+   private int px(int x) {
+      return this.px0 + x * this.k;
+   }
+
+   private int py(int y) {
+      return this.py0 + y * this.k;
    }
 
    private void texto(GuiGraphicsExtractor g, String s, float cx, float cy, int color, float maxW, float escMax) {
@@ -340,6 +340,10 @@ public class PantallaCajero extends Screen {
       this.medir();
       double lx = this.localX(mx);
       double ly = this.localY(my);
+      if (Boolean.getBoolean("ruleta.capturas")) {
+         System.out.println("CAJERO_CLICK " + this.modo + " " + (int)lx + "," + (int)ly);
+      }
+
       if (this.modo == PantallaCajero.Modo.MENU) {
          if (dentro(lx, ly, this.btnIngresarX(), 132, 61, 16)) {
             this.click();

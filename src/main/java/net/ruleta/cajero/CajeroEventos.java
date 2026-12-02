@@ -20,6 +20,25 @@ public final class CajeroEventos {
       Bus.registrar(CajeroEventos.class);
       ServerPlayConnectionEvents.JOIN.register((Join)(manejador, emisor, servidor) -> CajeroServidor.enviarSaldo(manejador.getPlayer()));
       ServerPlayerEvents.AFTER_RESPAWN.register((AfterRespawn)(viejo, nuevo, vivo) -> CajeroServidor.enviarSaldo(nuevo));
+      // El cajero personal de Hombrosafío queda desactivado: las fichas del casino se ingresan en el Cajero de la ruleta.
+      net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((jugador, nivel, mano, golpe) -> {
+         BlockState estado = nivel.getBlockState(golpe.getBlockPos());
+         if (!esCajeroHS(estado)) {
+            return net.minecraft.world.InteractionResult.PASS;
+         }
+
+         if (jugador instanceof ServerPlayer sp && mano == net.minecraft.world.InteractionHand.MAIN_HAND) {
+            sp.sendSystemMessage(net.minecraft.network.chat.Component.literal(
+               "Este cajero está desactivado: usa el Cajero de la ruleta para ingresar o sacar tus fichas."
+            ).withStyle(net.minecraft.ChatFormatting.RED), true);
+         }
+
+         return net.minecraft.world.InteractionResult.FAIL;
+      });
+   }
+
+   private static boolean esCajeroHS(BlockState estado) {
+      return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(estado.getBlock()).toString().equals("hombrosafio:personal_safe");
    }
 
    private static boolean protegido(BlockState estado) {

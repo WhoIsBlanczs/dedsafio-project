@@ -17,8 +17,38 @@ public final class CajeroServidor {
    private CajeroServidor() {
    }
 
+   private static final String[] FICHAS_HS = new String[]{"hombrosafio:casino_token_red", "hombrosafio:casino_token_green", "hombrosafio:casino_token_blue"};
+
+   /** Las deditas de la ruleta de cada color (roja, verde, azul). */
    public static Item[] fichas() {
       return new Item[]{Tragamonedas.DEDITA_ROJO.get(), Tragamonedas.DEDITA_VERDE.get(), Tragamonedas.DEDITA_AZUL.get()};
+   }
+
+   /** La ficha del casino de Hombrosafío de ese color (o null si Hombrosafío no está). */
+   public static Item fichaHS(int i) {
+      return net.minecraft.core.registries.BuiltInRegistries.ITEM
+         .getOptional(net.minecraft.resources.Identifier.parse(FICHAS_HS[i]))
+         .orElse(null);
+   }
+
+   /** Todo lo que vale como ficha de ese color: la dedita de la ruleta y la ficha de Hombrosafío. */
+   public static Item[] grupo(int i) {
+      Item hs = fichaHS(i);
+      return hs == null || hs == net.minecraft.world.item.Items.AIR ? new Item[]{fichas()[i]} : new Item[]{hs, fichas()[i]};
+   }
+
+   /** Lo que se entrega al sacar: la ficha de Hombrosafío si está, si no la dedita de la ruleta. */
+   public static Item paraDar(int i) {
+      return grupo(i)[0];
+   }
+
+   public static int contarGrupo(Player jugador, int i) {
+      int n = 0;
+      for (Item it : grupo(i)) {
+         n += contar(jugador, it);
+      }
+
+      return n;
    }
 
    public static void enviarSaldo(ServerPlayer jugador) {
@@ -48,10 +78,9 @@ public final class CajeroServidor {
             } else {
                SaldoDatos datos = SaldoDatos.get(jugador.level().getServer());
                long saldo = datos.saldo(jugador.getUUID());
-               Item[] items = fichas();
                if (m.ingresar()) {
                   for (int i = 0; i < 3; i++) {
-                     if (contar(jugador, items[i]) < cant[i]) {
+                     if (contarGrupo(jugador, i) < cant[i]) {
                         responder(jugador, false, "fichas");
                         return;
                      }
@@ -63,7 +92,12 @@ public final class CajeroServidor {
                   }
 
                   for (int i = 0; i < 3; i++) {
-                     quitar(jugador, items[i], cant[i]);
+                     int falta = cant[i];
+                     for (Item it : grupo(i)) {
+                        int t = Math.min(falta, contar(jugador, it));
+                        quitar(jugador, it, t);
+                        falta -= t;
+                     }
                   }
 
                   datos.poner(jugador.getUUID(), saldo + valor);
@@ -79,7 +113,7 @@ public final class CajeroServidor {
                   datos.poner(jugador.getUUID(), saldo - valor);
 
                   for (int i = 0; i < 3; i++) {
-                     dar(jugador, items[i], cant[i]);
+                     dar(jugador, paraDar(i), cant[i]);
                   }
 
                   jugador.containerMenu.broadcastChanges();
@@ -93,7 +127,7 @@ public final class CajeroServidor {
       }
    }
 
-   private static int contar(Player jugador, Item item) {
+   public static int contar(Player jugador, Item item) {
       int n = 0;
 
       for (ItemStack s : jugador.getInventory().getNonEquipmentItems()) {
