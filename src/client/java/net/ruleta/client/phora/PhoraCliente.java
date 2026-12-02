@@ -1,7 +1,13 @@
 package net.ruleta.client.phora;
 
+import net.ruleta.client.fx.Fx;
+import net.ruleta.client.fx.FxShader;
+import net.ruleta.client.fx.FxTarget;
+import net.ruleta.client.fx.RS;
+import com.mojang.renderpearl.api.pipeline.BlendFactor;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 
@@ -39,6 +45,8 @@ import org.joml.Matrix4fStack;
 import org.joml.Vector3f;
 
 public final class PhoraCliente {
+   private static FxShader shader = FxShader.de("phora");
+   private static FxShader shaderCielo = FxShader.de("phora_cielo");
    private static final SoundEvent TEMA_INTRO = sonido("phora.tema_intro");
    private static final SoundEvent TEMA_BUCLE = sonido("phora.tema_bucle");
    private static final SoundEvent VOZ = sonido("phora.voz");
@@ -68,12 +76,12 @@ public final class PhoraCliente {
    private PhoraCliente() {
    }
 
-   public static void shaderCielo(Object s) {
-      // efecto de dibujo pendiente de portar a 26.3
+   public static void shaderCielo(FxShader s) {
+      shaderCielo = s;
    }
 
-   public static void shader(Object s) {
-      // efecto de dibujo pendiente de portar a 26.3
+   public static void shader(FxShader s) {
+      shader = s;
    }
 
    private static SoundEvent sonido(String id) {
@@ -232,21 +240,146 @@ public final class PhoraCliente {
 
    @SubscribeEvent
    public static void alColorearNiebla(ViewportEvent.ComputeFogColor e) {
-      // efecto de dibujo pendiente de portar a 26.3
+      float k = fuerza() * 0.92F;
+      if (k <= 0.0F) {
+         float v = 0.0F * 0.92F;
+         if (v > 0.0F) {
+            e.setRed(Mth.lerp(v, e.getRed(), 0.3F));
+            e.setGreen(Mth.lerp(v, e.getGreen(), 0.035F));
+            e.setBlue(Mth.lerp(v, e.getBlue(), 0.06F));
+         }
+      } else {
+         e.setRed(Mth.lerp(k, e.getRed(), 0.8F));
+         e.setGreen(Mth.lerp(k, e.getGreen(), 0.67F));
+         e.setBlue(Mth.lerp(k, e.getBlue(), 0.5F));
+      }
    }
 
    @SubscribeEvent
    public static void alDibujar(RenderLevelStageEvent e) {
-      // efecto de dibujo pendiente de portar a 26.3
+      if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
+         Minecraft mc = Minecraft.getInstance();
+         if (mc.level != null) {
+            float pt = e.getPartialTick();
+            float fuerza = fuerza();
+            boolean hayMisiles = false;
+
+            for (Entity ent : mc.level.entitiesForRendering()) {
+               if (ent instanceof MisilEntity) {
+                  hayMisiles = true;
+                  break;
+               }
+            }
+
+            float flash = destello * fadeDestello();
+            float vino = fuerza > 0.0F ? 0.0F : 0.0F;
+            if (!(fuerza <= 0.0F) || !(vino <= 0.0F) || hayMisiles || !POLVOS.isEmpty() || !(flash < 0.003F)) {
+               Camera cam = e.getCamera();
+               Vec3 c = cam.position();
+               Matrix4f vista = new Matrix4f()
+                  .rotateX(cam.xRot() * (float) (Math.PI / 180.0))
+                  .rotateY((cam.yRot() + 180.0F) * (float) (Math.PI / 180.0));
+               float lejos = mc.options.getEffectiveRenderDistance() * 16.0F * 4.0F;
+               float t = (float)(System.nanoTime() % 3600000000000L) / 1.0E9F;
+               Matrix4f proyAntes = new Matrix4f(RS.getProjectionMatrix());
+               Object ordenAntes = null;
+               Matrix4fStack mv = RS.getModelViewStack();
+               RS.bindWrite(null);
+               RS.setProjectionMatrix(new Matrix4f(e.getProjectionMatrix()), null);
+               mv.pushMatrix();
+               mv.identity();
+               mv.mul(vista);
+               RS.applyModelViewMatrix();
+               RS.enableDepthTest();
+               RS.depthFunc(515);
+
+               try {
+                  if (fuerza > 0.0F && shaderCielo != null && mc.level.dimensionType().hasSkyLight() && !AgujeroCliente.tapaCielo()) {
+                     cielo(lejos, t, fuerza, flash);
+                  }
+
+                  if (shader != null && fuerza > 0.0F) {
+                     plano(0.8F, 0.66F, 0.48F, 0.3F * fuerza, false);
+                  }
+
+                  if (shader != null && vino > 0.0F) {
+                     plano(0.3F, 0.035F, 0.06F, 0.34F * vino, false);
+                  }
+
+                  if (shader != null) {
+                     for (Entity entx : mc.level.entitiesForRendering()) {
+                        if (entx instanceof MisilEntity m) {
+                           misil(m, c, pt, t, cam);
+                        }
+                     }
+
+                     for (PhoraCliente.Hongo p : POLVOS) {
+                        p.dibujar(c, cam, t);
+                     }
+
+                     if (flash > 0.003F) {
+                        plano(1.0F, 0.92F, 0.74F, Math.min(1.0F, flash), true);
+                     }
+                  }
+               } finally {
+                  RS.depthMask(true);
+                  RS.enableDepthTest();
+                  RS.enableCull();
+                  RS.disableBlend();
+                  RS.defaultBlendFunc();
+                  mv.popMatrix();
+                  RS.applyModelViewMatrix();
+                  RS.setProjectionMatrix(proyAntes, ordenAntes);
+               }
+            }
+         }
+      }
    }
 
    private static void cielo(float lejos, float t, float fuerza, float flash) {
-      // efecto de dibujo pendiente de portar a 26.3
+      FxShader sh = shaderCielo;
+      sh.safeGetUniform("Tiempo").set(t % 3600.0F);
+      sh.safeGetUniform("Fuerza").set(fuerza);
+      sh.safeGetUniform("Destello").set(flash);
+      RS.setShader(() -> sh);
+      RS.enableBlend();
+      RS.defaultBlendFunc();
+      RS.depthMask(false);
+      RS.disableCull();
+      float s = lejos * 0.3F;
+      float[][] caras = new float[][]{
+         {-s, s, -s, s, s, -s, s, s, s, -s, s, s},
+         {-s, -s, -s, -s, -s, s, s, -s, s, s, -s, -s},
+         {-s, -s, -s, s, -s, -s, s, s, -s, -s, s, -s},
+         {s, -s, s, -s, -s, s, -s, s, s, s, s, s},
+         {-s, -s, s, -s, -s, -s, -s, s, -s, -s, s, s},
+         {s, -s, -s, s, -s, s, s, s, s, s, s, -s}
+      };
+      Fx.Malla b = Fx.begin(PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION);
+
+      for (float[] q : caras) {
+         for (int k = 0; k < 12; k += 3) {
+            b.addVertex(q[k], q[k + 1], q[k + 2]);
+         }
+      }
+
+      Fx.draw(b.buildOrThrow());
    }
 
-   private static Object usar(float modo, float t, float semilla, boolean sumar) {
-      // efecto de dibujo pendiente de portar a 26.3
-      return null;
+   private static FxShader usar(float modo, float t, float semilla, boolean sumar) {
+      FxShader sh = shader;
+      sh.safeGetUniform("Modo").set(modo);
+      sh.safeGetUniform("Tiempo").set(t % 3600.0F);
+      sh.safeGetUniform("Semilla").set(semilla);
+      RS.setShader(() -> sh);
+      RS.enableBlend();
+      if (sumar) {
+         RS.blendFunc(BlendFactor.SRC_ALPHA, BlendFactor.ONE);
+      } else {
+         RS.defaultBlendFunc();
+      }
+
+      return sh;
    }
 
    private static void misil(MisilEntity m, Vec3 cam, float pt, float t, Camera camara) {
@@ -268,18 +401,62 @@ public final class PhoraCliente {
    }
 
    private static void cinta(Vector3f cabeza, Vector3f dir, float largo, float ancho, float alfa) {
-      // efecto de dibujo pendiente de portar a 26.3
+      Vector3f cola = new Vector3f(dir).mul(-largo).add(cabeza);
+      Vector3f medio = new Vector3f(cabeza).add(cola).mul(0.5F);
+      Vector3f lado = new Vector3f(dir).cross(medio);
+      if (lado.lengthSquared() < 1.0E-6F) {
+         lado.set(1.0F, 0.0F, 0.0F);
+      }
+
+      lado.normalize();
+      Fx.Malla b = Fx.begin(PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+      int tramos = 12;
+
+      for (int i = 0; i < tramos; i++) {
+         float u0 = (float)i / tramos;
+         float u1 = (float)(i + 1) / tramos;
+         Vector3f a = new Vector3f(dir).mul(-largo * u0).add(cabeza);
+         Vector3f c = new Vector3f(dir).mul(-largo * u1).add(cabeza);
+         float w0 = ancho * (0.55F + 0.45F * (1.0F - u0));
+         float w1 = ancho * (0.55F + 0.45F * (1.0F - u1));
+         b.addVertex(a.x - lado.x * w0, a.y - lado.y * w0, a.z - lado.z * w0).setColor(1.0F, 1.0F, 1.0F, alfa).setUv(u0, 0.0F);
+         b.addVertex(c.x - lado.x * w1, c.y - lado.y * w1, c.z - lado.z * w1).setColor(1.0F, 1.0F, 1.0F, alfa).setUv(u1, 0.0F);
+         b.addVertex(c.x + lado.x * w1, c.y + lado.y * w1, c.z + lado.z * w1).setColor(1.0F, 1.0F, 1.0F, alfa).setUv(u1, 1.0F);
+         b.addVertex(a.x + lado.x * w0, a.y + lado.y * w0, a.z + lado.z * w0).setColor(1.0F, 1.0F, 1.0F, alfa).setUv(u0, 1.0F);
+      }
+
+      Fx.draw(b.buildOrThrow());
    }
 
    static void cartel(Vector3f c, float r, Camera cam, float cr, float cg, float cb, float a) {
-      // efecto de dibujo pendiente de portar a 26.3
+      Vector3f iz = new Vector3f(cam.leftVector()).mul(r);
+      Vector3f ar = new Vector3f(cam.upVector()).mul(r);
+      Fx.Malla b = Fx.begin(PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+      b.addVertex(c.x + iz.x - ar.x, c.y + iz.y - ar.y, c.z + iz.z - ar.z).setColor(cr, cg, cb, a).setUv(0.0F, 0.0F);
+      b.addVertex(c.x - iz.x - ar.x, c.y - iz.y - ar.y, c.z - iz.z - ar.z).setColor(cr, cg, cb, a).setUv(1.0F, 0.0F);
+      b.addVertex(c.x - iz.x + ar.x, c.y - iz.y + ar.y, c.z - iz.z + ar.z).setColor(cr, cg, cb, a).setUv(1.0F, 1.0F);
+      b.addVertex(c.x + iz.x + ar.x, c.y + iz.y + ar.y, c.z + iz.z + ar.z).setColor(cr, cg, cb, a).setUv(0.0F, 1.0F);
+      Fx.draw(b.buildOrThrow());
    }
 
    private static void esfera(Vector3f c, float r, float giro) {
-      // efecto de dibujo pendiente de portar a 26.3
+      Fx.Malla b = Fx.begin(PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+      int lat = 14;
+      int lon = 24;
+
+      for (int i = 0; i < lat; i++) {
+         for (int j = 0; j < lon; j++) {
+            punto(b, c, r, i, j, lat, lon, giro);
+            punto(b, c, r, i, j + 1, lat, lon, giro);
+            punto(b, c, r, i + 1, j + 1, lat, lon, giro);
+            punto(b, c, r, i + 1, j, lat, lon, giro);
+         }
+      }
+
+      Fx.draw(b.buildOrThrow());
    }
 
-   private static void punto(BufferBuilder b, Vector3f c, float r, int i, int j, int lat, int lon, float giro) {
+   private static void punto(Fx.Malla b, Vector3f c, float r, int i, int j, int lat, int lon, float giro) {
       float a = (float) Math.PI * i / lat;
       float o = (float) (Math.PI * 2) * j / lon;
       float nx = Mth.sin(a) * Mth.cos(o);
@@ -297,7 +474,25 @@ public final class PhoraCliente {
    }
 
    private static void plano(float r, float g, float bl, float a, boolean sumar) {
-      // efecto de dibujo pendiente de portar a 26.3
+      Matrix4f proy = new Matrix4f(RS.getProjectionMatrix());
+      Object orden = null;
+      Matrix4fStack mv = RS.getModelViewStack();
+      mv.pushMatrix();
+      mv.identity();
+      RS.applyModelViewMatrix();
+      RS.setProjectionMatrix(new Matrix4f(), null);
+      RS.disableDepthTest();
+      usar(5.0F, 0.0F, 0.0F, sumar);
+      Fx.Malla b = Fx.begin(PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+      b.addVertex(-1.0F, -1.0F, 0.0F).setColor(r, g, bl, a).setUv(0.0F, 0.0F);
+      b.addVertex(1.0F, -1.0F, 0.0F).setColor(r, g, bl, a).setUv(1.0F, 0.0F);
+      b.addVertex(1.0F, 1.0F, 0.0F).setColor(r, g, bl, a).setUv(1.0F, 1.0F);
+      b.addVertex(-1.0F, 1.0F, 0.0F).setColor(r, g, bl, a).setUv(0.0F, 1.0F);
+      Fx.draw(b.buildOrThrow());
+      RS.enableDepthTest();
+      mv.popMatrix();
+      RS.applyModelViewMatrix();
+      RS.setProjectionMatrix(proy, orden);
    }
 
    private static final class Hongo {
@@ -354,19 +549,100 @@ public final class PhoraCliente {
       }
 
       void dibujar(Vec3 cam, Camera camara, float t) {
-         // efecto de dibujo pendiente de portar a 26.3
+         float e = this.edad();
+         float s = this.escala;
+         float alfa = Mth.clamp(e / 0.3F, 0.0F, 1.0F) * (1.0F - PhoraCliente.suave((e - 12.0F) / 14.0F));
+         if (!(alfa <= 0.003F)) {
+            float fuego = (float)Math.exp(-e / 6.0);
+            float subida = 1.0F - (float)Math.exp(-Math.pow(e / 5.5F, 1.3));
+            float sm = s * 1.25F;
+            float alto = 42.0F * sm * subida;
+            float anillo = 2.5F + 26.0F * sm * (float)Math.pow(subida, 1.5);
+            float tubo = (3.0F + 5.0F * subida) * sm;
+            float suelo = 6.0F + 42.0F * s * (1.0F - (float)Math.exp(-e / 2.2));
+            float cx = (float)(this.centro.x - cam.x);
+            float cy = (float)(this.centro.y - cam.y);
+            float cz = (float)(this.centro.z - cam.z);
+            RS.depthMask(false);
+            RS.disableCull();
+            float onda = 150.0F * s * (1.0F - (float)Math.exp(-e / 1.2));
+            float ondaAlfa = (1.0F - PhoraCliente.suave(e / 3.5F)) * 0.9F;
+            if (ondaAlfa > 0.01F) {
+               PhoraCliente.usar(7.0F, t, this.semilla, false);
+               anilloSuelo(cx, cy + 0.6F, cz, Math.max(0.0F, onda - 10.0F * s), onda, ondaAlfa);
+            }
+
+            float bola = (1.0F - PhoraCliente.suave(e / 4.0F)) * Mth.clamp(e / 0.12F, 0.0F, 1.0F);
+            if (bola > 0.01F) {
+               PhoraCliente.usar(8.0F, t, this.semilla, true);
+               float rb = (14.0F + 46.0F * (1.0F - (float)Math.exp(-e / 0.5))) * s;
+               PhoraCliente.cartel(new Vector3f(cx, cy + rb * 0.35F, cz), rb, camara, 1.0F, 1.0F, 1.0F, bola);
+            }
+
+            float suelo2 = 6.0F * sm + anillo * 0.9F;
+            float ancho = Math.max(anillo + tubo * 3.2F, suelo2) + 6.0F;
+            float tope = alto + tubo * 4.0F + 6.0F;
+            FxShader vol = PhoraCliente.usar(9.0F, t, this.semilla, false);
+            vol.safeGetUniform("HongoA").set(cx, cy, cz, sm);
+            vol.safeGetUniform("HongoB").set(e, alto, anillo, tubo);
+            vol.safeGetUniform("HongoC").set(alfa, fuego, this.semilla, ancho);
+            caja(cx - ancho, cy - 2.0F, cz - ancho, cx + ancho, cy + tope, cz + ancho);
+         }
       }
 
       private static void caja(float x0, float y0, float z0, float x1, float y1, float z1) {
-         // efecto de dibujo pendiente de portar a 26.3
+         float[][] v = new float[][]{
+            {x0, y1, z0, x1, y1, z0, x1, y1, z1, x0, y1, z1},
+            {x0, y0, z0, x0, y0, z1, x1, y0, z1, x1, y0, z0},
+            {x0, y0, z0, x1, y0, z0, x1, y1, z0, x0, y1, z0},
+            {x1, y0, z1, x0, y0, z1, x0, y1, z1, x1, y1, z1},
+            {x0, y0, z1, x0, y0, z0, x0, y1, z0, x0, y1, z1},
+            {x1, y0, z0, x1, y0, z1, x1, y1, z1, x1, y1, z0}
+         };
+         Fx.Malla b = Fx.begin(PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+
+         for (float[] q : v) {
+            for (int k = 0; k < 12; k += 3) {
+               b.addVertex(q[k], q[k + 1], q[k + 2]).setColor(1.0F, 1.0F, 1.0F, 1.0F).setUv(0.0F, 0.0F);
+            }
+         }
+
+         Fx.draw(b.buildOrThrow());
       }
 
-      private static void bocanada(BufferBuilder b, Camera cam, float x, float y, float z, float r, float tono, float semilla, float fuego, float a) {
-         // efecto de dibujo pendiente de portar a 26.3
+      private static void bocanada(Fx.Malla b, Camera cam, float x, float y, float z, float r, float tono, float semilla, float fuego, float a) {
+         Vector3f iz = new Vector3f(cam.leftVector()).mul(r);
+         Vector3f ar = new Vector3f(cam.upVector()).mul(r);
+         b.addVertex(x + iz.x - ar.x, y + iz.y - ar.y, z + iz.z - ar.z).setColor(tono, semilla, fuego, a).setUv(0.0F, 0.0F);
+         b.addVertex(x - iz.x - ar.x, y - iz.y - ar.y, z - iz.z - ar.z).setColor(tono, semilla, fuego, a).setUv(1.0F, 0.0F);
+         b.addVertex(x - iz.x + ar.x, y - iz.y + ar.y, z - iz.z + ar.z).setColor(tono, semilla, fuego, a).setUv(1.0F, 1.0F);
+         b.addVertex(x + iz.x + ar.x, y + iz.y + ar.y, z + iz.z + ar.z).setColor(tono, semilla, fuego, a).setUv(0.0F, 1.0F);
       }
 
       private static void anilloSuelo(float cx, float cy, float cz, float r0, float r1, float a) {
-         // efecto de dibujo pendiente de portar a 26.3
+         Fx.Malla b = Fx.begin(PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+         int n = 64;
+
+         for (int i = 0; i < n; i++) {
+            float a0 = (float) (Math.PI * 2) * i / n;
+            float a1 = (float) (Math.PI * 2) * (i + 1) / n;
+            float u0 = (float)i / n;
+            float u1 = (float)(i + 1) / n;
+            b.addVertex(cx + Mth.cos(a0) * r0, cy, cz + Mth.sin(a0) * r0)
+               .setColor(1.0F, 1.0F, 1.0F, a)
+               .setUv(u0, 0.0F);
+            b.addVertex(cx + Mth.cos(a1) * r0, cy, cz + Mth.sin(a1) * r0)
+               .setColor(1.0F, 1.0F, 1.0F, a)
+               .setUv(u1, 0.0F);
+            b.addVertex(cx + Mth.cos(a1) * r1, cy + 1.5F, cz + Mth.sin(a1) * r1)
+               .setColor(1.0F, 1.0F, 1.0F, a)
+               .setUv(u1, 1.0F);
+            b.addVertex(cx + Mth.cos(a0) * r1, cy + 1.5F, cz + Mth.sin(a0) * r1)
+               .setColor(1.0F, 1.0F, 1.0F, a)
+               .setUv(u0, 1.0F);
+         }
+
+         Fx.draw(b.buildOrThrow());
       }
    }
 }

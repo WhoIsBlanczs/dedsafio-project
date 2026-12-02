@@ -1,7 +1,14 @@
 package net.ruleta.client.tornado;
 
+import net.ruleta.client.fx.Fx;
+import net.ruleta.client.fx.FxShader;
+import net.ruleta.client.fx.FxTarget;
+import net.ruleta.client.fx.RS;
+import com.mojang.renderpearl.api.pipeline.BlendFactor;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import org.joml.Vector3f;
+
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 
@@ -53,8 +60,8 @@ public final class TornadoCliente {
    private static TornadoCliente.Bucle lluvia;
    private static TornadoCliente.Bucle viento;
    private static final Map<Integer, TornadoCliente.Bucle[]> RUGIDOS = new HashMap<>();
-   private static Object shaderCielo;
-   private static Object shaderEmbudo;
+   private static FxShader shaderCielo = FxShader.de("tormenta_cielo");
+   private static FxShader shaderEmbudo = FxShader.de("tornado_embudo");
    private static boolean cielo;
    private static final List<TornadoCliente.Torn> TORNADOS = new ArrayList<>();
    private static int[] atrapados = new int[0];
@@ -76,11 +83,11 @@ public final class TornadoCliente {
    private TornadoCliente() {
    }
 
-   public static void shaderCielo(Object s) {
+   public static void shaderCielo(FxShader s) {
       shaderCielo = s;
    }
 
-   public static void shaderEmbudo(Object s) {
+   public static void shaderEmbudo(FxShader s) {
       shaderEmbudo = s;
    }
 
@@ -329,7 +336,97 @@ public final class TornadoCliente {
 
    @SubscribeEvent
    public static void alDibujarMundo(RenderLevelStageEvent e) {
-      // efecto de dibujo pendiente de portar a 26.3
+      if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
+         Minecraft mc = Minecraft.getInstance();
+         if (mc.level != null && (!(nivel <= 0.001F) || !TORNADOS.isEmpty())) {
+            FogType dentro = e.getCamera().getFluidInCamera();
+            if (dentro != FogType.LAVA && dentro != FogType.POWDER_SNOW) {
+               float pt = e.getPartialTick();
+               Camera camara = e.getCamera();
+               Vec3 cam = camara.position();
+               String dim = mc.level.dimension().identifier().toString();
+               TornadoCliente.Torn cerca = null;
+               double mejor = Double.MAX_VALUE;
+
+               for (TornadoCliente.Torn t : TORNADOS) {
+                  if (t.dim.equals(dim)) {
+                     Vec3 p = posicion(t, pt);
+                     double d = p.distanceToSqr(cam);
+                     if (d < mejor) {
+                        mejor = d;
+                        cerca = t;
+                     }
+                  }
+               }
+
+               Matrix4f vista = new Matrix4f()
+                  .rotateX(camara.xRot() * (float) (Math.PI / 180.0))
+                  .rotateY((camara.yRot() + 180.0F) * (float) (Math.PI / 180.0));
+               float lejos = mc.options.getEffectiveRenderDistance() * 16.0F * 4.0F;
+               Matrix4f proyeccionAntes = new Matrix4f(RS.getProjectionMatrix());
+               Object ordenAntes = null;
+               Matrix4fStack mv = RS.getModelViewStack();
+               RS.bindWrite(null);
+               RS.setProjectionMatrix(new Matrix4f(e.getProjectionMatrix()), null);
+               mv.pushMatrix();
+               mv.identity();
+               mv.mul(vista);
+               RS.applyModelViewMatrix();
+               RS.enableBlend();
+               RS.defaultBlendFunc();
+               RS.depthMask(false);
+               RS.enableDepthTest();
+               RS.depthFunc(515);
+               RS.disableCull();
+
+               try {
+                  float tx = (float)(System.nanoTime() % 100000000000000L) / 1.0E9F;
+                  if (nivel > 0.001F && shaderCielo != null) {
+                     FxShader sh = shaderCielo;
+                     sh.safeGetUniform("Tiempo").set(tx);
+                     sh.safeGetUniform("Nivel").set(nivel);
+                     sh.safeGetUniform("Rayo").set(rayo * nivel);
+                     sh.safeGetUniform("Niebla").set(NIEBLA[0], NIEBLA[1], NIEBLA[2]);
+                     sh.safeGetUniform("CamPos").set((float)cam.x, (float)cam.y, (float)cam.z);
+                     if (cerca != null) {
+                        Vec3 p = posicion(cerca, pt);
+                        double dist = Math.sqrt(p.distanceToSqr(cam));
+                        float fuerza = (float)Mth.clamp(1.0 - dist / 2500.0, 0.0, 1.0);
+                        sh.safeGetUniform("Losa").set((float)(p.y + cerca.alto * 0.93), 170.0F);
+                        sh.safeGetUniform("Torn").set((float)p.x, (float)p.z, cerca.radio, fuerza);
+                     } else {
+                        sh.safeGetUniform("Losa").set((float)cam.y + 260.0F, 190.0F);
+                        sh.safeGetUniform("Torn").set(0.0F, 0.0F, 50.0F, 0.0F);
+                     }
+
+                     RS.setShader(() -> sh);
+                     cubo(lejos * 0.4F);
+                  }
+
+                  if (shaderEmbudo != null) {
+                     FxShader sh = shaderEmbudo;
+                     sh.safeGetUniform("Tiempo").set(tx);
+                     sh.safeGetUniform("Niebla").set(NIEBLA[0], NIEBLA[1], NIEBLA[2]);
+                     RS.setShader(() -> sh);
+
+                     for (TornadoCliente.Torn tor : TORNADOS) {
+                        if (tor.dim.equals(dim)) {
+                           dibujarEmbudo(sh, tor, pt, cam, tx);
+                        }
+                     }
+                  }
+               } finally {
+                  RS.enableCull();
+                  RS.depthMask(true);
+                  RS.disableBlend();
+                  RS.defaultBlendFunc();
+                  mv.popMatrix();
+                  RS.applyModelViewMatrix();
+                  RS.setProjectionMatrix(proyeccionAntes, ordenAntes);
+               }
+            }
+         }
+      }
    }
 
    private static float radioEn(float R, float v) {
@@ -351,15 +448,71 @@ public final class TornadoCliente {
       return new Vec3(ox, v * t.alto, oz);
    }
 
-   private static void dibujarEmbudo(Object sh, TornadoCliente.Torn t, float pt, Vec3 cam, float tiempo) {
-      // efecto de dibujo pendiente de portar a 26.3
+   private static void dibujarEmbudo(FxShader sh, TornadoCliente.Torn t, float pt, Vec3 cam, float tiempo) {
+      Vec3 p = posicion(t, pt);
+      double dx = p.x - cam.x;
+      double dy = p.y - cam.y;
+      double dz = p.z - cam.z;
+      double lim = Minecraft.getInstance().options.getEffectiveRenderDistance() * 16.0 * 3.0 + t.alto;
+      if (!(dx * dx + dz * dz > lim * lim)) {
+         float densidad = 0.0014F;
+         double vel = Math.sqrt(t.vx * t.vx + t.vz * t.vz);
+         float vx = vel > 1.0E-4 ? (float)(t.vx / vel) : 0.0F;
+         float vz = vel > 1.0E-4 ? (float)(t.vz / vel) : 0.0F;
+         sh.safeGetUniform("Capa").set(1.0F, 0.0F, 0.0F, densidad);
+         sh.safeGetUniform("Base").set((float)dx, (float)dy, (float)dz, t.alto);
+         sh.safeGetUniform("Datos").set(t.radio, vx, vz, t.id * 1.3F);
+         tiempoCapa = tiempo;
+         semillaCapa = t.id * 3.7F;
+         cono(t, dx, dy, dz, tiempo, false, 1.6F);
+      }
    }
 
    private static void cono(TornadoCliente.Torn t, double dx, double dy, double dz, float tiempo, boolean polvo, float escala) {
-      // efecto de dibujo pendiente de portar a 26.3
+      Fx.Malla b = Fx.begin(PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+      float[] cx = new float[49];
+      float[] cy = new float[49];
+      float[] cz = new float[49];
+      float[] rr = new float[49];
+      float[] vv = new float[49];
+
+      for (int i = 0; i <= 48; i++) {
+         float v = (float)Math.pow(i / 48.0F, 1.25);
+         vv[i] = v;
+         if (polvo) {
+            float vp = i / 48.0F;
+            float R = t.radio;
+            cx[i] = 0.0F;
+            cy[i] = vp * R * 1.3F;
+            cz[i] = 0.0F;
+            rr[i] = R * (1.55F - 1.0F * vp) * escala;
+            vv[i] = vp;
+         } else {
+            Vec3 eje = ejeEn(t, v, tiempo);
+            cx[i] = (float)eje.x;
+            cy[i] = (float)eje.y;
+            cz[i] = (float)eje.z;
+            rr[i] = radioEn(t.radio, v) * escala;
+         }
+      }
+
+      for (int ix = 0; ix < 48; ix++) {
+         for (int j = 0; j < 28; j++) {
+            float a0 = j / 28.0F * (float) (Math.PI * 2);
+            float a1 = (j + 1) / 28.0F * (float) (Math.PI * 2);
+            float u0 = j / 28.0F;
+            float u1 = (j + 1) / 28.0F;
+            vertice(b, dx, dy, dz, cx[ix], cy[ix], cz[ix], rr[ix], a0, u0, vv[ix]);
+            vertice(b, dx, dy, dz, cx[ix], cy[ix], cz[ix], rr[ix], a1, u1, vv[ix]);
+            vertice(b, dx, dy, dz, cx[ix + 1], cy[ix + 1], cz[ix + 1], rr[ix + 1], a1, u1, vv[ix + 1]);
+            vertice(b, dx, dy, dz, cx[ix + 1], cy[ix + 1], cz[ix + 1], rr[ix + 1], a0, u0, vv[ix + 1]);
+         }
+      }
+
+      Fx.draw(b.buildOrThrow());
    }
 
-   private static void vertice(BufferBuilder b, double dx, double dy, double dz, float ex, float ey, float ez, float r, float ang, float u, float v) {
+   private static void vertice(Fx.Malla b, double dx, double dy, double dz, float ex, float ey, float ez, float r, float ang, float u, float v) {
       float irregular = 1.0F
          + 0.0F
             * (
@@ -374,7 +527,23 @@ public final class TornadoCliente {
    }
 
    private static void cubo(float s) {
-      // efecto de dibujo pendiente de portar a 26.3
+      float[][] caras = new float[][]{
+         {-s, s, -s, s, s, -s, s, s, s, -s, s, s},
+         {-s, -s, -s, -s, -s, s, s, -s, s, s, -s, -s},
+         {-s, -s, -s, s, -s, -s, s, s, -s, -s, s, -s},
+         {s, -s, s, -s, -s, s, -s, s, s, s, s, s},
+         {-s, -s, s, -s, -s, -s, -s, s, -s, -s, s, s},
+         {s, -s, -s, s, -s, s, s, s, s, s, s, -s}
+      };
+      Fx.Malla b = Fx.begin(PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION);
+
+      for (float[] c : caras) {
+         for (int k = 0; k < 12; k += 3) {
+            b.addVertex(c[k], c[k + 1], c[k + 2]);
+         }
+      }
+
+      Fx.draw(b.buildOrThrow());
    }
 
    @SubscribeEvent
@@ -388,7 +557,7 @@ public final class TornadoCliente {
    }
 
    public static void alNiebla(Object e) {
-      // efecto de dibujo pendiente de portar a 26.3
+      // la niebla del tornado la pone NieblaMomentosMixin
    }
 
    @SubscribeEvent

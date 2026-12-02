@@ -11,6 +11,14 @@ import net.minecraft.resources.Identifier;
 import net.ruleta.client.agujero.AgujeroCliente;
 import net.ruleta.client.burbuja.BurbujaCliente;
 import net.ruleta.client.compat.Bus;
+import net.ruleta.client.compat.RenderLevelStageEvent;
+import net.ruleta.client.fx.RS;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.minecraft.client.Minecraft;
+import com.mojang.blaze3d.vertex.PoseStack;
+import org.joml.Matrix4f;
+import org.joml.Matrix4fc;
 import net.ruleta.client.compat.ClientPlayerNetworkEvent;
 import net.ruleta.client.compat.RenderGuiEvent;
 import net.ruleta.client.compat.TickEvent;
@@ -25,6 +33,29 @@ public final class ClientEnganches {
    private static boolean hecho;
 
    private ClientEnganches() {
+   }
+
+   /** Lo que en 1.21.1 era RenderLevelStageEvent AFTER_LEVEL: los efectos con shader propio (net.ruleta.client.fx). */
+   private static void efectosMundo(LevelRenderContext ctx) {
+      Minecraft mc = Minecraft.getInstance();
+      if (mc.level == null) {
+         return;
+      }
+
+      if (RS.PROYECCION_NIVEL.properties() == 0 || (RS.PROYECCION_NIVEL.properties() & Matrix4fc.PROPERTY_IDENTITY) != 0) {
+         RS.PROYECCION_NIVEL.set(ctx.levelState().cameraRenderState.projectionMatrix);
+      }
+
+      RS.reiniciar();
+      float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+      try {
+         Bus.post(new RenderLevelStageEvent(
+            RenderLevelStageEvent.Stage.AFTER_LEVEL, new PoseStack(), new Matrix4f(ctx.levelState().cameraRenderState.viewRotationMatrix),
+            new Matrix4f(RS.PROYECCION_NIVEL), mc.gameRenderer.mainCamera(), pt
+         ));
+      } finally {
+         RS.reiniciar();
+      }
    }
 
    public static void registrar() {
@@ -49,6 +80,7 @@ public final class ClientEnganches {
       );
       ClientTickEvents.START_CLIENT_TICK.register(mc -> Bus.post(new TickEvent.ClientTickEvent(TickEvent.Phase.START)));
       ClientTickEvents.END_CLIENT_TICK.register(mc -> Bus.post(new TickEvent.ClientTickEvent(TickEvent.Phase.END)));
+      LevelRenderEvents.END_MAIN.register(ClientEnganches::efectosMundo);
       ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> Bus.post(new ClientPlayerNetworkEvent.LoggingOut()));
       HudElementRegistry.addLast(
          Identifier.fromNamespaceAndPath("ruletafanproject", "efectos"),

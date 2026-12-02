@@ -1,5 +1,15 @@
 package com.supernova.client;
 
+import net.ruleta.client.fx.Fx;
+import net.ruleta.client.fx.FxShader;
+import net.ruleta.client.fx.FxTarget;
+import net.ruleta.client.fx.RS;
+import com.mojang.renderpearl.api.pipeline.BlendFactor;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import org.joml.Matrix4f;
+import org.joml.Matrix4fStack;
+import org.joml.Vector3f;
+
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.supernova.SupernovaMod;
 
@@ -9,23 +19,23 @@ import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.resources.Identifier;
 
 public class ClientSetup {
+   private static final FxShader sphere = FxShader.de("supernova");
+   private static final FxShader additive = sphere;
+   private static final FxShader multiply = sphere;
 
 
 
 
-   public static Object getSphere() {
-      // efecto de dibujo pendiente de portar a 26.3
-      return null;
+   public static FxShader getSphere() {
+      return sphere;
    }
 
-   public static Object getAdditive() {
-      // efecto de dibujo pendiente de portar a 26.3
-      return null;
+   public static FxShader getAdditive() {
+      return additive;
    }
 
-   public static Object getMultiply() {
-      // efecto de dibujo pendiente de portar a 26.3
-      return null;
+   public static FxShader getMultiply() {
+      return multiply;
    }
 
    public static void registrar() {

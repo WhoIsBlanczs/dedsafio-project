@@ -88,32 +88,12 @@ public final class EfectosMundo {
             continue;
          }
 
-         if (e instanceof MeteoritoEntity met) {
-            Vec3 vel = e.getPosition(pt).subtract(e.getPosition(pt - 1.0F));
-            fuego(m, p, vel, Math.max(0.8F, met.tamano()), derecha, arriba, t, 1.0F, 0.55F, 0.12F);
-         } else if (e instanceof MisilEntity) {
-            Vec3 vel = e.getPosition(pt).subtract(e.getPosition(pt - 1.0F));
-            fuego(m, p, vel, 0.6F, derecha, arriba, t, 1.0F, 0.2F, 0.15F);
-         } else if (e instanceof SupernovaEntity sn) {
-            supernova(m, p, sn, nivel.getGameTime() + pt, derecha, arriba, t);
-         } else if (e instanceof Player jug) {
+         if (e instanceof Player jug) {
             linterna(m, jug, pt, cam);
          }
       }
 
-      if (AgujeroCliente.activo() || AgujeroCliente.nivel() > 0.0F) {
-         String dim = nivel.dimension().identifier().toString();
-         for (AgujeroPayload.Agujero a : AgujeroCliente.agujeros()) {
-            if (a.dimension() == null || a.dimension().equals(dim)) {
-               agujero(m, a.pos().subtract(cam), a.radio(), derecha, arriba, t);
-            }
-         }
-      }
-
-      for (double[] tor : TornadoCliente.tornados(nivel.dimension().identifier().toString())) {
-         tornado(m, new Vec3(tor[0], tor[1], tor[2]).subtract(cam), (float)tor[3], (float)tor[4], t);
-      }
-
+      // meteoritos, misiles, supernova, agujeros negros y tornados: los dibujan sus clases con los shaders originales (net.ruleta.client.fx)
       for (Bunkers.Bunker b : BunkerMarcador.marcados()) {
          if (b.dimension().equals(nivel.dimension().identifier().toString())) {
             columna(m, new Vec3(b.mx(), b.my(), b.mz()).subtract(cam), t);

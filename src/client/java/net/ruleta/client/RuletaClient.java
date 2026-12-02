@@ -22,6 +22,7 @@ public final class RuletaClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		CapturasPrueba.instalar();
 		TECLA = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 				"key.ruleta.lanzador",
 				InputConstants.Type.KEYBOARD,
