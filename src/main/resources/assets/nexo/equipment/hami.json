@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "nexo:hami"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "nexo:hami"
+      }
+    ]
+  }
+}

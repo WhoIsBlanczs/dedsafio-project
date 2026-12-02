@@ -61,10 +61,11 @@ public final class NewItems {
       }
 
       for (String var10 : new String[]{"espacial", "hami", "limbo", "glebanoide"}) {
-         armor("casco_" + var10, net.minecraft.world.item.equipment.ArmorType.HELMET);
-         armor("pechera_" + var10, net.minecraft.world.item.equipment.ArmorType.CHESTPLATE);
-         armor("pantalon_" + var10, net.minecraft.world.item.equipment.ArmorType.LEGGINGS);
-         armor("botas_" + var10, net.minecraft.world.item.equipment.ArmorType.BOOTS);
+         net.minecraft.world.item.equipment.ArmorMaterial m = material(var10);
+         armor("casco_" + var10, m, net.minecraft.world.item.equipment.ArmorType.HELMET);
+         armor("pechera_" + var10, m, net.minecraft.world.item.equipment.ArmorType.CHESTPLATE);
+         armor("pantalon_" + var10, m, net.minecraft.world.item.equipment.ArmorType.LEGGINGS);
+         armor("botas_" + var10, m, net.minecraft.world.item.equipment.ArmorType.BOOTS);
       }
 
       item("arcoglebanoide", () -> new BowItem(new Item.Properties().durability(384).enchantable(1)));
@@ -76,8 +77,17 @@ public final class NewItems {
       item("icono_nexo", () -> new Item(new Item.Properties()));
    }
 
-   private static void armor(String var0, net.minecraft.world.item.equipment.ArmorType var1) {
-      item(var0, () -> new Item(new Item.Properties().humanoidArmor(ArmorMaterials.CHAINMAIL, var1)));
+   /** Mismos valores que la malla (como en el original), pero con su propia apariencia en el cuerpo. */
+   private static net.minecraft.world.item.equipment.ArmorMaterial material(String nombre) {
+      net.minecraft.world.item.equipment.ArmorMaterial c = ArmorMaterials.CHAINMAIL;
+      return new net.minecraft.world.item.equipment.ArmorMaterial(
+         c.durability(), c.defense(), c.enchantmentValue(), c.equipSound(), c.toughness(), c.knockbackResistance(), c.repairIngredient(),
+         net.minecraft.resources.ResourceKey.create(net.minecraft.world.item.equipment.EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath("nexo", nombre))
+      );
+   }
+
+   private static void armor(String var0, net.minecraft.world.item.equipment.ArmorMaterial m, net.minecraft.world.item.equipment.ArmorType var1) {
+      item(var0, () -> new Item(new Item.Properties().humanoidArmor(m, var1)));
    }
 
    private static void item(String var0, java.util.function.Supplier<? extends Item> var1) {
