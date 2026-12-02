@@ -1,2 +1,2 @@
-execute at @e[tag=o,limit=1] run tp @p ~150 ~2 ~0 facing ~150 ~1 ~7
+execute at @e[tag=o,limit=1] run tp @p ~0 ~1.5 ~0 facing ~0 ~1 ~4
 say VISTA6

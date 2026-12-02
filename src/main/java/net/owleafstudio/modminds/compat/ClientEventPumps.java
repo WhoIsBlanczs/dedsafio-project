@@ -162,7 +162,13 @@ public final class ClientEventPumps {
       );
    }
 
+   /**
+    * Pone la pieza de la armadura en el mismo sitio que la del jugador. En 26.3 el modelo vuelve a su pose
+    * inicial antes de animarse, así que también se cambia la pose inicial (si no, las botas quedaban flotando
+    * debajo de los pies y los brazos fuera de sitio).
+    */
    private static void copyPose(net.minecraft.client.model.geom.ModelPart from, net.minecraft.client.model.geom.ModelPart to) {
+      to.setInitialPose(from.getInitialPose());
       to.loadPose(from.storePose());
    }
 

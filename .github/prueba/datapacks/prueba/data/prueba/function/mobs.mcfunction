@@ -1,22 +1,11 @@
 gamemode creative @a
 time set noon
 weather clear
-difficulty normal
-execute as @p at @s run tp @s ~ ~20 ~
-execute as @p at @s run fill ~-40 ~-1 ~-5 ~200 ~-1 ~20 minecraft:smooth_stone
-execute as @p at @s run fill ~-40 ~ ~-5 ~200 ~30 ~20 minecraft:air
+execute as @p at @s run tp @s ~ 200 ~
+execute as @p at @s run fill ~-10 ~-1 ~-3 ~10 ~-1 ~10 minecraft:smooth_stone
 execute as @p at @s run summon minecraft:marker ~ ~ ~ {Tags:["o"]}
-execute as @p at @s run summon modminds:soldado_reviil ~-2 ~ ~7 {PersistenceRequired:1b,Invulnerable:1b,Rotation:[180f,0f]}
-execute as @p at @s run summon modminds:bone_spider ~2 ~ ~7 {PersistenceRequired:1b,Invulnerable:1b,Rotation:[180f,0f]}
-execute as @p at @s run summon modminds:nereida ~28 ~ ~7 {PersistenceRequired:1b,Invulnerable:1b,Rotation:[180f,0f]}
-execute as @p at @s run summon modminds:piglin_del_limbo ~32 ~ ~7 {PersistenceRequired:1b,Invulnerable:1b,Rotation:[180f,0f]}
-execute as @p at @s run summon modminds:torreta_tiki ~58 ~ ~7 {PersistenceRequired:1b,Invulnerable:1b,Rotation:[180f,0f]}
-execute as @p at @s run summon modminds:radicora ~62 ~ ~7 {PersistenceRequired:1b,Invulnerable:1b,Rotation:[180f,0f]}
-execute as @p at @s run summon modminds:grim_reaper ~88 ~ ~7 {PersistenceRequired:1b,Invulnerable:1b,Rotation:[180f,0f]}
-execute as @p at @s run summon modminds:gream_reaper_pequena ~92 ~ ~7 {PersistenceRequired:1b,Invulnerable:1b,Rotation:[180f,0f]}
-execute as @p at @s run summon modminds:bomba_roja ~118 ~ ~7 {PersistenceRequired:1b,Invulnerable:1b,Rotation:[180f,0f]}
-execute as @p at @s run summon modminds:bomba_amarilla ~122 ~ ~7 {PersistenceRequired:1b,Invulnerable:1b,Rotation:[180f,0f]}
-execute as @p at @s run summon modminds:creeper_cake ~148 ~ ~7 {PersistenceRequired:1b,Invulnerable:1b,Rotation:[180f,0f]}
-execute as @p at @s run summon modminds:flash_bang ~152 ~ ~7 {PersistenceRequired:1b,Invulnerable:1b,Rotation:[180f,0f]}
+execute as @p at @s run summon minecraft:armor_stand ~-3 ~ ~4 {ShowArms:1b,Rotation:[180f,0f],equipment:{head:{id:"modminds:armadura_infernal_helmet"},chest:{id:"modminds:armadura_infernal_chestplate"},legs:{id:"modminds:armadura_infernal_leggings"},feet:{id:"modminds:armadura_infernal_boots"}}}
+execute as @p at @s run summon minecraft:armor_stand ~0 ~ ~4 {ShowArms:1b,Rotation:[180f,0f],equipment:{head:{id:"modminds:armaduras_naoneim_helmet"},chest:{id:"modminds:armaduras_naoneim_chestplate"},legs:{id:"modminds:armaduras_naoneim_leggings"},feet:{id:"modminds:armaduras_naoneim_boots"}}}
+execute as @p at @s run summon minecraft:armor_stand ~3 ~ ~4 {ShowArms:1b,Rotation:[180f,0f],equipment:{head:{id:"modminds:armadura_dimensional_helmet"},chest:{id:"modminds:armadura_dimensional_chestplate"},legs:{id:"modminds:armadura_dimensional_leggings"},feet:{id:"modminds:armadura_dimensional_boots"}}}
 say MOBS_LISTOS
 schedule function prueba:vista1 100t
