@@ -7,3 +7,4 @@ javap -p -cp "$J" com.mojang.renderpearl.api.pipeline.ColorTargetState | grep pu
 javap -p -cp "$J" com.mojang.renderpearl.api.pipeline.DepthStencilState | grep public
 javap -p -cp "$J" com.mojang.renderpearl.api.vertex.DefaultVertexFormat 2>/dev/null| grep static || javap -p -cp "$J" com.mojang.blaze3d.vertex.DefaultVertexFormat | grep static
 for f in $(unzip -l minecraft-clientOnly-*.jar | grep -o "assets/minecraft/shaders/core/rendertype_lightning[^ ]*\|assets/minecraft/shaders/core/position_color[^ ]*"); do echo "== $f"; unzip -p minecraft-clientOnly-*.jar $f; done
+# 1796185104
