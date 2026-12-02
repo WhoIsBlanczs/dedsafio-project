@@ -2,7 +2,6 @@ gamemode creative @a
 time set noon
 weather clear
 difficulty normal
-gamerule doDaylightCycle false
 execute as @p at @s run tp @s ~ ~20 ~
 execute as @p at @s run fill ~-40 ~-1 ~-5 ~200 ~-1 ~20 minecraft:smooth_stone
 execute as @p at @s run fill ~-40 ~ ~-5 ~200 ~30 ~20 minecraft:air
