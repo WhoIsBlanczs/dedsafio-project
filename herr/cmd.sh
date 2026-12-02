@@ -1,7 +1,9 @@
 J=$(ls *.jar|tr "\n" ":")
-javap -p -cp "$J" 'com.mojang.renderpearl.api.pipeline.RenderPipeline$Builder' | grep public
-javap -p -cp "$J" 'com.mojang.renderpearl.api.pipeline.RenderPipeline' | grep "public static"
-javap -p -c -cp "$J" net.minecraft.client.renderer.RenderPipelines | grep -n -A40 "LIGHTNING_SNIPPET:L" | grep -B40 "putstatic.*LIGHTNING_SNIPPET" | head -45
-javap -p -c -cp "$J" net.minecraft.client.renderer.RenderPipelines | grep -n -B30 "putstatic.*Field LIGHTNING:" | head -40
-javap -p -c -cp "$J" net.minecraft.client.renderer.rendertype.RenderTypes | grep -n -B25 "putstatic.*Field LIGHTNING:" | head -30
-javap -p -cp "$J" net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents 2>/dev/null | head; ls | head -30
+javap -p -c -cp "$J" net.minecraft.client.renderer.RenderPipelines | sed -n '820,856p'
+javap -p -c -cp "$J" net.minecraft.client.renderer.RenderPipelines | grep -n -B14 "putstatic.*Field MATRICES_FOG_SNIPPET" | head -30
+javap -p -c -cp "$J" net.minecraft.client.renderer.RenderPipelines | grep -n -B14 "putstatic.*Field GLOBALS_SNIPPET" | head -30
+javap -p -cp "$J" com.mojang.renderpearl.api.pipeline.BlendFunction | grep static
+javap -p -cp "$J" com.mojang.renderpearl.api.pipeline.ColorTargetState | grep public
+javap -p -cp "$J" com.mojang.renderpearl.api.pipeline.DepthStencilState | grep public
+javap -p -cp "$J" com.mojang.renderpearl.api.vertex.DefaultVertexFormat 2>/dev/null| grep static || javap -p -cp "$J" com.mojang.blaze3d.vertex.DefaultVertexFormat | grep static
+for f in $(unzip -l minecraft-clientOnly-*.jar | grep -o "assets/minecraft/shaders/core/rendertype_lightning[^ ]*\|assets/minecraft/shaders/core/position_color[^ ]*"); do echo "== $f"; unzip -p minecraft-clientOnly-*.jar $f; done
