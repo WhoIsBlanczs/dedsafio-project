@@ -12,6 +12,11 @@ public final class CapturasPrueba {
    private static int pasoCajero = -1;
    private static com.google.gson.JsonArray misionesPrueba;
    private static int abrirMisiones = -1;
+   private static String guia;
+   private static final String MISIONES_GUIA = "[{\"numero\":1,\"titulo\":\"Misión Principal - Día 1\",\"estado\":\"activa\",\"premios\":true,\"evento\":false,\"objetivos\":[{\"item\":\"minecraft:crafting_table\",\"cantidad\":1,\"tiene\":0}]},"
+      + "{\"numero\":2,\"titulo\":\"Misión Guía\",\"estado\":\"activa\",\"premios\":true,\"evento\":false,\"premio_item\":\"ruletafanproject:dedita_azul\",\"premio_cantidad\":3,\"objetivos\":[{\"item\":\"minecraft:diamond_chestplate\",\"cantidad\":1,\"tiene\":0}]},"
+      + "{\"numero\":3,\"titulo\":\"Misión Guía\",\"estado\":\"activa\",\"premios\":true,\"evento\":false,\"premio_item\":\"ruletafanproject:dedita_azul\",\"premio_cantidad\":2,\"objetivos\":[{\"item\":\"minecraft:iron_ingot\",\"cantidad\":16,\"tiene\":5}]},"
+      + "{\"numero\":4,\"titulo\":\"Misión Guía\",\"estado\":\"activa\",\"premios\":true,\"evento\":false,\"premio_item\":\"ruletafanproject:dedita_azul\",\"premio_cantidad\":5,\"objetivos\":[{\"item\":\"minecraft:diamond\",\"cantidad\":32,\"tiene\":0}]}]";
    /** Clics del cajero en coordenadas locales (176x176): Ingresar Dinero, 3 verdes, 4 azules, Ingresar, salir. */
    private static final int[][] CLICS = {{52, 140}, {87, 61}, {87, 61}, {87, 61}, {124, 61}, {124, 61}, {124, 61}, {124, 61}, {87, 148}};
 
@@ -60,6 +65,14 @@ public final class CapturasPrueba {
             net.minecraft.client.Minecraft.getInstance().gui.setScreen(null);
          }
 
+         if (mensaje.getString().contains("GUIA_MISIONES")) {
+            guia = "misiones";
+         }
+
+         if (mensaje.getString().contains("GUIA_RECETA")) {
+            guia = "receta";
+         }
+
          if (mensaje.getString().contains("MISIONES_ABRIR")) {
             ClienteEstado.admin = true;
             misionesPrueba = com.google.gson.JsonParser.parseString(
@@ -86,6 +99,35 @@ public final class CapturasPrueba {
          }
       });
       ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+         if (guia != null) {
+            String que = guia;
+            guia = null;
+            try {
+               PantallaGuia p = new PantallaGuia();
+               mc.gui.setScreen(p);
+               if (que.equals("misiones")) {
+                  java.lang.reflect.Field v = PantallaGuia.class.getDeclaredField("vista");
+                  v.setAccessible(true);
+                  for (Object o : v.getType().getEnumConstants()) {
+                     if (o.toString().equals("MISIONES")) {
+                        v.set(null, o);
+                     }
+                  }
+               } else {
+                  java.lang.reflect.Method m = PantallaGuia.class.getDeclaredMethod("verReceta", String.class);
+                  m.setAccessible(true);
+                  m.invoke(p, "minecraft:crafting_table");
+               }
+               System.out.println("GUIA_ABIERTA " + que);
+            } catch (ReflectiveOperationException e) {
+               System.out.println("GUIA_FALLO " + e);
+            }
+         }
+
+         if (mc.gui.screen() instanceof PantallaGuia) {
+            PantallaGuia.datosMisiones = com.google.gson.JsonParser.parseString(MISIONES_GUIA).getAsJsonArray();
+         }
+
          if (abrirMisiones > 0 && --abrirMisiones == 0) {
             mc.gui.setScreen(new PantallaMisiones(null));
             System.out.println("MISIONES_ABIERTAS " + mc.gui.screen());

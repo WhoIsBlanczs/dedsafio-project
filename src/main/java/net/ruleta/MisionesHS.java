@@ -62,6 +62,7 @@ public final class MisionesHS {
 		o.addProperty("evento", (boolean) llamar(mision, "manual"));
 		String id = (String) llamar(mision, "id");
 		o.addProperty("premios", (boolean) datos.getClass().getMethod("hasRewards", String.class).invoke(datos, id));
+		premio(datos, id, o);
 		JsonArray objetivos = new JsonArray();
 
 		for (Object r : (List<?>) llamar(mision, "items")) {
@@ -73,6 +74,44 @@ public final class MisionesHS {
 
 		o.add("objetivos", objetivos);
 		return o;
+	}
+
+	/** Lo que da la misión (para el «| + 3 ficha» del título): el primer objeto del premio y cuántos de ese objeto. */
+	private static void premio(Object datos, String id, JsonObject o) {
+		try {
+			Object contenido = mapa(datos, "rewardTemplates").get(id);
+
+			if (contenido == null) {
+				return;
+			}
+
+			List<?> items = (List<?>) llamar(contenido, "items");
+			net.minecraft.world.item.ItemStack primero = null;
+			int n = 0;
+
+			for (Object x : items) {
+				net.minecraft.world.item.ItemStack s = (net.minecraft.world.item.ItemStack) x;
+
+				if (s.isEmpty()) {
+					continue;
+				}
+
+				if (primero == null) {
+					primero = s;
+				}
+
+				if (s.is(primero.getItem())) {
+					n += s.getCount();
+				}
+			}
+
+			if (primero != null) {
+				o.addProperty("premio_item", net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(primero.getItem()).toString());
+				o.addProperty("premio_cantidad", n);
+			}
+		} catch (ReflectiveOperationException | RuntimeException e) {
+			// sin detalle del premio
+		}
 	}
 
 	/** Borradores y misiones publicadas, ordenadas por número. */

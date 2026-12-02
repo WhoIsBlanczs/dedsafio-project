@@ -53,6 +53,12 @@ public class PantallaGuia extends PantallaBase {
 	private static final Identifier BOTON = RuletaMod.id("textures/gui/guia/boton.png");
 	private static final Identifier RUEDA = RuletaMod.id("textures/gui/guia/rueda.png");
 	private static final Identifier CASA = RuletaMod.id("textures/gui/guia/casa.png");
+	private static final Identifier RECETA = RuletaMod.id("textures/gui/guia/receta.png");
+	private static final Identifier CIRCULO = RuletaMod.id("textures/gui/guia/tarjeta_circulo.png");
+	private static final Identifier ALFILER = RuletaMod.id("textures/gui/guia/tarjeta_alfiler.png");
+	private static final net.minecraft.sounds.SoundEvent CLIC = net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
+		net.minecraft.resources.Identifier.fromNamespaceAndPath("ruletafanproject", "guia_clic"));
+	private boolean sonoAlAbrir;
 
 	/** Zona de contenido de las vistas con botones laterales. */
 	private static final int CX = 228;
@@ -104,6 +110,12 @@ public class PantallaGuia extends PantallaBase {
 			default -> {
 			}
 		}
+	}
+
+	/** El clic de la Guía del video (en lugar del botón de Minecraft). */
+	@Override
+	protected void sonidoClic() {
+		this.minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(CLIC, 1.0F));
 	}
 
 	@Override
@@ -360,7 +372,10 @@ public class PantallaGuia extends PantallaBase {
 
 	private void botonCasa(GuiGraphicsExtractor g, int x, int y, Runnable accion, float a) {
 		boolean hv = encima(x, y, 48, 48);
-		g.blit(RenderPipelines.GUI_TEXTURED, CASA, x, y, 0, 0, 48, 48, 16, 16, 16, 16, Tema.alfa(hv ? 0xFFFFFFFF : 0xFFE0E0E8, a));
+		float k = anim("casa", hv ? 1 : 0, 16);
+		int crece = Math.round(k * 3);
+		g.blit(RenderPipelines.GUI_TEXTURED, CASA, x - crece, y + 4 - crece, 0, 0, 52 + crece * 2, 44 + crece * 2, 104, 87, 104, 87,
+			Tema.alfa(Tema.mezclar(0xFFE0E0E8, 0xFF8A8F99, k), a));
 
 		if (hv) {
 			tooltip("Inicio");
@@ -398,8 +413,12 @@ public class PantallaGuia extends PantallaBase {
 
 	@Override
 	protected void dibujar(GuiGraphicsExtractor g, float a) {
+		if (!sonoAlAbrir) {
+			sonoAlAbrir = true;
+			sonidoClic();
+		}
+
 		g.blit(RenderPipelines.GUI_TEXTURED, MARCO, 0, 0, 0, 0, LIENZO_W, LIENZO_H, LIENZO_W, LIENZO_H, Tema.alfa(0xFFFFFFFF, a));
-		luces(g, a);
 
 		switch (vista) {
 			case MOBS, RECETAS -> {
@@ -419,10 +438,10 @@ public class PantallaGuia extends PantallaBase {
 
 	private void laterales(GuiGraphicsExtractor g, float a) {
 		Object[][] b = {
-			{Vista.MOBS, "icono_libro", "Cambios & Mobs"},
-			{Vista.RECETAS, "icono_espada", "Recetas"},
-			{Vista.MISIONES, "icono_pergamino", "Misiones"},
-			{Vista.BUSCAR, "icono_lupa", "Buscar"}
+			{Vista.MOBS, "btn_libro", "Cambios & Mobs"},
+			{Vista.RECETAS, "btn_espada", "Recetas"},
+			{Vista.MISIONES, "btn_pergamino", "Misiones"},
+			{Vista.BUSCAR, "btn_lupa", "Buscar"}
 		};
 		int[] ys = {40, 201, 365, 527};
 
@@ -432,9 +451,10 @@ public class PantallaGuia extends PantallaBase {
 			Vista v = (Vista) b[i][0];
 			boolean hv = encima(x, y, 144, 140);
 			float k = anim("lat" + i, hv ? 1 : 0, 16);
-			g.blit(RenderPipelines.GUI_TEXTURED, BOTON, x, y, 0, 0, 144, 140, 144, 140, 144, 140, Tema.alfa(0xFFFFFFFF, a));
-			int tinte = Tema.mezclar(0xFFFFFFFF, 0xFF8A8F99, k);
-			g.blit(RenderPipelines.GUI_TEXTURED, RuletaMod.id("textures/gui/guia/" + b[i][1] + ".png"), x + 24, y + 22, 0, 0, 96, 96, 32, 32, 32, 32, Tema.alfa(tinte, a));
+			// como en el video: al pasar el ratón el botón se oscurece y se hunde un poco
+			int tinte = Tema.mezclar(0xFFFFFFFF, 0xFF6E727C, k);
+			int hundir = Math.round(k * 3);
+			g.blit(RenderPipelines.GUI_TEXTURED, RuletaMod.id("textures/gui/guia/" + b[i][1] + ".png"), x + 2 + hundir, y + hundir, 0, 0, 140 - hundir * 2, 140 - hundir * 2, 30, 30, 30, 30, Tema.alfa(tinte, a));
 
 			if (hv) {
 				tooltip((String) b[i][2]);
@@ -653,6 +673,24 @@ public class PantallaGuia extends PantallaBase {
 		}
 	}
 
+	/** Un objeto dentro de una casilla negra del panel de receta (48x48). */
+	private void celdaReceta(GuiGraphicsExtractor g, int x, int y, JsonArray opciones, float a) {
+		ItemStack s = opcion(opciones);
+
+		if (s.isEmpty()) {
+			return;
+		}
+
+		objeto(g, s, x + 4, y + 4, 2.5F);
+
+		if (encima(x, y, 48, 48)) {
+			g.fill(x, y, x + 48, y + 48, Tema.alfa(0x40FFFFFF, a));
+			tooltip(s.getHoverName().getString() + "\n§7Clic: ver su receta");
+			String id = Objetos.id(s.getItem());
+			zona(x, y, 48, 48, () -> verReceta(id));
+		}
+	}
+
 	private void receta(GuiGraphicsExtractor g, int x, int y, int w, int h, float a) {
 		ItemStack obj = Objetos.stack(recetaDe);
 		boolean hvAtras = encima(x + 6, y + 8, 120, 26);
@@ -684,9 +722,13 @@ public class PantallaGuia extends PantallaBase {
 			case "herreria" -> "Mesa de herrería";
 			default -> "Mesa de trabajo";
 		};
-		textoCentrado(g, titulo, x + w / 2F, y + 150, 2.0F, Tema.alfa(0xFFE6E8EE, a));
-		int gx = x + w / 2 - 190;
-		int gy = y + 190;
+		// el panel de receta (cuadrícula 3x3 a la izquierda, resultado a la derecha), al doble de su tamaño
+		int px = x + w / 2 - 250;
+		int py = y + 140;
+		g.blit(RenderPipelines.GUI_TEXTURED, RECETA, px, py, 0, 0, 500, 320, 250, 160, 250, 160, Tema.alfa(0xFFFFFFFF, a));
+		texto(g, titulo, px + 30, py + 38, 2.0F, Tema.alfa(0xFFE6E8EE, a));
+		int[] cx = {18, 47, 75};
+		int[] cy = {55, 85, 114};
 
 		if (tipo.equals("mesa")) {
 			int ancho = r.get("ancho").getAsInt();
@@ -695,23 +737,25 @@ public class PantallaGuia extends PantallaBase {
 				int fila = i / 3;
 				int col = i % 3;
 				int idx = fila * ancho + col;
-				ranura(g, gx + col * 60, gy + fila * 60, col < ancho && idx < ent.size() ? ent.get(idx).getAsJsonArray() : null, a);
+				celdaReceta(g, px + cx[col] * 2, py + cy[fila] * 2, col < ancho && idx < ent.size() ? ent.get(idx).getAsJsonArray() : null, a);
 			}
 		} else {
-			for (int i = 0; i < ent.size(); i++) {
-				ranura(g, gx + i * 60, gy + 60, ent.get(i).getAsJsonArray(), a);
+			for (int i = 0; i < ent.size() && i < 3; i++) {
+				celdaReceta(g, px + cx[i] * 2, py + cy[1] * 2, ent.get(i).getAsJsonArray(), a);
 			}
 		}
 
-		texto(g, "→", gx + 214, gy + 70, 3.0F, Tema.alfa(0xFFFFFFFF, a));
-		JsonArray res = new JsonArray();
-		res.add(r.get("resultado").getAsString());
-		ranura(g, gx + 270, gy + 60, res, a);
-		int n = r.get("cantidad").getAsInt();
+		ItemStack resultado = Objetos.stack(r.get("resultado").getAsString());
+		int rx = px + 344 - 40;
+		int ry = py + 194 - 50;
+		objeto(g, resultado, rx, ry, 5.0F);
 
-		if (n > 1) {
-			texto(g, "×" + n, gx + 334, gy + 80, 2.0F, Tema.alfa(0xFFFFFFFF, a));
+		if (encima(rx, ry, 80, 80)) {
+			tooltip(resultado.getHoverName().getString());
 		}
+
+		int n = r.get("cantidad").getAsInt();
+		textoCentrado(g, (n > 1 ? n + " × " : "") + resultado.getHoverName().getString(), px + 344, py + 250, 1.6F, Tema.alfa(0xFF2A2D35, a));
 
 		if (lista.size() > 1) {
 			int by = y + h - 50;
@@ -742,6 +786,17 @@ public class PantallaGuia extends PantallaBase {
 		int c = o.get("cantidad").getAsInt();
 		String nombre = Objetos.nombre(o.get("item").getAsString(), "");
 		return verbo(c) + "§9" + (c > 1 ? c + " " : "") + nombre + "§f" + (obj.size() > 1 ? " y " + (obj.size() - 1) + " más" : "");
+	}
+
+	/** «| + 3» y el objeto del premio, detrás del título (como «Misión Guía | + 3 ficha»). */
+	private void premio(GuiGraphicsExtractor g, JsonObject m, int x, int y, float a) {
+		if (!m.has("premio_item")) {
+			return;
+		}
+
+		String t = " | + " + m.get("premio_cantidad").getAsInt() + " ";
+		texto(g, t, x, y, 2.0F, Tema.alfa(0xFFF0F0F0, a));
+		objeto(g, Objetos.stack(m.get("premio_item").getAsString()), x + this.font.width(t) * 2, y - 2, 1.25F);
 	}
 
 	private static String tituloMision(JsonObject m, boolean principal) {
@@ -787,11 +842,13 @@ public class PantallaGuia extends PantallaBase {
 			g.fill(x + 2, cy + 2, x + w - 2, cy + 94, Tema.alfa(sel ? 0xFF8E9096 : hv ? 0xFF5E6066 : 0xFF4B4C51, a));
 			g.fill(x + 40, cy + 2, x + 42, cy + 94, Tema.alfa(0xFF2A2B2F, a));
 			// estado y chincheta
-			int gema = hecha || sel ? 0xFF3FD255 : 0xFF2E3034;
-			g.fill(x + 13, cy + 17, x + 27, cy + 31, Tema.alfa(0xFF141518, a));
-			g.fill(x + 15, cy + 19, x + 25, cy + 29, Tema.alfa(gema, a));
-			g.fill(x + 16, cy + 20, x + 19, cy + 23, Tema.alfa(sel || hecha ? 0xFFB8FFC4 : 0xFF55585E, a));
-			objeto(g, new ItemStack(Items.STONE_SWORD), x + 9, cy + 56, 1.4F);
+			// círculo (verde si está hecha o elegida) y alfiler, como en la tarjeta original
+			if (hecha || sel) {
+				g.fill(x + 15, cy + 18, x + 27, cy + 30, Tema.alfa(0xFF3FD255, a));
+			}
+
+			g.blit(RenderPipelines.GUI_TEXTURED, CIRCULO, x + 9, cy + 12, 0, 0, 24, 24, 54, 54, 54, 54, Tema.alfa(0xFFFFFFFF, a));
+			g.blit(RenderPipelines.GUI_TEXTURED, ALFILER, x + 7, cy + 54, 0, 0, 28, 28, 64, 64, 64, 64, Tema.alfa(0xFFFFFFFF, a));
 			// icono
 			g.fill(x + 53, cy + 10, x + 126, cy + 83, Tema.alfa(0xFF1D1E21, a));
 			g.fill(x + 54, cy + 11, x + 125, cy + 82, Tema.alfa(0xFF2C2D31, a));
@@ -800,8 +857,9 @@ public class PantallaGuia extends PantallaBase {
 			objeto(g, icono, x + 61, cy + 18, 3.5F);
 			// título
 			g.fill(x + 139, cy + 11, x + 579, cy + 39, Tema.alfa(0xFF141416, a));
-			String titulo = tituloMision(m, principal) + (m.get("premios").getAsBoolean() ? " §e✦" : "");
-			texto(g, this.font.plainSubstrByWidth(titulo, 215), x + 144, cy + 16, 2.0F, Tema.alfa(principal ? 0xFFF7E85A : 0xFF5FE3D0, a));
+			String titulo = this.font.plainSubstrByWidth(tituloMision(m, principal), 150);
+			texto(g, titulo, x + 144, cy + 16, 2.0F, Tema.alfa(principal ? 0xFFF7E85A : 0xFF5FE3D0, a));
+			premio(g, m, x + 144 + this.font.width(titulo) * 2, cy + 16, a);
 			texto(g, this.font.plainSubstrByWidth(descripcion(m), 240), x + 144, cy + 47, 1.8F, Tema.alfa(0xFFF0F0F0, a));
 			// progreso
 			g.fill(x + 139, cy + 74, x + 533, cy + 84, Tema.alfa(0xFF1C1C1F, a));

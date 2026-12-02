@@ -289,12 +289,26 @@
   },
   "tragamonedas.palanca": {
     "sounds": [
-      { "name": "ruletafanproject:tragamonedas/palanca", "preload": true }
+      {
+        "name": "ruletafanproject:tragamonedas/palanca",
+        "preload": true
+      }
     ]
   },
   "tragamonedas.giro": {
     "sounds": [
-      { "name": "ruletafanproject:tragamonedas/giro", "preload": true }
+      {
+        "name": "ruletafanproject:tragamonedas/giro",
+        "preload": true
+      }
+    ]
+  },
+  "guia_clic": {
+    "sounds": [
+      {
+        "name": "ruletafanproject:guia/clic",
+        "volume": 0.9
+      }
     ]
   }
 }
