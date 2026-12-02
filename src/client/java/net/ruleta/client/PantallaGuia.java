@@ -771,8 +771,16 @@ public class PantallaGuia extends PantallaBase {
 
 	// ---------- misiones ----------
 
+	/** Como las misiones originales: «Crea» lo que se fabrica en la mesa, «Junta» varias cosas, «Consigue» una. */
 	private static String verbo(int c) {
 		return c > 1 ? "Junta " : "Consigue ";
+	}
+
+	private static String accion(JsonObject o, String nombre) {
+		int c = o.get("cantidad").getAsInt();
+		boolean crea = o.has("crea") && o.get("crea").getAsBoolean();
+		String articulo = c > 1 ? c + " " : (nombre.endsWith("a") ? "una " : "un ");
+		return (crea ? "Crea " : c > 1 ? "Junta " : "Consigue ") + articulo + "§9" + nombre;
 	}
 
 	private static String descripcion(JsonObject m) {
@@ -785,7 +793,7 @@ public class PantallaGuia extends PantallaBase {
 		JsonObject o = obj.get(0).getAsJsonObject();
 		int c = o.get("cantidad").getAsInt();
 		String nombre = Objetos.nombre(o.get("item").getAsString(), "");
-		return verbo(c) + "§9" + (c > 1 ? c + " " : "") + nombre + "§f" + (obj.size() > 1 ? " y " + (obj.size() - 1) + " más" : "");
+		return accion(o, nombre) + "§f" + (obj.size() > 1 ? " y " + (obj.size() - 1) + " más" : "");
 	}
 
 	/** «| + 3» y el objeto del premio, detrás del título (como «Misión Guía | + 3 ficha»). */
@@ -903,7 +911,7 @@ public class PantallaGuia extends PantallaBase {
 		int t = Math.min(c, o.has("tiene") ? o.get("tiene").getAsInt() : 0);
 		ItemStack st = Objetos.stack(o.get("item").getAsString());
 		objeto(g, st, 880, 150, 10.0F);
-		texto(g, verbo(c) + "§9" + (c > 1 ? c + " " : "") + st.getHoverName().getString(), 734, 343, 2.0F, Tema.alfa(0xFFF0F0F0, a));
+		texto(g, accion(o, st.getHoverName().getString()), 734, 343, 2.0F, Tema.alfa(0xFFF0F0F0, a));
 		g.fill(736, 448, 1200, 456, Tema.alfa(0xFF1F2023, a));
 
 		if (t > 0) {

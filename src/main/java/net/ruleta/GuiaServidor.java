@@ -256,6 +256,13 @@ public final class GuiaServidor {
 				}
 
 				o.addProperty("tiene", tiene);
+				boolean crea = false;
+
+				for (var rr : recetas(p.level().getServer(), o.get("item").getAsString()).getAsJsonArray("recetas")) {
+					crea |= rr.getAsJsonObject().get("tipo").getAsString().equals("mesa");
+				}
+
+				o.addProperty("crea", crea);
 				obj.add(o);
 			}
 
