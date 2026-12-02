@@ -152,7 +152,7 @@ public class PantallaCodigo extends Screen {
       int boton = evento$.button();
       double mx = mxReal / this.escala();
       double my = myReal / this.escala();
-      if (boton == 0) {
+      if (boton == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) {
          if (dentro(mx, my, this.ojoX(), this.ojoY(), 17, 16)) {
             this.ver = !this.ver;
             this.click();

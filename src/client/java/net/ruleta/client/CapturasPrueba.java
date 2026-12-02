@@ -9,8 +9,33 @@ import net.minecraft.client.Screenshot;
 public final class CapturasPrueba {
    private static int espera = -1;
    private static int abrirCajero = -1;
+   private static int pasoCajero = -1;
+   /** Clics del cajero en coordenadas locales (176x176): Ingresar Dinero, 3 verdes, 4 azules, Ingresar, salir. */
+   private static final int[][] CLICS = {{52, 140}, {87, 61}, {87, 61}, {87, 61}, {124, 61}, {124, 61}, {124, 61}, {124, 61}, {87, 148}};
 
    private CapturasPrueba() {
+   }
+
+   /** Un clic izquierdo de verdad (por MouseHandler) en el punto local (x, y) de la pantalla del cajero. */
+   private static void clic(net.minecraft.client.Minecraft mc, int x, int y) {
+      com.mojang.blaze3d.platform.Window v = mc.getWindow();
+      int k = Math.max(1, Math.min((int)Math.floor(0.8 * v.getHeight() / 176.0), (int)Math.floor(0.9 * v.getWidth() / 176.0)));
+      double px = (v.getWidth() - 176 * k) / 2.0 + (x + 0.5) * k;
+      double py = (v.getHeight() - 176 * k) / 2.0 + (y + 0.5) * k;
+      // posición del ratón en píxeles de la ventana (la pantalla es 1:1 con el framebuffer en la prueba)
+      try {
+         for (String n : new String[]{"xpos", "ypos"}) {
+            java.lang.reflect.Field f = net.minecraft.client.MouseHandler.class.getDeclaredField(n);
+            f.setAccessible(true);
+            f.setDouble(mc.mouseHandler, n.equals("xpos") ? px * v.getScreenWidth() / v.getWidth() : py * v.getScreenHeight() / v.getHeight());
+         }
+
+         System.out.println("CAJERO_CLIC_PRUEBA " + x + "," + y + " -> " + (int)px + "," + (int)py);
+         mc.mouseHandler.onButton(v.handle(), new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0), 1);
+         mc.mouseHandler.onButton(v.handle(), new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0), 0);
+      } catch (ReflectiveOperationException e) {
+         System.out.println("CAJERO_CLIC_FALLO " + e);
+      }
    }
 
    public static void instalar() {
@@ -31,9 +56,32 @@ public final class CapturasPrueba {
                if (mc.level.getBlockState(p).getBlock() instanceof net.ruleta.cajero.CajeroBloque) {
                   net.ruleta.cajero.client.CajeroCliente.abrir(p.immutable(), net.ruleta.cajero.client.CajeroCliente.saldo);
                   System.out.println("CAJERO_ABIERTO " + p);
+                  pasoCajero = 0;
                   break;
                }
             }
+         }
+      });
+      ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+         if (pasoCajero < 0 || mc.gui.screen() == null) {
+            return;
+         }
+
+         pasoCajero++;
+         int i = pasoCajero / 10 - 2;
+         if (pasoCajero % 10 == 0 && i >= 0 && i <= CLICS.length) {
+            if (i == CLICS.length) {
+               Screenshot.grab(mc, false);
+               System.out.println("CAJERO_FIN saldo=" + net.ruleta.cajero.client.CajeroCliente.saldo);
+               pasoCajero = -1;
+               return;
+            }
+
+            if (i == 1 || i == CLICS.length - 1) {
+               Screenshot.grab(mc, false);
+            }
+
+            clic(mc, CLICS[i][0], CLICS[i][1]);
          }
       });
       ClientReceiveMessageEvents.GAME.register((mensaje, encima) -> {

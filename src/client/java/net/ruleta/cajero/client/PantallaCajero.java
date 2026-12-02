@@ -175,6 +175,10 @@ public class PantallaCajero extends Screen {
          default -> clave;
       };
       this.poner(ok, t);
+      if (Boolean.getBoolean("ruleta.capturas")) {
+         System.out.println("CAJERO_RESPUESTA " + ok + " " + clave);
+      }
+
       if (ok) {
          Arrays.fill(this.cant, 0);
          this.sonido(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.0F);
@@ -333,7 +337,7 @@ public class PantallaCajero extends Screen {
       double mx = evento$.x();
       double my = evento$.y();
       int boton = evento$.button();
-      if (boton != 0) {
+      if (boton != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) {
          return super.mouseClicked(evento$, doble$);
       }
 
