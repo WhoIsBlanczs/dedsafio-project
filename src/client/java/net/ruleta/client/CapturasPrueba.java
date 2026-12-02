@@ -54,6 +54,15 @@ public final class CapturasPrueba {
             System.out.println("MARCADOR_PUESTO");
          }
 
+         if (mensaje.getString().contains("CERRAR_PANTALLA")) {
+            net.minecraft.client.Minecraft.getInstance().gui.setScreen(null);
+         }
+
+         if (mensaje.getString().contains("MISIONES_ABRIR")) {
+            net.minecraft.client.Minecraft.getInstance().gui.setScreen(new PantallaMisiones(null));
+            System.out.println("MISIONES_ABIERTAS");
+         }
+
          if (mensaje.getString().contains("CAJERO_ABRIR")) {
             abrirCajero = 40;
          }

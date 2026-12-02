@@ -36,6 +36,7 @@ public final class ServidorJuego {
 
    public static void registrar() {
       ServerLifecycleEvents.SERVER_STARTING.register(servidor -> actual = servidor);
+      SubastasHS.registrar();
       ServerLifecycleEvents.SERVER_STARTING.register(AjustesJuego::alArrancar);
       ServerLifecycleEvents.SERVER_STOPPING.register(Luces::alParar);
       ServerLifecycleEvents.SERVER_STOPPED.register(MomentoPhora::alApagar);

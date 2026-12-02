@@ -247,6 +247,7 @@ public final class MomentosBunker {
          float radio = dado < probGig
             ? radioBase * AjustesJuego.decimal("agujeros.gigante")
             : (dado < probGig + probMed ? radioBase * AjustesJuego.decimal("agujeros.mediano") : radioBase);
+         radio *= ComandoAgujero.ESCALA;
          Vec3 base;
          if (!jugadores.isEmpty()) {
             ServerPlayer p = jugadores.get(rnd.nextInt(jugadores.size()));

@@ -235,12 +235,46 @@ public class PantallaComerciante extends PantallaBase {
 			}
 
 			int valor = v;
+			if (!edicion.has("desactivados")) {
+				edicion.add("desactivados", new JsonArray());
+			}
+
+			JsonArray fuera = edicion.getAsJsonArray("desactivados");
+			boolean quitado = false;
+
+			for (JsonElement e : fuera) {
+				quitado |= e.getAsString().equals(tipo);
+			}
+
+			boolean quitadoF = quitado;
+			boton(g, "x" + i, cx + 194, cy + 2, 16, 13, Component.literal(quitado ? "+" : "×"), quitado ? Estilo.AZUL : Estilo.ROJO,
+				quitado ? "Volver a venderlo" : "Quitar: ningún comerciante lo venderá", () -> {
+					if (quitadoF) {
+						for (int k = 0; k < fuera.size(); k++) {
+							if (fuera.get(k).getAsString().equals(tipo)) {
+								fuera.remove(k);
+								break;
+							}
+						}
+					} else if (fuera.size() < TIPOS.length - 1) {
+						fuera.add(tipo);
+					}
+
+					cambiado = true;
+				}, a);
+
+			if (quitado) {
+				g.fill(cx + 1, cy + 1, cx + 213, cy + 45, Tema.alfa(0xB0101010, a));
+				g.text(this.font, Tema.negrita("No se vende"), cx + 32, cy + 26, Tema.alfa(0xFFE04848, a), false);
+				continue;
+			}
+
 			g.text(this.font, valor + " cristales", cx + 32, cy + 26, Tema.alfa(Tema.TEXTO, a), false);
-			boton(g, "p" + i + "-", cx + 150, cy + 14, 24, 20, Component.literal("−"), Estilo.TEXTO, null, () -> {
+			boton(g, "p" + i + "-", cx + 140, cy + 20, 24, 20, Component.literal("−"), Estilo.TEXTO, null, () -> {
 				precios.addProperty(tipo, Math.max(1, valor - paso()));
 				cambiado = true;
 			}, a);
-			boton(g, "p" + i + "+", cx + 180, cy + 14, 24, 20, Component.literal("+"), Estilo.TEXTO, null, () -> {
+			boton(g, "p" + i + "+", cx + 168, cy + 20, 24, 20, Component.literal("+"), Estilo.TEXTO, null, () -> {
 				precios.addProperty(tipo, Math.min(2304, valor + paso()));
 				cambiado = true;
 			}, a);

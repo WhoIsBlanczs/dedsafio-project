@@ -39,7 +39,7 @@ public class AgujeroNegroEntity extends Entity {
    }
 
    public void fijarRadio(float r) {
-      this.entityData.set(RADIO, Mth.clamp(r, 1.0F, 64.0F));
+      this.entityData.set(RADIO, Mth.clamp(r, 1.0F, 400.0F));
    }
 
    private double dentro() {
@@ -47,7 +47,8 @@ public class AgujeroNegroEntity extends Entity {
    }
 
    private double alcance() {
-      return 100.0;
+      // el alcance crece con el agujero (100 bloques para el tamaño 15 de antes)
+      return 100.0 * Math.max(1.0, this.radio() / 15.0);
    }
 
    public void tick() {

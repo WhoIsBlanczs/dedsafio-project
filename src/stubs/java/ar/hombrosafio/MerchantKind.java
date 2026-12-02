@@ -4,4 +4,8 @@ package ar.hombrosafio;
 public final class MerchantKind {
 	public final String id = "";
 	public final int price = 0;
+
+	public static MerchantKind[] values() {
+		return new MerchantKind[0];
+	}
 }

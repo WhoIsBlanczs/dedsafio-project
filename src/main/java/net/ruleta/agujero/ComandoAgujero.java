@@ -154,7 +154,11 @@ public final class ComandoAgujero {
          );
    }
 
-   private static int agujero(CommandSourceStack fuente, Vec3 sitio, float radio) {
+   /** Los agujeros negros son 5 veces más grandes que en el original. */
+   public static final float ESCALA = 5.0F;
+
+   private static int agujero(CommandSourceStack fuente, Vec3 sitio, float tam) {
+      float radio = tam * ESCALA;
       if (sitio == null) {
          Vec3 ojos = fuente.getPosition();
          Vec3 mira = new Vec3(0.0, 0.0, 1.0);

@@ -170,6 +170,10 @@ public final class ComercianteHS {
 				vistos.add(item);
 			}
 
+			if (j.has("desactivados") && j.getAsJsonArray("desactivados").size() >= TIPOS.length) {
+				return "tiene que vender al menos un producto";
+			}
+
 			if (vistos.size() < 2) {
 				return "el grupo " + n + " necesita al menos 2 objetos distintos (cada comerciante elige 2 de cada grupo)";
 			}
@@ -199,6 +203,17 @@ public final class ComercianteHS {
 		}
 
 		limpio.add("precios", precios);
+		JsonArray fuera = new JsonArray();
+
+		if (j.has("desactivados")) {
+			for (JsonElement e : j.getAsJsonArray("desactivados")) {
+				if (java.util.Arrays.asList(TIPOS).contains(e.getAsString())) {
+					fuera.add(e.getAsString());
+				}
+			}
+		}
+
+		limpio.add("desactivados", fuera);
 		datos = limpio;
 		Servidor.escribir(ARCHIVO, limpio);
 		aplicar(server);
@@ -306,6 +321,21 @@ public final class ComercianteHS {
 	}
 
 	/** Precio en cristales del producto de un tipo de comerciante. */
+	/** Si el Comerciante verde puede vender ese producto (no se quitó en el Panel). */
+	public static boolean vende(String tipo) {
+		if (datos == null || !datos.has("desactivados")) {
+			return true;
+		}
+
+		for (JsonElement e : datos.getAsJsonArray("desactivados")) {
+			if (e.getAsString().equals(tipo)) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
 	public static int precio(String tipo, int original) {
 		if (datos != null && datos.has("precios") && datos.getAsJsonObject("precios").has(tipo)) {
 			return datos.getAsJsonObject("precios").get(tipo).getAsInt();
