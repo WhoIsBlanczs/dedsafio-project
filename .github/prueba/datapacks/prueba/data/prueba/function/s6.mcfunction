@@ -1,2 +1,2 @@
 say VISTA6
-schedule function prueba:e7 140t
+schedule function prueba:e7 300t
