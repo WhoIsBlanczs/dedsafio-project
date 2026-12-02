@@ -1,27 +1,12 @@
 gamemode creative @a
 time set noon
 weather clear
-execute as @p at @s run tp @s ~ ~20 ~
-execute as @p at @s run fill ~-30 ~-1 ~-5 ~30 ~-1 ~60 minecraft:smooth_stone
-execute as @p at @s run fill ~-30 ~ ~-5 ~30 ~15 ~60 minecraft:air
+execute as @p at @s run tp @s ~ 200 ~
+execute as @p at @s run fill ~-10 ~-1 ~-3 ~10 ~-1 ~10 minecraft:smooth_stone
 execute as @p at @s run summon minecraft:marker ~ ~ ~ {Tags:["o"]}
-execute as @p at @s run summon nexo:cerearana ~-22 ~ ~12 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
-execute as @p at @s run summon nexo:creeper_dorado ~-17 ~ ~12 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
-execute as @p at @s run summon nexo:creeper_floral ~-12 ~ ~12 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
-execute as @p at @s run summon nexo:creeper_metalico ~-7 ~ ~12 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
-execute as @p at @s run summon nexo:creeper_nuclear ~-2 ~ ~12 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
-execute as @p at @s run summon nexo:creeper_tronco ~3 ~ ~12 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
-execute as @p at @s run summon nexo:fantasma_amarillo ~8 ~ ~12 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
-execute as @p at @s run summon nexo:fantasma_blanco ~13 ~ ~12 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
-execute as @p at @s run summon nexo:fantasma_rojo ~18 ~ ~12 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
-execute as @p at @s run summon nexo:gream_reaper_pequena ~23 ~ ~12 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
-execute as @p at @s run summon nexo:grim_reaper ~-22 ~ ~18 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
-execute as @p at @s run summon nexo:gusano_glebanoide ~-17 ~ ~18 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
-execute as @p at @s run summon nexo:nautilus_glebanoide ~-12 ~ ~18 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
-execute as @p at @s run summon nexo:nave_dilitio ~-7 ~ ~18 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
-execute as @p at @s run summon nexo:pterodactilo ~-2 ~ ~18 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
-execute as @p at @s run summon nexo:raptor ~3 ~ ~18 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
-execute as @p at @s run summon nexo:sauropodo_morado ~8 ~ ~18 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
-execute as @p at @s run summon nexo:t_rex ~13 ~ ~18 {NoAI:1b,PersistenceRequired:1b,Invulnerable:1b}
+execute as @p at @s run summon minecraft:armor_stand ~-4.5 ~ ~4 {ShowArms:1b,Rotation:[180f,0f],equipment:{head:{id:"nexo:casco_espacial"},chest:{id:"nexo:pechera_espacial"},legs:{id:"nexo:pantalon_espacial"},feet:{id:"nexo:botas_espacial"}}}
+execute as @p at @s run summon minecraft:armor_stand ~-1.5 ~ ~4 {ShowArms:1b,Rotation:[180f,0f],equipment:{head:{id:"nexo:casco_hami"},chest:{id:"nexo:pechera_hami"},legs:{id:"nexo:pantalon_hami"},feet:{id:"nexo:botas_hami"}}}
+execute as @p at @s run summon minecraft:armor_stand ~1.5 ~ ~4 {ShowArms:1b,Rotation:[180f,0f],equipment:{head:{id:"nexo:casco_limbo"},chest:{id:"nexo:pechera_limbo"},legs:{id:"nexo:pantalon_limbo"},feet:{id:"nexo:botas_limbo"}}}
+execute as @p at @s run summon minecraft:armor_stand ~4.5 ~ ~4 {ShowArms:1b,Rotation:[180f,0f],equipment:{head:{id:"nexo:casco_glebanoide"},chest:{id:"nexo:pechera_glebanoide"},legs:{id:"nexo:pantalon_glebanoide"},feet:{id:"nexo:botas_glebanoide"}}}
 say MOBS_LISTOS
 schedule function prueba:vista1 100t

@@ -9,5 +9,6 @@ public final class DinosClientMod implements ClientModInitializer {
    public void onInitializeClient() {
       DinoClient.register();
       MemeTrapClient.register();
+      CapturasPrueba.instalar();
    }
 }

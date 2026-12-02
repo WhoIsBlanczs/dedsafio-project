@@ -48,6 +48,7 @@ jobs:
             [ $((i % 30)) -eq 0 ] && import -window root capturas/t$i.png
             grep -qE 'Stopping!|---- Minecraft Crash Report' client.log && { import -window root capturas/final.png; break; }
           done
+          cp run/screenshots/*.png capturas/ 2>/dev/null
           import -window root capturas/final.png; pkill -f KnotClient; pkill -f gradle; sleep 5
           sed -E 's/^\[[0-9:]+\] //' client.log | grep -vE 'DEBUG' | awk '!visto[$0]++' | grep -vE '^\s+at (java|jdk|net\.minecraft|com\.mojang|net\.fabricmc|org\.|sun\.)' | grep -E '\s+at |ERROR|WARN|Exception|Caused|Failed|nexo|VISTA|MOBS_LISTOS|Missing|Unable|Couldn|OpenGL|Backend' | grep -vE 'FabricLoader/Mixin' | head -500
       - name: subir capturas

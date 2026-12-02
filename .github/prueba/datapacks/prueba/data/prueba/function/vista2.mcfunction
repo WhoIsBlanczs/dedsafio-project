@@ -1,3 +1,3 @@
-execute at @e[tag=o,limit=1] run tp @p ~-12 ~5 ~5 facing ~-12 ~1 ~20
+execute at @e[tag=o,limit=1] run tp @p ~5 ~1.5 ~2 facing ~0 ~1 ~4
 say VISTA2
 schedule function prueba:vista3 400t
