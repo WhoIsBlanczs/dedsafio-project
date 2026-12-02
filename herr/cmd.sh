@@ -1,2 +1,8 @@
-ls *.jar | head -30
-for j in *.jar; do if unzip -l $j 2>/dev/null | grep -q "shaders/core/position_tex_color.vsh"; then echo "JAR $j"; unzip -p $j assets/minecraft/shaders/core/position_tex_color.vsh; unzip -p $j assets/minecraft/shaders/core/position_tex_color.fsh; unzip -p $j assets/minecraft/shaders/include/globals.glsl; unzip -p $j assets/minecraft/shaders/include/dynamictransforms.glsl; unzip -p $j assets/minecraft/shaders/include/projection.glsl; unzip -l $j | grep "shaders/include" ; fi; done
+J=$(ls *.jar|tr "\n" ":")
+javap -p -cp "$J" 'com.mojang.blaze3d.pipeline.RenderPipeline$Builder' | grep public
+javap -p -cp "$J" 'net.minecraft.client.renderer.rendertype.RenderSetup$RenderSetupBuilder' 2>/dev/null | grep public
+javap -p -cp "$J" net.minecraft.client.renderer.rendertype.RenderSetup | grep -E "public|static"
+javap -p -cp "$J" net.minecraft.client.renderer.rendertype.RenderType | grep -E "public static|create"
+javap -p -c -cp "$J" net.minecraft.client.renderer.rendertype.RenderTypes | sed -n '/lightning()/,/areturn/p' | head -20
+javap -p -c -cp "$J" net.minecraft.client.renderer.RenderPipelines | grep -n "LIGHTNING" | head -5
+javap -p -cp "$J" net.minecraft.client.renderer.RenderPipelines | grep -E "SNIPPET|register" | head -40
