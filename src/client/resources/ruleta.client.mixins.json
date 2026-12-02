@@ -6,7 +6,9 @@
 	"client": [
 		"SlotMachineRendererAccessor",
 		"NieblaMomentosMixin",
-		"GameRendererProyeccionMixin"
+		"GameRendererProyeccionMixin",
+		"SinCieloMixin",
+		"SinNubesMixin"
 	],
 	"injectors": {
 		"defaultRequire": 0

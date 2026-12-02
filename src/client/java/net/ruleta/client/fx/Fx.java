@@ -108,6 +108,14 @@ public final class Fx {
          return;
       }
 
+      FxShader.Textura[] tex = new FxShader.Textura[sh.texturas.length];
+      for (int i = 0; i < tex.length; i++) {
+         tex[i] = sh.enlazadas.get(sh.texturas[i]);
+         if (tex[i] == null) {
+            tex[i] = vacia();
+         }
+      }
+
       CommandEncoder enc = RenderSystem.getDevice().createCommandEncoder();
       GpuBufferSlice vertices = enc.transientMemory().uploadGpu(m.vertexBuffer(), 16L, GpuBuffer.USAGE_VERTEX);
       GpuBufferSlice params = enc.transientMemory().uploadGpu(sh.empaquetar(RS.getModelViewStack(), RS.getProjectionMatrix()), 256L, GpuBuffer.USAGE_UNIFORM);
@@ -116,13 +124,8 @@ public final class Fx {
             : enc.createRenderPass(() -> "ruleta " + sh.nombre, color, Optional.empty())) {
          pass.setPipeline(cp);
          pass.setUniform("FxParams", params);
-         for (String t : sh.texturas) {
-            FxShader.Textura x = sh.enlazadas.get(t);
-            if (x == null) {
-               x = vacia();
-            }
-
-            pass.setUniform(t, x.vista(), x.muestreo());
+         for (int i = 0; i < tex.length; i++) {
+            pass.setUniform(sh.texturas[i], tex[i].vista(), tex[i].muestreo());
          }
 
          pass.setVertexBuffer(0, vertices);

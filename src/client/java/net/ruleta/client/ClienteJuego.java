@@ -37,6 +37,7 @@ public final class ClienteJuego implements ClientModInitializer {
    public void onInitializeClient() {
       ClientPlayNetworking.registerGlobalReceiver(ReviilPayload.TYPE, (m, ctx) -> recibir(m));
       ClientPlayNetworking.registerGlobalReceiver(AgujeroPayload.TYPE, (m, ctx) -> AgujeroCliente.recibir(m));
+      ClientPlayNetworking.registerGlobalReceiver(com.supernova.SupernovaNet.SyncMessage.TYPE, (m, ctx) -> com.supernova.client.SupernovaGhosts.apply(m));
       ClientPlayNetworking.registerGlobalReceiver(CodigoAbrirPayload.TYPE, (m, ctx) -> PantallaCodigo.abrir(m.modo(), m.pos()));
       ClientPlayNetworking.registerGlobalReceiver(CodigoRespuestaPayload.TYPE, (m, ctx) -> PantallaCodigo.respuesta(m.ok()));
       ClientPlayNetworking.registerGlobalReceiver(net.ruleta.nuclear.network.TotemActivatePacket.TYPE, (m, ctx) -> net.ruleta.nuclear.client.ClientTotemHooks.showActivation(m.stack()));
