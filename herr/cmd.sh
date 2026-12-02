@@ -8,5 +8,6 @@ java -jar ../../herr/vf.jar -dgs=1 $L /tmp/o >/dev/null 2>&1
 FA=$(ls fabric-rendering-v1*.jar | head -1); mkdir -p /tmp/fa && cd /tmp/fa && unzip -q -o $OLDPWD/$FA && cd $OLDPWD
 java -jar ../../herr/vf.jar -dgs=1 $(find /tmp/fa -name "LevelRender*.class" -o -name "LevelTerrainRenderContext*.class" -o -name "*LevelRendererMixin*.class") /tmp/o >/dev/null 2>&1
 tar czf /tmp/o.tgz -C /tmp o
-echo "B64INICIO"; base64 -w0 /tmp/o.tgz; echo; echo "B64FIN"
+echo "B64INICIO"; base64 -w 16000 /tmp/o.tgz; echo "B64FIN"
 # 1796185462
+# 1796185523
