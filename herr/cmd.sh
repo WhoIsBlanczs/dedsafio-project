@@ -1,3 +1,3 @@
 J=$(ls *.jar|tr "\n" ":")
-javap -p -cp "$J" com.mojang.blaze3d.systems.SamplerCache | grep -E "public"
-javap -p -cp "$J" net.minecraft.client.renderer.texture.TextureContents | grep -E "public|record"
+javap -cp "$J" com.mojang.blaze3d.systems.SamplerCache 2>&1 | head -20
+javap -cp "$J" net.minecraft.client.renderer.texture.TextureContents 2>&1 | head
