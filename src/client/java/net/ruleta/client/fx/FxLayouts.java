@@ -17,7 +17,11 @@ final class FxLayouts {
       Map.entry("phora", new String[]{"mat4 ModelViewMat", "mat4 ProjMat", "float Modo", "float Tiempo", "float Semilla", "vec4 HongoA", "vec4 HongoB", "vec4 HongoC"}),
       Map.entry("phora_cielo", new String[]{"mat4 ModelViewMat", "mat4 ProjMat", "float Tiempo", "float Fuerza", "float Destello"}),
       Map.entry("supernova", new String[]{"mat4 ModelViewMat", "mat4 ProjMat", "float Time", "float Charge", "float Expl", "float Fade", "float Debug", "float Mode", "float Intensity", "float SkyMix", "float SkyBright", "float SkyDark", "vec3 SphereCenter", "vec3 ViewDirW", "vec3 AxX", "vec3 AxY", "vec3 AxZ", "float Aparece", "vec3 StarDirW", "float CamY", "float Apoc", "float CloudQ", "float Radius"}),
-      Map.entry("agujero_tinte", new String[]{"float Fuerza", "vec4 Neblina", "vec4 Rango", "mat4 ModelViewMat", "mat4 ProjMat"})
+      Map.entry("agujero_tinte", new String[]{"float Fuerza", "vec4 Neblina", "vec4 Rango", "mat4 ModelViewMat", "mat4 ProjMat"}),
+      Map.entry("cielo_reviil", new String[]{"mat4 ModelViewMat", "mat4 ProjMat", "float Tiempo", "float Cubre", "vec4 Forma", "vec4 Grieta", "vec4 GrietaForma"}),
+      Map.entry("eclipse", new String[]{"mat4 ModelViewMat", "mat4 ProjMat", "float Tiempo", "vec3 SolDir", "vec3 Lado", "vec3 Cielo", "vec3 Horizonte", "vec4 Fase", "vec2 Brillo"}),
+      Map.entry("textura", new String[]{"mat4 ModelViewMat", "mat4 ProjMat"}),
+      Map.entry("color", new String[]{"mat4 ModelViewMat", "mat4 ProjMat"})
    );
 
    static final Map<String, String[]> TEXTURAS = Map.ofEntries(
@@ -30,6 +34,10 @@ final class FxLayouts {
       Map.entry("phora", new String[]{}),
       Map.entry("phora_cielo", new String[]{}),
       Map.entry("supernova", new String[]{"DepthSampler"}),
-      Map.entry("agujero_tinte", new String[]{"DiffuseSampler", "DepthSampler"})
+      Map.entry("agujero_tinte", new String[]{"DiffuseSampler", "DepthSampler"}),
+      Map.entry("cielo_reviil", new String[]{}),
+      Map.entry("eclipse", new String[]{}),
+      Map.entry("textura", new String[]{"Sampler0"}),
+      Map.entry("color", new String[]{})
    );
 }

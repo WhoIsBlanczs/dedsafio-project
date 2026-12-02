@@ -75,6 +75,8 @@ public final class ClientEnganches {
          net.ruleta.client.tornado.TornadoCliente.class,
          net.ruleta.client.bunker.BunkerMarcador.class,
          PhoraCliente.class,
+         net.ruleta.client.reviil.EventosReviil.class,
+         net.ruleta.client.eclipse.EclipseCliente.class,
          PantallaAzul.Control.class,
          RadiationSoundHandler.class
       );

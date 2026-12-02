@@ -12,10 +12,10 @@ public final class Cielos {
    }
 
    public static boolean omitirCielo() {
-      return AgujeroCliente.tapaCielo() || ScreenEffectHandler.skyMix > 0.02F || MeteoritosCliente.tapaCielo();
+      return net.ruleta.client.eclipse.EfectosEclipse.omitirCielo();
    }
 
    public static boolean omitirNubes() {
-      return omitirCielo() || TornadoCliente.tapaCielo();
+      return net.ruleta.client.eclipse.EfectosEclipse.omitirNubes() || net.ruleta.client.NubesReviil.ocultas();
    }
 }

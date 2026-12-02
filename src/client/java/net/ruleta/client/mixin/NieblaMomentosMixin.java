@@ -19,8 +19,11 @@ public abstract class NieblaMomentosMixin {
       org.joml.Vector4f c = cir.getReturnValue().color;
       if (c != null) {
          float[] rgb = new float[]{c.x, c.y, c.z};
-         MeteoritosCliente.tenirNiebla(rgb);
-         c.set(rgb[0], rgb[1], rgb[2], c.w);
+         net.ruleta.client.compat.ViewportEvent.ComputeFogColor ev = new net.ruleta.client.compat.ViewportEvent.ComputeFogColor(
+            camara, delta.getGameTimeDeltaPartialTick(false), rgb[0], rgb[1], rgb[2]
+         );
+         net.ruleta.client.compat.Bus.post(ev);
+         c.set(ev.getRed(), ev.getGreen(), ev.getBlue(), c.w);
       }
    }
 }

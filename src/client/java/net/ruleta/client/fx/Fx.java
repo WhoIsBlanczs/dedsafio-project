@@ -90,7 +90,7 @@ public final class Fx {
       GpuFormat formato = dest == null ? principal.getColorTexture().getFormat() : dest.color().getFormat();
       Clave clave = new Clave(
          sh.nombre, ds.format(), ds.primitiveTopology(), RS.mezcla, RS.src, RS.dst, RS.srcA, RS.dstA, RS.profundidad, RS.escribirProf, RS.caras,
-         formato, prof != null
+         formato, prof != null, RS.mascara
       );
       RenderPipeline p = PIPELINES.computeIfAbsent(clave, Fx::crear);
       CompiledRenderPipeline cp;
@@ -164,7 +164,7 @@ public final class Fx {
          .withVertexBinding(0, c.formato())
          .withPrimitiveTopology(c.modo())
          .withCull(c.caras())
-         .withColorTargetState(new ColorTargetState(mezcla, c.formatoColor(), ColorTargetState.WRITE_ALL));
+         .withColorTargetState(new ColorTargetState(mezcla, c.formatoColor(), c.mascara()));
       if (c.conProf()) {
          b.withDepthStencilState(new DepthStencilState(c.prof() ? CompareOp.GREATER_THAN_OR_EQUAL : CompareOp.ALWAYS_PASS, c.escribir()));
       } else {
@@ -208,7 +208,8 @@ public final class Fx {
       boolean escribir,
       boolean caras,
       GpuFormat formatoColor,
-      boolean conProf
+      boolean conProf,
+      int mascara
    ) {
    }
 

@@ -242,7 +242,7 @@ public final class PhoraCliente {
    public static void alColorearNiebla(ViewportEvent.ComputeFogColor e) {
       float k = fuerza() * 0.92F;
       if (k <= 0.0F) {
-         float v = 0.0F * 0.92F;
+         float v = net.ruleta.client.reviil.CieloReviil.neblina() * 0.92F;
          if (v > 0.0F) {
             e.setRed(Mth.lerp(v, e.getRed(), 0.3F));
             e.setGreen(Mth.lerp(v, e.getGreen(), 0.035F));
@@ -272,7 +272,7 @@ public final class PhoraCliente {
             }
 
             float flash = destello * fadeDestello();
-            float vino = fuerza > 0.0F ? 0.0F : 0.0F;
+            float vino = fuerza > 0.0F ? 0.0F : net.ruleta.client.reviil.CieloReviil.neblina();
             if (!(fuerza <= 0.0F) || !(vino <= 0.0F) || hayMisiles || !POLVOS.isEmpty() || !(flash < 0.003F)) {
                Camera cam = e.getCamera();
                Vec3 c = cam.position();

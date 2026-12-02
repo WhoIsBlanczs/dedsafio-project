@@ -74,6 +74,7 @@ public final class ServidorJuego {
          MomentoPhora.alRegistrar(dispatcher);
          ComandoAgujero.alRegistrar(dispatcher);
          MomentoMeteoritos.alRegistrar(dispatcher);
+         ComandoReviil.alRegistrar(dispatcher);
          SupernovaCommand.onRegister(dispatcher);
          ComandoEclipse.alRegistrar(dispatcher);
          net.ruleta.bunker.Bunkers.alRegistrar(dispatcher);

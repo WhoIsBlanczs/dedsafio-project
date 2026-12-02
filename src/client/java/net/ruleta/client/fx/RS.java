@@ -20,6 +20,7 @@ public final class RS {
    static boolean profundidad = true;
    static boolean escribirProf = true;
    static boolean caras = true;
+   static int mascara = com.mojang.renderpearl.api.pipeline.ColorTargetState.WRITE_ALL;
    static FxShader shader;
    static FxTarget destino;
    private static final Matrix4f PROYECCION = new Matrix4f();
@@ -37,6 +38,7 @@ public final class RS {
       profundidad = true;
       escribirProf = true;
       caras = true;
+      mascara = com.mojang.renderpearl.api.pipeline.ColorTargetState.WRITE_ALL;
       shader = null;
       destino = null;
       PROYECCION.set(PROYECCION_NIVEL);
@@ -92,6 +94,22 @@ public final class RS {
 
    public static void disableCull() {
       caras = false;
+   }
+
+   public static void colorMask(boolean r, boolean g, boolean b, boolean a) {
+      mascara = (r ? com.mojang.renderpearl.api.pipeline.ColorTargetState.WRITE_RED : 0)
+         | (g ? com.mojang.renderpearl.api.pipeline.ColorTargetState.WRITE_GREEN : 0)
+         | (b ? com.mojang.renderpearl.api.pipeline.ColorTargetState.WRITE_BLUE : 0)
+         | (a ? com.mojang.renderpearl.api.pipeline.ColorTargetState.WRITE_ALPHA : 0);
+   }
+
+   /** Textura del shader "textura" (lo que antes era setShaderTexture(0, id) con position_tex_color). */
+   public static void setShaderTexture(int i, Object textura) {
+      FxShader.de("textura").setSampler("Sampler0", textura);
+   }
+
+   public static Matrix4f getModelViewMatrix() {
+      return MODELVIEW;
    }
 
    public static void setShader(FxShader s) {

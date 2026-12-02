@@ -81,6 +81,19 @@ public final class ClienteJuego implements ClientModInitializer {
          case "meteorito_impacto" -> MeteoritosCliente.impacto(p.valor(), p.titulo().getString());
          case "impacto" -> PhoraCliente.impacto(p.valor(), p.titulo().getString());
          case "temporizador" -> TemporizadorHud.poner(p.valor());
+         case "cielo" -> net.ruleta.client.reviil.CieloReviil.recibir(p.valor());
+         case "cabezazo" -> net.ruleta.client.reviil.CieloReviil.cabezazo();
+         case "cielo_pieza" -> net.ruleta.client.reviil.CieloReviil.piezaCielo(p.valor());
+         case "grieta_pieza" -> net.ruleta.client.reviil.CieloReviil.piezaGrieta(p.valor());
+         case "musica_reviil" -> net.ruleta.client.reviil.CieloReviil.musicaSinCielo();
+         case "tema_momento" -> net.ruleta.client.reviil.CieloReviil.temaMomento(true);
+         case "reviil_activo" -> {
+            NubesReviil.poner(p.valor() != 0);
+            if (p.valor() == 0) {
+               net.ruleta.client.reviil.CieloReviil.recibir(-1);
+            }
+         }
+         case "eclipse" -> net.ruleta.client.eclipse.EclipseCliente.recibir(p.valor(), p.titulo().getString());
          default -> {
          }
       }

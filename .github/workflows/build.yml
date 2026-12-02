@@ -41,11 +41,11 @@ jobs:
           export LIBGL_ALWAYS_SOFTWARE=1 MESA_GL_VERSION_OVERRIDE=4.6 MESA_GLSL_VERSION_OVERRIDE=460
           mkdir -p capturas
           foto(){ f=$(ls -t run/screenshots/*.png 2>/dev/null | head -1); [ -n "$f" ] && cp "$f" capturas/$1.png || import -window root capturas/$1.png; }
-          (timeout 1100 ./gradlew runClient --console=plain --args="--quickPlaySingleplayer prueba" > client.log 2>&1) &
-          for i in $(seq 1 330); do
+          (timeout 1500 ./gradlew runClient --console=plain --args="--quickPlaySingleplayer prueba" > client.log 2>&1) &
+          for i in $(seq 1 460); do
             sleep 3
-            for k in 1 2 3 4 5 6; do if grep -q "VISTA$k" client.log && [ ! -f capturas/v$k.png ]; then sleep 8; foto v$k; fi; done
-            [ -f capturas/v6.png ] && break
+            for k in 1 2 3 4 5 6 7 8; do if grep -q "VISTA$k" client.log && [ ! -f capturas/v$k.png ]; then sleep 8; foto v$k; fi; done
+            [ -f capturas/v8.png ] && break
             [ $((i % 30)) -eq 0 ] && foto t$i
             grep -qE 'Stopping!|---- Minecraft Crash Report' client.log && { foto final; break; }
           done
