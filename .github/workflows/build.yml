@@ -1,0 +1,42 @@
+name: build
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { java-version: '25', distribution: 'microsoft' }
+      - run: chmod +x ./gradlew && ./gradlew build --stacktrace
+      - name: publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: micosafio-menu-26.3-${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: Micosafio Menú (build ${{ github.run_number }})
+          body: |
+            Menú principal de Micosafio 1 para Minecraft 26.3 (Fabric). Jugar entra a 149.202.84.78:25648.
+            Necesita Fabric API 0.166.2+26.3 (o más nueva). Solo va en el cliente.
+          files: build/libs/micosafio-menu-26.3-1.0.0.jar
+          make_latest: false
+      - name: prueba en cliente
+        if: always()
+        shell: bash {0}
+        run: |
+          sudo apt-get update -qq > /dev/null; sudo apt-get install -y -qq --no-install-recommends xvfb mesa-vulkan-drivers libvulkan1 libgl1-mesa-dri x11-utils > /dev/null 2>&1
+          mkdir -p run capturas
+          printf 'onboardAccessibility:false\nnarrator:0\ntutorialStep:none\nguiScale:2\n' > run/options.txt
+          Xvfb :99 -screen 0 1280x720x24 +extension GLX +render -noreset > /dev/null 2>&1 & export DISPLAY=:99; sleep 3
+          (timeout 900 ./gradlew runClient --console=plain > client.log 2>&1) &
+          for i in $(seq 1 280); do sleep 3; grep -q "CAPTURA_MENU 3" client.log && { sleep 10; break; }; grep -q -- "---- Minecraft Crash Report" client.log && break; done
+          pkill -f KnotClient; pkill -f gradle; sleep 5
+          cp run/screenshots/*.png capturas/ 2>/dev/null; cp client.log capturas/
+          grep -E "ERROR|Exception|Caused|micosafio|CAPTURA" client.log | head -100
+      - name: subir capturas
+        if: always()
+        shell: bash {0}
+        run: |
+          mkdir cap && cp -r capturas/* cap/ 2>/dev/null
+          cd cap && git init -q && git checkout -q -b capturas-menu && git add . && git -c user.name=ci -c user.email=ci@example.com commit -qm capturas && git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} capturas-menu

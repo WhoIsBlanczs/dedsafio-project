@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "micosafio_menu",
+  "version": "${version}",
+  "name": "Micosafio Menú",
+  "description": "Menú principal de Micosafio 1: fondo animado y botones Jugar (entra al servidor), Opciones y Salir.",
+  "authors": ["WhoIsBlanczs"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/micosafio_menu/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["net.micosafio.menu.MenuMod"]
+  },
+  "mixins": ["micosafio_menu.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
