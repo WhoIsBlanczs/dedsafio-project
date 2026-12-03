@@ -8,7 +8,9 @@
 		"NieblaMomentosMixin",
 		"GameRendererProyeccionMixin",
 		"SinCieloMixin",
-		"SinNubesMixin"
+		"SinNubesMixin",
+		"ItemEntityRenderStateMixin",
+		"RayoTokenMixin"
 	],
 	"injectors": {
 		"defaultRequire": 0
