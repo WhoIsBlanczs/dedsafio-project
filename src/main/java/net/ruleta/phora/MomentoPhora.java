@@ -63,6 +63,7 @@ public final class MomentoPhora {
    }
 
    public static void terminar(MinecraftServer server) {
+      net.ruleta.MomentosBunker.terminarPhora(server);
       if (desde >= 0L) {
          desde = -1L;
          hasta = -1L;
@@ -91,9 +92,20 @@ public final class MomentoPhora {
             }
 
             if (!jugadores.isEmpty()) {
-               ServerPlayer p = jugadores.get(server.overworld().getRandom().nextInt(jugadores.size()));
+               RandomSource r0 = server.overworld().getRandom();
+               siguiente = tick + minEspera() + r0.nextInt(Math.max(1, maxEspera() - minEspera()));
+
+               // el doble de bombas que en el original: dos misiles por tanda
+               for (int bomba = 0; bomba < 2; bomba++) {
+                  lanzarUna(server, jugadores, jugadores.get(r0.nextInt(jugadores.size())));
+               }
+            }
+         }
+      }
+   }
+
+   private static void lanzarUna(MinecraftServer server, List<ServerPlayer> jugadores, ServerPlayer p) {
                RandomSource r = p.getRandom();
-               siguiente = tick + minEspera() + r.nextInt(Math.max(1, maxEspera() - minEspera()));
                ServerLevel nivel = p.level();
                int alcance = Math.max(64, server.getPlayerList().getSimulationDistance() * 16 - 20);
                RECIENTES.removeIf(qx -> tick - (long)qx[3] > 3600L);
@@ -135,9 +147,6 @@ public final class MomentoPhora {
                      }
                   }
                }
-            }
-         }
-      }
    }
 
    public static void alRegistrar(CommandDispatcher<CommandSourceStack> dispatcher) {
@@ -158,6 +167,7 @@ public final class MomentoPhora {
                                  return 0;
                               } else {
                                  empezar(((CommandSourceStack)ctx.getSource()).getServer(), -1);
+                                 net.ruleta.MomentosBunker.prepararPhora(((CommandSourceStack)ctx.getSource()).getServer(), ((CommandSourceStack)ctx.getSource()).getPlayer());
                                  ((CommandSourceStack)ctx.getSource())
                                     .sendSuccess(() -> Component.literal("Momento Phora: empieza la lluvia de misiles (/phora detener para pararla)."), true);
                                  return 1;

@@ -131,6 +131,18 @@ public final class PhoraCliente {
             }
 
             double d = mc.player.getEyePosition().distanceTo(c);
+            // como en el original: el hongo de humo, el destello y la sacudida de cámara
+            POLVOS.add(new PhoraCliente.Hongo(c, potencia / 60.0F));
+            float f = (float)Math.max(0.0, 1.0 - d / 260.0);
+            if (f > 0.0F) {
+               destello = Math.max(destello * fadeDestello(), (float)Math.pow(f, 1.4));
+               destelloEn = System.nanoTime();
+            }
+
+            if (d < 220.0) {
+               net.ruleta.client.fx.Sacudida.golpe((float)(7.0 * (1.0 - d / 220.0)));
+            }
+
             mc.getSoundManager().play(new net.minecraft.client.resources.sounds.SimpleSoundInstance(
                IMPACTO.location(), net.minecraft.sounds.SoundSource.MASTER, d < 40.0 ? 2.0F : 9.0F, 0.9F + mc.level.getRandom().nextFloat() * 0.2F,
                net.minecraft.util.RandomSource.create(), false, 0,
@@ -168,6 +180,11 @@ public final class PhoraCliente {
 
    private static float segundos() {
       return (float)(System.nanoTime() - desde) / 1.0E9F;
+   }
+
+   /** Mientras dura el Momento Phora (y su fundido de salida) no se ven las nubes de Minecraft. */
+   public static boolean activo() {
+      return desde >= 0L;
    }
 
    public static boolean enCurso() {

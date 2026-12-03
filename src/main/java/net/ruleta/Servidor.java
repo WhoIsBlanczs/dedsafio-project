@@ -514,7 +514,7 @@ public final class Servidor {
 			i.desde()[0] = tick;
 
 			if (i.animacion() && PuenteHombrosafio.disponible()) {
-				PuenteHombrosafio.girar(server, COLORES.indexOf(i.json().get("tipo").getAsString()), textoRuleta(i.json()), false);
+				PuenteHombrosafio.girar(server, Math.max(0, COLORES.indexOf(i.json().get("tipo").getAsString())), textoRuleta(i.json()), false);
 			}
 
 			return;
@@ -580,7 +580,7 @@ public final class Servidor {
 				return;
 			}
 
-			boolean sinCielo = tipo.equals("reviil") && !opcion(json, "ver_cielo");
+			boolean sinCielo = esReviil(tipo) && !opcion(json, "ver_cielo");
 
 			if (!PuenteHombrosafio.girar(server, Math.max(0, COLORES.indexOf(tipo)), textoRuleta(json), sinCielo)) {
 				aviso(quien, "La ruleta de Micosafío no pudo girar. Mira la consola del servidor.");
@@ -623,17 +623,22 @@ public final class Servidor {
 		}
 	}
 
+	/** El Momento Phora del menú G sale como un Momento Reviil (ruleta roja, momentos), solo que con su propio cartel. */
+	private static boolean esReviil(String tipo) {
+		return tipo.equals("reviil") || tipo.equals("phora");
+	}
+
 	/** Lo que pasa cuando la ruleta se detiene (o enseguida si no gira). */
 	private static void terminarTirada(ServerPlayer quien, JsonObject json, List<ServerPlayer> destino) {
 		String tipo = json.get("tipo").getAsString();
 
-		if (tipo.equals("reviil") && !opcion(json, "ver_animacion")) {
+		if (esReviil(tipo) && !opcion(json, "ver_animacion")) {
 			PuenteHombrosafio.pararAnimacion(server);
 		}
 
 		// Momentos Reviil de la Ruleta con búnker (rayo, agujeros, meteoritos, tornados): hay que elegir
 		// o construir el búnker antes del aviso, para que salgan sus coordenadas y el momento pueda empezar.
-		if (tipo.equals("reviil") && json.has("momentos")) {
+		if (esReviil(tipo) && json.has("momentos")) {
 			List<String> conBunker = new ArrayList<>();
 
 			for (JsonElement e : json.getAsJsonArray("momentos")) {
@@ -646,6 +651,17 @@ public final class Servidor {
 
 			ServerPlayer admin = quien != null && !quien.hasDisconnected() ? quien
 				: server.getPlayerList().getPlayers().isEmpty() ? null : server.getPlayerList().getPlayers().get(0);
+
+			if (conBunker.contains("phora")) {
+				// Momento Phora: búnker marcado para refugiarse de los misiles
+				if (MomentosBunker.prepararPhora(server, admin) != null) {
+					ponerCoordenadas(json);
+				} else if (quien != null) {
+					aviso(quien, "No se pudo preparar el búnker del Momento Phora.");
+				}
+
+				conBunker.remove("phora");
+			}
 
 			if (!conBunker.isEmpty() && admin != null) {
 				String coords = MomentosBunker.preparar(admin, conBunker);
@@ -660,7 +676,7 @@ public final class Servidor {
 			}
 		}
 
-		if (!tipo.equals("reviil") || opcion(json, "ver_mensaje")) {
+		if (!esReviil(tipo) || opcion(json, "ver_mensaje")) {
 			for (ServerPlayer p : destino) {
 				if (!p.hasDisconnected()) {
 					enviar(p, "anuncio", json);
@@ -702,7 +718,7 @@ public final class Servidor {
 			enviarATodos("cambios", jsonCambios());
 		}
 
-		if (tipo.equals("reviil") && json.has("reviil") && json.get("reviil").getAsBoolean() && json.has("momentos")) {
+		if (esReviil(tipo) && json.has("reviil") && json.get("reviil").getAsBoolean() && json.has("momentos")) {
 			List<String[]> deLaRuleta = new ArrayList<>();
 			int duracion = 0;
 

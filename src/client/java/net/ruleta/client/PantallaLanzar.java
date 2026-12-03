@@ -56,6 +56,13 @@ public class PantallaLanzar extends PantallaBase {
 	public PantallaLanzar(Casilla casilla, PantallaRuleta anterior) {
 		super(Component.literal(casilla.nombre), anterior);
 		this.casilla = casilla;
+
+		if (casilla == Casilla.PHORA) {
+			tituloGuardado = "Momento Phora";
+			mensajeGuardado = "Los phoras han llegado, ponte a salvo!. Refúgiense en el búnker: {bunker}.";
+			tempGuardado = "05:00";
+			verAnimacion = false; // como en el original: el Momento Phora no lleva la animación de Reviil
+		}
 	}
 
 	private int px() {
@@ -67,7 +74,7 @@ public class PantallaLanzar extends PantallaBase {
 	}
 
 	private boolean conTemporizador() {
-		return casilla == Casilla.NUTRIA || casilla == Casilla.ANUNCIO;
+		return casilla == Casilla.NUTRIA || casilla == Casilla.ANUNCIO || casilla == Casilla.PHORA;
 	}
 
 	/** Si se puede elegir a quién le sale (con castigo, cambios o mobs sale para todos). */
@@ -440,6 +447,17 @@ public class PantallaLanzar extends PantallaBase {
 					}
 				}
 			}
+			case PHORA -> {
+				etiqueta(g, "5 · DURACIÓN DEL MOMENTO PHORA", rx, py + 123, a);
+				campo(g, temporizador, rx, py + 135, 119, 19, segundosTemporizador() == -2, a);
+				g.text(this.font, "mm:ss o hh:mm:ss (vacío = hasta /phora detener)", rx, py + 159, Tema.alfa(Tema.GRIS, a), false);
+				etiqueta(g, "6 · QUÉ SALE", rx, py + 178, a);
+				int sw = (RW - 6) / 2;
+				opcion(g, "vermensaje", rx, py + 189, sw, 20, "MENSAJE", verMensaje, () -> verMensaje = !verMensaje, a);
+				opcion(g, "veranimacion", rx + sw + 6, py + 189, RW - sw - 6, 20, "ANIMACIÓN", verAnimacion, () -> verAnimacion = !verAnimacion, a);
+				g.text(this.font, "Se marca el búnker de Micosafío para refugiarse.", rx, py + 217, Tema.alfa(Tema.GRIS, a), false);
+				g.text(this.font, "{bunker} en el mensaje = sus coordenadas.", rx, py + 229, Tema.alfa(Tema.GRIS, a), false);
+			}
 			case NUEVO_MOB, CAMBIO -> {
 				etiqueta(g, "5 · EXTRAS", rx, py + 123, a);
 				boolean mobs = casilla == Casilla.NUEVO_MOB;
@@ -517,6 +535,23 @@ public class PantallaLanzar extends PantallaBase {
 
 		switch (casilla) {
 			case NUTRIA -> o.addProperty("nutria", nutria);
+			case PHORA -> {
+				// sale como un Momento Reviil (ruleta en rojo) pero solo con el Momento Phora
+				int seg = Math.max(0, segundosTemporizador());
+				o.addProperty("reviil", true);
+				o.addProperty("ver_mensaje", verMensaje);
+				o.addProperty("ver_animacion", verAnimacion);
+				o.addProperty("ver_cielo", false);
+				JsonArray arr = new JsonArray();
+				JsonObject m = new JsonObject();
+				m.addProperty("id", "r:phora");
+				m.addProperty("segundos", seg);
+				m.addProperty("num", 1);
+				m.addProperty("texto", "");
+				arr.add(m);
+				o.add("momentos", arr);
+				o.addProperty("momento", "Momento Phora");
+			}
 			case REVIIL -> {
 				o.addProperty("reviil", reviil);
 				o.addProperty("ver_mensaje", verMensaje);

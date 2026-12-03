@@ -62,6 +62,56 @@ public final class MomentosBunker {
       return Momentos.delBunker(id);
    }
 
+   private static boolean bunkerDePhora;
+
+   /**
+    * Momento Phora: pone el búnker (el refugio de Micosafío si está, si no el de la Ruleta) y lo marca en el HUD
+    * para que todos sepan dónde estar a salvo de los misiles. Devuelve las coordenadas, o null si no se pudo.
+    */
+   @Nullable
+   public static String prepararPhora(MinecraftServer server, @Nullable ServerPlayer admin) {
+      if (bunker == null && admin != null) {
+         Bunkers.Bunker b = net.ruleta.bunker.RefugioHS.asegurar(admin) ? net.ruleta.bunker.RefugioHS.comoBunker() : null;
+         bunker = b != null ? b : Bunkers.elegirOConstruir(admin);
+         puerta = 0;
+      }
+
+      if (bunker == null) {
+         return null;
+      }
+
+      bunkerDePhora = true;
+      Bunkers.mostrarMarcador(server, bunker);
+      return "X: " + (int)Math.floor(bunker.mx()) + " // Z: " + (int)Math.floor(bunker.mz());
+   }
+
+   public static void terminarPhora(MinecraftServer server) {
+      if (bunkerDePhora && activo == null) {
+         Bunkers.mostrarMarcador(server, null);
+      }
+
+      bunkerDePhora = false;
+   }
+
+   /** Agujeros Negros: se acabó el contador y el búnker está cerrado, los agujeros empiezan a tragarse todo. */
+   public static boolean agujerosDevorando() {
+      return "bunker_agujeros".equals(activo) && cerrada;
+   }
+
+   /** ¿Está el punto dentro del búnker del momento (o del refugio de Micosafío)? Lo que esté ahí no se lo traga nada. */
+   public static boolean enBunkerProtegido(Level nivel, BlockPos p, int margen) {
+      for (Bunkers.Bunker b : new Bunkers.Bunker[]{bunker, net.ruleta.bunker.RefugioHS.comoBunker()}) {
+         if (b != null && nivel.dimension().identifier().toString().equals(b.dimension())
+            && p.getX() >= b.ex() - margen && p.getX() <= b.ex() + Bunkers.SX + margen
+            && p.getY() >= b.ey() - margen && p.getY() <= b.ey() + Bunkers.SY + margen
+            && p.getZ() >= b.ez() - margen && p.getZ() <= b.ez() + Bunkers.SZ + margen) {
+            return true;
+         }
+      }
+
+      return false;
+   }
+
    @Nullable
    public static double[] centro() {
       return bunker == null ? null : new double[]{bunker.mx(), bunker.mz()};
@@ -149,7 +199,7 @@ public final class MomentosBunker {
       }
    }
 
-   static String conCoordenadas(String texto) {
+   public static String conCoordenadas(String texto) {
       if (texto != null && texto.contains("{bunker}")) {
          String c = bunker == null ? "?" : "X: " + (int)Math.floor(bunker.mx()) + " // Z: " + (int)Math.floor(bunker.mz());
          return texto.replace("{bunker}", c);

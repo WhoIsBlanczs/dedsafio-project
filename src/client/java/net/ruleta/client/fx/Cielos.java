@@ -16,6 +16,7 @@ public final class Cielos {
    }
 
    public static boolean omitirNubes() {
-      return net.ruleta.client.eclipse.EfectosEclipse.omitirNubes() || net.ruleta.client.NubesReviil.ocultas();
+      return net.ruleta.client.eclipse.EfectosEclipse.omitirNubes() || net.ruleta.client.NubesReviil.ocultas()
+         || net.ruleta.client.phora.PhoraCliente.activo();
    }
 }

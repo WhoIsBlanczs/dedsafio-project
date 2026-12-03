@@ -54,7 +54,7 @@ public class PantallaRuleta extends PantallaBase {
 		}
 
 		int i = (int) Math.floor((ang + 22.5) / 45.0) % 8;
-		return Casilla.values()[i];
+		return Casilla.RUEDA[i];
 	}
 
 	@Override
@@ -68,7 +68,7 @@ public class PantallaRuleta extends PantallaBase {
 		float r = radio();
 		float escala = r / TEX_RADIO;
 
-		for (Casilla c : Casilla.values()) {
+		for (Casilla c : Casilla.RUEDA) {
 			if (c != hover) {
 				dibujarCasilla(g, c, cx, cy, r, escala, a);
 			}
@@ -94,7 +94,31 @@ public class PantallaRuleta extends PantallaBase {
 			});
 		}
 
+		botonPhora(g, cx, a);
 		dibujarBarra(g, a);
+	}
+
+	/** Momento Phora: un botón propio al lado de Momento Reviil (la casilla roja de arriba). */
+	private void botonPhora(GuiGraphicsExtractor g, int cx, float a) {
+		int w = 196;
+		int h = 46;
+		int x = cx + 176;
+		int y = 58;
+		boolean on = encima(x, y, w, h);
+		float hv = anim("phora", on ? 1 : 0, 14);
+		int fondo = Tema.mezclar(0xE03A1418, 0xF0602028, hv);
+		int borde = Tema.mezclar(0xFF8A2E36, 0xFFE05A4A, hv);
+		Tema.caja(g, x, y, w, h, Tema.alfa(fondo, a), Tema.alfa(borde, a));
+		Tema.rect(g, x + 1, y + h - 2, w - 2, 1, Tema.alfa(0x40000000, a));
+		g.blit(RenderPipelines.GUI_TEXTURED, Casilla.PHORA.icono, x + 8, y + 9, 0, 0, 28, 28, 256, 256, 256, 256, Tema.alfa(0xFFFFFFFF, a));
+		Casilla.PHORA.rotulo().dibujar(g, this.font, x + 44, y + 12, Tema.alfa(0xFFFFFFFF, a), false);
+		g.text(this.font, "Solo la lluvia de misiles", x + 44, y + 26, Tema.alfa(Tema.mezclar(0xFFB8A0A0, 0xFFFFE0D8, hv), a), false);
+
+		if (on) {
+			tooltip("Momento Phora: gira la ruleta en rojo, como un Momento Reviil, pero solo con el Momento Phora (misiles, cielo, música y búnker marcado)");
+		}
+
+		zona(x, y, w, h, () -> abrir(new PantallaLanzar(Casilla.PHORA, this)));
 	}
 
 	private void dibujarCasilla(GuiGraphicsExtractor g, Casilla c, int cx, int cy, float r, float escala, float a) {

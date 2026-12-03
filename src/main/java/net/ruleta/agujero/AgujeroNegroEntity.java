@@ -63,6 +63,84 @@ public class AgujeroNegroEntity extends Entity {
                   this.atraer(jugador);
                }
             }
+
+            if (net.ruleta.MomentosBunker.agujerosDevorando()) {
+               this.devorar(mundo);
+            } else {
+               this.comido = -1.0;
+            }
+         }
+      }
+   }
+
+   /** Radio hasta donde ya se está tragando el terreno (-1 = todavía no empezó). */
+   private double comido = -1.0;
+
+   /**
+    * Se acabó el tiempo del Momento: el agujero se traga lo que tiene alrededor (bloques, mobs y objetos) y
+    * va agrandando la zona poco a poco. El búnker (y el refugio de Micosafío) no se toca.
+    */
+   private void devorar(ServerLevel mundo) {
+      double r0 = this.radio();
+
+      if (this.comido < 0.0) {
+         this.comido = r0 * 0.6;
+      }
+
+      double tope = Math.min(r0 * 3.0, r0 + 160.0);
+      this.comido = Math.min(tope, this.comido + 0.06);
+      double R = this.comido;
+      net.minecraft.util.RandomSource rnd = this.getRandom();
+      net.minecraft.core.BlockPos.MutableBlockPos p = new net.minecraft.core.BlockPos.MutableBlockPos();
+      net.minecraft.world.level.block.state.BlockState aire = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+      int comidos = 0;
+
+      for (int i = 0; i < 900 && comidos < 450; i++) {
+         // punto al azar dentro de la esfera de radio R (más denso cerca del borde que avanza)
+         double u = Math.cbrt(0.35 + 0.65 * rnd.nextDouble());
+         double th = rnd.nextDouble() * Math.PI * 2.0;
+         double cz = rnd.nextDouble() * 2.0 - 1.0;
+         double sq = Math.sqrt(1.0 - cz * cz);
+         double d = R * u;
+         p.set(this.getX() + d * sq * Math.cos(th), this.getY() + d * cz, this.getZ() + d * sq * Math.sin(th));
+
+         if (p.getY() < mundo.getMinY() + 1 || p.getY() >= mundo.getMaxY() || !mundo.isLoaded(p)) {
+            continue;
+         }
+
+         net.minecraft.world.level.block.state.BlockState st = mundo.getBlockState(p);
+
+         if (st.isAir() || st.getDestroySpeed(mundo, p) < 0.0F || net.ruleta.bunker.Bunkers.protegido(mundo, p, st)
+            || net.ruleta.MomentosBunker.enBunkerProtegido(mundo, p, 3)) {
+            continue;
+         }
+
+         if (comidos % 25 == 0) {
+            mundo.levelEvent(2001, p, net.minecraft.world.level.block.Block.getId(st));
+         }
+
+         mundo.setBlock(p, aire, 2);
+         comidos++;
+      }
+
+      // mobs, objetos y demás entidades (los jugadores ya los atrae arriba)
+      if (this.tickCount % 2 == 0) {
+         net.minecraft.world.phys.AABB caja = this.getBoundingBox().inflate(R * 1.3);
+
+         for (Entity e : mundo.getEntities(this, caja, x -> !(x instanceof ServerPlayer) && !(x instanceof AgujeroNegroEntity))) {
+            if (net.ruleta.MomentosBunker.enBunkerProtegido(mundo, e.blockPosition(), 0)) {
+               continue;
+            }
+
+            Vec3 hacia = this.position().subtract(e.position());
+            double dist = hacia.length();
+
+            if (dist < this.dentro()) {
+               e.discard();
+            } else {
+               e.setDeltaMovement(e.getDeltaMovement().scale(0.8).add(hacia.scale(Math.min(1.2, 6.0 / dist) / dist)));
+               e.needsSync = true;
+            }
          }
       }
    }

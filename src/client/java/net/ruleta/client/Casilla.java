@@ -15,7 +15,12 @@ public enum Casilla {
 	MISION("cian", "MISIÓN DEL DÍA", 0x3CE0CE, "mision", true),
 	ANUNCIO("verde", "ANUNCIO", 0x34E048, "anuncio", true),
 	NUEVO_MOB("amarillo", "NUEVO MOB", 0xE6E63C, "mob", true),
-	CAMBIO("naranja", "CAMBIO DE DIFICULTAD", 0xEEA632, "cambio", true);
+	CAMBIO("naranja", "CAMBIO DE DIFICULTAD", 0xEEA632, "cambio", true),
+	/** No es una casilla de la rueda: es el botón de al lado de Momento Reviil (gira en rojo y lanza solo el Momento Phora). */
+	PHORA("rojo", "MOMENTO PHORA", 0xFF5A2A, "phora", true);
+
+	/** Las 8 casillas de la rueda (sin el botón del Momento Phora). */
+	public static final Casilla[] RUEDA = {REVIIL, NUTRIA, SANCION, EVENTO, MISION, ANUNCIO, NUEVO_MOB, CAMBIO};
 
 	public final String color;
 	public final String nombre;

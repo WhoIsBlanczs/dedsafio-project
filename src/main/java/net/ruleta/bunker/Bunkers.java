@@ -387,6 +387,13 @@ public final class Bunkers {
          todos.add((Bunkers.Bunker)o[1]);
       }
 
+      // el refugio de Micosafío también cuenta (no caen misiles ni meteoritos encima)
+      Bunkers.Bunker refugio = RefugioHS.comoBunker();
+
+      if (refugio != null) {
+         todos.add(refugio);
+      }
+
       for (Bunkers.Bunker b : todos) {
          if (b.dimension().equals(dim) && x >= b.ex() - margen && x <= b.ex() + 96 + margen && z >= b.ez() - margen && z <= b.ez() + 99 + margen) {
             return true;
