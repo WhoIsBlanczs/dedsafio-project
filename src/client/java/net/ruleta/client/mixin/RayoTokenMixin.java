@@ -51,7 +51,7 @@ public abstract class RayoTokenMixin {
       pose.pushPose();
       // el haz del faro se dibuja centrado en (0.5, 0.5): se corre para que salga justo del token
       pose.translate(-0.5F, 0.05F, -0.5F);
-      BeaconRenderer.submitBeaconBeam(pose, nodos, BeaconRenderer.BEAM_LOCATION, 1.0F, r.ruleta$tiempoRayo(), 0, 24, CYAN, 0.035F, 0.12F);
+      BeaconRenderer.submitBeaconBeam(pose, nodos, BeaconRenderer.BEAM_LOCATION, 1.0F, r.ruleta$tiempoRayo(), 0, 24, CYAN, 0.07F, 0.17F);
       pose.popPose();
    }
 }
