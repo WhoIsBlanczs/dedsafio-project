@@ -404,10 +404,14 @@ public class PantallaGuia extends PantallaBase {
 		g.fill(x + 4, y + pos, x + 5, y + pos + alto, Tema.alfa(0xFF8E939E, a));
 	}
 
+	/**
+	 * Desplazamiento suave como en el video: la rueda del ratón fija un destino y la lista se desliza hasta él
+	 * rápido al principio y frenando al final (se mueve la mitad del camino que falta cada ~1/40 s).
+	 */
 	private float scroll(int maximo) {
 		float s = Mth.clamp(scrolls.getOrDefault(vista, 0F), 0, Math.max(0, maximo));
 		scrolls.put(vista, s);
-		return s;
+		return anim("scroll." + vista, s, 28);
 	}
 
 	private void campoBusqueda(GuiGraphicsExtractor g, EditBox e, String valor, String aviso, int x, int y, float a) {
@@ -468,12 +472,15 @@ public class PantallaGuia extends PantallaBase {
 		};
 		// medidas sacadas del video: botones de 32x32 píxeles dibujados a 14/3 px cada uno
 		int[] ys = {37, 196, 364, 522};
+		// los cuatro botones flotan juntos, como en el video: suben y bajan un píxel de la textura (14/3 del lienzo)
+		// una vez por segundo, a saltos de píxel entero (1/3 s arriba, 1/6 s al medio, 1/3 s abajo, 1/6 s al medio)
+		int flota = Math.round(Math.round(Mth.sin(tiempo() * Mth.TWO_PI)) * 14 / 3F);
 
 		for (int i = 0; i < b.length; i++) {
 			int x = 56;
-			int y = ys[i];
+			int y = ys[i] + flota;
 			Vista v = (Vista) b[i][0];
-			boolean hv = encima(x, y, 149, 149);
+			boolean hv = encima(x, ys[i], 149, 149);
 			// como en el video: al pasar el ratón el botón se oscurece al instante (sin hundirse)
 			String tex = "textures/gui/guia/" + b[i][1] + (hv ? "_hover" : "") + ".png";
 			g.blit(RenderPipelines.GUI_TEXTURED, RuletaMod.id(tex), x, y, 0, 0, 149, 149, 32, 32, 32, 32, Tema.alfa(0xFFFFFFFF, a));
@@ -482,7 +489,7 @@ public class PantallaGuia extends PantallaBase {
 				tooltip((String) b[i][2]);
 			}
 
-			zona(x, y, 149, 149, () -> ir(v));
+			zona(x, ys[i], 149, 149, () -> ir(v));
 		}
 	}
 
