@@ -156,6 +156,23 @@ public final class MomentosReviil {
       List<String> fallos = new ArrayList<>();
       for (String[] e : elegidos) {
          String id = e[0];
+
+         // Momento Phora (como en la Ruleta Fan Project): lluvia de misiles phora con su cielo, música y voz.
+         // Va solo, igual que en el original: no se junta con Momentos Reviil ni con el eclipse.
+         if ("phora".equals(id)) {
+            if (net.ruleta.phora.MomentoPhora.enMarcha()) {
+               fallos.add("Momento Phora: ya hay uno en curso, no se puede lanzar otro hasta que se termine");
+            } else if (ComandoEclipse.enMarcha() || ACTIVOS.contains("eclipse")) {
+               fallos.add("Momento Phora: no se puede lanzar con un eclipse en curso");
+            } else if (MomentoReviil.enMarcha() || elegidos.size() > 1) {
+               fallos.add("Momento Phora: no se puede lanzar junto a un Momento Reviil");
+            } else {
+               net.ruleta.phora.MomentoPhora.empezar(server, Math.max(0, Math.min(86400, parse(e, 1))));
+            }
+
+            continue;
+         }
+
          Momentos.Momento momento = Momentos.porId(id);
          if (momento == null) {
             continue;

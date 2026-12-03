@@ -23,6 +23,7 @@ public final class MomentosRuleta {
 			new MomentosHS.Momento(PREFIJO + "bunker_agujeros", null, "Agujeros Negros", "¡No puede ser! ¡Reviil comprimió más de 700 millones de toneladas de Materia Roja y creó Agujeros Negros! Debemos llegar al Búnker creado por Eón antes que termine el contador para evitar ser absorbidos. Quien no esté dentro al finalizar el tiempo recibirá daño hasta morir. El Nether ha sido desactivado. Diríjanse a {bunker}.", MomentosHS.Parametro.MINUTOS, 5, "lugar"),
 			new MomentosHS.Momento(PREFIJO + "bunker_meteoritos", null, "Lluvia de Meteoritos", "¡ReviiL ha iniciado una Lluvia de Meteoritos! Eón creó un Búnker para refugiarnos hasta que termine. Deben llegar allí antes que termine el contador o morirán. Diríjanse a {bunker}.", MomentosHS.Parametro.MINUTOS, 5, "lugar"),
 			new MomentosHS.Momento(PREFIJO + "bunker_meteoritos_tornados", null, "Tornados y Bunkers", "¡Reviil ha iniciado una Tormenta con Tornados por toda la superficie! Eón creó un Búnker para refugiarnos hasta que termine. Antes que finalice el contador TODOS deben estar adentro o morirán. Diríjanse a {bunker}.", MomentosHS.Parametro.MINUTOS, 5, "lugar"),
+			new MomentosHS.Momento(PREFIJO + "phora", null, "Momento Phora", "Los phoras han llegado, ponte a salvo!.", MomentosHS.Parametro.MINUTOS, 5, "phora"),
 			new MomentosHS.Momento(PREFIJO + "eclipse", null, "Eclipse Solar", "Se acerca un Eclipse Solar. Regresen a sus bases inmediatamente.", MomentosHS.Parametro.NINGUNO, 0, "eclipse"));
 
 	private MomentosRuleta() {
