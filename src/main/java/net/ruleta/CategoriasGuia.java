@@ -30,8 +30,8 @@ import net.minecraft.world.item.Items;
 
 /**
  * Categorías de la vista «Objetos» de la Guía (tecla M): Selva Ancestral, Industria, Espacio, Thalassa, Gleba, Limbo,
- * Magia y Otros. Cada una sale para todos cuando su función de Hombrosafío está activada, o sea con
- * /hombrosafio admin config categoria <nombre> activar (o con /hombrosafio admin config activar crafteo_espacio...).
+ * Magia y Otros. Por defecto no sale ninguna; cada una aparece para todos cuando un admin la activa con
+ * /hombrosafio admin config categoria <nombre> activar (y se quita con desactivar). Queda guardado en el mundo.
  * Mientras está apagada, sus objetos no salen en la Guía ni muestran receta.
  */
 public final class CategoriasGuia {
@@ -165,18 +165,44 @@ public final class CategoriasGuia {
 
    // ---------------------------------------------------------------- estado
 
+   /**
+    * Categorías que un admin abrió para todos con el comando. Por defecto no hay ninguna: la vista de recetas sale vacía
+    * hasta que se activa algo, aunque Hombrosafío ya tenga encendidas sus recetas. Se guarda en el mundo.
+    */
+   private static final Set<String> ACTIVAS = new LinkedHashSet<>();
+   private static java.nio.file.Path archivo;
+
    public static boolean abierta(Categoria c) {
-      if (c.id().equals("otros")) {
-         return true; // cada objeto decide
-      }
+      return ACTIVAS.contains(c.id());
+   }
 
-      for (String f : c.funciones()) {
-         if (!encendida(f)) {
-            return false;
+   private static void cargar(net.minecraft.server.MinecraftServer server) {
+      ACTIVAS.clear();
+      archivo = server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("ruleta_categorias_guia.txt");
+
+      try {
+         if (java.nio.file.Files.exists(archivo)) {
+            for (String l : java.nio.file.Files.readAllLines(archivo)) {
+               if (!l.isBlank()) {
+                  ACTIVAS.add(l.strip());
+               }
+            }
          }
+      } catch (java.io.IOException e) {
+         RuletaMod.LOGGER.warn("No se pudieron leer las categorías de la Guía: {}", e.toString());
+      }
+   }
+
+   private static void guardar() {
+      if (archivo == null) {
+         return;
       }
 
-      return true;
+      try {
+         java.nio.file.Files.write(archivo, ACTIVAS);
+      } catch (java.io.IOException e) {
+         RuletaMod.LOGGER.warn("No se pudieron guardar las categorías de la Guía: {}", e.toString());
+      }
    }
 
    /** Objetos visibles de una categoría (vacío si está cerrada). */
@@ -189,10 +215,6 @@ public final class CategoriasGuia {
 
       for (String ruta : objetosSeccion(c)) {
          String id = idCompleto(ruta);
-
-         if (c.id().equals("otros") && FUNCION_OBJETO.containsKey(ruta) && !encendida(FUNCION_OBJETO.get(ruta))) {
-            continue;
-         }
 
          if (existe(id)) {
             r.add(id);
@@ -211,30 +233,6 @@ public final class CategoriasGuia {
    /** Lo que manda el servidor a la Guía: solo las categorías abiertas, con sus objetos. */
    public static JsonArray json() {
       JsonArray r = new JsonArray();
-
-      if (!hayHombrosafio()) {
-         // sin Hombrosafío: una sola categoría con los objetos de la Ruleta
-         JsonArray items = new JsonArray();
-
-         for (Item i : BuiltInRegistries.ITEM) {
-            Identifier k = BuiltInRegistries.ITEM.getKey(i);
-
-            if (k.getNamespace().equals("ruletafanproject")) {
-               items.add(k.toString());
-            }
-         }
-
-         if (!items.isEmpty()) {
-            JsonObject o = new JsonObject();
-            o.addProperty("id", "ruleta");
-            o.addProperty("nombre", "Ruleta");
-            o.addProperty("icono", items.get(0).getAsString());
-            o.add("items", items);
-            r.add(o);
-         }
-
-         return r;
-      }
 
       for (Categoria c : CATEGORIAS) {
          List<String> v = visibles(c);
@@ -260,10 +258,6 @@ public final class CategoriasGuia {
    /** Objetos de categorías cerradas: no salen en la Guía y no enseñan su receta. */
    public static Set<String> ocultos() {
       Set<String> r = new LinkedHashSet<>();
-
-      if (!hayHombrosafio()) {
-         return r;
-      }
 
       for (Categoria c : CATEGORIAS) {
          List<String> v = visibles(c);
@@ -294,6 +288,7 @@ public final class CategoriasGuia {
       CommandRegistrationCallback.EVENT.addPhaseOrdering(Event.DEFAULT_PHASE, fase);
       CommandRegistrationCallback.EVENT.register(fase, (dispatcher, registros, entorno) -> colgar(dispatcher));
       // si un admin usa directamente /hombrosafio admin config activar crafteo_espacio, la Guía también se entera
+      net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(CategoriasGuia::cargar);
       net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(s -> {
          if (escuchando) {
             return;
@@ -338,7 +333,7 @@ public final class CategoriasGuia {
       MutableComponent t = Component.literal("Categorías de la Guía (M)").withStyle(ChatFormatting.GOLD);
 
       for (Categoria c : CATEGORIAS) {
-         boolean on = c.id().equals("otros") ? c.funciones().stream().anyMatch(CategoriasGuia::encendida) : abierta(c);
+         boolean on = abierta(c);
          t.append(Component.literal("\n " + (on ? "● " : "○ ") + c.id()).withStyle(on ? ChatFormatting.GREEN : ChatFormatting.GRAY))
             .append(Component.literal("  " + c.nombre()).withStyle(ChatFormatting.DARK_GRAY));
       }
@@ -384,23 +379,25 @@ public final class CategoriasGuia {
          }
       }
 
-      if (cambiar.isEmpty()) {
-         s.sendFailure(Component.literal("Hombrosafío no tiene esa función."));
-         return 0;
-      }
-
-      try {
+      // al activarla también se encienden sus recetas en Hombrosafío (para poder fabricarlas); al desactivarla solo se oculta
+      if (on && !cambiar.isEmpty()) try {
          Class<?> config = Class.forName("ar.hombrosafio.config.SeasonConfig");
          Method set = config.getMethod("set", CommandSourceStack.class, feature(), boolean.class);
 
          for (Object f : cambiar) {
-            set.invoke(null, s, f, on);
+            set.invoke(null, s, f, true);
          }
       } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
-         s.sendFailure(Component.literal("No se pudo cambiar: " + e));
-         return 0;
+         s.sendFailure(Component.literal("No se pudieron encender las recetas en Hombrosafío: " + e));
       }
 
+      if (on) {
+         ACTIVAS.add(c.id());
+      } else {
+         ACTIVAS.remove(c.id());
+      }
+
+      guardar();
       s.sendSuccess(() -> Component.literal("Categoría " + c.nombre() + (on ? " activada para todos." : " desactivada para todos."))
          .withStyle(on ? ChatFormatting.GREEN : ChatFormatting.RED), true);
       Servidor.enviarCategoriasATodos();
