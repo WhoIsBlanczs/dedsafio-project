@@ -57,8 +57,8 @@ jobs:
               xdotool mousemove --window $W $o click 1; sleep 3; import -window root capturas/cajero2.png
               xdotool key --window $W Escape; sleep 1; xdotool key --window $W Escape; sleep 3; import -window root capturas/cajero3.png
             fi
-            for k in 1 2 3 4 5 6 7 8; do if grep -q "VISTA$k" client.log && [ ! -f capturas/v$k.png ]; then sleep 8; foto v$k; fi; done
-            [ -f capturas/v8.png ] && break
+            for k in 1 2 3 4 5 6 7 8 9 10; do if grep -q "VISTA$k" client.log && [ ! -f capturas/v$k.png ]; then sleep 8; foto v$k; fi; done
+            [ -f capturas/v10.png ] && break
             [ $((i % 30)) -eq 0 ] && foto t$i
             grep -qE 'Stopping!|---- Minecraft Crash Report' client.log && { foto final; break; }
           done

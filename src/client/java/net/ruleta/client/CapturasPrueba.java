@@ -81,6 +81,20 @@ public final class CapturasPrueba {
             abrirMisiones = 2;
          }
 
+         if (mensaje.getString().contains("PHORA_HONGO")) {
+            net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+            net.minecraft.world.phys.Vec3 v = mc.player.getLookAngle().multiply(1, 0, 1).normalize();
+            int x = (int) (mc.player.getX() + v.x * 70), z = (int) (mc.player.getZ() + v.z * 70);
+            int y = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z);
+            net.ruleta.client.phora.PhoraCliente.impacto(60, x + " " + y + " " + z);
+            System.out.println("PHORA_HONGO_PUESTO " + x + " " + y + " " + z);
+         }
+
+         if (mensaje.getString().contains("RULETA_G")) {
+            ClienteEstado.admin = true;
+            net.minecraft.client.Minecraft.getInstance().gui.setScreen(new PantallaRuleta());
+         }
+
          if (mensaje.getString().contains("CAJERO_ABRIR")) {
             abrirCajero = 40;
          }
