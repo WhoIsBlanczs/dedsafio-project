@@ -6,7 +6,9 @@
     "HandbookNetworkMixin",
     "HandbookCatalogMixin",
     "MerchantTradeCatalogMixin",
-    "GreenMerchantsMixin"
+    "GreenMerchantsMixin",
+    "MerchantKindMixin",
+    "FogataCuchilloMixin"
   ],
   "injectors": {
     "defaultRequire": 0

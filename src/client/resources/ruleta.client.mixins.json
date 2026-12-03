@@ -10,7 +10,8 @@
 		"SinCieloMixin",
 		"SinNubesMixin",
 		"ItemEntityRenderStateMixin",
-		"RayoTokenMixin"
+		"RayoTokenMixin",
+		"FogataPantallaMixin"
 	],
 	"injectors": {
 		"defaultRequire": 0
