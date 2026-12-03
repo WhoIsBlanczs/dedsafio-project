@@ -1,6 +1,6 @@
 package ar.hombrosafio;
 
-/** Solo para compilar: la clase real está en Hombrosafío. */
+/** Solo para compilar: la clase real está en Micosafío. */
 public final class MerchantTradeCatalog {
 	public static final class Buy {
 		public Buy(String resource, int quantity) {

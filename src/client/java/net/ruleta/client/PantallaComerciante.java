@@ -14,7 +14,7 @@ import net.ruleta.client.ui.PantallaBase;
 import net.ruleta.client.ui.Tema;
 
 /**
- * «Comerciante verde»: lo que compra el Comerciante verde de Hombrosafío (3 grupos; cada comerciante
+ * «Comerciante verde»: lo que compra el Comerciante verde de Micosafío (3 grupos; cada comerciante
  * elige 2 objetos de cada grupo con una cantidad entre la mínima y la máxima, y por cada compra da
  * 1 cristal verde) y el precio en cristales de lo que vende cada tipo de comerciante.
  */
@@ -71,8 +71,8 @@ public class PantallaComerciante extends PantallaBase {
 		Tema.panel(g, px, py, W, H, 39, a);
 		g.text(this.font, Tema.negrita("Comerciante verde"), px + 17, py + 11, Tema.alfa(Tema.BLANCO, a), false);
 		String sub = recibido == null ? "Cargando…"
-			: !recibido.get("hombrosafio").getAsBoolean() ? "Hombrosafío no está en el servidor"
-			: (recibido.get("personalizado").getAsBoolean() ? "Personalizado" : "Original de Hombrosafío")
+			: !recibido.get("hombrosafio").getAsBoolean() ? "Micosafío no está en el servidor"
+			: (recibido.get("personalizado").getAsBoolean() ? "Personalizado" : "Original de Micosafío")
 				+ " · cada comerciante elige 2 objetos de cada grupo; por cada compra da 1 cristal verde";
 		g.text(this.font, sub + (cambiado ? " · §esin guardar" : ""), px + 17, py + 24, Tema.alfa(Tema.TEXTO, a), false);
 		botonCerrar(g, px + W - 22, py + 15, a);
@@ -95,7 +95,7 @@ public class PantallaComerciante extends PantallaBase {
 				cambiado = false;
 			}, a);
 		boton(g, "restaurar", px + 172, by, 150, 25, Tema.negrita("Restaurar original"), Estilo.ROJO,
-			"Vuelve a lo que trae Hombrosafío", () -> ClienteEstado.accion("comerciante_restaurar", new JsonObject()), a);
+			"Vuelve a lo que trae Micosafío", () -> ClienteEstado.accion("comerciante_restaurar", new JsonObject()), a);
 		boton(g, "deshacer", px + 330, by, 150, 25, Tema.negrita("Deshacer cambios"), Estilo.TEXTO, null, () -> versionVista = -1, a);
 		g.text(this.font, "Mayús + clic: de 10 en 10", px + 494, by + 9, Tema.alfa(Tema.GRIS, a), false);
 		boton(g, "volver", px + W - 70, by, 56, 25, Tema.negrita("Volver"), Estilo.TEXTO, null, this::onClose, a);

@@ -2,14 +2,14 @@ package net.ruleta;
 
 import java.util.List;
 
-/** Cambios de dificultad (de Hombrosafío) y mobs nuevos (del DEDsafío 4 Ruleta Fan Project, CC BY-NC-SA 4.0). */
+/** Cambios de dificultad (de Micosafío) y mobs nuevos (del DEDsafío 4 Ruleta Fan Project, CC BY-NC-SA 4.0). */
 public final class Datos {
 	public record Entrada(String id, String titulo, String texto) { }
 
 	private Datos() {
 	}
 
-	/** Los cambios de dificultad de Hombrosafío (ar.hombrosafio.RouletteDifficultyChange). */
+	/** Los cambios de dificultad de Micosafío (ar.hombrosafio.RouletteDifficultyChange). */
 	public static final List<List<Entrada>> CAMBIOS = List.of(
 		List.of(
 			new Entrada("regeneracion", "Regeneración natural desactivada", "El Momento Mico consumió la vitalidad natural: la comida ya no regenera vida. Solo curan las pociones o efectos directos."),

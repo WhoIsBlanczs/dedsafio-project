@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Pone las recetas de la Ruleta dentro de las categorías que ya tiene el handbook de Hombrosafío
+ * Pone las recetas de la Ruleta dentro de las categorías que ya tiene el handbook de Micosafío
  * (0 selva, 1 Gleba, 2 Limbo, 3 espacio, 4 industria, 5 magia, 6 Sift, 7 otros).
  */
 @Pseudo

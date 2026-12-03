@@ -252,7 +252,7 @@ public final class Servidor {
 		return o;
 	}
 
-	/** Cambios de dificultad activos: los de Hombrosafío si está, si no los guardados aquí. */
+	/** Cambios de dificultad activos: los de Micosafío si está, si no los guardados aquí. */
 	private static List<String> listaCambios() {
 		List<String> hs = PuenteHombrosafio.cambiosActivos();
 
@@ -260,7 +260,7 @@ public final class Servidor {
 			return CAMBIOS;
 		}
 
-		// Con Hombrosafío: sus cambios y, además, los mobs nuevos del mod (que Hombrosafío no conoce).
+		// Con Micosafío: sus cambios y, además, los mobs nuevos del mod (que Micosafío no conoce).
 		List<String> r = new ArrayList<>(hs);
 
 		for (String c : CAMBIOS) {
@@ -424,8 +424,8 @@ public final class Servidor {
 				guardarTodo();
 				enviarATodos("pedestal", pedestal);
 				p.sendSystemMessage(Component.literal(PuenteHombrosafio.disponible()
-						? "Pedestal de intercambio guardado: el Pedestal de canje ya usa estos comercios."
-						: "Pedestal de intercambio guardado (Hombrosafío no está instalado).").withStyle(ChatFormatting.GREEN));
+						? "Pedestal de intercambio guardado: el Estatua nutria ya usa estos comercios."
+						: "Pedestal de intercambio guardado (Micosafío no está instalado).").withStyle(ChatFormatting.GREEN));
 			}
 			case "detener" -> {
 				PENDIENTES.clear();
@@ -460,7 +460,7 @@ public final class Servidor {
 			}
 			case "comerciante_restaurar" -> {
 				ComercianteHS.restaurar(server);
-				p.sendSystemMessage(Component.literal("Comerciante verde: vuelve a comprar lo original de Hombrosafío.").withStyle(ChatFormatting.GREEN));
+				p.sendSystemMessage(Component.literal("Comerciante verde: vuelve a comprar lo original de Micosafío.").withStyle(ChatFormatting.GREEN));
 				enviar(p, "comerciante", ComercianteHS.paraPanel());
 			}
 			case "misiones_accion" -> {
@@ -472,10 +472,10 @@ public final class Servidor {
 		}
 	}
 
-	/** Orden de los colores, igual en este mod y en Hombrosafío: rojo, rosa, morado, azul, cian, verde, amarillo, naranja. */
+	/** Orden de los colores, igual en este mod y en Micosafío: rojo, rosa, morado, azul, cian, verde, amarillo, naranja. */
 	private static final List<String> COLORES = List.of("reviil", "nutria", "sancion", "evento", "mision", "anuncio", "mob", "cambio");
 
-	/** Una tirada de la ruleta de Hombrosafío que todavía está girando; al pararse sale el aviso. */
+	/** Una tirada de la ruleta de Micosafío que todavía está girando; al pararse sale el aviso. */
 	private record Tirada(ServerPlayer quien, JsonObject json, List<ServerPlayer> destino, long desde) { }
 
 	private static final List<Tirada> TIRADAS = new ArrayList<>();
@@ -485,7 +485,7 @@ public final class Servidor {
 
 	private static final List<Interna> INTERNAS = new ArrayList<>();
 
-	/** Gira la ruleta de Hombrosafío del color pedido y, al pararse, muestra el aviso a todos y ejecuta alSalir. */
+	/** Gira la ruleta de Micosafío del color pedido y, al pararse, muestra el aviso a todos y ejecuta alSalir. */
 	public static void tiradaInterna(int color, String titulo, String texto, int segundos, Runnable alSalir, boolean animacion) {
 		JsonObject j = new JsonObject();
 		j.addProperty("tipo", COLORES.get(Math.max(0, Math.min(COLORES.size() - 1, color))));
@@ -583,7 +583,7 @@ public final class Servidor {
 			boolean sinCielo = tipo.equals("reviil") && !opcion(json, "ver_cielo");
 
 			if (!PuenteHombrosafio.girar(server, Math.max(0, COLORES.indexOf(tipo)), textoRuleta(json), sinCielo)) {
-				aviso(quien, "La ruleta de Hombrosafío no pudo girar. Mira la consola del servidor.");
+				aviso(quien, "La ruleta de Micosafío no pudo girar. Mira la consola del servidor.");
 				return;
 			}
 
@@ -676,7 +676,7 @@ public final class Servidor {
 
 				if (!PuenteHombrosafio.activarCambio(server, n)) {
 					if (PuenteHombrosafio.disponible() && quien != null && !quien.hasDisconnected()) {
-						aviso(quien, "Hombrosafío no pudo activar el cambio «" + Datos.tituloCambio(n) + "».");
+						aviso(quien, "Micosafío no pudo activar el cambio «" + Datos.tituloCambio(n) + "».");
 					}
 
 					if (!CAMBIOS.contains(n)) {
@@ -778,7 +778,7 @@ public final class Servidor {
 		if (!TIRADAS.isEmpty()) {
 			Tirada t = TIRADAS.get(0);
 
-			// Espera a que la ruleta de Hombrosafío se detenga (como mucho 20 s).
+			// Espera a que la ruleta de Micosafío se detenga (como mucho 20 s).
 			if (tick - t.desde() > 10 && (!PuenteHombrosafio.girando() || tick - t.desde() > 400)) {
 				TIRADAS.remove(0);
 				terminarTirada(t.quien(), t.json(), t.destino());

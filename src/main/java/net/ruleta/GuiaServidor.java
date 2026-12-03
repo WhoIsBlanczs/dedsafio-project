@@ -40,7 +40,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
 /**
  * Datos de la Guía (tecla M) que solo tiene el servidor: qué suelta cada mob y dónde aparece,
- * las recetas de un objeto y las misiones diarias de Hombrosafío con el progreso del jugador.
+ * las recetas de un objeto y las misiones diarias de Micosafío con el progreso del jugador.
  */
 public final class GuiaServidor {
 	private static JsonObject mobs;
@@ -229,7 +229,7 @@ public final class GuiaServidor {
 		return r;
 	}
 
-	/** Misiones publicadas y activas de Hombrosafío con lo que el jugador ya tiene en el inventario. */
+	/** Misiones publicadas y activas de Micosafío con lo que el jugador ya tiene en el inventario. */
 	public static JsonArray misiones(ServerPlayer p) {
 		JsonArray r = new JsonArray();
 

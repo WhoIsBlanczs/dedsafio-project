@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-/** El /handbook de Hombrosafío solo junta recetas de sus espacios de nombres; aquí se suman las de la Ruleta. */
+/** El /handbook de Micosafío solo junta recetas de sus espacios de nombres; aquí se suman las de la Ruleta. */
 @Pseudo
 @Mixin(targets = "ar.hombrosafio.handbook.HandbookNetwork", remap = false)
 public abstract class HandbookNetworkMixin {

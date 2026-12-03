@@ -23,12 +23,12 @@ import net.minecraft.world.item.Item;
 import ar.hombrosafio.MerchantTradeCatalog;
 
 /**
- * Lo que compra el Comerciante verde de Hombrosafío, editable desde el Panel de la ruleta.
+ * Lo que compra el Comerciante verde de Micosafío, editable desde el Panel de la ruleta.
  *
  * Cada comerciante elige 2 objetos distintos de cada uno de los 3 grupos (6 compras: le das N de ese
  * objeto y te da 1 cristal verde) y además vende su producto (bolsas, vitalidad, protección o curación)
  * por un precio en cristales. Aquí se cambian los objetos de cada grupo, sus cantidades y los precios.
- * Sin cambios guardados se usa lo original de Hombrosafío.
+ * Sin cambios guardados se usa lo original de Micosafío.
  */
 public final class ComercianteHS {
 	private static final String ARCHIVO = "ruleta_comerciante_hs.json";
@@ -50,9 +50,9 @@ public final class ComercianteHS {
 		return datos != null;
 	}
 
-	// ---------------------------------------------------------------- lo original de Hombrosafío
+	// ---------------------------------------------------------------- lo original de Micosafío
 
-	/** Los grupos y precios que trae Hombrosafío (leídos del propio mod). */
+	/** Los grupos y precios que trae Micosafío (leídos del propio mod). */
 	public static JsonObject original() {
 		JsonObject o = new JsonObject();
 		JsonArray grupos = new JsonArray();
@@ -76,7 +76,7 @@ public final class ComercianteHS {
 				grupos.add(g);
 			}
 		} catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
-			RuletaMod.LOGGER.warn("No se pudo leer el catálogo del comerciante de Hombrosafío: {}", e.toString());
+			RuletaMod.LOGGER.warn("No se pudo leer el catálogo del comerciante de Micosafío: {}", e.toString());
 		}
 
 		o.add("grupos", grupos);
@@ -254,7 +254,7 @@ public final class ComercianteHS {
 				}
 			}
 		} catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
-			RuletaMod.LOGGER.warn("No se pudo actualizar a los comerciantes de Hombrosafío: {}", e.toString());
+			RuletaMod.LOGGER.warn("No se pudo actualizar a los comerciantes de Micosafío: {}", e.toString());
 		}
 
 		return n;

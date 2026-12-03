@@ -21,14 +21,14 @@ public final class ClienteEstado {
 	public static final Map<String, Double> AJUSTES = new LinkedHashMap<>(Ajustes.porDefecto());
 	public static final List<String> CAMBIOS = new ArrayList<>();
 	public static final List<JsonObject> BUNKERS = new ArrayList<>();
-	/** Misiones diarias de Hombrosafío (borradores y publicadas), para el editor del panel. */
+	/** Misiones diarias de Micosafío (borradores y publicadas), para el editor del panel. */
 	public static com.google.gson.JsonArray misiones = new com.google.gson.JsonArray();
 	public static JsonObject casino = Servidor.casinoPorDefecto();
 	public static JsonObject pedestal = Servidor.pedestalPorDefecto();
 	public static boolean admin;
 	/** Si el servidor tiene el mod instalado (si no, el menú funciona solo de forma local). */
 	public static boolean conectado;
-	/** Si el servidor tiene Hombrosafío (su ruleta y sus Momentos Revil). */
+	/** Si el servidor tiene Micosafío (su ruleta y sus Momentos Revil). */
 	public static boolean hombrosafio;
 
 	private ClienteEstado() {

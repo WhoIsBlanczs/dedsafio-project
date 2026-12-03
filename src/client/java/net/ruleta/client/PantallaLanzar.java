@@ -390,7 +390,7 @@ public class PantallaLanzar extends PantallaBase {
 			case REVIIL -> {
 				etiqueta(g, "5 · EXTRAS", rx, py + 123, a);
 				String txt = momentos.isEmpty() ? "MOMENTOS REVIIL" : "MOMENTOS REVIIL (" + momentos.size() + ")";
-				boton(g, "momentos", rx, py + 135, RW, 20, Tema.titulo(txt, 0xFFFFFF), Estilo.OSCURO, "Los Momentos Revil de Hombrosafío que se activan al salir el mensaje",
+				boton(g, "momentos", rx, py + 135, RW, 20, Tema.titulo(txt, 0xFFFFFF), Estilo.OSCURO, "Los Momentos Revil de Micosafío que se activan al salir el mensaje",
 						() -> abrir(new PantallaMomentos(this, new LinkedHashMap<>(momentos), this::actualizarMomentos)), a);
 
 				etiqueta(g, "6 · QUÉ SALE", rx, py + 178, a);
@@ -406,13 +406,13 @@ public class PantallaLanzar extends PantallaBase {
 					int cual = (ratonX - rx) / (sw + 6);
 					tooltip(switch (Math.min(2, Math.max(0, cual))) {
 						case 0 -> "Mensaje: el aviso grande de este menú cuando para la ruleta";
-						case 1 -> "Animación: la animación de Revil de Hombrosafío (pantalla roja y sonido)";
+						case 1 -> "Animación: la animación de Revil de Micosafío (pantalla roja y sonido)";
 						default -> "Cielo: el cielo rojo de Revil con la grieta";
 					});
 				}
 
 				if (!ClienteEstado.hombrosafio && !momentos.isEmpty()) {
-					g.text(this.font, "Hombrosafío no está en el servidor: no se activarán.", rx, py + 246, Tema.alfa(0xFFE0A04A, a), false);
+					g.text(this.font, "Micosafío no está en el servidor: no se activarán.", rx, py + 246, Tema.alfa(0xFFE0A04A, a), false);
 				}
 			}
 			case SANCION -> {

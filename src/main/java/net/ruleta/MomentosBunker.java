@@ -132,7 +132,7 @@ public final class MomentosBunker {
       if (bunker == null || activo == null) {
          Bunkers.Bunker elegido = Bunkers.porClave(admin.level().getServer(), bunkerElegido(quien));
          if (elegido == null && net.ruleta.bunker.RefugioHS.asegurar(admin)) {
-            // Con Hombrosafío el búnker es su refugio (se construye si no hay)
+            // Con Micosafío el búnker es su refugio (se construye si no hay)
             bunker = net.ruleta.bunker.RefugioHS.comoBunker();
             puerta = 0;
          } else {

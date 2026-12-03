@@ -3,8 +3,8 @@ package net.ruleta;
 import java.util.List;
 
 /**
- * Los 14 Momentos Reviil del DEDsafío 4 Ruleta Fan Project. Salen en la ruleta roja junto a los de Hombrosafío;
- * su id lleva el prefijo «r:» y los activa MomentosReviil (no Hombrosafío).
+ * Los 14 Momentos Reviil del DEDsafío 4 Ruleta Fan Project. Salen en la ruleta roja junto a los de Micosafío;
+ * su id lleva el prefijo «r:» y los activa MomentosReviil (no Micosafío).
  */
 public final class MomentosRuleta {
 	public static final String PREFIJO = "r:";

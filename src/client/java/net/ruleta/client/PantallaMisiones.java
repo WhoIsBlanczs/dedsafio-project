@@ -25,7 +25,7 @@ import net.ruleta.client.ui.Tema;
 /**
  * «Misiones» del Panel con el mismo aspecto que las misiones de la Guía (tecla M): marco, tarjetas a la izquierda y la
  * misión elegida en grande a la derecha. Además se crean borradores, se les ponen o quitan objetivos, se renombran, se
- * publican, se borran y se activan o desactivan (las misiones diarias de Hombrosafío).
+ * publican, se borran y se activan o desactivan (las misiones diarias de Micosafío).
  */
 public class PantallaMisiones extends PantallaBase {
 	private static final Identifier MARCO = RuletaMod.id("textures/gui/guia/marco.png");
@@ -226,7 +226,7 @@ public class PantallaMisiones extends PantallaBase {
 
 		if (l.isEmpty()) {
 			textoCentrado(g, ClienteEstado.misiones.isEmpty()
-				? (ClienteEstado.hombrosafio ? "Todavía no hay misiones: crea una abajo." : "Hombrosafío no está en el servidor.")
+				? (ClienteEstado.hombrosafio ? "Todavía no hay misiones: crea una abajo." : "Micosafío no está en el servidor.")
 				: "Ninguna misión coincide.", LX + LW / 2.0F, 276, 2.0F, Tema.alfa(0xFFC8CCD4, a));
 			return;
 		}

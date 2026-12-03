@@ -8,8 +8,8 @@ import net.minecraft.server.MinecraftServer;
 import net.fabricmc.loader.api.FabricLoader;
 
 /**
- * Conexión con Hombrosafío (mod "hombrosafio"). Se usa por reflexión para que este mod
- * funcione aunque Hombrosafío no esté instalado: en ese caso todo devuelve "no disponible".
+ * Conexión con Micosafío (mod "hombrosafio"). Se usa por reflexión para que este mod
+ * funcione aunque Micosafío no esté instalado: en ese caso todo devuelve "no disponible".
  */
 public final class PuenteHombrosafio {
 	private static boolean cargado;
@@ -47,7 +47,7 @@ public final class PuenteHombrosafio {
 		cargado = true;
 
 		if (!FabricLoader.getInstance().isModLoaded("hombrosafio")) {
-			error = "Hombrosafío no está instalado";
+			error = "Micosafío no está instalado";
 			return;
 		}
 
@@ -73,8 +73,8 @@ public final class PuenteHombrosafio {
 			refugeReady = abrir(refugio.getDeclaredMethod("ready"));
 			disponible = true;
 		} catch (ReflectiveOperationException | RuntimeException e) {
-			error = "Esta versión de Hombrosafío no es compatible (" + e + ")";
-			RuletaMod.LOGGER.warn("[ruleta] No se pudo conectar con Hombrosafío: {}", e.toString());
+			error = "Esta versión de Micosafío no es compatible (" + e + ")";
+			RuletaMod.LOGGER.warn("[ruleta] No se pudo conectar con Micosafío: {}", e.toString());
 			return;
 		}
 
@@ -94,7 +94,7 @@ public final class PuenteHombrosafio {
 		} catch (ReflectiveOperationException | RuntimeException e) {
 			cambio = null;
 			animacion = null;
-			RuletaMod.LOGGER.warn("[ruleta] Cambios de dificultad o animación de Hombrosafío no disponibles: {}", e.toString());
+			RuletaMod.LOGGER.warn("[ruleta] Cambios de dificultad o animación de Micosafío no disponibles: {}", e.toString());
 		}
 	}
 
@@ -113,7 +113,7 @@ public final class PuenteHombrosafio {
 		return error;
 	}
 
-	/** Gira la ruleta de Hombrosafío en ese color (0 = rojo ... 7 = naranja). Devuelve true si empezó a girar. */
+	/** Gira la ruleta de Micosafío en ese color (0 = rojo ... 7 = naranja). Devuelve true si empezó a girar. */
 	public static boolean girar(MinecraftServer server, int color, String texto, boolean sinCielo) {
 		if (!disponible()) {
 			return false;
@@ -129,7 +129,7 @@ public final class PuenteHombrosafio {
 
 			return r > 0;
 		} catch (ReflectiveOperationException | RuntimeException e) {
-			RuletaMod.LOGGER.warn("[ruleta] Falló la ruleta de Hombrosafío: {}", e.toString());
+			RuletaMod.LOGGER.warn("[ruleta] Falló la ruleta de Micosafío: {}", e.toString());
 			return false;
 		}
 	}
@@ -159,7 +159,7 @@ public final class PuenteHombrosafio {
 	}
 
 	/**
-	 * Activa un Momento Revil de Hombrosafío. segundos: plazo elegido; num: muertes (votación);
+	 * Activa un Momento Revil de Micosafío. segundos: plazo elegido; num: muertes (votación);
 	 * texto: bioma. Devuelve null si salió bien, o el motivo del fallo.
 	 */
 	public static String activarMomento(MinecraftServer server, MomentosHS.Momento m, int segundos, int num, String texto) {
@@ -191,7 +191,7 @@ public final class PuenteHombrosafio {
 				}
 				case REFUGIO -> {
 					if (!refugioListo()) {
-						return "primero creá el refugio con /hombrosafio admin refugio crear";
+						return "primero creá el refugio con /micosafio admin refugio crear";
 					}
 
 					refugio = Math.max(1, segundos) * 20;
@@ -201,7 +201,7 @@ public final class PuenteHombrosafio {
 			}
 
 			activate.invoke(null, server, e, refugio);
-			return (boolean) isActive.invoke(null, e) ? null : "Hombrosafío no lo pudo activar";
+			return (boolean) isActive.invoke(null, e) ? null : "Micosafío no lo pudo activar";
 		} catch (ReflectiveOperationException | RuntimeException ex) {
 			RuletaMod.LOGGER.warn("[ruleta] Falló el Momento Revil {}: {}", m.id(), ex.toString());
 			return "error: " + ex.getClass().getSimpleName();
@@ -218,7 +218,7 @@ public final class PuenteHombrosafio {
 		return null;
 	}
 
-	/** Activa un cambio de dificultad de Hombrosafío (sale en los cambios activos de la M). */
+	/** Activa un cambio de dificultad de Micosafío (sale en los cambios activos de la M). */
 	public static boolean activarCambio(MinecraftServer server, String id) {
 		if (!disponible() || cambio == null) {
 			return false;
@@ -253,7 +253,7 @@ public final class PuenteHombrosafio {
 		}
 	}
 
-	/** Ids de los cambios de dificultad activos en Hombrosafío, o null si no está. */
+	/** Ids de los cambios de dificultad activos en Micosafío, o null si no está. */
 	public static java.util.List<String> cambiosActivos() {
 		if (!disponible() || cambio == null) {
 			return null;
@@ -298,7 +298,7 @@ public final class PuenteHombrosafio {
 		}
 	}
 
-	/** Ejecuta un comando de Hombrosafío como la consola (para cancelar y finalizar). */
+	/** Ejecuta un comando de Micosafío como la consola (para cancelar y finalizar). */
 	public static void comando(MinecraftServer server, String comando) {
 		if (disponible()) {
 			server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), comando);

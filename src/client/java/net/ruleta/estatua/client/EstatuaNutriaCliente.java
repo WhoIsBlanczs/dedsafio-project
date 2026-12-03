@@ -11,5 +11,6 @@ public final class EstatuaNutriaCliente {
    public static void registrar() {
       BlockEntityRenderers.register(EstatuaNutria.BE.get(), EstatuaNutriaRenderer::new);
       EstatuaNutriaItemRenderer.registrar();
+      PedestalNutriaModelo.registrar();
    }
 }

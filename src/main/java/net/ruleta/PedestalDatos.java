@@ -13,8 +13,8 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 
 /**
- * Comercios del Pedestal de canje (pedestal de intercambio) de Hombrosafío.
- * Por defecto son los que trae Hombrosafío; al guardarlos desde el panel se usan en el pedestal.
+ * Comercios del Estatua nutria (pedestal de intercambio) de Micosafío.
+ * Por defecto son los que trae Micosafío; al guardarlos desde el panel se usan en el pedestal.
  */
 public final class PedestalDatos {
 	private static JsonObject actual;
@@ -51,7 +51,7 @@ public final class PedestalDatos {
 		return rl == null ? null : BuiltInRegistries.ITEM.getOptional(rl).orElse(null);
 	}
 
-	/** Las ofertas para el pedestal; null = las de Hombrosafío. */
+	/** Las ofertas para el pedestal; null = las de Micosafío. */
 	public static MerchantOffers ofertas() {
 		JsonObject json = actual;
 

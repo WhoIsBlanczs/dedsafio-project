@@ -17,10 +17,10 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * Editor de misiones del panel: trabaja sobre las misiones diarias de Hombrosafío
+ * Editor de misiones del panel: trabaja sobre las misiones diarias de Micosafío
  * (ar.hombrosafio.missions.DailyMissionData). Crear, pedir objetos, quitar, publicar, activar y desactivar
  * se hacen con los mismos comandos «/misiones admin ...», así que funcionan igual que escribiéndolos.
- * Los premios se ponen en el Pedestal de misiones diarias de Hombrosafío (con OP y en creativo).
+ * Los premios se ponen en el Pedestal de misiones diarias de Micosafío (con OP y en creativo).
  */
 public final class MisionesHS {
 	private static final String DATOS = "ar.hombrosafio.missions.DailyMissionData";
@@ -137,7 +137,7 @@ public final class MisionesHS {
 			todas.sort(Comparator.comparingInt(o -> o.get("numero").getAsInt()));
 			todas.forEach(a::add);
 		} catch (ReflectiveOperationException | RuntimeException e) {
-			RuletaMod.LOGGER.warn("No se pudieron leer las misiones de Hombrosafío", e);
+			RuletaMod.LOGGER.warn("No se pudieron leer las misiones de Micosafío", e);
 		}
 
 		return a;
@@ -156,7 +156,7 @@ public final class MisionesHS {
 	/** Una acción del editor del panel. */
 	public static void accion(ServerPlayer p, JsonObject j) {
 		if (!disponible()) {
-			p.sendSystemMessage(Component.literal("Hombrosafío no está en el servidor: no hay misiones diarias que editar.").withStyle(ChatFormatting.RED));
+			p.sendSystemMessage(Component.literal("Micosafío no está en el servidor: no hay misiones diarias que editar.").withStyle(ChatFormatting.RED));
 			return;
 		}
 
@@ -183,7 +183,7 @@ public final class MisionesHS {
 		}
 	}
 
-	/** Cambia el título de un borrador (Hombrosafío no tiene comando para esto). */
+	/** Cambia el título de un borrador (Micosafío no tiene comando para esto). */
 	private static void renombrar(ServerPlayer p, int n, String titulo) {
 		if (titulo.isEmpty()) {
 			p.sendSystemMessage(Component.literal("El título debe tener entre 1 y 80 caracteres.").withStyle(ChatFormatting.RED));
@@ -203,7 +203,7 @@ public final class MisionesHS {
 			Object nueva;
 
 			try {
-				// Hombrosafío 0.33+: conserva el resto de datos de la misión (fichas, secundaria...)
+				// Micosafío 0.33+: conserva el resto de datos de la misión (fichas, secundaria...)
 				nueva = mc.getMethod("withTitle", String.class).invoke(b, titulo);
 			} catch (NoSuchMethodException viejo) {
 				Constructor<?> k = mc.getConstructor(String.class, String.class, int.class, String.class, List.class, boolean.class, boolean.class);

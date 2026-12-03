@@ -20,7 +20,7 @@ public final class CajeroEventos {
       Bus.registrar(CajeroEventos.class);
       ServerPlayConnectionEvents.JOIN.register((Join)(manejador, emisor, servidor) -> CajeroServidor.enviarSaldo(manejador.getPlayer()));
       ServerPlayerEvents.AFTER_RESPAWN.register((AfterRespawn)(viejo, nuevo, vivo) -> CajeroServidor.enviarSaldo(nuevo));
-      // El cajero personal de Hombrosafío queda desactivado: las fichas del casino se ingresan en el Cajero de la ruleta.
+      // El cajero personal de Micosafío queda desactivado: las fichas del casino se ingresan en el Cajero de la ruleta.
       net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((jugador, nivel, mano, golpe) -> {
          BlockState estado = nivel.getBlockState(golpe.getBlockPos());
          if (!esCajeroHS(estado)) {

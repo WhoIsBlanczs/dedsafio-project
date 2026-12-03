@@ -11,8 +11,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * El refugio de Hombrosafío (ar.hombrosafio.RefugeEvent) usado como búnker de los Momentos Reviil: se construye si no hay,
- * su portón hace de puerta y su interior cuenta como "dentro del búnker". Todo por reflexión: sin Hombrosafío no hace nada.
+ * El refugio de Micosafío (ar.hombrosafio.RefugeEvent) usado como búnker de los Momentos Reviil: se construye si no hay,
+ * su portón hace de puerta y su interior cuenta como "dentro del búnker". Todo por reflexión: sin Micosafío no hace nada.
  */
 public final class RefugioHS {
    private static final Logger LOG = LoggerFactory.getLogger("ruletafanproject");
@@ -56,7 +56,7 @@ public final class RefugioHS {
       try {
          return (BlockPos)llamar("origin", new Class<?>[0]);
       } catch (ReflectiveOperationException | RuntimeException e) {
-         LOG.warn("Refugio de Hombrosafío: no se pudo leer su posición", e);
+         LOG.warn("Refugio de Micosafío: no se pudo leer su posición", e);
          return null;
       }
    }
@@ -87,7 +87,7 @@ public final class RefugioHS {
          CommandSourceStack fuente = admin.createCommandSourceStack();
          llamar("create", new Class<?>[]{CommandSourceStack.class}, fuente);
       } catch (ReflectiveOperationException | RuntimeException e) {
-         LOG.warn("Refugio de Hombrosafío: no se pudo construir", e);
+         LOG.warn("Refugio de Micosafío: no se pudo construir", e);
       }
 
       return origen() != null;
@@ -117,7 +117,7 @@ public final class RefugioHS {
       try {
          llamar("setGate", new Class<?>[]{MinecraftServer.class, boolean.class, boolean.class}, server, !abierta, true);
       } catch (ReflectiveOperationException | RuntimeException e) {
-         LOG.warn("Refugio de Hombrosafío: no se pudo mover el portón", e);
+         LOG.warn("Refugio de Micosafío: no se pudo mover el portón", e);
       }
    }
 

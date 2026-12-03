@@ -3,8 +3,8 @@ package net.ruleta;
 import java.util.List;
 
 /**
- * Los Momentos Revil de Hombrosafío (ar.hombrosafio.RouletteRevilMoment), con sus
- * textos originales. El campo "enumHS" es el nombre de la constante en Hombrosafío.
+ * Los Momentos Revil de Micosafío (ar.hombrosafio.RouletteRevilMoment), con sus
+ * textos originales. El campo "enumHS" es el nombre de la constante en Micosafío.
  */
 public final class MomentosHS {
 	/** Qué datos hay que pedir antes de activar el momento. */
@@ -62,7 +62,7 @@ public final class MomentosHS {
 					"El Momento Mico exige que todos estén en la montaña en 5 minutos.",
 					Parametro.MINUTOS, 5, "lugar"));
 
-	/** Los de Hombrosafío y, detrás, los del mod de la Ruleta. */
+	/** Los de Micosafío y, detrás, los del mod de la Ruleta. */
 	public static final List<Momento> TODOS = java.util.stream.Stream.concat(DE_HOMBROSAFIO.stream(), MomentosRuleta.TODOS.stream()).toList();
 
 	private MomentosHS() {

@@ -10,7 +10,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.LevelResource;
 
 /**
- * La tienda /ah de Hombrosafío (función «subastas») viene apagada: se enciende una vez en cada mundo. Si un admin la apaga
+ * La tienda /ah de Micosafío (función «subastas») viene apagada: se enciende una vez en cada mundo. Si un admin la apaga
  * después con /hombrosafio admin config desactivar subastas, se queda apagada.
  */
 public final class SubastasHS {
@@ -41,12 +41,12 @@ public final class SubastasHS {
          @SuppressWarnings({"unchecked", "rawtypes"})
          Object subastas = Enum.valueOf((Class<Enum>)funcion, "SUBASTAS");
          config.getMethod("set", CommandSourceStack.class, funcion, boolean.class).invoke(null, server.createCommandSourceStack(), subastas, true);
-         Files.writeString(marca, "La tienda /ah de Hombrosafío se activó una vez en este mundo.\n");
-         RuletaMod.LOGGER.info("Tienda /ah de Hombrosafío activada");
+         Files.writeString(marca, "La tienda /ah de Micosafío se activó una vez en este mundo.\n");
+         RuletaMod.LOGGER.info("Tienda /ah de Micosafío activada");
       } catch (ClassNotFoundException e) {
-         // sin Hombrosafío
+         // sin Micosafío
       } catch (Exception | LinkageError e) {
-         RuletaMod.LOGGER.warn("No se pudo activar la tienda /ah de Hombrosafío: {}", e.toString());
+         RuletaMod.LOGGER.warn("No se pudo activar la tienda /ah de Micosafío: {}", e.toString());
       }
    }
 }

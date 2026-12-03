@@ -42,7 +42,7 @@ public final class Ruleta {
       };
    }
 
-   /** Cambios de dificultad activos del menú G (los propios de la Ruleta y los de Hombrosafío). */
+   /** Cambios de dificultad activos del menú G (los propios de la Ruleta y los de Micosafío). */
    public static boolean cambioActivoPublico(String id) {
       return Servidor.cambioActivo(id);
    }
@@ -55,7 +55,7 @@ public final class Ruleta {
       return fuenteLetalPublica(p, id, frase);
    }
 
-   /** En el menú G la ruleta gira desde Mensajes.programar (ruleta de Hombrosafío); aquí no hace nada. */
+   /** En el menú G la ruleta gira desde Mensajes.programar (ruleta de Micosafío); aquí no hace nada. */
    public static void girar(net.minecraft.server.MinecraftServer server, RuletaColor color, String quien, boolean mini) {
    }
 

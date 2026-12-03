@@ -31,7 +31,7 @@ import net.minecraft.world.item.Items;
 /**
  * Categorías de la vista «Objetos» de la Guía (tecla M): Selva Ancestral, Industria, Espacio, Thalassa, Gleba, Limbo,
  * Magia y Otros. Por defecto no sale ninguna; cada una aparece para todos cuando un admin la activa con
- * /hombrosafio admin config categoria <nombre> activar (y se quita con desactivar). Queda guardado en el mundo.
+ * /micosafio admin config categoria <nombre> activar (y se quita con desactivar). Queda guardado en el mundo.
  * Mientras está apagada, sus objetos no salen en la Guía ni muestran receta.
  */
 public final class CategoriasGuia {
@@ -82,7 +82,7 @@ public final class CategoriasGuia {
       "pildora_zombificacion", "crafteo_pildora"
    );
 
-   /** Objetos de la Ruleta que van dentro de una categoría de Hombrosafío (el candado siempre está). */
+   /** Objetos de la Ruleta que van dentro de una categoría de Micosafío (el candado siempre está). */
    private static final Map<String, String> RULETA = Map.of(
       "ruletafanproject:bateria", "industria",
       "ruletafanproject:linterna", "industria",
@@ -94,7 +94,7 @@ public final class CategoriasGuia {
    private CategoriasGuia() {
    }
 
-   // ---------------------------------------------------------------- Hombrosafío por reflexión
+   // ---------------------------------------------------------------- Micosafío por reflexión
 
    private static Class<?> feature() throws ClassNotFoundException {
       return Class.forName("ar.hombrosafio.config.Feature");
@@ -132,7 +132,7 @@ public final class CategoriasGuia {
       }
    }
 
-   /** Objetos de una sección del handbook de Hombrosafío (o la lista guardada si no se puede leer). */
+   /** Objetos de una sección del handbook de Micosafío (o la lista guardada si no se puede leer). */
    private static List<String> objetosSeccion(Categoria c) {
       try {
          Class<?> cat = Class.forName("ar.hombrosafio.handbook.HandbookCatalog");
@@ -167,7 +167,7 @@ public final class CategoriasGuia {
 
    /**
     * Categorías que un admin abrió para todos con el comando. Por defecto no hay ninguna: la vista de recetas sale vacía
-    * hasta que se activa algo, aunque Hombrosafío ya tenga encendidas sus recetas. Se guarda en el mundo.
+    * hasta que se activa algo, aunque Micosafío ya tenga encendidas sus recetas. Se guarda en el mundo.
     */
    private static final Set<String> ACTIVAS = new LinkedHashSet<>();
    private static java.nio.file.Path archivo;
@@ -282,12 +282,12 @@ public final class CategoriasGuia {
 
    // ---------------------------------------------------------------- comando
 
-   /** Se registra después que Hombrosafío para colgarse de su /hombrosafio admin config. */
+   /** Se registra después que Micosafío para colgarse de su /micosafio admin config. */
    public static void registrar() {
       Identifier fase = RuletaMod.id("despues_de_hombrosafio");
       CommandRegistrationCallback.EVENT.addPhaseOrdering(Event.DEFAULT_PHASE, fase);
       CommandRegistrationCallback.EVENT.register(fase, (dispatcher, registros, entorno) -> colgar(dispatcher));
-      // si un admin usa directamente /hombrosafio admin config activar crafteo_espacio, la Guía también se entera
+      // si un admin usa directamente /micosafio admin config activar crafteo_espacio, la Guía también se entera
       net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(CategoriasGuia::cargar);
       net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(s -> {
          if (escuchando) {
@@ -300,13 +300,17 @@ public final class CategoriasGuia {
             java.util.function.Consumer<net.minecraft.server.MinecraftServer> aviso = srv -> Servidor.enviarCategoriasATodos();
             Class.forName("ar.hombrosafio.config.SeasonConfig").getMethod("onAnyChange", java.util.function.Consumer.class).invoke(null, aviso);
          } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
-            // sin Hombrosafío
+            // sin Micosafío
          }
       });
    }
 
    private static void colgar(CommandDispatcher<CommandSourceStack> dispatcher) {
-      CommandNode<CommandSourceStack> raiz = dispatcher.getRoot().getChild("hombrosafio");
+      CommandNode<CommandSourceStack> raiz = dispatcher.getRoot().getChild("micosafio");
+
+      if (raiz == null) {
+         raiz = dispatcher.getRoot().getChild("hombrosafio"); // Micosafío original, sin renombrar
+      }
       CommandNode<CommandSourceStack> admin = raiz == null ? null : raiz.getChild("admin");
       CommandNode<CommandSourceStack> config = admin == null ? null : admin.getChild("config");
 
@@ -338,7 +342,7 @@ public final class CategoriasGuia {
             .append(Component.literal("  " + c.nombre()).withStyle(ChatFormatting.DARK_GRAY));
       }
 
-      t.append(Component.literal("\n/hombrosafio admin config categoria <nombre> activar|desactivar").withStyle(ChatFormatting.YELLOW));
+      t.append(Component.literal("\n/micosafio admin config categoria <nombre> activar|desactivar").withStyle(ChatFormatting.YELLOW));
       s.sendSuccess(() -> t, false);
       return 1;
    }
@@ -379,7 +383,7 @@ public final class CategoriasGuia {
          }
       }
 
-      // al activarla también se encienden sus recetas en Hombrosafío (para poder fabricarlas); al desactivarla solo se oculta
+      // al activarla también se encienden sus recetas en Micosafío (para poder fabricarlas); al desactivarla solo se oculta
       if (on && !cambiar.isEmpty()) try {
          Class<?> config = Class.forName("ar.hombrosafio.config.SeasonConfig");
          Method set = config.getMethod("set", CommandSourceStack.class, feature(), boolean.class);
@@ -388,7 +392,7 @@ public final class CategoriasGuia {
             set.invoke(null, s, f, true);
          }
       } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
-         s.sendFailure(Component.literal("No se pudieron encender las recetas en Hombrosafío: " + e));
+         s.sendFailure(Component.literal("No se pudieron encender las recetas en Micosafío: " + e));
       }
 
       if (on) {

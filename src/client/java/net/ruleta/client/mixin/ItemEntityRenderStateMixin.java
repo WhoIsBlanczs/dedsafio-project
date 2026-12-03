@@ -1,5 +1,7 @@
 package net.ruleta.client.mixin;
 
+import net.ruleta.client.rayo.RayoTokenEstado;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 

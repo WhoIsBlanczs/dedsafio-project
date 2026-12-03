@@ -9,7 +9,7 @@ import net.minecraft.world.item.trading.MerchantOffers;
 
 import net.ruleta.PedestalDatos;
 
-/** Los comercios del Pedestal de canje de Hombrosafío salen de la lista editada en el panel. */
+/** Los comercios del Estatua nutria de Micosafío salen de la lista editada en el panel. */
 @Mixin(targets = "ar.hombrosafio.CasinoExchange", remap = false)
 public abstract class CasinoExchangeMixin {
 	@Inject(method = "offers", at = @At("HEAD"), cancellable = true, remap = false)

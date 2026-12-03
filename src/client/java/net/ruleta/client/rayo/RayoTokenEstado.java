@@ -1,4 +1,4 @@
-package net.ruleta.client.mixin;
+package net.ruleta.client.rayo;
 
 /** Datos del rayito cyan guardados en el estado de dibujo de un objeto tirado. */
 public interface RayoTokenEstado {

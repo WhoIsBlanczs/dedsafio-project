@@ -4,7 +4,7 @@ import java.util.Collection;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * Avisos de la ruleta original, hechos con la tirada del menú G: gira la ruleta de Hombrosafío
+ * Avisos de la ruleta original, hechos con la tirada del menú G: gira la ruleta de Micosafío
  * del color pedido y al pararse sale el aviso y se ejecuta la acción.
  */
 public final class Mensajes {

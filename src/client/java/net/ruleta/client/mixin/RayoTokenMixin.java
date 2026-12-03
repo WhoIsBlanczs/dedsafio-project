@@ -1,5 +1,7 @@
 package net.ruleta.client.mixin;
 
+import net.ruleta.client.rayo.RayoTokenEstado;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,7 +19,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.item.ItemEntity;
 
 /**
- * Cuando el token cyan de misión de Hombrosafío está tirado en el suelo sale un rayito cyan hacia arriba
+ * Cuando el token cyan de misión de Micosafío está tirado en el suelo sale un rayito cyan hacia arriba
  * (un haz de faro fino y translúcido), para que se vea de lejos.
  */
 @Mixin(ItemEntityRenderer.class)
@@ -32,7 +34,7 @@ public abstract class RayoTokenMixin {
    @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/item/ItemEntity;Lnet/minecraft/client/renderer/entity/state/ItemEntityRenderState;F)V", at = @At("TAIL"))
    private void ruleta$marcarToken(ItemEntity e, ItemEntityRenderState s, float parcial, CallbackInfo ci) {
       String id = BuiltInRegistries.ITEM.getKey(e.getItem().getItem()).toString();
-      // en la prueba automática (sin Hombrosafío) se usa un cristal de prismarina en su lugar
+      // en la prueba automática (sin Micosafío) se usa un cristal de prismarina en su lugar
       boolean token = TOKEN.equals(id) || PRUEBA && id.equals("minecraft:prismarine_crystals");
       float tiempo = (float) Math.floorMod(e.level().getGameTime(), 40L) + parcial;
       ((RayoTokenEstado) s).ruleta$rayo(token, tiempo);

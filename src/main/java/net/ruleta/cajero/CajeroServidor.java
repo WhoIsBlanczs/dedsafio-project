@@ -24,20 +24,20 @@ public final class CajeroServidor {
       return new Item[]{Tragamonedas.DEDITA_ROJO.get(), Tragamonedas.DEDITA_VERDE.get(), Tragamonedas.DEDITA_AZUL.get()};
    }
 
-   /** La ficha del casino de Hombrosafío de ese color (o null si Hombrosafío no está). */
+   /** La ficha del casino de Micosafío de ese color (o null si Micosafío no está). */
    public static Item fichaHS(int i) {
       return net.minecraft.core.registries.BuiltInRegistries.ITEM
          .getOptional(net.minecraft.resources.Identifier.parse(FICHAS_HS[i]))
          .orElse(null);
    }
 
-   /** Todo lo que vale como ficha de ese color: la dedita de la ruleta y la ficha de Hombrosafío. */
+   /** Todo lo que vale como ficha de ese color: la dedita de la ruleta y la ficha de Micosafío. */
    public static Item[] grupo(int i) {
       Item hs = fichaHS(i);
       return hs == null || hs == net.minecraft.world.item.Items.AIR ? new Item[]{fichas()[i]} : new Item[]{hs, fichas()[i]};
    }
 
-   /** Lo que se entrega al sacar: la ficha de Hombrosafío si está, si no la dedita de la ruleta. */
+   /** Lo que se entrega al sacar: la ficha de Micosafío si está, si no la dedita de la ruleta. */
    public static Item paraDar(int i) {
       return grupo(i)[0];
    }

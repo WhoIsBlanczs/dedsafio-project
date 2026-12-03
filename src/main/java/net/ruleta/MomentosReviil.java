@@ -150,7 +150,7 @@ public final class MomentosReviil {
 
    /**
     * Activa desde la ruleta roja del menú G los Momentos Reviil elegidos (ids del mod original). Se llama cuando
-    * se detiene la ruleta de Hombrosafío. Devuelve los avisos de los que no se pudieron activar.
+    * se detiene la ruleta de Micosafío. Devuelve los avisos de los que no se pudieron activar.
     */
    public static List<String> activarDesdeMenu(MinecraftServer server, List<String[]> elegidos, int duracion) {
       List<String> fallos = new ArrayList<>();

@@ -43,7 +43,7 @@ import net.ruleta.client.ui.Tema;
  * ruleta al principio y los mobs u objetos en 3D, y las páginas de Misiones y Buscar con el botón de inicio.
  * Las texturas están dibujadas por nosotros (no son las del mod original).
  *
- * Los objetos de las categorías del handbook de Hombrosafío que siguen bloqueadas no salen hasta que
+ * Los objetos de las categorías del handbook de Micosafío que siguen bloqueadas no salen hasta que
  * alguien las desbloquea para todos con /handbook (por ejemplo /handbook selva).
  */
 public class PantallaGuia extends PantallaBase {
@@ -452,7 +452,7 @@ public class PantallaGuia extends PantallaBase {
 					// sin categorías abiertas la vista queda vacía, como en el video; a los admins se les dice cómo abrirlas
 					if (ClienteEstado.admin) {
 						textoCentrado(g, "Ninguna categoría activada. Actívalas para todos con:", CX + CW / 2F, CY + CH / 2F - 16, 1.4F, Tema.alfa(0xFF5E626C, a));
-						textoCentrado(g, "/hombrosafio admin config categoria <espacio|gleba|ancestral|limbo|magia...> activar", CX + CW / 2F, CY + CH / 2F + 4, 1.2F, Tema.alfa(0xFF5E626C, a));
+						textoCentrado(g, "/micosafio admin config categoria <espacio|gleba|ancestral|limbo|magia...> activar", CX + CW / 2F, CY + CH / 2F + 4, 1.2F, Tema.alfa(0xFF5E626C, a));
 					}
 				} else {
 					filas(g, vista == Vista.MOBS ? filasMobs() : filasObjetos(), CX, CY, CW, CH, a);
@@ -884,7 +884,7 @@ public class PantallaGuia extends PantallaBase {
 
 		if (l.isEmpty()) {
 			textoCentrado(g, datosMisiones.isEmpty()
-				? (ClienteEstado.hombrosafio ? "Todavía no hay misiones activas." : "Las misiones son las diarias de Hombrosafío.")
+				? (ClienteEstado.hombrosafio ? "Todavía no hay misiones activas." : "Las misiones son las diarias de Micosafío.")
 				: "Ninguna misión coincide.", 640, 276, 2.0F, Tema.alfa(0xFFC8CCD4, a));
 			return;
 		}

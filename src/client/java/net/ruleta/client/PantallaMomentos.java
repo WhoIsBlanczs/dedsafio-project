@@ -18,7 +18,7 @@ import net.ruleta.client.ui.PantallaBase;
 import net.ruleta.client.ui.Rotulo;
 import net.ruleta.client.ui.Tema;
 
-/** "Momentos Reviil": los Momentos Revil de Hombrosafío; se eligen varios y se activan al salir el mensaje. */
+/** "Momentos Reviil": los Momentos Revil de Micosafío; se eligen varios y se activan al salir el mensaje. */
 public class PantallaMomentos extends PantallaBase {
 	private static final Identifier CARA = RuletaMod.id("textures/gui/reviil_momentos.png");
 	private static final int W = 900;
@@ -72,7 +72,7 @@ public class PantallaMomentos extends PantallaBase {
 		Rotulo.dibujar(g, this.font, "MOMENTOS REVIIL", px + 122, py + 69, 3.6f, 0xFF4A5A, 0xD8102A, 0x4A0010, a);
 
 		if (!ClienteEstado.hombrosafio) {
-			g.text(this.font, "Hombrosafío no está instalado en el servidor: estos momentos no se podrán activar.", px + 122, py + 108, Tema.alfa(0xFFE0A04A, a), false);
+			g.text(this.font, "Micosafío no está instalado en el servidor: estos momentos no se podrán activar.", px + 122, py + 108, Tema.alfa(0xFFE0A04A, a), false);
 		}
 
 		// Tarjetas.
