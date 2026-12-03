@@ -1,5 +1,5 @@
-MC=$(ls minecraft-clientOnly-*.jar | head -1)
-mkdir -p /tmp/x /tmp/o && cd /tmp/x && unzip -q -o $OLDPWD/$MC && cd $OLDPWD
-java -jar ../../herr/vf.jar -dgs=1 /tmp/x/net/minecraft/client/MouseHandler.class /tmp/o >/dev/null 2>&1
-sed -n '/public void onButton/,/^   }/p' /tmp/o/MouseHandler.java | head -120
-# 1796242949
+CP=$(ls *.jar | tr '\n' ':')
+J=$(for j in *.jar; do unzip -l $j 2>/dev/null | grep -q "net/minecraft/client/renderer/blockentity/BeaconRenderer.class" && echo $j; done | head -1)
+mkdir -p /tmp/x && cd /tmp/x && unzip -oq $OLDPWD/$J 'net/minecraft/client/renderer/blockentity/BeaconRenderer*'
+java -jar $OLDPWD/../../herr/vf.jar -s net/minecraft/client/renderer/blockentity/BeaconRenderer.class /tmp/y >/dev/null 2>&1
+grep -n "submitBeaconBeam\|translate\|private static void\|public static void" -A3 /tmp/y/BeaconRenderer.java | head -80
