@@ -70,6 +70,7 @@ public final class ServidorJuego {
             net.ruleta.bunker.Bunkers.alTick(jugador);
          }
       });
+      CategoriasGuia.registrar();
       CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, entorno) -> {
          CandadoEventos.alRegistrarComandos(dispatcher);
          MomentoPhora.alRegistrar(dispatcher);

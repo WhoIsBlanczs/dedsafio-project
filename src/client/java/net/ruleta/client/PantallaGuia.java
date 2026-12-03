@@ -47,11 +47,10 @@ import net.ruleta.client.ui.Tema;
  * alguien las desbloquea para todos con /handbook (por ejemplo /handbook selva).
  */
 public class PantallaGuia extends PantallaBase {
-	private enum Vista { MOBS, RECETAS, MISIONES, BUSCAR }
+	private enum Vista { INICIO, MOBS, RECETAS, MISIONES, BUSCAR }
 
 	private static final Identifier MARCO = RuletaMod.id("textures/gui/guia/marco.png");
 	private static final Identifier BOTON = RuletaMod.id("textures/gui/guia/boton.png");
-	private static final Identifier RUEDA = RuletaMod.id("textures/gui/guia/rueda.png");
 	private static final Identifier CASA = RuletaMod.id("textures/gui/guia/casa.png");
 	private static final Identifier RECETA = RuletaMod.id("textures/gui/guia/receta.png");
 	private static final Identifier CIRCULO = RuletaMod.id("textures/gui/guia/tarjeta_circulo.png");
@@ -73,9 +72,12 @@ public class PantallaGuia extends PantallaBase {
 	static JsonArray datosMisiones = new JsonArray();
 	static final Map<String, JsonArray> RECETAS = new HashMap<>();
 	static final Set<String> OCULTOS = new HashSet<>();
+	/** Categorías abiertas de la vista Objetos: [{id, nombre, icono, items}]. */
+	static JsonArray categorias = new JsonArray();
 	private static int versionOcultos = 0;
 
-	private static Vista vista = Vista.MOBS;
+	/** Como en el video, la Guía siempre abre en el inicio: solo los cuatro botones. */
+	private Vista vista = Vista.INICIO;
 	private final Map<Vista, Float> scrolls = new HashMap<>();
 	private final Map<EntityType<?>, LivingEntity> modelos = new HashMap<>();
 	private String recetaDe = null;
@@ -99,6 +101,7 @@ public class PantallaGuia extends PantallaBase {
 		switch (tipo) {
 			case "guia_mobs" -> datosMobs = json.getAsJsonObject();
 			case "guia_misiones" -> datosMisiones = json.getAsJsonArray();
+			case "guia_categorias" -> categorias = json.getAsJsonArray();
 			case "guia_receta" -> RECETAS.put(json.getAsJsonObject().get("item").getAsString(), json.getAsJsonObject().getAsJsonArray("recetas"));
 			case "guia_ocultos" -> {
 				OCULTOS.clear();
@@ -116,6 +119,12 @@ public class PantallaGuia extends PantallaBase {
 	@Override
 	protected void sonidoClic() {
 		this.minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(CLIC, 1.0F));
+	}
+
+	/** En el video la Guía aparece de golpe, sin fundido. */
+	@Override
+	protected float entrada() {
+		return 1;
 	}
 
 	@Override
@@ -366,8 +375,12 @@ public class PantallaGuia extends PantallaBase {
 		}
 	}
 
+	private static final Identifier RUEDA_ANIM = RuletaMod.id("textures/gui/guia/rueda_anim.png");
+
+	/** La ruleta del principio de cada fila gira y se balancea como en el video (32 cuadros, una vuelta cada 4 s). */
 	private void rueda(GuiGraphicsExtractor g, int x, int y, int lado, float a) {
-		g.blit(RenderPipelines.GUI_TEXTURED, RUEDA, x, y, 0, 0, lado, lado, 16, 16, 16, 16, Tema.alfa(0xFFFFFFFF, a));
+		int cuadro = (int) (tiempo() * 8) % 32;
+		g.blit(RenderPipelines.GUI_TEXTURED, RUEDA_ANIM, x, y, 0, cuadro * 16, lado, lado, 16, 16, 16, 512, Tema.alfa(0xFFFFFFFF, a));
 	}
 
 	private void botonCasa(GuiGraphicsExtractor g, int x, int y, Runnable accion, float a) {
@@ -421,12 +434,22 @@ public class PantallaGuia extends PantallaBase {
 		g.blit(RenderPipelines.GUI_TEXTURED, MARCO, 0, 0, 0, 0, LIENZO_W, LIENZO_H, LIENZO_W, LIENZO_H, Tema.alfa(0xFFFFFFFF, a));
 
 		switch (vista) {
+			case INICIO -> {
+				cuadricula(g, a);
+				laterales(g, a);
+			}
 			case MOBS, RECETAS -> {
 				cuadricula(g, a);
 				laterales(g, a);
 
 				if (vista == Vista.RECETAS && recetaDe != null) {
 					receta(g, CX, CY, CW, CH, a);
+				} else if (vista == Vista.RECETAS && categorias.isEmpty()) {
+					// sin categorías abiertas la vista queda vacía, como en el video; a los admins se les dice cómo abrirlas
+					if (ClienteEstado.admin) {
+						textoCentrado(g, "Ninguna categoría activada. Actívalas para todos con:", CX + CW / 2F, CY + CH / 2F - 16, 1.4F, Tema.alfa(0xFF5E626C, a));
+						textoCentrado(g, "/hombrosafio admin config categoria <espacio|gleba|ancestral|limbo|magia...> activar", CX + CW / 2F, CY + CH / 2F + 4, 1.2F, Tema.alfa(0xFF5E626C, a));
+					}
 				} else {
 					filas(g, vista == Vista.MOBS ? filasMobs() : filasObjetos(), CX, CY, CW, CH, a);
 				}
@@ -439,38 +462,37 @@ public class PantallaGuia extends PantallaBase {
 	private void laterales(GuiGraphicsExtractor g, float a) {
 		Object[][] b = {
 			{Vista.MOBS, "btn_libro", "Cambios & Mobs"},
-			{Vista.RECETAS, "btn_espada", "Recetas"},
+			{Vista.RECETAS, "btn_espada", "Objetos"},
 			{Vista.MISIONES, "btn_pergamino", "Misiones"},
 			{Vista.BUSCAR, "btn_lupa", "Buscar"}
 		};
-		int[] ys = {40, 201, 365, 527};
+		// medidas sacadas del video: botones de 32x32 píxeles dibujados a 14/3 px cada uno
+		int[] ys = {37, 196, 364, 522};
 
 		for (int i = 0; i < b.length; i++) {
-			int x = 60;
+			int x = 56;
 			int y = ys[i];
 			Vista v = (Vista) b[i][0];
-			boolean hv = encima(x, y, 144, 140);
-			float k = anim("lat" + i, hv ? 1 : 0, 16);
-			// como en el video: al pasar el ratón el botón se oscurece y se hunde un poco
-			int tinte = Tema.mezclar(0xFFFFFFFF, 0xFF6E727C, k);
-			int hundir = Math.round(k * 3);
-			g.blit(RenderPipelines.GUI_TEXTURED, RuletaMod.id("textures/gui/guia/" + b[i][1] + ".png"), x + 2 + hundir, y + hundir, 0, 0, 140 - hundir * 2, 140 - hundir * 2, 66, 66, 66, 66, Tema.alfa(tinte, a));
+			boolean hv = encima(x, y, 149, 149);
+			// como en el video: al pasar el ratón el botón se oscurece al instante (sin hundirse)
+			String tex = "textures/gui/guia/" + b[i][1] + (hv ? "_hover" : "") + ".png";
+			g.blit(RenderPipelines.GUI_TEXTURED, RuletaMod.id(tex), x, y, 0, 0, 149, 149, 32, 32, 32, 32, Tema.alfa(0xFFFFFFFF, a));
 
 			if (hv) {
 				tooltip((String) b[i][2]);
 			}
 
-			zona(x, y, 144, 140, () -> ir(v));
+			zona(x, y, 149, 149, () -> ir(v));
 		}
 	}
 
 	/** Una fila de la cuadrícula: la ruleta del principio (con su rótulo) y hasta N cosas. */
-	private record Fila(String rotulo, List<Object> cosas) {
+	private record Fila(String rotulo, String icono, List<Object> cosas) {
 	}
 
 	private static <T> void partir(List<Fila> filas, String rotulo, List<T> cosas, int porFila) {
 		for (int i = 0; i < cosas.size(); i += porFila) {
-			filas.add(new Fila(rotulo, new ArrayList<>(cosas.subList(i, Math.min(cosas.size(), i + porFila)))));
+			filas.add(new Fila(rotulo, null, new ArrayList<>(cosas.subList(i, Math.min(cosas.size(), i + porFila)))));
 		}
 	}
 
@@ -483,9 +505,27 @@ public class PantallaGuia extends PantallaBase {
 		return f;
 	}
 
+	/** Una o más filas por categoría abierta; la fila empieza con el icono de la categoría en vez de la ruleta. */
 	private List<Fila> filasObjetos() {
 		List<Fila> f = new ArrayList<>();
-		partir(f, "Recetas", objetos(""), 8);
+
+		for (JsonElement e : categorias) {
+			JsonObject c = e.getAsJsonObject();
+			List<Object> cosas = new ArrayList<>();
+
+			for (JsonElement it : c.getAsJsonArray("items")) {
+				Identifier k = Identifier.tryParse(it.getAsString());
+
+				if (k != null && BuiltInRegistries.ITEM.containsKey(k)) {
+					cosas.add(BuiltInRegistries.ITEM.getValue(k));
+				}
+			}
+
+			for (int i = 0; i < cosas.size(); i += 8) {
+				f.add(new Fila(c.get("nombre").getAsString(), c.get("icono").getAsString(), new ArrayList<>(cosas.subList(i, Math.min(cosas.size(), i + 8)))));
+			}
+		}
+
 		return f;
 	}
 
@@ -504,7 +544,22 @@ public class PantallaGuia extends PantallaBase {
 			}
 
 			Fila fila = filas.get(i);
-			rueda(g, x + 7, fy + 5, 85, a);
+
+			if (fila.icono() != null) {
+				// icono de la categoría y su nombre (solo en la primera fila de cada una)
+				boolean primera = i == 0 || !fila.rotulo().equals(filas.get(i - 1).rotulo());
+
+				if (primera) {
+					objeto(g, Objetos.stack(fila.icono()), x + 18, fy + 6, 4.0F);
+					textoCentrado(g, fila.rotulo(), x + 50, fy + 76, 1.0F, Tema.alfa(0xFFE6E8EE, a));
+
+					if (encima(x + 7, fy + 2, 88, ALTO_FILA - 4) && ratonY >= y && ratonY < y + h) {
+						tooltip(fila.rotulo());
+					}
+				}
+			} else {
+				rueda(g, x + 7, fy + 5, 85, a);
+			}
 
 			for (int j = 0; j < fila.cosas().size(); j++) {
 				int cx = celdasX + j * celda;
@@ -818,7 +873,7 @@ public class PantallaGuia extends PantallaBase {
 		int y = 136;
 		int w = 594;
 		int h = 620 - y;
-		botonCasa(g, 619, 588, () -> ir(Vista.MOBS), a);
+		botonCasa(g, 619, 588, () -> ir(Vista.INICIO), a);
 
 		if (l.isEmpty()) {
 			textoCentrado(g, datosMisiones.isEmpty()
@@ -929,7 +984,7 @@ public class PantallaGuia extends PantallaBase {
 
 	private void buscar(GuiGraphicsExtractor g, float a) {
 		campoBusqueda(g, buscador, busqueda, "Buscar...", 372, 48, a);
-		botonCasa(g, 619, 588, () -> ir(Vista.MOBS), a);
+		botonCasa(g, 619, 588, () -> ir(Vista.INICIO), a);
 		List<Fila> f = new ArrayList<>();
 
 		if (!busqueda.isBlank()) {

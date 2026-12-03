@@ -111,7 +111,10 @@ public final class Servidor {
 		switch (tipo) {
 			case "guia_mobs" -> enviar(p, "guia_mobs", GuiaServidor.mobs(server));
 			case "guia_misiones" -> enviar(p, "guia_misiones", GuiaServidor.misiones(p));
-			case "guia_ocultos" -> enviar(p, "guia_ocultos", GuiaServidor.ocultos(p));
+			case "guia_ocultos" -> {
+				enviar(p, "guia_ocultos", GuiaServidor.ocultos(p));
+				enviar(p, "guia_categorias", CategoriasGuia.json());
+			}
 			case "guia_receta" -> {
 				try {
 					String item = JsonParser.parseString(texto).getAsJsonObject().get("item").getAsString();
@@ -218,6 +221,19 @@ public final class Servidor {
 		if (ServerPlayNetworking.canSend(p, Red.Datos.TYPE)) {
 			ServerPlayNetworking.send(p, new Red.Datos(tipo, json.toString()));
 		}
+	}
+
+	/** Tras activar o desactivar una categoría: la Guía de todos se actualiza. */
+	public static void enviarCategoriasATodos() {
+		if (server == null) {
+			return;
+		}
+
+		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+			enviar(p, "guia_ocultos", GuiaServidor.ocultos(p));
+		}
+
+		enviarATodos("guia_categorias", CategoriasGuia.json());
 	}
 
 	private static void enviarATodos(String tipo, JsonElement json) {

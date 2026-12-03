@@ -108,10 +108,19 @@ public final class CapturasPrueba {
                if (que.equals("misiones")) {
                   java.lang.reflect.Field v = PantallaGuia.class.getDeclaredField("vista");
                   v.setAccessible(true);
+                  // prueba de la vista Objetos (categorías) con el ratón encima de la espada
                   for (Object o : v.getType().getEnumConstants()) {
-                     if (o.toString().equals("MISIONES")) {
-                        v.set(null, o);
+                     if (o.toString().equals("RECETAS")) {
+                        v.set(p, o);
                      }
+                  }
+                  com.mojang.blaze3d.platform.Window w = mc.getWindow();
+                  double k = Math.min(w.getWidth() / 1280.0, w.getHeight() / 720.0);
+                  double ox = (w.getWidth() - 1280 * k) / 2, oy = (w.getHeight() - 720 * k) / 2;
+                  for (String n : new String[]{"xpos", "ypos"}) {
+                     java.lang.reflect.Field f = net.minecraft.client.MouseHandler.class.getDeclaredField(n);
+                     f.setAccessible(true);
+                     f.setDouble(mc.mouseHandler, n.equals("xpos") ? (ox + 130 * k) * w.getScreenWidth() / w.getWidth() : (oy + 270 * k) * w.getScreenHeight() / w.getHeight());
                   }
                } else {
                   java.lang.reflect.Method m = PantallaGuia.class.getDeclaredMethod("verReceta", String.class);

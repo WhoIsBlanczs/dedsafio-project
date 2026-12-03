@@ -74,7 +74,7 @@ public final class ClienteEstado {
 			case "pedestal" -> pedestal = json.getAsJsonObject();
 			case "misiones" -> misiones = json.getAsJsonArray();
 			case "comerciante" -> PantallaComerciante.recibir(json.getAsJsonObject());
-			case "guia_mobs", "guia_misiones", "guia_receta", "guia_ocultos" -> PantallaGuia.recibir(tipo, json);
+			case "guia_mobs", "guia_misiones", "guia_receta", "guia_ocultos", "guia_categorias" -> PantallaGuia.recibir(tipo, json);
 			case "anuncio" -> HudAnuncio.mostrar(json.getAsJsonObject());
 			case "detener" -> HudAnuncio.detener();
 			default -> {
