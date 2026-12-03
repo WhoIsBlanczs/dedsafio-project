@@ -454,7 +454,7 @@ public class PantallaGuia extends PantallaBase {
 			// como en el video: al pasar el ratón el botón se oscurece y se hunde un poco
 			int tinte = Tema.mezclar(0xFFFFFFFF, 0xFF6E727C, k);
 			int hundir = Math.round(k * 3);
-			g.blit(RenderPipelines.GUI_TEXTURED, RuletaMod.id("textures/gui/guia/" + b[i][1] + ".png"), x + 2 + hundir, y + hundir, 0, 0, 140 - hundir * 2, 140 - hundir * 2, 30, 30, 30, 30, Tema.alfa(tinte, a));
+			g.blit(RenderPipelines.GUI_TEXTURED, RuletaMod.id("textures/gui/guia/" + b[i][1] + ".png"), x + 2 + hundir, y + hundir, 0, 0, 140 - hundir * 2, 140 - hundir * 2, 36, 36, 36, 36, Tema.alfa(tinte, a));
 
 			if (hv) {
 				tooltip((String) b[i][2]);
