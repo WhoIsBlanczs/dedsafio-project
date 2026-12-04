@@ -142,19 +142,20 @@ public final class ComandoTornado {
       if (jugadores.isEmpty()) {
          enviarATodos(server);
       } else {
-         int cuantos = AjustesJuego.entero("tornado.momento_cuantos");
+         // Momento Reviil: sale UN tornado nuevo cada vez (al empezar y luego cada minuto), hasta el máximo
+         int maximo = AjustesJuego.entero("tornado.momento_cuantos");
          double separacion = AjustesJuego.entero("tornado.momento_separacion");
          double alcance = Math.max(48.0, server.getPlayerList().getSimulationDistance() * 16.0 - 24.0);
          LISTA.removeIf(t -> {
             for (ServerPlayer p : jugadores) {
-               if (Math.hypot(p.getX() - t.x, p.getZ() - t.z) <= alcance * 2.0) {
+               if (Math.hypot(p.getX() - t.x, p.getZ() - t.z) <= alcance * 4.0) {
                   return false;
                }
             }
 
             return true;
          });
-         int faltan = cuantos - LISTA.size();
+         int faltan = LISTA.size() < maximo ? 1 : 0;
          double[] bun = MomentosBunker.centro();
          List<double[]> puestos = new ArrayList<>();
 
@@ -179,7 +180,8 @@ public final class ComandoTornado {
                   junto |= Math.hypot(x - o[0], z - o[1]) < separacion;
                }
 
-               if (!junto) {
+               // si no hay sitio a la separación pedida, en los últimos intentos vale cualquiera
+               if (!junto || intento >= Math.max(1, faltan) * 45) {
                   double y = sueloBajo(mundo, x, z, Math.max(2.0, radio * 0.35)) - 2.0;
                   LISTA.add(
                      new ComandoTornado.Tornado(
@@ -195,6 +197,7 @@ public final class ComandoTornado {
                         mundo.getRandom().nextDouble() * 1000.0
                      )
                   );
+                  LISTA.get(LISTA.size() - 1).momento = true;
                   puestos.add(new double[]{x, z});
                   puestosNuevos++;
                }
@@ -293,7 +296,35 @@ public final class ComandoTornado {
 
    private static void mover(ServerLevel mundo, ComandoTornado.Tornado t) {
       double v = AjustesJuego.decimal("tornado.velocidad") / 20.0;
-      t.rumbo = t.rumbo + (Math.sin(t.edad * 0.004 + t.semilla) * 0.003 + (mundo.getRandom().nextDouble() - 0.5) * 0.003);
+      if (t.momento) {
+         // los del Momento Reviil recorren el mapa: más rápido, girando más y sin alejarse demasiado de la gente
+         v = Math.max(v, 3.2 / 20.0);
+         t.rumbo = t.rumbo + (Math.sin(t.edad * 0.012 + t.semilla) * 0.012 + (mundo.getRandom().nextDouble() - 0.5) * 0.01);
+         ServerPlayer cerca = null;
+         double mejor = Double.MAX_VALUE;
+
+         for (ServerPlayer p : mundo.players()) {
+            double dd = Math.hypot(p.getX() - t.x, p.getZ() - t.z);
+            if (!p.isSpectator() && dd < mejor) {
+               mejor = dd;
+               cerca = p;
+            }
+         }
+
+         if (cerca != null && mejor > 140.0) {
+            double quiere = Math.atan2(cerca.getZ() - t.z, cerca.getX() - t.x);
+            t.rumbo = t.rumbo + Mth.clamp(Mth.wrapDegrees((float)Math.toDegrees(quiere - t.rumbo)) * (Math.PI / 180.0), -0.02, 0.02);
+         }
+
+         // no se mete en el búnker
+         double[] bun = MomentosBunker.centro();
+         if (bun != null && Math.hypot(t.x - bun[0], t.z - bun[1]) < 60.0) {
+            double fuera = Math.atan2(t.z - bun[1], t.x - bun[0]);
+            t.rumbo = t.rumbo + Mth.clamp(Mth.wrapDegrees((float)Math.toDegrees(fuera - t.rumbo)) * (Math.PI / 180.0), -0.06, 0.06);
+         }
+      } else {
+         t.rumbo = t.rumbo + (Math.sin(t.edad * 0.004 + t.semilla) * 0.003 + (mundo.getRandom().nextDouble() - 0.5) * 0.003);
+      }
       double nx = t.x + Math.cos(t.rumbo) * v;
       double nz = t.z + Math.sin(t.rumbo) * v;
       BlockPos p = BlockPos.containing(nx, t.y, nz);
@@ -335,7 +366,7 @@ public final class ComandoTornado {
       AABB caja = new AABB(t.x - tirar, t.y - 4.0, t.z - tirar, t.x + tirar, t.y + t.alto, t.z + tirar);
 
       for (Entity en : mundo.getEntities((Entity)null, caja, x -> !x.isSpectator() && !x.isRemoved() && (!(x instanceof LivingEntity) || x instanceof Player))) {
-         if (!(en instanceof Player p && (p.getAbilities().flying || p.isCreative())) && !CAPTURAS.containsKey(en.getUUID())) {
+         if (!(en instanceof Player p && (p.getAbilities().flying || p.isCreative())) && !CAPTURAS.containsKey(en.getUUID()) && !MomentosBunker.aSalvo(en)) {
             double dx = en.getX() - t.x;
             double dz = en.getZ() - t.z;
             double d = Math.sqrt(dx * dx + dz * dz);
@@ -557,6 +588,8 @@ public final class ComandoTornado {
       int edad;
       final int vida;
       final double semilla;
+      /** Sale del Momento Reviil de los tornados: recorre el mapa. */
+      boolean momento;
 
       Tornado(int id, ResourceKey<Level> dim, double x, double y, double z, float radio, float alto, double rumbo, int vida, double semilla) {
          this.id = id;

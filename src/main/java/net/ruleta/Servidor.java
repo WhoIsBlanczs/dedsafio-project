@@ -554,6 +554,13 @@ public final class Servidor {
 		return !json.has(clave) || json.get(clave).getAsBoolean();
 	}
 
+	/** Solo para las pruebas automáticas: lanza la ruleta como si se hubiera pulsado «Lanzar» en el menú. */
+	public static void lanzarPrueba(ServerPlayer quien, String json) {
+		if (Boolean.getBoolean("ruleta.capturas")) {
+			lanzar(quien, com.google.gson.JsonParser.parseString(json).getAsJsonObject());
+		}
+	}
+
 	private static void lanzar(ServerPlayer quien, JsonObject json) {
 		String para = json.has("para") ? json.get("para").getAsString() : "";
 		List<ServerPlayer> destino = new ArrayList<>();

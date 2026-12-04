@@ -1,0 +1,2 @@
+say CERRAR_PANTALLA
+say VISTA3

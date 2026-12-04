@@ -38,6 +38,8 @@ public final class MomentosBunker {
    @Nullable
    private static String activo;
    private static long cierra = -1L;
+   /** Cuándo empezó el contador del búnker (para saber cuánto falta). */
+   private static long cuentaDesde = -1L;
    private static long abre = -1L;
    private static boolean cerrada;
    private static boolean netherFuera;
@@ -91,6 +93,36 @@ public final class MomentosBunker {
       }
 
       bunkerDePhora = false;
+   }
+
+   /**
+    * Agujeros Negros: cuánto se están tragando el terreno, de 0 (recién empieza el contador) a 1 (se acabó el
+    * tiempo y el búnker está cerrado). Sube a medida que queda menos tiempo.
+    */
+   public static double agujerosFuerza() {
+      if (!"bunker_agujeros".equals(activo)) {
+         return 0.0;
+      }
+
+      if (cerrada) {
+         return 1.0;
+      }
+
+      if (cuentaDesde < 0L || cierra <= cuentaDesde) {
+         return 0.0;
+      }
+
+      return Math.max(0.0, Math.min(1.0, (double)(tick - cuentaDesde) / (double)(cierra - cuentaDesde)));
+   }
+
+   /** Un jugador (o mob) está a salvo dentro del búnker o del refugio de Micosafío. */
+   public static boolean aSalvo(net.minecraft.world.entity.Entity e) {
+      if (e instanceof ServerPlayer p && net.ruleta.bunker.RefugioHS.dentro(p)) {
+         return true;
+      }
+
+      return e.level() instanceof net.minecraft.server.level.ServerLevel nivel
+         && (Bunkers.interiorDe(nivel, e.blockPosition()) != null || Bunkers.interiorDe(nivel, BlockPos.containing(e.getEyePosition())) != null);
    }
 
    /** Agujeros Negros: se acabó el contador y el búnker está cerrado, los agujeros empiezan a tragarse todo. */
@@ -219,6 +251,7 @@ public final class MomentosBunker {
          cierreFinal = -1L;
          Bunkers.mostrarMarcador(server, bunker);
          cierra = tick + (segundos > 0 ? segundos : AjustesJuego.entero("bunker.contador")) * 20L;
+         cuentaDesde = tick;
          abre = -1L;
          cerrada = false;
          ponerPuerta(server, true);

@@ -59,50 +59,97 @@ public class AgujeroNegroEntity extends Entity {
             this.discard();
          } else {
             for (ServerPlayer jugador : mundo.players()) {
-               if (!jugador.isSpectator() && !jugador.isCreative() && jugador.isAlive()) {
+               if (!jugador.isSpectator() && !jugador.isCreative() && jugador.isAlive() && !net.ruleta.MomentosBunker.aSalvo(jugador)) {
                   this.atraer(jugador);
                }
             }
 
-            if (net.ruleta.MomentosBunker.agujerosDevorando()) {
-               this.devorar(mundo);
+            double fuerza = net.ruleta.MomentosBunker.agujerosFuerza();
+            if (fuerza > 0.08) {
+               this.devorar(mundo, fuerza);
             } else {
                this.comido = -1.0;
             }
+
+            this.moverVolando(mundo);
          }
       }
    }
 
    /** Radio hasta donde ya se está tragando el terreno (-1 = todavía no empezó). */
    private double comido = -1.0;
+   /** Bloques que se despegaron del suelo y van volando hacia el agujero. */
+   private final java.util.List<Volando> volando = new java.util.ArrayList<>();
+
+   private static final class Volando {
+      final net.minecraft.world.entity.item.FallingBlockEntity e;
+      final double ang0;
+      int edad;
+
+      Volando(net.minecraft.world.entity.item.FallingBlockEntity e, double ang0) {
+         this.e = e;
+         this.ang0 = ang0;
+      }
+   }
 
    /**
-    * Se acabó el tiempo del Momento: el agujero se traga lo que tiene alrededor (bloques, mobs y objetos) y
-    * va agrandando la zona poco a poco. El búnker (y el refugio de Micosafío) no se toca.
+    * El agujero se traga lo que tiene alrededor (bloques, mobs y objetos). Empieza flojo con el contador y se va
+    * tragando más y más a medida que queda menos tiempo; cuando se acaba, va a tope y agranda la zona poco a poco.
+    * El búnker (y el refugio de Micosafío) no se toca.
     */
-   private void devorar(ServerLevel mundo) {
+   private void devorar(ServerLevel mundo, double fuerza) {
       double r0 = this.radio();
+      // 0..1 suavizado: casi nada al principio del contador, mucho al final
+      double f = Math.pow(Math.max(0.0, (fuerza - 0.08) / 0.92), 1.6);
+      boolean tope = fuerza >= 1.0;
 
-      if (this.comido < 0.0) {
-         this.comido = r0 * 0.6;
+      if (tope) {
+         if (this.comido < r0 * 3.0) {
+            this.comido = r0 * 3.0;
+         }
+
+         double max = Math.max(r0 * 3.0, Math.min(r0 * 5.0, r0 + 160.0));
+         this.comido = Math.min(max, this.comido + 0.06);
+      } else {
+         // con el contador el alcance crece hasta 3 veces el radio cuando se acaba el tiempo
+         this.comido = r0 * (0.8 + 2.2 * f);
       }
 
-      double tope = Math.min(r0 * 3.0, r0 + 160.0);
-      this.comido = Math.min(tope, this.comido + 0.06);
       double R = this.comido;
+      int presupuesto = tope ? 450 : (int)Math.round(3 + 160 * f);
+      int vuelan = tope ? 6 : (int)Math.round(1 + 4 * f);
       net.minecraft.util.RandomSource rnd = this.getRandom();
       net.minecraft.core.BlockPos.MutableBlockPos p = new net.minecraft.core.BlockPos.MutableBlockPos();
       net.minecraft.world.level.block.state.BlockState aire = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
       int comidos = 0;
 
-      for (int i = 0; i < 900 && comidos < 450; i++) {
-         // punto al azar dentro de la esfera de radio R (más denso cerca del borde que avanza)
-         double u = Math.cbrt(0.35 + 0.65 * rnd.nextDouble());
-         double th = rnd.nextDouble() * Math.PI * 2.0;
-         double cz = rnd.nextDouble() * 2.0 - 1.0;
-         double sq = Math.sqrt(1.0 - cz * cz);
-         double d = R * u;
-         p.set(this.getX() + d * sq * Math.cos(th), this.getY() + d * cz, this.getZ() + d * sq * Math.sin(th));
+      for (int i = 0; i < presupuesto * 3 && comidos < presupuesto; i++) {
+         if (rnd.nextInt(10) < 7) {
+            // la superficie que queda debajo y alrededor: se va pelando el suelo de arriba hacia abajo
+            double a = rnd.nextDouble() * Math.PI * 2.0;
+            double d = R * Math.sqrt(rnd.nextDouble());
+            int bx = net.minecraft.util.Mth.floor(this.getX() + Math.cos(a) * d);
+            int bz = net.minecraft.util.Mth.floor(this.getZ() + Math.sin(a) * d);
+            p.set(bx, this.getY(), bz);
+            if (!mundo.isLoaded(p)) {
+               continue;
+            }
+
+            int top = mundo.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz) - 1;
+            p.setY(Math.min(top, (int)Math.floor(this.getY())));
+            double dy = p.getY() - this.getY();
+            if (d * d + dy * dy > R * R) {
+               continue;
+            }
+         } else {
+            // punto al azar dentro de la esfera de radio R (más denso cerca del borde que avanza)
+            double u = Math.cbrt(0.35 + 0.65 * rnd.nextDouble());
+            double th = rnd.nextDouble() * Math.PI * 2.0;
+            double cz = rnd.nextDouble() * 2.0 - 1.0;
+            double sq = Math.sqrt(1.0 - cz * cz);
+            double d = R * u;
+            p.set(this.getX() + d * sq * Math.cos(th), this.getY() + d * cz, this.getZ() + d * sq * Math.sin(th));
+         }
 
          if (p.getY() < mundo.getMinY() + 1 || p.getY() >= mundo.getMaxY() || !mundo.isLoaded(p)) {
             continue;
@@ -110,8 +157,24 @@ public class AgujeroNegroEntity extends Entity {
 
          net.minecraft.world.level.block.state.BlockState st = mundo.getBlockState(p);
 
-         if (st.isAir() || st.getDestroySpeed(mundo, p) < 0.0F || net.ruleta.bunker.Bunkers.protegido(mundo, p, st)
+         if (st.isAir() || !st.getFluidState().isEmpty() || st.getDestroySpeed(mundo, p) < 0.0F || net.ruleta.bunker.Bunkers.protegido(mundo, p, st)
             || net.ruleta.MomentosBunker.enBunkerProtegido(mundo, p, 3)) {
+            continue;
+         }
+
+         // los que están a la vista se despegan del suelo y salen volando hacia el agujero
+         if (vuelan > 0 && this.volando.size() < 90 && mundo.getBlockState(p.above()).isAir() && (st.isSolidRender() || st.is(net.minecraft.tags.BlockTags.LEAVES))) {
+            net.minecraft.world.entity.item.FallingBlockEntity fb = net.minecraft.world.entity.item.FallingBlockEntity.fall(mundo, p.immutable(), st);
+            fb.noPhysics = true;
+            fb.setNoGravity(true);
+            fb.disableDrop();
+            fb.dropItem = false;
+            fb.setDeltaMovement((rnd.nextDouble() - 0.5) * 0.04, 0.12 + rnd.nextDouble() * 0.08, (rnd.nextDouble() - 0.5) * 0.04);
+            fb.needsSync = true;
+            this.volando.add(new Volando(fb, rnd.nextDouble() * Math.PI * 2.0));
+            mundo.levelEvent(2001, p, net.minecraft.world.level.block.Block.getId(st));
+            vuelan--;
+            comidos++;
             continue;
          }
 
@@ -127,8 +190,9 @@ public class AgujeroNegroEntity extends Entity {
       if (this.tickCount % 2 == 0) {
          net.minecraft.world.phys.AABB caja = this.getBoundingBox().inflate(R * 1.3);
 
-         for (Entity e : mundo.getEntities(this, caja, x -> !(x instanceof ServerPlayer) && !(x instanceof AgujeroNegroEntity))) {
-            if (net.ruleta.MomentosBunker.enBunkerProtegido(mundo, e.blockPosition(), 0)) {
+         for (Entity e : mundo.getEntities(this, caja, x -> !(x instanceof ServerPlayer) && !(x instanceof AgujeroNegroEntity)
+            && !(x instanceof net.minecraft.world.entity.item.FallingBlockEntity))) {
+            if (net.ruleta.MomentosBunker.enBunkerProtegido(mundo, e.blockPosition(), 0) || net.ruleta.MomentosBunker.aSalvo(e)) {
                continue;
             }
 
@@ -138,11 +202,79 @@ public class AgujeroNegroEntity extends Entity {
             if (dist < this.dentro()) {
                e.discard();
             } else {
-               e.setDeltaMovement(e.getDeltaMovement().scale(0.8).add(hacia.scale(Math.min(1.2, 6.0 / dist) / dist)));
+               double k = tope ? 1.0 : 0.35 + 0.65 * f;
+               e.setDeltaMovement(e.getDeltaMovement().scale(0.8).add(hacia.scale(k * Math.min(1.2, 6.0 / dist) / dist)));
                e.needsSync = true;
             }
          }
       }
+   }
+
+   /**
+    * Animación de los bloques arrancados: primero se despegan del suelo temblando, luego giran en espiral hacia
+    * el agujero cada vez más rápido y desaparecen al llegar al centro.
+    */
+   private void moverVolando(ServerLevel mundo) {
+      java.util.Iterator<Volando> it = this.volando.iterator();
+
+      while (it.hasNext()) {
+         Volando v = it.next();
+         net.minecraft.world.entity.item.FallingBlockEntity e = v.e;
+         v.edad++;
+
+         if (e.isRemoved() || v.edad > 400) {
+            e.discard();
+            it.remove();
+            continue;
+         }
+
+         e.time = 1; // que no se borre solo ni intente posarse
+         Vec3 hacia = this.position().subtract(e.position());
+         double d = hacia.length();
+
+         if (d < Math.max(1.5, this.radio() * 0.25)) {
+            if (v.edad % 1 == 0) {
+               mundo.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, e.getX(), e.getY() + 0.5, e.getZ(), 6, 0.3, 0.3, 0.3, 0.05);
+            }
+
+            e.discard();
+            it.remove();
+            continue;
+         }
+
+         Vec3 vel;
+         if (v.edad < 14) {
+            // se despega: sube despacio y tiembla
+            double temblor = 0.06 * Math.sin(v.edad * 2.3 + v.ang0 * 5.0);
+            vel = new Vec3(temblor, 0.1 + 0.012 * v.edad, -temblor);
+            if (v.edad == 1) {
+               mundo.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, e.getX(), e.getY(), e.getZ(), 3, 0.3, 0.05, 0.3, 0.01);
+            }
+         } else {
+            // espiral hacia el centro, cada vez más rápido
+            Vec3 dir = hacia.scale(1.0 / d);
+            Vec3 lado = new Vec3(-dir.z, 0.0, dir.x);
+            double rapidez = Math.min(2.2, 0.25 + (v.edad - 14) * 0.03 + 6.0 / Math.max(4.0, d));
+            vel = dir.scale(rapidez).add(lado.scale(rapidez * 0.55)).add(0.0, 0.05 * Math.sin(v.edad * 0.3), 0.0);
+         }
+
+         e.setDeltaMovement(vel);
+         e.needsSync = true;
+
+         if (v.edad % 4 == 0) {
+            mundo.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, e.getX(), e.getY() + 0.5, e.getZ(), 1, 0.2, 0.2, 0.2, 0.0);
+         }
+      }
+   }
+
+   @Override
+   public void remove(Entity.RemovalReason razon) {
+      for (Volando v : this.volando) {
+         v.e.discard();
+      }
+
+      this.volando.clear();
+      super.remove(razon);
    }
 
    private void atraer(ServerPlayer jugador) {

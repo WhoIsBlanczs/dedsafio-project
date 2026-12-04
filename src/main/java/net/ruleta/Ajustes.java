@@ -198,8 +198,8 @@ public final class Ajustes {
 		num("tornado.dano_giro", "Daño mientras giras", "Daño de cada golpe a quien está girando dentro del tornado (ignora la armadura; el Tótem sí salva). Cada cuánto: «Cada cuánto daña».", 0, 20, 0.5, 0.5, Unidad.CORAZONES);
 		num("tornado.altura_traga", "Altura a la que te traga", "A qué fracción de la altura del embudo te traga (0,6 = al 60 %).", 0.1, 1, 0.05, 0.6, Unidad.X_ALTURA);
 		bool("tornado.traga", "Te traga al llegar arriba", "Apagado: al llegar arriba te suelta (con caída lenta) en vez de tragarte.", true);
-		num("tornado.reviil_cantidad", "Momento Reviil: cantidad de tornados", "Cuántos tornados salen en el Momento Reviil de los tornados (repartidos por los chunks cargados, a la separación mínima).", 1, 500, 1, 12, Unidad.NADA);
-		num("tornado.reviil_reponer", "Momento Reviil: reponer cada", "Cada cuántos segundos se quitan los tornados que quedaron lejos de todos y se ponen nuevos cerca de los jugadores.", 1, 600, 1, 10, Unidad.SEGUNDOS);
+		num("tornado.reviil_cantidad", "Momento Reviil: máximo de tornados", "Cuántos tornados puede haber a la vez en el Momento Reviil de los tornados (sale uno nuevo cada minuto hasta este número).", 1, 500, 1, 12, Unidad.NADA);
+		num("tornado.reviil_cada", "Momento Reviil: un tornado nuevo cada", "Cada cuántos segundos aparece un tornado nuevo (empieza con uno y se van sumando). Recorren el mapa.", 5, 600, 5, 60, Unidad.SEGUNDOS);
 		num("tornado.reviil_separacion", "Momento Reviil: separación mínima", "Distancia mínima entre dos tornados de ese Momento Reviil.", 0, 2000, 10, 400, Unidad.BLOQUES);
 
 		cat("Herobrine y Linterna");
