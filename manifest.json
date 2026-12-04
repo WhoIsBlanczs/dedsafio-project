@@ -2,7 +2,7 @@
   "repositorio": "WhoIsBlanczs/dedsafio-project",
   "minecraft": "26.3",
   "loader": "fabric",
-  "actualizado": "2026-12-04T03:33:53Z",
+  "actualizado": "2026-12-04T03:34:15Z",
   "mods": [
     {
       "id": "ruletafanproject",
@@ -116,7 +116,7 @@
     },
     {
       "id": "template-mod",
-      "nombre": "Template Mod",
+      "nombre": "Nexo",
       "descripcion": "Criaturas e items de Nexo. Port a Minecraft 26.3.",
       "rama": "nexo-26.3",
       "version": "1.0.0+build.232",
