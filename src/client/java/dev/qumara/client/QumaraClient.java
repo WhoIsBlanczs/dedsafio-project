@@ -32,6 +32,7 @@ public class QumaraClient implements ClientModInitializer {
    private static boolean qumara$roarPlayedForCamera;
 
    public void onInitializeClient() {
+      CapturasPrueba.init();
       EntityRendererRegistry.register(ModEntities.QUMARA, QumaraRenderer::new);
       EntityRendererRegistry.register(ModEntities.QUMARA_CAMERA, QumaraCameraRenderer::new);
       EntityRendererRegistry.register(ModEntities.OFIDIA, OfidiaRenderer::new);
