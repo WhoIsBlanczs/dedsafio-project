@@ -2,7 +2,7 @@
   "repositorio": "WhoIsBlanczs/dedsafio-project",
   "minecraft": "26.3",
   "loader": "fabric",
-  "actualizado": "2026-12-04T05:34:49Z",
+  "actualizado": "2026-12-04T23:31:49Z",
   "mods": [
     {
       "id": "ruletafanproject",
@@ -138,36 +138,36 @@
       "nombre": "Ofidia + Qumara",
       "descripcion": "Mod de jefes para Fabric 26.3 con Qumara y Ofidia, el dragón espectral del Limbo.",
       "rama": "qumara-26.3",
-      "version": "1.0.0+build.256",
-      "build": 256,
+      "version": "1.0.0+build.259",
+      "build": 259,
       "minecraft": "~26.3",
       "loader": "fabric",
       "depende": {
         "fabric-api": "*"
       },
       "archivo": "qumara-26.3-1.0.0.jar",
-      "tamano": 23985237,
-      "sha256": "08d1b351e3b93a5644d53a8ea3aa47b78fda7d5db5bcbe575a61448d52ac3632",
-      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/qumara-26.3-256/qumara-26.3-1.0.0.jar",
-      "publicado": "2026-12-04T05:06:40Z"
+      "tamano": 23985638,
+      "sha256": "4aeeb3da35bc8721b71279c9f777131ddb567644bbd4ba67212b560630ed5d92",
+      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/qumara-26.3-259/qumara-26.3-1.0.0.jar",
+      "publicado": "2026-12-04T06:14:31Z"
     },
     {
       "id": "ruleta",
       "nombre": "Ruleta DEDsafío 4 (26.3)",
       "descripcion": "Menú G de la Ruleta de DEDsafío 4 con todo su contenido (mobs, ítems, bloques y Momentos Reviil), conectado con Hombrosafío y CasinoHS. De fan para fans, sin fines de lucro.",
       "rama": "ruleta-completa-26.3",
-      "version": "1.0.0+build.238",
-      "build": 238,
+      "version": "1.0.0+build.266",
+      "build": 266,
       "minecraft": "~26.3",
       "loader": "fabric",
       "depende": {
         "fabric-api": "*"
       },
       "archivo": "ruleta-dedsafio4-26.3-1.0.0.jar",
-      "tamano": 58662089,
-      "sha256": "dd6be0f44521e42e9ca5ce50c87c587c48f6b2ea93bba963ac5e799203fcf42b",
-      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/ruleta-completa-26.3-238/ruleta-dedsafio4-26.3-1.0.0.jar",
-      "publicado": "2026-12-03T21:45:57Z"
+      "tamano": 58759241,
+      "sha256": "fc95286e8ee338e28004fca2e1a0b0970aeaeb0d63c046adc26e432edd0f32af",
+      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/ruleta-completa-26.3-266/ruleta-dedsafio4-26.3-1.0.0.jar",
+      "publicado": "2026-12-04T23:30:16Z"
     },
     {
       "id": "modminds",
