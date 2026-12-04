@@ -1,0 +1,1 @@
+say VISTA7
