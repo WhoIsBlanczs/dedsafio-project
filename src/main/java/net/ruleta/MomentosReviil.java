@@ -207,6 +207,7 @@ public final class MomentosReviil {
          EXTRA.put(id, e.length > 3 && e[3] != null ? e[3] : "");
       }
 
+      if (Boolean.getBoolean("ruleta.capturas")) System.out.println("ECLDBG activarDesdeMenu activos=" + ACTIVOS + " fallos=" + fallos);
       if (!ACTIVOS.isEmpty()) {
          MomentoReviil.empezar(server, duracion, false, false);
          lanzarElegidos(server);

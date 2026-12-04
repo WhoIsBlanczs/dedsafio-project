@@ -90,6 +90,7 @@ public final class ComandoEclipse {
    }
 
    public static void empezarMomento(MinecraftServer server, int segundosTotalidad) {
+      if (Boolean.getBoolean("ruleta.capturas")) System.out.println("ECLDBG empezarMomento");
       ServerLevel mundo = server.overworld();
       long base = horaInicio >= 0L ? horaNormal() : net.ruleta.compat.Reloj.hora(server);
       desde = tick;

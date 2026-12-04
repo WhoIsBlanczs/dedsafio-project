@@ -245,6 +245,7 @@ public final class MomentosBunker {
          int[] t = tiemposEclipse();
          pasoEclipse = 2;
          eclipseEn = tick + t[0] * 20L;
+         if (Boolean.getBoolean("ruleta.capturas")) System.out.println("ECLDBG empezar eclipseEn=" + eclipseEn + " tick=" + tick);
       } else if (esDelBunker(id) && bunker != null) {
          activo = id;
          encerrados = segundosCerrada > 0 ? segundosCerrada * 20L : AjustesJuego.ticks("bunker.cerrado");
@@ -557,7 +558,9 @@ public final class MomentosBunker {
    }
 
    private static void eclipse(MinecraftServer server) {
+      if (Boolean.getBoolean("ruleta.capturas") && eclipseEn >= 0L && tick % 40L == 0L) System.out.println("ECLDBG espera paso=" + pasoEclipse + " en=" + eclipseEn + " tick=" + tick + " ocupado=" + Mensajes.ocupado());
       if (eclipseEn >= 0L && tick >= eclipseEn && !Mensajes.ocupado()) {
+         if (Boolean.getBoolean("ruleta.capturas")) System.out.println("ECLDBG paso " + pasoEclipse);
          eclipseEn = -1L;
          int paso = pasoEclipse;
          int[] t = tiemposEclipse();
@@ -606,6 +609,7 @@ public final class MomentosBunker {
    }
 
    static void alTerminarReviil(MinecraftServer server) {
+      if (Boolean.getBoolean("ruleta.capturas")) System.out.println("ECLDBG alTerminarReviil");
       eclipseEn = -1L;
       pasoEclipse = 0;
       eclipseElegido = false;

@@ -54,6 +54,8 @@ public final class ServidorJuego {
       ServerLifecycleEvents.SERVER_STOPPED.register(servidor -> actual = null);
       ServerTickEvents.END_SERVER_TICK.register(ComandoEclipse::alTick);
       ServerTickEvents.END_SERVER_TICK.register(MomentosReviil::alTick);
+      // el Momento Reviil con duración se termina solo al acabar el tiempo
+      ServerTickEvents.END_SERVER_TICK.register(MomentoReviil::tick);
       ServerTickEvents.END_SERVER_TICK.register(MomentoReviil::tick);
       ServerTickEvents.END_SERVER_TICK.register(net.ruleta.bunker.Bunkers::alTickServidor);
       ServerTickEvents.END_SERVER_TICK.register(net.ruleta.tornado.ComandoTornado::alTick);
