@@ -1,6 +1,5 @@
 time set day
 weather clear
-gamerule doDaylightCycle false
 effect give @a resistance 99999 255 true
 effect give @a regeneration 99999 255 true
 effect give @a saturation 99999 255 true
