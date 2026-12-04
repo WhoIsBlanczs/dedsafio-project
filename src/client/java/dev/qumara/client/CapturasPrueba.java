@@ -19,7 +19,7 @@ public final class CapturasPrueba {
          return;
       }
       probado = true;
-      for (String n : new String[]{"hidden", "hideGui"}) {
+      for (String n : new String[]{"isHidden", "hidden"}) {
          try {
             java.lang.reflect.Field f = mc.gui.hud.getClass().getDeclaredField(n);
             f.setAccessible(true);
