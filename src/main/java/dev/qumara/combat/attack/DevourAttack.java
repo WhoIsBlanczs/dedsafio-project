@@ -14,10 +14,10 @@ public class DevourAttack extends BossAttack {
    public static final float SUCK0 = 20.0F;
    public static final float CHOMP = 62.0F;
    public static final float TOTAL = 80.0F;
-   public static final float R_IN = 2.6F;
-   public static final float R_OUT = 22.099998F;
+   public static final float R_IN = 7.8F;
+   public static final float R_OUT = 66.299994F;
    public static final float HALF_ANGLE = 55.0F;
-   public static final double PULL_RANGE = 38.999998569488525;
+   public static final double PULL_RANGE = 116.999996;
    private DangerZone zone;
    private Vec3 mouth;
 
@@ -43,9 +43,9 @@ public class DevourAttack extends BossAttack {
       double half = Math.toRadians(55.0);
       double y = b.groundY(b.getX(), b.getZ());
       this.zone = this.show(
-         b, new DangerShape.Arc(b.getX(), b.getZ(), 2.6F, 22.099998F, (float)(a - half), (float)(2.0 * half)), y, 62.0F, 10.0F, 9
+         b, new DangerShape.Arc(b.getX(), b.getZ(), 7.8F, 66.299994F, (float)(a - half), (float)(2.0 * half)), y, 62.0F, 10.0F, 9
       );
-      this.mouth = b.position().add(f.scale(4.16F)).add(0.0, 13.243749514222145, 0.0);
+      this.mouth = b.position().add(f.scale(12.48F)).add(0.0, 39.731249, 0.0);
       b.sound(ModSounds.WARNING, 3.0F, 0.6F);
       b.sound(ModSounds.SPAWN_RUMBLE, 4.0F, 0.7F);
    }
@@ -59,7 +59,7 @@ public class DevourAttack extends BossAttack {
          for (ServerPlayer p : b.players()) {
             Vec3 d = this.mouth.subtract(p.position()).multiply(1.0, 0.0, 1.0);
             double dist = d.length();
-            if (!(dist > 38.999998569488525) && !(dist < 1.2)) {
+            if (!(dist > 116.999996) && !(dist < 1.2)) {
                Vec3 v = d.normalize().scale(strength);
                Vec3 cur = p.getDeltaMovement();
                double hx = cur.x + v.x;
@@ -77,7 +77,7 @@ public class DevourAttack extends BossAttack {
 
          if ((int)now % 2 == 0) {
             for (int ring = 0; ring < 3; ring++) {
-               double r = 22.099998F * (1.0 - (progress * 3.0 + ring / 3.0) % 1.0) + 0.8;
+               double r = 66.299994F * (1.0 - (progress * 3.0 + ring / 3.0) % 1.0) + 0.8;
                Vec3 f = b.forward();
                double a0 = Math.atan2(f.z, f.x);
 
@@ -104,7 +104,7 @@ public class DevourAttack extends BossAttack {
       if (crossed(prev, now, 62.0F)) {
          for (ServerPlayer px : b.zones().playersIn(this.zone)) {
             b.hurtPlayer(px, 22.0F);
-            if (px.position().distanceTo(b.position()) < 8.32F) {
+            if (px.position().distanceTo(b.position()) < 24.96F) {
                b.hurtPlayer(px, 10.0F);
             }
 

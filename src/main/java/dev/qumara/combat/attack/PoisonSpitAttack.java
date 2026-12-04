@@ -17,7 +17,7 @@ public class PoisonSpitAttack extends BossAttack {
    public static final float[] SPIT = new float[]{20.0F, 26.0F, 32.0F, 38.0F, 44.0F};
    public static final float FLIGHT = 18.0F;
    public static final float TOTAL = 70.0F;
-   public static final float RADIUS = 3.8999999F;
+   public static final float RADIUS = 11.7F;
    private final List<PoisonSpitAttack.Glob> globs = new ArrayList<>();
    private LivingEntity target;
    private int count;
@@ -71,15 +71,15 @@ public class PoisonSpitAttack extends BossAttack {
    private void launch(QumaraEntity b, int i, float at) {
       Vec3 base = this.target != null && this.target.isAlive()
          ? this.target.position().add(this.target.getDeltaMovement().multiply(b.ticks(18.0F) * 0.6, 0.0, b.ticks(18.0F) * 0.6))
-         : b.position().add(b.forward().scale(25.999999046325684));
+         : b.position().add(b.forward().scale(77.999997));
       Vec3 dir = base.subtract(b.position()).multiply(1.0, 0.0, 1.0);
       dir = dir.lengthSqr() < 0.001 ? b.forward() : dir.normalize();
       Vec3 side = new Vec3(-dir.z, 0.0, dir.x);
-      double spread = (i - (this.count - 1) / 2.0) * 4.5;
+      double spread = (i - (this.count - 1) / 2.0) * 13.5;
       Vec3 p = base.add(side.scale(spread)).add(dir.scale(i % 2 == 0 ? 0.0 : 3.0));
       double y = b.groundY(p.x, p.z);
-      Vec3 from = b.position().add(b.forward().scale(5.0)).add(0.0, 14.743749514222145, 0.0);
-      DangerZone z = this.show(b, new DangerShape.Circle(p.x, p.z, 3.8999999F), y, 18.0F, 6.0F, 3);
+      Vec3 from = b.position().add(b.forward().scale(5.0)).add(0.0, 44.231249, 0.0);
+      DangerZone z = this.show(b, new DangerShape.Circle(p.x, p.z, 11.7F), y, 18.0F, 6.0F, 3);
       this.globs.add(new PoisonSpitAttack.Glob(z, from, new Vec3(p.x, y, p.z), at, at + 18.0F));
       b.sound(ModSounds.VINE_WHIP, 2.5F, 0.6F + 0.1F * i);
       Vfx.burst(b.sw(), Vfx.POISON_DUST, from, 12, 0.8, 0.1);
@@ -93,8 +93,8 @@ public class PoisonSpitAttack extends BossAttack {
          p.needsSync = true;
       }
 
-      Vfx.poisonBurst(b.sw(), g.at, 3.8999999F);
-      b.addLingering(new PoisonPool(g.at, 3.8999999F, 140));
+      Vfx.poisonBurst(b.sw(), g.at, 11.7F);
+      b.addLingering(new PoisonPool(g.at, 11.7F, 140));
       b.sound(ModSounds.ROOTS_GROW, 2.5F, 1.6F);
    }
 

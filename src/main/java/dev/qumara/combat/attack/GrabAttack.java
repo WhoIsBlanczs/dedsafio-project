@@ -14,9 +14,9 @@ public class GrabAttack extends BossAttack {
    public static final float SQUEEZE = 20.0F;
    public static final float THROW = 36.0F;
    public static final float TOTAL = 48.0F;
-   public static final double FORWARD = 9.09999966621399;
-   public static final double SIDE = 1.8459999322891234;
-   public static final float RADIUS = 7.7999997F;
+   public static final double FORWARD = 27.299999;
+   public static final double SIDE = 5.538;
+   public static final float RADIUS = 23.399999F;
    private final LivingEntity victim;
    private char side = 'r';
    private Vec3 center;
@@ -41,11 +41,11 @@ public class GrabAttack extends BossAttack {
       Vec3 d = this.victim.position().subtract(b.position());
       this.side = (char)(d.dot(b.right()) >= 0.0 ? 114 : 108);
       this.center = b.position()
-         .add(b.forward().scale(9.09999966621399))
-         .add(b.right().scale(this.side == 'r' ? 1.8459999322891234 : -1.8459999322891234));
+         .add(b.forward().scale(27.299999))
+         .add(b.right().scale(this.side == 'r' ? 5.538 : -5.538));
       double y = b.groundY(this.center.x, this.center.z);
       this.center = new Vec3(this.center.x, y, this.center.z);
-      this.zone = this.show(b, new DangerShape.Circle(this.center.x, this.center.z, 7.7999997F), y, 20.0F, 18.0F, 9);
+      this.zone = this.show(b, new DangerShape.Circle(this.center.x, this.center.z, 23.399999F), y, 20.0F, 18.0F, 9);
       b.sound(ModSounds.ARM_MOVE, 3.0F, 0.9F);
    }
 

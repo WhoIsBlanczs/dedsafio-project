@@ -11,7 +11,7 @@ import net.minecraft.world.phys.Vec3;
 public class PoisonCloudAttack extends BossAttack {
    public static final float BURST = 24.0F;
    public static final float TOTAL = 64.0F;
-   public static final double R = 16.899999380111694;
+   public static final double R = 50.699998;
 
    @Override
    public String animation() {
@@ -26,7 +26,7 @@ public class PoisonCloudAttack extends BossAttack {
    @Override
    public void start(QumaraEntity b, LivingEntity target) {
       Vec3 c = b.position();
-      this.show(b, new DangerShape.Circle(c.x, c.z, 16.9F), b.groundY(c.x, c.z), 24.0F, 40.0F, 6);
+      this.show(b, new DangerShape.Circle(c.x, c.z, 50.7F), b.groundY(c.x, c.z), 24.0F, 40.0F, 6);
       b.sound(ModSounds.WARNING, 3.5F, 0.6F);
       b.sound(ModSounds.SPAWN_RUMBLE, 4.0F, 0.9F);
    }
@@ -34,7 +34,7 @@ public class PoisonCloudAttack extends BossAttack {
    @Override
    public void tick(QumaraEntity b, float prev, float now) {
       if (now > 4.0F && now < 24.0F && (int)now % 3 == 0) {
-         Vfx.burst(b.sw(), Vfx.POISON_DUST, b.position().add(0.0, 7.946249708533287, 0.0), 8, 3.0, 0.02);
+         Vfx.burst(b.sw(), Vfx.POISON_DUST, b.position().add(0.0, 23.838749, 0.0), 8, 3.0, 0.02);
       }
 
       if (crossed(prev, now, 24.0F)) {
@@ -42,8 +42,8 @@ public class PoisonCloudAttack extends BossAttack {
          b.addLingering(
             new ToxicCloud(
                new Vec3(c.x, b.groundY(c.x, c.z), c.z),
-               7.7999997F,
-               16.899999380111694,
+               23.399999F,
+               50.699998,
                b.ticks(40.0F),
                b.ticks(110.0F)
             )

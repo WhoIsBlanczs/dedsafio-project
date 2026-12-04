@@ -19,8 +19,8 @@ public class CycloneAttack extends BossAttack {
    public static final float T1 = 64.0F;
    public static final float PSI0 = -28.0F;
    public static final float PSI1 = 720.0F;
-   public static final float R_IN = 7.2799997F;
-   public static final float R_OUT = 16.64F;
+   public static final float R_IN = 21.839999F;
+   public static final float R_OUT = 49.92F;
    private DangerZone zone;
    private Vec3 center;
    private final Map<UUID, Long> lastHit = new HashMap<>();
@@ -55,7 +55,7 @@ public class CycloneAttack extends BossAttack {
       double sign = Math.signum(Mth.wrapDegrees((float)Math.toDegrees(a1 - a0)));
       this.zone = this.show(
          b,
-         new DangerShape.Arc(this.center.x, this.center.z, 7.2799997F, 16.64F, (float)a0, (float)(sign * Math.PI * 2.0 - sign * 0.001)),
+         new DangerShape.Arc(this.center.x, this.center.z, 21.839999F, 49.92F, (float)a0, (float)(sign * Math.PI * 2.0 - sign * 0.001)),
          y,
          20.0F,
          52.0F,
@@ -85,9 +85,9 @@ public class CycloneAttack extends BossAttack {
 
          for (int arm = 0; arm < 2; arm++) {
             float psi = pn + arm * 180.0F;
-            Vec3 tip = this.center.add(armDir(b, psi).scale(14.039999485015871));
+            Vec3 tip = this.center.add(armDir(b, psi).scale(42.119998));
             Vfx.drag(b.sw(), new Vec3(tip.x, b.groundY(tip.x, tip.z), tip.z), armDir(b, psi));
-            Vfx.drag(b.sw(), this.center.add(armDir(b, psi).scale(8.839999675750732)), armDir(b, psi));
+            Vfx.drag(b.sw(), this.center.add(armDir(b, psi).scale(26.519999)), armDir(b, psi));
          }
 
          if ((int)now % 6 == 0) {

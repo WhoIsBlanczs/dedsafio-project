@@ -22,7 +22,7 @@ public class VineAttack extends BossAttack {
    public static final float LAUNCH = 22.0F;
    public static final float RETRACT_END = 46.0F;
    public static final float TOTAL = 52.0F;
-   public static final float RADIUS = 4.4F;
+   public static final float RADIUS = 13.2F;
    private static final int PIECES = 12;
    private int left;
    private LivingEntity target;
@@ -61,11 +61,11 @@ public class VineAttack extends BossAttack {
 
       Vec3 p = this.target == null ? b.position().add(b.forward().scale(8.0)) : this.target.position();
       this.center = new Vec3(p.x, b.groundY(p.x, p.z), p.z);
-      this.zone = this.show(b, new DangerShape.Circle(this.center.x, this.center.z, 4.4F), this.center.y, 30.0F, 10.0F, 5);
+      this.zone = this.show(b, new DangerShape.Circle(this.center.x, this.center.z, 13.2F), this.center.y, 30.0F, 10.0F, 5);
       this.origin = b.position()
-         .add(b.forward().scale(-3.6399998664855953))
-         .add(b.right().scale(-1.3F))
-         .add(0.0, 23.96874912083149, 0.0);
+         .add(b.forward().scale(-10.92))
+         .add(b.right().scale(-3.9F))
+         .add(0.0, 71.906247, 0.0);
       b.sound(ModSounds.WARNING, 2.0F, 0.9F);
       b.sound(ModSounds.VINE_WHIP, 2.5F, 0.6F);
    }
@@ -75,13 +75,13 @@ public class VineAttack extends BossAttack {
       if (now < 18.0F && this.target != null && this.target.isAlive() && (int)now % 3 == 0) {
          Vec3 goal = new Vec3(this.target.getX(), this.center.y, this.target.getZ());
          Vec3 d = goal.subtract(this.center);
-         double step = Math.min(d.length(), 2.6);
+         double step = Math.min(d.length(), 7.8);
          if (d.length() > 0.001) {
             this.center = this.center.add(d.normalize().scale(step));
          }
 
          this.center = new Vec3(this.center.x, b.groundY(this.center.x, this.center.z), this.center.z);
-         this.zone = b.zones().update(this.zone, new DangerShape.Circle(this.center.x, this.center.z, 4.4F), this.center.y);
+         this.zone = b.zones().update(this.zone, new DangerShape.Circle(this.center.x, this.center.z, 13.2F), this.center.y);
          this.zs.clear();
          this.zs.add(this.zone);
       }
@@ -120,7 +120,7 @@ public class VineAttack extends BossAttack {
 
    private void moveVine(QumaraEntity b, float p, float clock) {
       Vec3 end = this.center.add(0.0, 0.4, 0.0);
-      Vec3 mid = this.origin.add(end).scale(0.5).add(0.0, 8.32F, 0.0);
+      Vec3 mid = this.origin.add(end).scale(0.5).add(0.0, 24.96F, 0.0);
 
       for (int i = 0; i < this.pieces.size(); i++) {
          float u = Math.max(0.0F, p - i * 0.065F);

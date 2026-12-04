@@ -13,10 +13,10 @@ import net.minecraft.server.level.ServerPlayer;
 public class SlamAttack extends BossAttack {
    public static final float IMPACT = 29.0F;
    public static final float TOTAL = 52.0F;
-   public static final float RADIUS = 7.7999997F;
-   public static final float SHOCK_RADIUS = 19.5F;
-   public static final double FORWARD = 12.48F;
-   public static final double SIDE = 1.8459999322891234;
+   public static final float RADIUS = 23.399999F;
+   public static final float SHOCK_RADIUS = 58.5F;
+   public static final double FORWARD = 37.44F;
+   public static final double SIDE = 5.538;
    private char side;
    private final boolean second;
    private Vec3 center;
@@ -48,12 +48,12 @@ public class SlamAttack extends BossAttack {
          this.side = (char)(d.dot(b.right()) >= 0.0 ? 114 : 108);
       }
 
-      double s = this.side == 'r' ? 1.8459999322891234 : -1.8459999322891234;
-      this.center = b.position().add(b.forward().scale(12.48F)).add(b.right().scale(s));
+      double s = this.side == 'r' ? 5.538 : -5.538;
+      this.center = b.position().add(b.forward().scale(37.44F)).add(b.right().scale(s));
       double y = b.groundY(this.center.x, this.center.z);
       this.center = new Vec3(this.center.x, y, this.center.z);
-      this.zone = this.show(b, new DangerShape.Circle(this.center.x, this.center.z, 7.7999997F), y, 29.0F, 8.0F, 0);
-      this.show(b, new DangerShape.Circle(this.center.x, this.center.z, 19.5F), y, 29.0F, 12.0F, 6);
+      this.zone = this.show(b, new DangerShape.Circle(this.center.x, this.center.z, 23.399999F), y, 29.0F, 8.0F, 0);
+      this.show(b, new DangerShape.Circle(this.center.x, this.center.z, 58.5F), y, 29.0F, 12.0F, 6);
       b.sound(ModSounds.ARM_MOVE, 3.0F, 0.8F);
       b.sound(ModSounds.WARNING, 2.0F, 0.7F);
    }
@@ -87,7 +87,7 @@ public class SlamAttack extends BossAttack {
       b.heavy(4.0F, 0.9F);
       b.sound(ModSounds.EARTH_CRACK, 3.0F, 0.8F);
       b.shake(14, 0.55F);
-      b.addLingering(new Shockwave(this.center, 7.7999997F, 19.5, b.ticks(10.0F), 7.0F));
+      b.addLingering(new Shockwave(this.center, 23.399999F, 58.5, b.ticks(10.0F), 7.0F));
    }
 
    @Override

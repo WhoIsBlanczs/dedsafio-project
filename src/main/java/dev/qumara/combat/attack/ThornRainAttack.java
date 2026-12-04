@@ -20,7 +20,7 @@ public class ThornRainAttack extends BossAttack {
    public static final float[] VOLLEY = new float[]{20.0F, 27.0F, 34.0F, 41.0F, 48.0F};
    public static final float FLIGHT = 22.0F;
    public static final float TOTAL = 78.0F;
-   public static final float RADIUS = 2.9F;
+   public static final float RADIUS = 8.7F;
    private final List<ThornRainAttack.Spike> spikes = new ArrayList<>();
 
    @Override
@@ -75,7 +75,7 @@ public class ThornRainAttack extends BossAttack {
             p = t.position().add(t.getDeltaMovement().multiply(b.ticks(22.0F) * 0.5, 0.0, b.ticks(22.0F) * 0.5));
          } else {
             double a = b.rng().nextDouble() * Math.PI * 2.0;
-            double r = (3.0 + b.rng().nextDouble() * 10.0) * 2.6F;
+            double r = (3.0 + b.rng().nextDouble() * 10.0) * 7.8F;
             Vec3 base = !ps.isEmpty() && b.rng().nextFloat() < 0.5F ? ps.get(b.rng().nextInt(ps.size())).position() : b.position();
             if (base != b.position()) {
                r = 1.0 + b.rng().nextDouble() * 8.0;
@@ -91,7 +91,7 @@ public class ThornRainAttack extends BossAttack {
             while (true) {
                if (y.hasNext()) {
                   Vec3 q = (Vec3)y.next();
-                  if (!(q.distanceToSqr(p.x, q.y, p.z) < 21.159999999999997)) {
+                  if (!(q.distanceToSqr(p.x, q.y, p.z) < 190.44)) {
                      continue;
                   }
 
@@ -108,7 +108,7 @@ public class ThornRainAttack extends BossAttack {
 
       for (Vec3 px : pts) {
          double y = b.groundY(px.x, px.z);
-         DangerZone z = this.show(b, new DangerShape.Circle(px.x, px.z, 2.9F), y, 22.0F, 5.0F, 3);
+         DangerZone z = this.show(b, new DangerShape.Circle(px.x, px.z, 8.7F), y, 22.0F, 5.0F, 3);
          this.spikes.add(new ThornRainAttack.Spike(z, new Vec3(px.x, y, px.z), at + 22.0F));
       }
 

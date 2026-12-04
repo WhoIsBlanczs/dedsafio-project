@@ -12,7 +12,7 @@ import net.minecraft.world.entity.LivingEntity;
 public class RoarAttack extends BossAttack {
    public static final float IMPACT = 44.0F;
    public static final float TOTAL = 80.0F;
-   public static final float RADIUS = 36.399998F;
+   public static final float RADIUS = 109.199994F;
 
    @Override
    public String animation() {
@@ -27,7 +27,7 @@ public class RoarAttack extends BossAttack {
    @Override
    public void start(QumaraEntity b, LivingEntity target) {
       double y = b.groundY(b.getX(), b.getZ());
-      this.show(b, new DangerShape.Circle(b.getX(), b.getZ(), 36.399998F), y, 44.0F, 16.0F, 6);
+      this.show(b, new DangerShape.Circle(b.getX(), b.getZ(), 109.199994F), y, 44.0F, 16.0F, 6);
       b.sound(ModSounds.ARM_MOVE, 4.0F, 0.5F);
    }
 
@@ -58,10 +58,10 @@ public class RoarAttack extends BossAttack {
          b.sound(ModSounds.IMPACT, 5.0F, 0.6F);
          b.heavy(5.0F, 0.6F);
          b.shake(30, 0.9F);
-         Vfx.slamImpact(b.sw(), b.position().add(b.forward().scale(10.4F)));
+         Vfx.slamImpact(b.sw(), b.position().add(b.forward().scale(31.2F)));
          Vfx.ring(b.sw(), Vfx.BROWN_DUST, b.position().add(0.0, 0.2, 0.0), 3.0, 40, 0.2, 0.0);
          b.addLingering(
-            new Shockwave(b.position(), 5.2F, 36.399998F, b.ticks(16.0F), 9.0F, p -> p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 1)))
+            new Shockwave(b.position(), 15.6F, 109.199994F, b.ticks(16.0F), 9.0F, p -> p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 1)))
          );
       }
    }

@@ -28,7 +28,7 @@ public class QumaraRenderer extends EntityRenderer<QumaraEntity, dev.qumara.clie
 
    public QumaraRenderer(Context ctx) {
       super(ctx);
-      this.shadowRadius = 4.0F;
+      this.shadowRadius = 12.0F;
    }
 
    public Identifier getTexture(QumaraEntity e) {
@@ -75,7 +75,7 @@ public class QumaraRenderer extends EntityRenderer<QumaraEntity, dev.qumara.clie
       float bodyYaw = Mth.rotLerp(tickDelta, e.yBodyRotO, e.yBodyRot);
       m.pushPose();
       m.rotate(Axis.YP.rotationDegrees(-bodyYaw));
-      float s = 0.08125F;
+      float s = 0.24375F;
       m.scale(s, s, s);
       Pose entry = m.last();
       Matrix4f pm = entry.pose();

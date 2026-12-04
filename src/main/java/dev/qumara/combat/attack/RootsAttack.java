@@ -17,7 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
 public class RootsAttack extends BossAttack {
    public static final float IMPACT = 26.0F;
    public static final float TOTAL = 48.0F;
-   public static final float RADIUS = 2.3F;
+   public static final float RADIUS = 6.9F;
    private final List<DangerZone> roots = new ArrayList<>();
 
    @Override
@@ -49,13 +49,13 @@ public class RootsAttack extends BossAttack {
       while (pts.size() < total && guard++ < 80) {
          Vec3 c = ps.isEmpty() ? b.position() : ps.get(b.rng().nextInt(ps.size())).position();
          double a = b.rng().nextDouble() * Math.PI * 2.0;
-         double r = (2.5 + b.rng().nextDouble() * 6.5) * 2.6F;
-         this.tryAdd(pts, new Vec3(c.x + Math.cos(a) * r, c.y, c.z + Math.sin(a) * r), b, 3.2);
+         double r = (2.5 + b.rng().nextDouble() * 6.5) * 7.8F;
+         this.tryAdd(pts, new Vec3(c.x + Math.cos(a) * r, c.y, c.z + Math.sin(a) * r), b, 9.6);
       }
 
       for (Vec3 p : pts) {
          double y = b.groundY(p.x, p.z);
-         this.roots.add(this.show(b, new DangerShape.Circle(p.x, p.z, 2.3F), y, 26.0F, 8.0F, 3));
+         this.roots.add(this.show(b, new DangerShape.Circle(p.x, p.z, 6.9F), y, 26.0F, 8.0F, 3));
       }
 
       b.sound(ModSounds.WARNING, 2.0F, 0.8F);
@@ -63,7 +63,7 @@ public class RootsAttack extends BossAttack {
    }
 
    private void tryAdd(List<Vec3> pts, Vec3 p, QumaraEntity b, double minSep) {
-      if (!(p.distanceToSqr(b.position().x, p.y, b.position().z) < 27.040000000000003)
+      if (!(p.distanceToSqr(b.position().x, p.y, b.position().z) < 243.36)
          && !(p.distanceToSqr(b.position().x, p.y, b.position().z) > 1024.0)) {
          for (Vec3 q : pts) {
             if (q.distanceToSqr(p.x, q.y, p.z) < minSep * minSep) {
@@ -104,8 +104,8 @@ public class RootsAttack extends BossAttack {
                   .sprout(
                      Blocks.MANGROVE_ROOTS.defaultBlockState(),
                      at.add(Math.cos(Math.toRadians(yaw[i])) * 0.45 * i, 0.0, Math.sin(Math.toRadians(yaw[i])) * 0.45 * i),
-                     (1.1F - 0.15F * i) * 2.6F,
-                     h[i] * 2.6F,
+                     (1.1F - 0.15F * i) * 7.8F,
+                     h[i] * 7.8F,
                      tx[i],
                      tz[i],
                      yaw[i],

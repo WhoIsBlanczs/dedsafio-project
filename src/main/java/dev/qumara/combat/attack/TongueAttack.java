@@ -15,10 +15,10 @@ public class TongueAttack extends BossAttack {
    public static final float IMPACT = 25.0F;
    public static final float PULL_END = 38.0F;
    public static final float TOTAL = 64.0F;
-   public static final double START = 4.68F;
-   public static final double LENGTH = 18.19999933242798;
-   public static final double HALF_WIDTH = 2.8599998950958256;
-   public static final double MOUTH_FWD = 3.3799999F;
+   public static final double START = 14.04F;
+   public static final double LENGTH = 54.599998;
+   public static final double HALF_WIDTH = 8.58;
+   public static final double MOUTH_FWD = 10.14F;
    private DangerZone zone;
    private Vec3 dir;
    private final List<ServerPlayer> pulled = new ArrayList<>();
@@ -41,10 +41,10 @@ public class TongueAttack extends BossAttack {
    @Override
    public void start(QumaraEntity b, LivingEntity target) {
       this.dir = b.forward();
-      Vec3 o = b.position().add(this.dir.scale(4.68F));
+      Vec3 o = b.position().add(this.dir.scale(14.04F));
       double y = b.groundY(o.x, o.z);
       this.zone = this.show(
-         b, new DangerShape.Strip(o.x, o.z, (float)this.dir.x, (float)this.dir.z, 18.199999F, 2.86F), y, 25.0F, 14.0F, 2
+         b, new DangerShape.Strip(o.x, o.z, (float)this.dir.x, (float)this.dir.z, 54.599997F, 8.58F), y, 25.0F, 14.0F, 2
       );
       b.sound(ModSounds.WARNING, 2.0F, 0.9F);
    }
@@ -69,8 +69,8 @@ public class TongueAttack extends BossAttack {
       }
 
       if (crossed(prev, now, 25.0F)) {
-         Vec3 mouth = b.position().add(this.dir.scale(3.3799999F)).add(0.0, 13.243749514222145, 0.0);
-         Vec3 tip = b.position().add(this.dir.scale(22.88F)).add(0.0, 0.8, 0.0);
+         Vec3 mouth = b.position().add(this.dir.scale(10.14F)).add(0.0, 39.731249, 0.0);
+         Vec3 tip = b.position().add(this.dir.scale(68.64F)).add(0.0, 0.8, 0.0);
          Vfx.tongueTrail(b.sw(), mouth, tip);
 
          for (ServerPlayer p : b.zones().playersIn(this.zone)) {
@@ -86,7 +86,7 @@ public class TongueAttack extends BossAttack {
       }
 
       if (now > 25.0F && now <= 38.0F) {
-         Vec3 anchor = b.position().add(this.dir.scale(6.7599998F));
+         Vec3 anchor = b.position().add(this.dir.scale(20.279999F));
 
          for (ServerPlayer p : this.pulled) {
             Vec3 d = anchor.subtract(p.position()).multiply(1.0, 0.0, 1.0);
@@ -107,7 +107,7 @@ public class TongueAttack extends BossAttack {
          boolean any = false;
 
          for (ServerPlayer p : this.pulled) {
-            if (p.isAlive() && p.position().distanceTo(b.position()) < 16.899999380111694) {
+            if (p.isAlive() && p.position().distanceTo(b.position()) < 50.699998) {
                any = true;
             }
          }

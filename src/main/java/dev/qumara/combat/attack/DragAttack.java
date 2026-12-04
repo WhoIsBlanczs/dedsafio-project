@@ -17,14 +17,14 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.server.level.ServerPlayer;
 
 public class DragAttack extends BossAttack {
-   public static final double Z_BLOCKS = 7.5;
+   public static final double Z_BLOCKS = 22.5;
    public static final double X0_RIGHT = 11.0;
    public static final double X1_RIGHT = -2.0;
    public static final float T0 = 25.0F;
    public static final float T1 = 51.0F;
    public static final float TOTAL = 72.0F;
-   public static final float HALF = 2.6F;
-   public static final double REACH_ALONG = 3.2;
+   public static final float HALF = 7.8F;
+   public static final double REACH_ALONG = 9.6;
    public static final float DAMAGE = 15.0F;
    private final boolean reverse;
    private DangerZone zone;
@@ -62,14 +62,14 @@ public class DragAttack extends BossAttack {
    public void start(QumaraEntity b, LivingEntity target) {
       double x0 = this.reverse ? -2.0 : 11.0;
       double x1 = this.reverse ? 11.0 : -2.0;
-      this.origin = b.position().add(b.right().scale(x0)).add(b.forward().scale(7.5));
+      this.origin = b.position().add(b.right().scale(x0)).add(b.forward().scale(22.5));
       this.dir = b.right().scale(Math.signum(x1 - x0)).normalize();
       this.length = Math.abs(x1 - x0);
       double y = b.groundY(this.origin.x, this.origin.z);
       this.origin = new Vec3(this.origin.x, y, this.origin.z);
       this.zone = this.show(
          b,
-         new DangerShape.Strip(this.origin.x, this.origin.z, (float)this.dir.x, (float)this.dir.z, (float)this.length, 2.6F),
+         new DangerShape.Strip(this.origin.x, this.origin.z, (float)this.dir.x, (float)this.dir.z, (float)this.length, 7.8F),
          y,
          25.0F,
          34.0F,
@@ -108,7 +108,7 @@ public class DragAttack extends BossAttack {
             Vfx.burst(b.sw(), Vfx.PODZOL, h.add(0.0, 0.5, 0.0), 10, 2.0, 0.25);
          }
 
-         if (along - this.lastSprout >= 2.8 && along <= this.length) {
+         if (along - this.lastSprout >= 8.4 && along <= this.length) {
             this.lastSprout = along;
             Vfx.rootEruption(b.sw(), h);
             b.plants().sprout(Blocks.MANGROVE_ROOTS.defaultBlockState(), h, 2.86F, 5.72F, 0.0F, 0.0F, 0.0F, 0, 4, 20, 8);
@@ -139,7 +139,7 @@ public class DragAttack extends BossAttack {
          for (ServerPlayer px : b.zones().playersIn(this.zone)) {
             if (!this.hit.contains(px.getUUID())) {
                double ap = px.position().subtract(this.origin).dot(this.dir);
-               if (!(Math.abs(ap - along) > 3.2) && !(px.getY() - b.groundY(px.getX(), px.getZ()) > 1.4)) {
+               if (!(Math.abs(ap - along) > 9.6) && !(px.getY() - b.groundY(px.getX(), px.getZ()) > 1.4)) {
                   this.hit.add(px.getUUID());
                   this.dragged.put(px.getUUID(), px);
                   b.hurtPlayer(px, 15.0F);

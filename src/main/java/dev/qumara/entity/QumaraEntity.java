@@ -224,7 +224,7 @@ public class QumaraEntity extends Monster {
 
    public double groundY(double x, double z) {
       int top = this.sw().getHeight(Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
-      return Math.abs(top - this.getY()) > 15.599999F ? this.getY() : top;
+      return Math.abs(top - this.getY()) > 46.799997F ? this.getY() : top;
    }
 
    public List<ServerPlayer> players() {
@@ -430,13 +430,13 @@ public class QumaraEntity extends Monster {
          this.sound(ModSounds.CINEMATIC_IMPACT, 8.0F, 0.7F);
          this.sound(ModSounds.CINEMATIC_CRACK, 5.0F, 0.7F);
          QumaraNetworking.shake(sw, c, 64.0, 25, 1.0F, -1, 0);
-         Vfx.slamImpact(sw, c.add(this.forward().scale(12.48F)));
-         Vfx.blockLaunch(sw, c.add(this.forward().scale(8.839999675750732)).add(0.0, 2.8599998950958256, 0.0), 22);
+         Vfx.slamImpact(sw, c.add(this.forward().scale(37.44F)));
+         Vfx.blockLaunch(sw, c.add(this.forward().scale(26.519999)).add(0.0, 8.58, 0.0), 22);
       }
 
       if (t == 172) {
          this.sound(ModSounds.CINEMATIC_BREATH, 3.5F, 0.68F);
-         Vfx.burst(sw, Vfx.LEAVES, c.add(0.0, 10.806249603629112, 0.0), 18, 2.8, 0.1);
+         Vfx.burst(sw, Vfx.LEAVES, c.add(0.0, 32.418749, 0.0), 18, 2.8, 0.1);
       }
 
       if (t == 214) {
@@ -470,20 +470,20 @@ public class QumaraEntity extends Monster {
 
       if (t == 300) {
          this.setCinematicTongueAnimation("lengua_rugir");
-         Vfx.furyAura(sw, c.add(0.0, 14.218749478459358, 0.0));
+         Vfx.furyAura(sw, c.add(0.0, 42.656248, 0.0));
          Vfx.ring(sw, Vfx.PURPLE_DUST, c.add(0.0, 0.2, 0.0), 11.699999570846558, 56, 0.25, 0.04);
-         Vfx.burst(sw, Vfx.LEAVES, c.add(0.0, 10.806249603629112, 0.0), 48, 3.6, 0.18);
-         Vfx.blockLaunch(sw, c.add(this.forward().scale(8.32F)).add(0.0, 3.12F, 0.0), 36);
-         Vfx.cinematicScream(sw, c.add(0.0, 11.0906245931983, 0.0), 14.039999485015871, 0);
+         Vfx.burst(sw, Vfx.LEAVES, c.add(0.0, 32.418749, 0.0), 48, 3.6, 0.18);
+         Vfx.blockLaunch(sw, c.add(this.forward().scale(24.96F)).add(0.0, 9.36F, 0.0), 36);
+         Vfx.cinematicScream(sw, c.add(0.0, 33.271874, 0.0), 42.119998, 0);
          QumaraNetworking.shake(sw, c, 72.0, 34, 1.05F, -1, 0);
       }
 
       if (t == 316 || t == 332 || t == 348 || t == 364 || t == 380 || t == 396) {
-         Vfx.cinematicScream(sw, c.add(0.0, 11.0906245931983, 0.0), 14.039999485015871, (t - 300) / 16 % 2 + 1);
+         Vfx.cinematicScream(sw, c.add(0.0, 33.271874, 0.0), 42.119998, (t - 300) / 16 % 2 + 1);
       }
 
       if (t >= 300 && t < 400 && t % 3 == 0) {
-         Vec3 mouth = c.add(this.forward().scale(3.12F)).add(0.0, 11.659374572336674, 0.0);
+         Vec3 mouth = c.add(this.forward().scale(9.36F)).add(0.0, 34.978124, 0.0);
          sw.sendParticles(ParticleTypes.DRIPPING_HONEY, mouth.x, mouth.y, mouth.z, 2, 0.28, 0.12, 0.28, 0.0);
       }
 
@@ -496,7 +496,7 @@ public class QumaraEntity extends Monster {
       if (t == 371 || t == 387) {
          Vec3 hand = this.handPos("grip_slam", t - 330);
          Vec3 impact = hand == null
-            ? c.add(this.forward().scale(12.48F))
+            ? c.add(this.forward().scale(37.44F))
             : new Vec3(hand.x, this.groundY(hand.x, hand.z), hand.z);
          this.sound(ModSounds.CINEMATIC_IMPACT, t == 371 ? 8.0F : 7.0F, t == 371 ? 0.68F : 0.62F);
          this.sound(ModSounds.CINEMATIC_CRACK, 4.5F, 0.7F);
@@ -507,7 +507,7 @@ public class QumaraEntity extends Monster {
 
       if (t == 397) {
          Vec3 hand = this.handPos("grip_slam", t - 330);
-         Vec3 toss = hand == null ? c.add(this.forward().scale(12.999999523162842)) : hand;
+         Vec3 toss = hand == null ? c.add(this.forward().scale(38.999999)) : hand;
          this.sound(ModSounds.CINEMATIC_TONGUE, 5.0F, 0.52F);
          Vfx.blockLaunch(sw, toss.add(0.0, 1.0, 0.0), 24);
          Vfx.burst(sw, Vfx.LEAVES, toss, 28, 2.4, 0.2);
@@ -674,7 +674,7 @@ public class QumaraEntity extends Monster {
       this.cancelPending();
       this.setState(QumaraState.FURY, "fury", "lengua_rugir");
       Vec3 c = this.position();
-      this.zones.show(new DangerShape.Circle(c.x, c.z, 23.4F), this.groundY(c.x, c.z), 31, 12, 6);
+      this.zones.show(new DangerShape.Circle(c.x, c.z, 70.2F), this.groundY(c.x, c.z), 31, 12, 6);
       this.sound(ModSounds.FURY, 7.0F, 0.88F);
       this.sound(ModSounds.PHASE_SHIFT, 8.0F, 0.9F);
       QumaraNetworking.shake(this.sw(), c, 64.0, 40, 0.7F, this.getId(), 30);
@@ -683,7 +683,7 @@ public class QumaraEntity extends Monster {
    private void phaseFx(ServerLevel sw, int t, int until, boolean rage) {
       if (t <= until) {
          Vec3 c = this.position();
-         double k = 2.6F;
+         double k = 7.8F;
 
          for (int i = 0; i < 4; i++) {
             double a = t * 0.45 + i * Math.PI / 2.0;
@@ -740,7 +740,7 @@ public class QumaraEntity extends Monster {
          int t = this.ticksInState++;
          Vec3 c = this.position();
          if (t % 3 == 0) {
-            Vfx.furyAura(sw, c.add(0.0, 14.218749478459358, 0.0));
+            Vfx.furyAura(sw, c.add(0.0, 42.656248, 0.0));
          }
 
          this.phaseFx(sw, t, 30, false);
@@ -751,9 +751,9 @@ public class QumaraEntity extends Monster {
          if (t == 31) {
             this.sound(ModSounds.IMPACT, 6.0F, 0.6F);
             this.heavy(6.0F, 0.6F);
-            Vfx.slamImpact(sw, c.add(this.forward().scale(12.48F)));
+            Vfx.slamImpact(sw, c.add(this.forward().scale(37.44F)));
             Vfx.ring(sw, Vfx.PURPLE_DUST, c.add(0.0, 0.2, 0.0), 4.5, 40, 0.2, 0.0);
-            this.addLingering(new Shockwave(c, 3.0, 23.399999141693115, 12, 8.0F));
+            this.addLingering(new Shockwave(c, 3.0, 70.199997, 12, 8.0F));
             QumaraNetworking.shake(sw, c, 64.0, 25, 0.9F, -1, 0);
          }
 
@@ -770,7 +770,7 @@ public class QumaraEntity extends Monster {
       this.raging = true;
       this.setState(QumaraState.FURY, "rage", "lengua_rugir");
       Vec3 c = this.position();
-      this.zones.show(new DangerShape.Circle(c.x, c.z, 31.199999F), this.groundY(c.x, c.z), 24, 8, 6);
+      this.zones.show(new DangerShape.Circle(c.x, c.z, 93.599997F), this.groundY(c.x, c.z), 24, 8, 6);
       this.sound(ModSounds.FURY, 8.0F, 0.82F);
       this.sound(ModSounds.PHASE_SHIFT, 9.0F, 0.7F);
       QumaraNetworking.shake(this.sw(), c, 72.0, 60, 0.9F, this.getId(), 40);
@@ -780,7 +780,7 @@ public class QumaraEntity extends Monster {
       int t = this.ticksInState++;
       Vec3 c = this.position();
       if (t % 3 == 0) {
-         Vfx.furyAura(sw, c.add(0.0, 14.218749478459358, 0.0));
+         Vfx.furyAura(sw, c.add(0.0, 42.656248, 0.0));
       }
 
       if (t % 3 == 0) {
@@ -796,17 +796,17 @@ public class QumaraEntity extends Monster {
          int k = t == 24 ? 0 : (t == 40 ? 1 : 2);
          if (k < 2) {
             this.zones
-               .show(new DangerShape.Circle(c.x, c.z, (12.0F + 3.0F * (k + 1)) * 2.6F), this.groundY(c.x, c.z), 16, 8, 6);
+               .show(new DangerShape.Circle(c.x, c.z, (12.0F + 3.0F * (k + 1)) * 7.8F), this.groundY(c.x, c.z), 16, 8, 6);
          }
 
          this.sound(ModSounds.IMPACT, 8.0F, 0.5F + 0.1F * k);
          this.heavy(8.0F, 0.5F + 0.1F * k);
          this.sound(ModSounds.EARTH_CRACK, 6.0F, 0.6F);
-         Vfx.slamImpact(sw, c.add(this.forward().scale(12.48F)));
-         Vfx.slamImpact(sw, c.add(this.right().scale(12.999999523162842)));
-         Vfx.slamImpact(sw, c.add(this.right().scale(-12.999999523162842)));
+         Vfx.slamImpact(sw, c.add(this.forward().scale(37.44F)));
+         Vfx.slamImpact(sw, c.add(this.right().scale(38.999999)));
+         Vfx.slamImpact(sw, c.add(this.right().scale(-38.999999)));
          Vfx.ring(sw, Vfx.PURPLE_DUST, c.add(0.0, 0.2, 0.0), 4.5, 48, 0.2, 0.0);
-         this.addLingering(new Shockwave(c, 3.0, (12.0 + 3.0 * k) * 2.6F, 14, 8.0F));
+         this.addLingering(new Shockwave(c, 3.0, (12.0 + 3.0 * k) * 7.8F, 14, 8.0F));
          QumaraNetworking.shake(sw, c, 72.0, 28, 1.0F, -1, 0);
       }
 
@@ -825,12 +825,12 @@ public class QumaraEntity extends Monster {
             sw.sendParticles(
                ParticleTypes.FALLING_SPORE_BLOSSOM,
                c.x,
-               c.y + 10.4F + this.rng.nextDouble() * 4.0 * 2.6F,
+               c.y + 31.2F + this.rng.nextDouble() * 4.0 * 7.8F,
                c.z,
                1,
-               8.579999685287476,
-               3.3799999F,
-               8.579999685287476,
+               25.739999,
+               10.14F,
+               25.739999,
                0.0
             );
          }
@@ -840,14 +840,14 @@ public class QumaraEntity extends Monster {
          }
 
          if (this.fury() && this.state() != QumaraState.DEAD && this.tickCount % 3 == 0) {
-            Vfx.furyAura(sw, c.add(0.0, 14.218749478459358, 0.0));
+            Vfx.furyAura(sw, c.add(0.0, 42.656248, 0.0));
          }
 
          if (this.state() == QumaraState.IDLE || this.state() == QumaraState.STUN) {
             int period = this.rage() ? 40 : (this.fury() ? 60 : 80);
             if (this.tickCount % period == 8) {
                this.sound(ModSounds.BREATH, 2.2F, 0.85F + this.rng.nextFloat() * 0.3F);
-               Vec3 m = c.add(this.forward().scale(5.0)).add(0.0, 13.243749514222145, 0.0);
+               Vec3 m = c.add(this.forward().scale(5.0)).add(0.0, 39.731249, 0.0);
                sw.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, m.x, m.y, m.z, 4, 0.6, 0.3, 0.6, 0.0);
                if (this.fury()) {
                   sw.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, m.x, m.y, m.z, 1, 0.3, 0.2, 0.3, 0.01);
@@ -856,7 +856,7 @@ public class QumaraEntity extends Monster {
 
             if (this.tickCount % 160 == 90) {
                this.sound(ModSounds.STEP_HEAVY, 2.5F, 0.8F + this.rng.nextFloat() * 0.3F);
-               Vfx.burst(sw, Vfx.DIRT, c.add(this.forward().scale(5.2F)).add(0.0, 0.3, 0.0), 10, 6.499999761581421, 0.05);
+               Vfx.burst(sw, Vfx.DIRT, c.add(this.forward().scale(15.6F)).add(0.0, 0.3, 0.0), 10, 6.499999761581421, 0.05);
                this.shake(6, 0.12F);
             }
 
@@ -972,7 +972,7 @@ public class QumaraEntity extends Monster {
             this.sound(ModSounds.IMPACT, 5.0F, 0.5F);
             this.heavy(6.0F, 0.5F);
             this.shake(30, 0.7F);
-            Vfx.slamImpact(sw, var3.add(this.forward().scale(10.4F)));
+            Vfx.slamImpact(sw, var3.add(this.forward().scale(31.2F)));
             Vfx.ring(sw, Vfx.DIRT, var3.add(0.0, 0.3, 0.0), 15.599999F, 60, 0.3, 0.2);
          }
 
@@ -1069,7 +1069,7 @@ public class QumaraEntity extends Monster {
    }
 
    public AABB getBoundingBoxForCulling() {
-      return this.getBoundingBox().inflate(28.599998950958252, 7.7999997F, 28.599998950958252).expandTowards(0.0, 15.599999F, 0.0);
+      return this.getBoundingBox().inflate(85.799997, 23.399999F, 85.799997).expandTowards(0.0, 46.799997F, 0.0);
    }
 
    protected SoundEvent getHurtSound(DamageSource source) {
@@ -1114,7 +1114,7 @@ public class QumaraEntity extends Monster {
       if (h == null) {
          return null;
       } else {
-         double k = 0.08125F;
+         double k = 0.24375F;
          return this.position()
             .add(this.forward().scale(h[2] * k))
             .add(this.right().scale(-h[0] * k))

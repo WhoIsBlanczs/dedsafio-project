@@ -19,10 +19,10 @@ public class SweepAttack extends BossAttack {
    public static final float T0 = 20.0F;
    public static final float T1 = 40.0F;
    public static final float TOTAL = 68.0F;
-   public static final float R_IN = 7.2799997F;
-   public static final float R_OUT = 16.64F;
-   public static final double SIDE = 1.8459999322891234;
-   public static final double BACK = 1.3F;
+   public static final float R_IN = 21.839999F;
+   public static final float R_OUT = 49.92F;
+   public static final double SIDE = 5.538;
+   public static final double BACK = 3.9F;
    private char side;
    private final boolean second;
    private Vec3 shoulder;
@@ -70,8 +70,8 @@ public class SweepAttack extends BossAttack {
          this.side = (char)(d.dot(b.right()) >= 0.0 ? 108 : 114);
       }
 
-      double s = this.side == 'r' ? 1.8459999322891234 : -1.8459999322891234;
-      this.shoulder = b.position().add(b.right().scale(s)).add(b.forward().scale(-1.3F));
+      double s = this.side == 'r' ? 5.538 : -5.538;
+      this.shoulder = b.position().add(b.right().scale(s)).add(b.forward().scale(-3.9F));
       double y = b.groundY(this.shoulder.x, this.shoulder.z);
       this.shoulder = new Vec3(this.shoulder.x, y, this.shoulder.z);
       Vec3 d0 = this.dir(b, -15.0F);
@@ -81,7 +81,7 @@ public class SweepAttack extends BossAttack {
       double sign = Math.signum(Mth.wrapDegrees((float)Math.toDegrees(a1 - a0)));
       float sweep = (float)(sign * Math.toRadians(165.0));
       this.zone = this.show(
-         b, new DangerShape.Arc(this.shoulder.x, this.shoulder.z, 7.2799997F, 16.64F, (float)a0, sweep), y, 20.0F, 26.0F, 1
+         b, new DangerShape.Arc(this.shoulder.x, this.shoulder.z, 21.839999F, 49.92F, (float)a0, sweep), y, 20.0F, 26.0F, 1
       );
       b.sound(ModSounds.ARM_MOVE, 3.0F, 0.7F);
       b.sound(ModSounds.WARNING, 2.0F, 0.8F);
@@ -103,9 +103,9 @@ public class SweepAttack extends BossAttack {
          float lo = Math.min(p0, p1) - 7.0F;
          float hi = Math.max(p0, p1) + 7.0F;
          double s = this.side == 'r' ? 1.0 : -1.0;
-         Vec3 tip = this.shoulder.add(this.dir(b, p1).scale(14.039999485015871));
+         Vec3 tip = this.shoulder.add(this.dir(b, p1).scale(42.119998));
          Vfx.drag(b.sw(), new Vec3(tip.x, b.groundY(tip.x, tip.z), tip.z), this.dir(b, p1));
-         Vfx.drag(b.sw(), this.shoulder.add(this.dir(b, p1).scale(9.36F)), this.dir(b, p1));
+         Vfx.drag(b.sw(), this.shoulder.add(this.dir(b, p1).scale(28.08F)), this.dir(b, p1));
          if (now > 22.0F && (int)now % 4 == 0) {
             b.sound(ModSounds.ARM_MOVE, 2.0F, 0.6F);
          }

@@ -587,7 +587,7 @@ public final class QumaraCinematic {
    }
 
    private static Vec3 local(Vec3 forward, Vec3 right, double f, double r, double y) {
-      return forward.scale(f).add(right.scale(r)).add(0.0, y, 0.0);
+      return forward.scale(f * 3.0).add(right.scale(r * 3.0)).add(0.0, y * 3.0, 0.0);
    }
 
    private static double screamImpulse(double tick) {

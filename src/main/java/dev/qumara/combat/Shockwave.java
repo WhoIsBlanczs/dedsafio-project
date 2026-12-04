@@ -42,7 +42,7 @@ public class Shockwave implements Lingering {
       for (ServerPlayer p : boss.sw().players()) {
          if (!p.isSpectator() && p.isAlive() && !this.hit.contains(p.getUUID())) {
             double d = Math.hypot(p.getX() - this.center.x, p.getZ() - this.center.z);
-            if (Math.abs(d - r) <= 1.2 && p.onGround() && Math.abs(p.getY() - this.center.y) < 2.5) {
+            if (Math.abs(d - r) <= 3.6 && p.onGround() && Math.abs(p.getY() - this.center.y) < 2.5) {
                this.hit.add(p.getUUID());
                if (this.damage > 0.0F) {
                   boss.hurtPlayer(p, this.damage);

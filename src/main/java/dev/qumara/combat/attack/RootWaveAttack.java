@@ -20,9 +20,9 @@ public class RootWaveAttack extends BossAttack {
    public static final float IMPACT = 24.0F;
    public static final float TOTAL = 60.0F;
    public static final float WAVE_TICKS = 14.0F;
-   public static final double START = 5.719999790191651;
-   public static final double LENGTH = 28.599998950958252;
-   public static final double HALF = 3.8999999F;
+   public static final double START = 17.159999;
+   public static final double LENGTH = 85.799997;
+   public static final double HALF = 11.7F;
    private final List<RootWaveAttack.Lane> lanes = new ArrayList<>();
    private final Set<UUID> hit = new HashSet<>();
    private float lastFront = 0.0F;
@@ -45,10 +45,10 @@ public class RootWaveAttack extends BossAttack {
       for (int i = 0; i < n; i++) {
          double ang = (i - (n - 1) / 2.0) * spread;
          Vec3 dir = aim(b, ang);
-         Vec3 o = b.position().add(dir.scale(5.719999790191651));
+         Vec3 o = b.position().add(dir.scale(17.159999));
          double y = b.groundY(o.x, o.z);
          DangerZone z = this.show(
-            b, new DangerShape.Strip(o.x, o.z, (float)dir.x, (float)dir.z, 28.599998F, 3.8999999F), y, 24.0F, 22.0F, 3
+            b, new DangerShape.Strip(o.x, o.z, (float)dir.x, (float)dir.z, 85.799994F, 11.7F), y, 24.0F, 22.0F, 3
          );
          this.lanes.add(new RootWaveAttack.Lane(z, new Vec3(o.x, y, o.z), dir));
       }
@@ -61,7 +61,7 @@ public class RootWaveAttack extends BossAttack {
    public void tick(QumaraEntity b, float prev, float now) {
       if (now < 24.0F && (int)now % 4 == 0) {
          for (RootWaveAttack.Lane l : this.lanes) {
-            Vfx.burst(b.sw(), Vfx.DIRT, l.origin.add(l.dir.scale(14.299999475479126)).add(0.0, 0.2, 0.0), 3, 1.4, 0.02);
+            Vfx.burst(b.sw(), Vfx.DIRT, l.origin.add(l.dir.scale(42.899998)).add(0.0, 0.2, 0.0), 3, 1.4, 0.02);
          }
       }
 
@@ -74,11 +74,11 @@ public class RootWaveAttack extends BossAttack {
       if (!(now < 24.0F)) {
          float f = Math.min(1.0F, (now - 24.0F) / 14.0F);
          if (!(f <= this.lastFront) || !(f < 1.0F)) {
-            double from = this.lastFront * 28.599998950958252;
-            double to = f * 28.599998950958252;
+            double from = this.lastFront * 85.799997;
+            double to = f * 85.799997;
 
             for (RootWaveAttack.Lane l : this.lanes) {
-               for (double d = Math.floor(from / 3.0) * 3.0 + 3.0; d <= to + 1.0E-6 && d <= 28.599998950958252; d += 3.0) {
+               for (double d = Math.floor(from / 3.0) * 3.0 + 3.0; d <= to + 1.0E-6 && d <= 85.799997; d += 3.0) {
                   Vec3 at = l.origin.add(l.dir.scale(d));
                   at = new Vec3(at.x, b.groundY(at.x, at.z), at.z);
                   Vfx.rootEruption(b.sw(), at);
@@ -88,8 +88,8 @@ public class RootWaveAttack extends BossAttack {
                         .sprout(
                            Blocks.MANGROVE_ROOTS.defaultBlockState(),
                            at.add(l.dir.scale(0.3 * k)),
-                           (1.2F - 0.3F * k) * 2.6F,
-                           (2.6F - 0.6F * k) * 2.6F,
+                           (1.2F - 0.3F * k) * 7.8F,
+                           (7.8F - 0.6F * k) * 7.8F,
                            k == 0 ? 0 : 14,
                            k == 0 ? 0 : -12,
                            k * 140.0F,

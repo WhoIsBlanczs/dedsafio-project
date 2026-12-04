@@ -18,8 +18,8 @@ public class PoisonBreathAttack extends BossAttack {
    public static final float START_DEG = -40.0F;
    public static final float END_DEG = 40.0F;
    public static final double HALF_ANGLE = 14.0;
-   public static final double R_IN = 5.2F;
-   public static final double R_OUT = 23.399999141693115;
+   public static final double R_IN = 15.6F;
+   public static final double R_OUT = 70.199997;
 
    @Override
    public String animation() {
@@ -46,7 +46,7 @@ public class PoisonBreathAttack extends BossAttack {
       float sweep = (float)(sign * Math.toRadians(80.0));
       this.show(
          b,
-         new DangerShape.Arc(b.getX(), b.getZ(), 5.2F, 23.4F, (float)a0, sweep),
+         new DangerShape.Arc(b.getX(), b.getZ(), 15.6F, 70.2F, (float)a0, sweep),
          b.groundY(b.getX(), b.getZ()),
          16.0F,
          50.0F,
@@ -60,13 +60,13 @@ public class PoisonBreathAttack extends BossAttack {
    public void tick(QumaraEntity b, float prev, float now) {
       if (!(now < 16.0F) && !(now > 61.0F)) {
          Vec3 dir = dirAt(b, now);
-         Vec3 mouth = b.position().add(dir.scale(4.5)).add(0.0, 11.91937456279993, 0.0);
+         Vec3 mouth = b.position().add(dir.scale(13.5)).add(0.0, 35.758124, 0.0);
 
-         for (double d = 0.0; d < 23.399999141693115; d += 2.2) {
+         for (double d = 0.0; d < 70.199997; d += 6.6) {
             double spread = 0.4 + d * 0.16;
             Vec3 p = mouth.add(dir.scale(d)).add(0.0, -d * 0.18, 0.0);
             b.sw().sendParticles(ParticleTypes.SNEEZE, p.x, p.y, p.z, 1, spread * 0.5, spread * 0.3, spread * 0.5, 0.01);
-            if (((int)(d / 2.2) + (int)now) % 2 == 0) {
+            if (((int)(d / 6.6) + (int)now) % 2 == 0) {
                b.sw().sendParticles(Vfx.POISON_DUST, p.x, p.y, p.z, 2, spread * 0.4, spread * 0.25, spread * 0.4, 0.0);
             }
          }
@@ -81,8 +81,8 @@ public class PoisonBreathAttack extends BossAttack {
             for (ServerPlayer p : b.players()) {
                Vec3 rel = p.position().subtract(b.position()).multiply(1.0, 0.0, 1.0);
                double dist = rel.length();
-               if (!(dist < 5.2F)
-                  && !(dist > 23.399999141693115)
+               if (!(dist < 15.6F)
+                  && !(dist > 70.199997)
                   && !(Math.abs(p.getY() - b.groundY(p.getX(), p.getZ())) > 9.0)
                   && !(rel.normalize().dot(dir) < cosMax)) {
                   b.hurtPlayer(p, 3.0F);

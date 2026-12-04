@@ -17,8 +17,8 @@ public final class ModEntities {
       BuiltInRegistries.ENTITY_TYPE,
       QumaraMod.id("qumara"),
       Builder.of(QumaraEntity::new, MobCategory.MONSTER)
-         .sized(10.5625F, 24.375F)
-         .clientTrackingRange(24)
+         .sized(31.6875F, 73.125F)
+         .clientTrackingRange(48)
          .updateInterval(1)
          .fireImmune()
          .build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, QumaraMod.id("qumara")))

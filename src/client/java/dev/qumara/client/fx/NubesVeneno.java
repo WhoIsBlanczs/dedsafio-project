@@ -43,9 +43,9 @@ public final class NubesVeneno {
          Random r = new Random(Double.doubleToLongBits(p.x() * 31 + p.z()));
          int n = (int)Math.min(480, 60 + p.rMax() * p.rMax() * 1.4);
          for (int i = 0; i < n; i++) {
-            double alto = Math.pow(r.nextDouble(), 1.4) * 4.2;
+            double alto = Math.pow(r.nextDouble(), 1.4) * 9.0;
             this.bocanadas.add(new Bocanada(r.nextDouble() * Math.PI * 2, Math.pow(r.nextDouble(), 0.4), alto,
-               4.5F + r.nextFloat() * 4.5F, (r.nextFloat() - 0.5F) * 0.6F, COLORES[r.nextInt(COLORES.length)], r.nextDouble() * 100));
+               10.0F + r.nextFloat() * 9.0F, (r.nextFloat() - 0.5F) * 0.6F, COLORES[r.nextInt(COLORES.length)], r.nextDouble() * 100));
          }
       }
 
@@ -110,7 +110,7 @@ public final class NubesVeneno {
             double y = n.p.y() + 0.6 + b.alto + Math.sin(t * 0.05 + b.fase) * 0.25 - c.y;
             double z = n.p.z() + Math.sin(a) * d - c.z;
             float tam = b.tam * (float)(0.7 + 0.3 * Math.min(1.0, t / Math.max(1, n.p.grow())));
-            float alfa = op * 0.7F * (b.alto < 1.5 ? 1.0F : 0.85F);
+            float alfa = op * 0.7F * (b.alto < 3.0 ? 1.0F : 0.85F);
             quads.add(new float[]{(float)x, (float)y, (float)z, tam, alfa, b.color, (float)(b.giro * t * 0.02 + b.fase)});
          }
       }

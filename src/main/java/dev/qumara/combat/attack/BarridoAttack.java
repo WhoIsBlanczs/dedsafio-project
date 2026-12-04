@@ -26,9 +26,9 @@ public class BarridoAttack extends BossAttack {
    public static final float T0 = 20.0F;
    public static final float T1 = 44.0F;
    public static final float PSI0 = -28.0F;
-   public static final float R_IN = 2.5F;
-   public static final float R_OUT = 16.64F;
-   public static final float ALCANCE = 14.04F;
+   public static final float R_IN = 7.5F;
+   public static final float R_OUT = 49.92F;
+   public static final float ALCANCE = 42.12F;
    private DangerZone zone;
    private Vec3 center;
    private final Set<UUID> hit = new HashSet<>();
@@ -96,13 +96,13 @@ public class BarridoAttack extends BossAttack {
    private void estela(QumaraEntity b, float psi) {
       ServerLevel w = b.sw();
       Vec3 dir = armDir(b, psi);
-      for (double r = 4.0; r <= 16.0; r += 2.0) {
+      for (double r = 12.0; r <= 48.0; r += 3.0) {
          Vec3 p = this.suelo(b, this.center.add(dir.scale(r)), 0.6);
-         mediaLuna(w, p.x, p.y, p.z, 2.6 + b.getRandom().nextDouble() * 0.8);
+         mediaLuna(w, p.x, p.y, p.z, 6.0 + b.getRandom().nextDouble() * 2.0);
       }
       Vec3 tip = this.suelo(b, this.center.add(dir.scale(ALCANCE)), 0.0);
       Vfx.drag(w, tip, dir);
-      Vfx.drag(w, this.suelo(b, this.center.add(dir.scale(8.84F)), 0.0), dir);
+      Vfx.drag(w, this.suelo(b, this.center.add(dir.scale(26.52F)), 0.0), dir);
       w.sendParticles(ParticleTypes.CLOUD, tip.x, tip.y + 0.3, tip.z, 2, 0.6, 0.1, 0.6, 0.02);
    }
 
@@ -110,12 +110,12 @@ public class BarridoAttack extends BossAttack {
    public void tick(QumaraEntity b, float prev, float now) {
       ServerLevel w = b.sw();
       if (crossed(prev, now, 10.0F)) {
-         Vfx.ring(w, Vfx.DIRT, this.suelo(b, this.center, 0.1), 15.0, 48, 0.1, 0.05);
+         Vfx.ring(w, Vfx.DIRT, this.suelo(b, this.center, 0.1), 45.0, 120, 0.1, 0.05);
       }
       if ((int)now % 2 == 0 && now < T1 + 10.0F) {
          Vec3 c0 = this.suelo(b, this.center, 0.5);
-         w.sendParticles(ParticleTypes.END_ROD, c0.x, c0.y + 2.0, c0.z, 6, 9.0, 2.5, 9.0, 0.01);
-         w.sendParticles(ParticleTypes.FIREWORK, c0.x, c0.y + 1.0, c0.z, 3, 8.0, 1.5, 8.0, 0.01);
+         w.sendParticles(ParticleTypes.END_ROD, c0.x, c0.y + 2.0, c0.z, 14, 27.0, 7.5, 27.0, 0.01);
+         w.sendParticles(ParticleTypes.FIREWORK, c0.x, c0.y + 1.0, c0.z, 6, 24.0, 4.5, 24.0, 0.01);
       }
       if (crossed(prev, now, 14.0F)) {
          b.sound(ModSounds.WARNING, 3.0F, 1.1F);
@@ -171,18 +171,18 @@ public class BarridoAttack extends BossAttack {
          if (crossed(prev, now, T1)) {
             // cierre: anillo de medias lunas y polvo alrededor de todo el círculo
             Vec3 c = this.suelo(b, this.center, 0.0);
-            for (double r = 5.0; r <= 15.0; r += 2.5) {
-               int n = (int)(r * 2.2);
+            for (double r = 15.0; r <= 45.0; r += 7.5) {
+               int n = (int)(r * 1.2);
                for (int i = 0; i < n; i++) {
                   double a = Math.PI * 2 * i / n;
                   double px = c.x + Math.cos(a) * r;
                   double pz = c.z + Math.sin(a) * r;
-                  mediaLuna(w, px, b.groundY(px, pz) + 0.6, pz, 3.0);
+                  mediaLuna(w, px, b.groundY(px, pz) + 0.6, pz, 7.0);
                }
             }
-            Vfx.ring(w, Vfx.DIRT, c, 14.0, 40, 0.2, 0.15);
-            Vfx.ring(w, Vfx.LEAVES, c, 11.0, 30, 0.6, 0.1);
-            Vfx.ring(w, ParticleTypes.CLOUD, c, 13.0, 30, 0.3, 0.05);
+            Vfx.ring(w, Vfx.DIRT, c, 42.0, 100, 0.2, 0.15);
+            Vfx.ring(w, Vfx.LEAVES, c, 33.0, 80, 0.6, 0.1);
+            Vfx.ring(w, ParticleTypes.CLOUD, c, 39.0, 80, 0.3, 0.05);
             b.shake(12, 0.4F);
             b.sound(ModSounds.IMPACT, 3.5F, 0.7F);
          }

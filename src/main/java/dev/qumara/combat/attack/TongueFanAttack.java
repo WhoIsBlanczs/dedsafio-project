@@ -45,10 +45,10 @@ public class TongueFanAttack extends BossAttack {
    private void show(QumaraEntity b, int i) {
       Vec3 dir = aim(b, YAW_RIGHT_DEG[i]);
       this.dirs[i] = dir;
-      Vec3 o = b.position().add(dir.scale(4.68F));
+      Vec3 o = b.position().add(dir.scale(14.04F));
       double y = b.groundY(o.x, o.z);
       this.zones[i] = this.show(
-         b, new DangerShape.Strip(o.x, o.z, (float)dir.x, (float)dir.z, 18.199999F, 2.86F), y, HIT[i] - SHOW[i], 12.0F, 2
+         b, new DangerShape.Strip(o.x, o.z, (float)dir.x, (float)dir.z, 54.599997F, 8.58F), y, HIT[i] - SHOW[i], 12.0F, 2
       );
       b.sound(ModSounds.WARNING, 2.5F, 0.9F + 0.15F * i);
    }
@@ -72,8 +72,8 @@ public class TongueFanAttack extends BossAttack {
          }
 
          if (crossed(prev, now, HIT[ix])) {
-            Vec3 mouth = b.position().add(this.dirs[ix].scale(3.3799999F)).add(0.0, 13.243749514222145, 0.0);
-            Vec3 tip = b.position().add(this.dirs[ix].scale(22.88F)).add(0.0, 0.8, 0.0);
+            Vec3 mouth = b.position().add(this.dirs[ix].scale(10.14F)).add(0.0, 39.731249, 0.0);
+            Vec3 tip = b.position().add(this.dirs[ix].scale(68.64F)).add(0.0, 0.8, 0.0);
             Vfx.tongueTrail(b.sw(), mouth, tip);
 
             for (ServerPlayer p : b.zones().playersIn(this.zones[ix])) {
@@ -92,7 +92,7 @@ public class TongueFanAttack extends BossAttack {
       }
 
       if (now < this.pullUntil) {
-         Vec3 anchor = b.position().add(b.forward().scale(7.7999997F));
+         Vec3 anchor = b.position().add(b.forward().scale(23.399999F));
 
          for (ServerPlayer p : this.pulled) {
             Vec3 d = anchor.subtract(p.position()).multiply(1.0, 0.0, 1.0);

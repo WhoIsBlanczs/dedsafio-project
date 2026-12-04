@@ -45,21 +45,21 @@ public class GardenAttack extends BossAttack {
          Vec3 p;
          if (ps.isEmpty() || pts.size() >= 2 && !(b.rng().nextFloat() < 0.4F)) {
             double a = b.rng().nextDouble() * Math.PI * 2.0;
-            double r = (4.5 + b.rng().nextDouble() * 11.5) * 2.6F;
+            double r = (4.5 + b.rng().nextDouble() * 11.5) * 7.8F;
             p = b.position().add(Math.cos(a) * r, 0.0, Math.sin(a) * r);
          } else {
             ServerPlayer t = ps.get(b.rng().nextInt(ps.size()));
             p = t.position().add((b.rng().nextDouble() - 0.5) * 6.0, 0.0, (b.rng().nextDouble() - 0.5) * 6.0);
          }
 
-         if (!(p.distanceToSqr(b.position().x, p.y, b.position().z) < 38.440000000000005)) {
+         if (!(p.distanceToSqr(b.position().x, p.y, b.position().z) < 345.96)) {
             boolean ok = true;
             Iterator kind = pts.iterator();
 
             while (true) {
                if (kind.hasNext()) {
                   Vec3 q = (Vec3)kind.next();
-                  if (!(q.distanceToSqr(p.x, q.y, p.z) < 17.64)) {
+                  if (!(q.distanceToSqr(p.x, q.y, p.z) < 158.76)) {
                      continue;
                   }
 
@@ -77,7 +77,7 @@ public class GardenAttack extends BossAttack {
       for (int i = 0; i < pts.size(); i++) {
          Vec3 px = pts.get(i);
          int kind = i % 10 < 4 ? 0 : (i % 10 < 7 ? 1 : 2);
-         float r = kind == 0 ? 2.5F : (kind == 1 ? 2.2F : 1.7F);
+         float r = kind == 0 ? 7.5F : (kind == 1 ? 6.6F : 5.1F);
          double y = b.groundY(px.x, px.z);
          int style = kind == 0 ? 4 : (kind == 1 ? 7 : 8);
          float linger = kind == 1 ? 62.0F : 6.0F;

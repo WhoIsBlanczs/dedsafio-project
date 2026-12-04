@@ -19,7 +19,7 @@ public class VenomRainAttack extends BossAttack {
    public static final float[] VOLLEY = new float[]{16.0F, 26.0F, 36.0F, 46.0F};
    public static final float FLIGHT = 22.0F;
    public static final float TOTAL = 72.0F;
-   public static final float RADIUS = 2.6F;
+   public static final float RADIUS = 7.8F;
    private final List<VenomRainAttack.Drop> drops = new ArrayList<>();
 
    @Override
@@ -74,7 +74,7 @@ public class VenomRainAttack extends BossAttack {
             p = t.position().add(t.getDeltaMovement().multiply(b.ticks(22.0F) * 0.5, 0.0, b.ticks(22.0F) * 0.5));
          } else {
             double a = b.rng().nextDouble() * Math.PI * 2.0;
-            double r = (3.0 + b.rng().nextDouble() * 5.0) * 2.6F;
+            double r = (3.0 + b.rng().nextDouble() * 5.0) * 7.8F;
             p = b.position().add(Math.cos(a) * r, 0.0, Math.sin(a) * r);
          }
 
@@ -102,7 +102,7 @@ public class VenomRainAttack extends BossAttack {
 
       for (Vec3 px : pts) {
          double y = b.groundY(px.x, px.z);
-         DangerZone z = this.show(b, new DangerShape.Circle(px.x, px.z, 2.6F), y, 22.0F, 5.0F, 3);
+         DangerZone z = this.show(b, new DangerShape.Circle(px.x, px.z, 7.8F), y, 22.0F, 5.0F, 3);
          this.drops.add(new VenomRainAttack.Drop(z, new Vec3(px.x, y, px.z), at + 22.0F));
       }
 
@@ -118,8 +118,8 @@ public class VenomRainAttack extends BossAttack {
          p.needsSync = true;
       }
 
-      Vfx.poisonBurst(b.sw(), d.at, 2.6F);
-      b.addLingering(new PoisonPool(d.at, 2.6F, 100));
+      Vfx.poisonBurst(b.sw(), d.at, 7.8F);
+      b.addLingering(new PoisonPool(d.at, 7.8F, 100));
       b.sound(ModSounds.ROOTS_GROW, 2.0F, 1.6F);
    }
 

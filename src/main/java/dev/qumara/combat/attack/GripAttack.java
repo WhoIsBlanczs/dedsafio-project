@@ -26,7 +26,7 @@ public class GripAttack extends BossAttack {
    public static final float SLAM2 = 57.0F;
    public static final float TOSS = 67.0F;
    public static final double FORWARD_BLOCKS = 9.0;
-   public static final float RADIUS = 5.72F;
+   public static final float RADIUS = 17.16F;
    private final boolean slam;
    private final List<ServerPlayer> held = new ArrayList<>();
    private DangerZone zone;
@@ -51,7 +51,7 @@ public class GripAttack extends BossAttack {
       this.center = b.position().add(b.forward().scale(9.0));
       double y = b.groundY(this.center.x, this.center.z);
       this.center = new Vec3(this.center.x, y, this.center.z);
-      this.zone = this.show(b, new DangerShape.Circle(this.center.x, this.center.z, 5.72F), y, 23.0F, 14.0F, 9);
+      this.zone = this.show(b, new DangerShape.Circle(this.center.x, this.center.z, 17.16F), y, 23.0F, 14.0F, 9);
       b.sound(ModSounds.ARM_MOVE, 3.5F, 0.6F);
       b.sound(ModSounds.WARNING, 3.0F, 0.7F);
    }
@@ -153,7 +153,7 @@ public class GripAttack extends BossAttack {
       b.heavy(5.0F, 0.8F);
       b.sound(ModSounds.EARTH_CRACK, 4.0F, 0.8F);
       b.shake(16, 0.7F);
-      b.addLingering(new Shockwave(at, 2.0, 10.4F, b.ticks(10.0F), 7.0F));
+      b.addLingering(new Shockwave(at, 2.0, 31.2F, b.ticks(10.0F), 7.0F));
    }
 
    private void release(QumaraEntity b, Vec3 dir, double up) {
@@ -205,7 +205,7 @@ public class GripAttack extends BossAttack {
                Vfx.poisonBurst(b.sw(), this.p.position(), 3.0);
                b.sound(ModSounds.IMPACT, 3.0F, 1.0F);
                b.heavy(3.0F, 1.0F);
-               b.addLingering(new PoisonPool(new Vec3(this.p.getX(), this.p.getY(), this.p.getZ()), 3.2, 120));
+               b.addLingering(new PoisonPool(new Vec3(this.p.getX(), this.p.getY(), this.p.getZ()), 9.6, 120));
                return true;
             }
          } else {
