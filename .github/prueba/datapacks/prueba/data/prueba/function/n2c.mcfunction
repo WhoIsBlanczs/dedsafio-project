@@ -1,2 +1,2 @@
-execute at @e[tag=o2,limit=1] run tp @p ~ ~70 ~ facing ~ ~ ~90
+execute as @p at @s run tp @s ~ ~2 ~
 say VISTA9
