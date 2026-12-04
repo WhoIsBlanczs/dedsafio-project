@@ -74,6 +74,20 @@ public final class DangerZoneRenderer {
          g += 0.08F;
       }
 
+      if (z.style() == 10) {
+         // barrido: remolino dorado brillante en el suelo
+         r = 1.0F;
+         g = (float)(0.72 + 0.12 * pulse);
+         b = (float)(0.18 + 0.1 * pulse);
+         fillA *= 0.55F;
+         if (z.shape() instanceof DangerShape.Arc a0) {
+            DangerShape.Circle c0 = new DangerShape.Circle(a0.x(), a0.z(), a0.rOut());
+            float grow0 = (float)(0.65 + 0.35 * easeOut(appear));
+            circle(bb, m, mc, z, c0, g, b, r, fillA, edgeA, (float)(0.16 + 0.06 * pulse), grow0, prog, age, base, false);
+            return;
+         }
+      }
+
       float grow = (float)(0.65 + 0.35 * easeOut(appear));
       float edgeW = (float)(0.16 + 0.06 * pulse);
       switch (z.shape()) {
@@ -244,6 +258,15 @@ public final class DangerZoneRenderer {
 
             for (int i = 0; i < n2; i++) {
                wedge(bb, m, mc, c, z.y(), rot + (Math.PI * 2) * i / n2, 0.16, R * 0.9, 0.0, r, g, b, a * 0.8F);
+            }
+            break;
+         case 10:
+            // remolino de 8 brazos curvos que gira en el sentido del barrido
+            for (int k = 0; k < 8; k++) {
+               spiral(bb, m, mc, c, z.y(), R, -rot * 2.5 + k * Math.PI / 4.0, 0.55, 0.09, r, g, b, Math.min(1.0F, a * 1.6F));
+            }
+            for (int k = 0; k < 8; k++) {
+               spiral(bb, m, mc, c, z.y(), R * 0.6, -rot * 2.5 + k * Math.PI / 4.0 + Math.PI / 8.0, 0.4, 0.06, r, g, b, a * 1.2F);
             }
             break;
          case 5:

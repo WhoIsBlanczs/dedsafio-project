@@ -77,7 +77,7 @@ public class BarridoAttack extends BossAttack {
       double a1 = Math.atan2(d1.z, d1.x);
       double sign = Math.signum(Mth.wrapDegrees((float)Math.toDegrees(a1 - a0)));
       this.zone = this.show(
-         b, new DangerShape.Arc(this.center.x, this.center.z, R_IN, R_OUT, (float)a0, (float)(sign * Math.PI * 2.0 - sign * 0.001)), y, T0, 28.0F, DangerZone.SWEEP
+         b, new DangerShape.Arc(this.center.x, this.center.z, R_IN, R_OUT, (float)a0, (float)(sign * Math.PI * 2.0 - sign * 0.001)), y, T0, 28.0F, 10
       );
       b.sound(ModSounds.WARNING, 3.0F, 0.75F);
       b.sound(ModSounds.ARM_MOVE, 4.0F, 0.6F);
@@ -111,6 +111,11 @@ public class BarridoAttack extends BossAttack {
       ServerLevel w = b.sw();
       if (crossed(prev, now, 10.0F)) {
          Vfx.ring(w, Vfx.DIRT, this.suelo(b, this.center, 0.1), 15.0, 48, 0.1, 0.05);
+      }
+      if ((int)now % 2 == 0 && now < T1 + 10.0F) {
+         Vec3 c0 = this.suelo(b, this.center, 0.5);
+         w.sendParticles(ParticleTypes.END_ROD, c0.x, c0.y + 2.0, c0.z, 6, 9.0, 2.5, 9.0, 0.01);
+         w.sendParticles(ParticleTypes.FIREWORK, c0.x, c0.y + 1.0, c0.z, 3, 8.0, 1.5, 8.0, 0.01);
       }
       if (crossed(prev, now, 14.0F)) {
          b.sound(ModSounds.WARNING, 3.0F, 1.1F);
