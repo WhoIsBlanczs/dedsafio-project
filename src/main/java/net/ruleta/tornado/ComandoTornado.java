@@ -204,6 +204,7 @@ public final class ComandoTornado {
             }
          }
 
+         if (Boolean.getBoolean("ruleta.capturas")) System.out.println("TORDBG tornados=" + LISTA.size());
          enviarATodos(server);
       }
    }

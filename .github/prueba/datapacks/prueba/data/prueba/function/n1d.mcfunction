@@ -1,3 +1,3 @@
 say CERRAR_PANTALLA
-execute at @e[type=ruletafanproject:agujero_negro,limit=1,sort=nearest] run tp @p ~22 ~-4 ~22 facing entity @e[type=ruletafanproject:agujero_negro,limit=1,sort=nearest]
-say VISTA7
+execute at @e[tag=o2,limit=1] run tp @p ~-14 ~6 ~4 facing ~ ~5 ~27
+say VISTA4

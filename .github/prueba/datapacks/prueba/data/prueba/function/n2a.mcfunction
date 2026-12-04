@@ -1,3 +1,3 @@
-say CERRAR_PANTALLA
-execute as @p at @s run tp @s ~ ~40 ~ facing ~ ~ ~60
-say VISTA8
+say TORNADOS
+execute at @e[tag=o2,limit=1] run tp @p ~ ~70 ~ facing ~ ~ ~90
+say VISTA7
