@@ -284,6 +284,9 @@ public class QumaraEntity extends Monster {
             }
 
             this.updateBar(sw);
+            if (this.tickCount % 40 == 0 && Boolean.getBoolean("qumara.capturas")) {
+               System.out.println("QDBG state=" + this.state() + " t=" + this.ticksInState + " target=" + this.brain.target() + " cd=" + this.cooldown + " pending=" + this.pendingType + " players=" + this.players().size());
+            }
             switch (this.state()) {
                case SPAWN:
                   this.introTick(sw);
