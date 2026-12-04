@@ -191,7 +191,8 @@ public class AgujeroNegroEntity extends Entity {
          net.minecraft.world.phys.AABB caja = this.getBoundingBox().inflate(R * 1.3);
 
          for (Entity e : mundo.getEntities(this, caja, x -> !(x instanceof ServerPlayer) && !(x instanceof AgujeroNegroEntity)
-            && !(x instanceof net.minecraft.world.entity.item.FallingBlockEntity))) {
+            && !(x instanceof net.minecraft.world.entity.item.FallingBlockEntity) && !(x instanceof net.minecraft.world.entity.Marker)
+            && !(x instanceof net.minecraft.world.entity.Display))) {
             if (net.ruleta.MomentosBunker.enBunkerProtegido(mundo, e.blockPosition(), 0) || net.ruleta.MomentosBunker.aSalvo(e)) {
                continue;
             }

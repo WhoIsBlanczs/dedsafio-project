@@ -208,6 +208,13 @@ public final class MomentosReviil {
       }
 
       if (Boolean.getBoolean("ruleta.capturas")) System.out.println("ECLDBG activarDesdeMenu activos=" + ACTIVOS + " fallos=" + fallos);
+      // los del búnker (y el eclipse) se terminan solos cuando se abre el búnker: el Momento Reviil dura hasta entonces
+      for (String id : ACTIVOS) {
+         if (Momentos.delBunker(id) || "eclipse".equals(id)) {
+            duracion = 0;
+         }
+      }
+
       if (!ACTIVOS.isEmpty()) {
          MomentoReviil.empezar(server, duracion, false, false);
          lanzarElegidos(server);
