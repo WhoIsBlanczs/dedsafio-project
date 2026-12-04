@@ -13,6 +13,7 @@ for r in rels:
     rama, n = m.group(1), int(m.group(2))
     if rama not in ultimo or n > ultimo[rama][0]:
         ultimo[rama] = (n, r)
+NOMBRES = {"nexo-26.3": "Nexo"}  # ramas cuyo fabric.mod.json no tiene un nombre útil
 mods = []
 for rama, (n, r) in sorted(ultimo.items()):
     try:
@@ -24,7 +25,7 @@ for rama, (n, r) in sorted(ultimo.items()):
     dep = fmj.get("depends", {})
     mods.append({
         "id": fmj.get("id", rama),
-        "nombre": fmj.get("name", rama),
+        "nombre": NOMBRES.get(rama, fmj.get("name", rama)),
         "descripcion": fmj.get("description", ""),
         "rama": rama,
         "version": f'{fmj.get("version", "1.0.0").replace("${version}", "1.0.0")}+build.{n}',
