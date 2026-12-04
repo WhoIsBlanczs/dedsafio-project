@@ -204,7 +204,6 @@ public final class ComandoTornado {
             }
          }
 
-         if (Boolean.getBoolean("ruleta.capturas")) System.out.println("TORDBG tornados=" + LISTA.size());
          enviarATodos(server);
       }
    }
@@ -283,11 +282,6 @@ public final class ComandoTornado {
          }
 
          cambio |= actualizarCapturas(server);
-         if (Boolean.getBoolean("ruleta.capturas") && tick % 200L == 0L) {
-            StringBuilder sb = new StringBuilder("TORDBG pos");
-            for (ComandoTornado.Tornado t : LISTA) sb.append(String.format(" [%d %.0f,%.0f]", t.id, t.x, t.z));
-            System.out.println(sb);
-         }
          if (tick % 20L == 0L) {
             ENFRIA.values().removeIf(v -> v < tick);
          }
