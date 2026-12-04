@@ -1,0 +1,211 @@
+{
+  "repositorio": "WhoIsBlanczs/dedsafio-project",
+  "minecraft": "26.3",
+  "loader": "fabric",
+  "actualizado": "2026-12-04T03:33:53Z",
+  "mods": [
+    {
+      "id": "ruletafanproject",
+      "nombre": "Ruleta (catálogo)",
+      "descripcion": "DEDsafio 4 Ruleta Fan Project, de fan para fans sin fines de lucro. Port a 26.3 solo del catálogo: mobs, entidades, ítems y bloques (sin el menú de la ruleta ni las misiones).",
+      "rama": "catalogo-26.3",
+      "version": "1.0.0+build.132",
+      "build": 132,
+      "minecraft": "~26.3",
+      "loader": "fabric",
+      "depende": {
+        "fabric-api": "*"
+      },
+      "archivo": "ruleta-catalogo-26.3-1.0.0.jar",
+      "tamano": 54530948,
+      "sha256": "b36b088ed0319fda9f9a6b76567731cb9cafd4a1a429d89777c36960d3c752ec",
+      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/catalogo-26.3-132/ruleta-catalogo-26.3-1.0.0.jar",
+      "publicado": "2026-11-28T21:01:17Z"
+    },
+    {
+      "id": "ghostsafio",
+      "nombre": "Hexagonsafio",
+      "descripcion": "Hexagonsafio (Ghostsafio) portado a Minecraft 26.3. Original de Nutria/\"Me!\", licencia CC0-1.0.",
+      "rama": "ghostsafio-26.3",
+      "version": "1.0.0+build.144",
+      "build": 144,
+      "minecraft": "~26.3",
+      "loader": "fabric",
+      "depende": {
+        "fabric-api": "*"
+      },
+      "archivo": "hexagonsafio-26.3-1.0.0.jar",
+      "tamano": 42604528,
+      "sha256": "25a305d29e57745f7a2586fe7d0f4e231c63f27362af071d9725ef30b119a659",
+      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/ghostsafio-26.3-144/hexagonsafio-26.3-1.0.0.jar",
+      "publicado": "2026-11-28T21:45:48Z"
+    },
+    {
+      "id": "hexagonsafio2",
+      "nombre": "Hexagonsafio2",
+      "descripcion": "Hexagonsafio 2 portado a Minecraft 26.3. Original de Nutria, licencia CC0-1.0. Necesita Hexagonsafio (ghostsafio).",
+      "rama": "hexagonsafio2-26.3",
+      "version": "1.0.0+build.146",
+      "build": 146,
+      "minecraft": "~26.3",
+      "loader": "fabric",
+      "depende": {
+        "fabric-api": "*",
+        "ghostsafio": "*"
+      },
+      "archivo": "hexagonsafio2-26.3-1.0.0.jar",
+      "tamano": 58201,
+      "sha256": "526076378d747a048bcdcbc5ba8523f18aebe4a29900e083d14119013dc41d75",
+      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/hexagonsafio2-26.3-146/hexagonsafio2-26.3-1.0.0.jar",
+      "publicado": "2026-11-28T20:44:49Z"
+    },
+    {
+      "id": "dedsafioimitationmod",
+      "nombre": "Dedsafio Imitation Mod",
+      "descripcion": "Mobs, arcos, espada e ítems del Dedsafío (Nautilus Óseo, Cerebros glebanoides). Port a Minecraft 26.3.",
+      "rama": "imitacion-26.3",
+      "version": "1.0.0+build.111",
+      "build": 111,
+      "minecraft": "~26.3",
+      "loader": "fabric",
+      "depende": {
+        "fabric-api": "*",
+        "geckolib": ">=5.5"
+      },
+      "archivo": "dedsafio-mobs-imitation-26.3-1.0.0.jar",
+      "tamano": 218814,
+      "sha256": "463f199a59967f93f39a835711ce8e2ef9cc5941a07327f3e5ae37f321e95083",
+      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/imitacion-26.3-111/dedsafio-mobs-imitation-26.3-1.0.0.jar",
+      "publicado": "2026-11-28T17:22:59Z"
+    },
+    {
+      "id": "ruleta",
+      "nombre": "Ruleta - Menú G (26.3)",
+      "descripcion": "Recreación para Minecraft 26.3 del menú de la tecla G del DEDsafío 4 Ruleta Fan Project, conectada con Hombrosafío y CasinoHS: ruleta, Momentos Revil, cambios de dificultad, casino y pedestal de intercambio. De fan para fans, sin fines de lucro.",
+      "rama": "menu-g",
+      "version": "1.0.0+build.56",
+      "build": 56,
+      "minecraft": "~26.3",
+      "loader": "fabric",
+      "depende": {
+        "fabric-api": "*"
+      },
+      "archivo": "ruleta-menu-g-26.3-1.0.0.jar",
+      "tamano": 2964218,
+      "sha256": "806d61c4753965cd60fa466423c2eab907df918180bd771c212ed4339696ab42",
+      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/menu-g-56/ruleta-menu-g-26.3-1.0.0.jar",
+      "publicado": "2026-11-28T05:27:50Z"
+    },
+    {
+      "id": "micosafio_menu",
+      "nombre": "Micosafio Menú",
+      "descripcion": "Menú principal de Micosafio 1: fondo animado y botones Jugar (entra al servidor), Opciones y Salir.",
+      "rama": "micosafio-menu-26.3",
+      "version": "1.0.0+build.185",
+      "build": 185,
+      "minecraft": "~26.3",
+      "loader": "fabric",
+      "depende": {
+        "fabric-api": "*"
+      },
+      "archivo": "micosafio-menu-26.3-1.0.0.jar",
+      "tamano": 6312653,
+      "sha256": "f61d0f3df8a37d06dacb476301c905124e2d7c57249c077c1be254ca26beae37",
+      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/micosafio-menu-26.3-185/micosafio-menu-26.3-1.0.0.jar",
+      "publicado": "2026-12-02T02:50:52Z"
+    },
+    {
+      "id": "template-mod",
+      "nombre": "Template Mod",
+      "descripcion": "Criaturas e items de Nexo. Port a Minecraft 26.3.",
+      "rama": "nexo-26.3",
+      "version": "1.0.0+build.232",
+      "build": 232,
+      "minecraft": "~26.3",
+      "loader": "fabric",
+      "depende": {
+        "fabric-api": "*",
+        "geckolib": ">=5.5"
+      },
+      "archivo": "nexo-26.3-1.0.0.jar",
+      "tamano": 2754493,
+      "sha256": "b97cb9d86004b59b33e558e2efa7fc5cfd4f6b8f5afc6a0d2ec8e470e969a3c5",
+      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/nexo-26.3-232/nexo-26.3-1.0.0.jar",
+      "publicado": "2026-12-03T10:58:10Z"
+    },
+    {
+      "id": "qumara",
+      "nombre": "Ofidia + Qumara",
+      "descripcion": "Mod de jefes para Fabric 26.3 con Qumara y Ofidia, el dragón espectral del Limbo.",
+      "rama": "qumara-26.3",
+      "version": "1.0.0+build.246",
+      "build": 246,
+      "minecraft": "~26.3",
+      "loader": "fabric",
+      "depende": {
+        "fabric-api": "*"
+      },
+      "archivo": "qumara-26.3-1.0.0.jar",
+      "tamano": 23943804,
+      "sha256": "2fef45042ac9b9a4fcb6b74cedd763c9ac622260a2303d498ebf78f78463852a",
+      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/qumara-26.3-246/qumara-26.3-1.0.0.jar",
+      "publicado": "2026-12-04T01:14:58Z"
+    },
+    {
+      "id": "ruleta",
+      "nombre": "Ruleta DEDsafío 4 (26.3)",
+      "descripcion": "Menú G de la Ruleta de DEDsafío 4 con todo su contenido (mobs, ítems, bloques y Momentos Reviil), conectado con Hombrosafío y CasinoHS. De fan para fans, sin fines de lucro.",
+      "rama": "ruleta-completa-26.3",
+      "version": "1.0.0+build.238",
+      "build": 238,
+      "minecraft": "~26.3",
+      "loader": "fabric",
+      "depende": {
+        "fabric-api": "*"
+      },
+      "archivo": "ruleta-dedsafio4-26.3-1.0.0.jar",
+      "tamano": 58662089,
+      "sha256": "dd6be0f44521e42e9ca5ce50c87c587c48f6b2ea93bba963ac5e799203fcf42b",
+      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/ruleta-completa-26.3-238/ruleta-dedsafio4-26.3-1.0.0.jar",
+      "publicado": "2026-12-03T21:45:57Z"
+    },
+    {
+      "id": "modminds",
+      "nombre": "Sarex Studio",
+      "descripcion": "Sarex Studio es un estudio de creacion de mods para Minecraft. Port a Fabric 26.3.",
+      "rama": "sarex-26.3",
+      "version": "1.0.0+build.178",
+      "build": 178,
+      "minecraft": "~26.3",
+      "loader": "fabric",
+      "depende": {
+        "fabric-api": "*",
+        "geckolib": ">=5.5"
+      },
+      "archivo": "sarexstudio-26.3-1.0.0.jar",
+      "tamano": 11721601,
+      "sha256": "69ac681346e4d15ffa2c20ab0ab9ccb966d84cc77ccfca495524ea079421fbf4",
+      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/sarex-26.3-178/sarexstudio-26.3-1.0.0.jar",
+      "publicado": "2026-12-02T01:32:09Z"
+    },
+    {
+      "id": "watonstudio",
+      "nombre": "WatonStudio",
+      "descripcion": "Creeper metÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡lico, creeper resorte, Creeper Floral, sonidos y sistema QTE de WatonStudio.",
+      "rama": "waton-26.3",
+      "version": "1.0.0+build.233",
+      "build": 233,
+      "minecraft": "~26.3",
+      "loader": "fabric",
+      "depende": {
+        "fabric-api": "*",
+        "geckolib": ">=5.5"
+      },
+      "archivo": "watonstudio-26.3-1.0.0.jar",
+      "tamano": 10009973,
+      "sha256": "3c73be4687bfc3a988046232bfad6ef65155542f1bcd284f01214484b9a58efe",
+      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/waton-26.3-233/watonstudio-26.3-1.0.0.jar",
+      "publicado": "2026-12-03T10:58:23Z"
+    }
+  ]
+}
