@@ -23,7 +23,7 @@ import org.joml.Vector3fc;
 /** Niebla morada espesa de la nube de veneno de Qumara (bocanadas que miran a la cámara). */
 public final class NubesVeneno {
    private static final Identifier TEX = QumaraMod.id("textures/fx/nube.png");
-   private static final int[] COLORES = {0x8A1FD0, 0xA23CEB, 0x7314B8, 0xB04FF0, 0x5E0E9E};
+   private static final int[] COLORES = {0x9A1FF0, 0xB43CFF, 0x8414D8, 0xC050FF, 0x7010C0};
    private static final List<Nube> NUBES = new ArrayList<>();
 
    private NubesVeneno() {
@@ -41,11 +41,11 @@ public final class NubesVeneno {
          this.p = p;
          this.inicio = inicio;
          Random r = new Random(Double.doubleToLongBits(p.x() * 31 + p.z()));
-         int n = (int)Math.min(260, 40 + p.rMax() * p.rMax() * 0.75);
+         int n = (int)Math.min(480, 60 + p.rMax() * p.rMax() * 1.4);
          for (int i = 0; i < n; i++) {
-            double alto = Math.pow(r.nextDouble(), 1.6) * 3.6;
-            this.bocanadas.add(new Bocanada(r.nextDouble() * Math.PI * 2, Math.sqrt(r.nextDouble()), alto,
-               3.2F + r.nextFloat() * 3.4F, (r.nextFloat() - 0.5F) * 0.6F, COLORES[r.nextInt(COLORES.length)], r.nextDouble() * 100));
+            double alto = Math.pow(r.nextDouble(), 1.4) * 4.2;
+            this.bocanadas.add(new Bocanada(r.nextDouble() * Math.PI * 2, Math.pow(r.nextDouble(), 0.4), alto,
+               4.5F + r.nextFloat() * 4.5F, (r.nextFloat() - 0.5F) * 0.6F, COLORES[r.nextInt(COLORES.length)], r.nextDouble() * 100));
          }
       }
 
@@ -110,7 +110,7 @@ public final class NubesVeneno {
             double y = n.p.y() + 0.6 + b.alto + Math.sin(t * 0.05 + b.fase) * 0.25 - c.y;
             double z = n.p.z() + Math.sin(a) * d - c.z;
             float tam = b.tam * (float)(0.7 + 0.3 * Math.min(1.0, t / Math.max(1, n.p.grow())));
-            float alfa = op * 0.42F * (b.alto < 1.2 ? 1.0F : 0.8F);
+            float alfa = op * 0.7F * (b.alto < 1.5 ? 1.0F : 0.85F);
             quads.add(new float[]{(float)x, (float)y, (float)z, tam, alfa, b.color, (float)(b.giro * t * 0.02 + b.fase)});
          }
       }
