@@ -72,9 +72,15 @@ public final class MomentosBunker {
     */
    @Nullable
    public static String prepararPhora(MinecraftServer server, @Nullable ServerPlayer admin) {
-      if (bunker == null && admin != null) {
-         Bunkers.Bunker b = net.ruleta.bunker.RefugioHS.asegurar(admin) ? net.ruleta.bunker.RefugioHS.comoBunker() : null;
-         bunker = b != null ? b : Bunkers.elegirOConstruir(admin);
+      if (net.ruleta.bunker.RefugioHS.disponible()) {
+         // Con Micosafío el búnker del Phora es su refugio
+         Bunkers.Bunker refugio = refugioMicosafio(admin);
+         if (refugio != null) {
+            bunker = refugio;
+            puerta = 0;
+         }
+      } else if (bunker == null && admin != null) {
+         bunker = Bunkers.elegirOConstruir(admin);
          puerta = 0;
       }
 
@@ -85,6 +91,32 @@ public final class MomentosBunker {
       bunkerDePhora = true;
       Bunkers.mostrarMarcador(server, bunker);
       return "X: " + (int)Math.floor(bunker.mx()) + " // Z: " + (int)Math.floor(bunker.mz());
+   }
+
+   /** El refugio de Micosafío como búnker: lo construye si no hay (con el admin o con cualquiera que esté en el Overworld). */
+   @Nullable
+   private static Bunkers.Bunker refugioMicosafio(@Nullable ServerPlayer admin) {
+      Bunkers.Bunker r = net.ruleta.bunker.RefugioHS.comoBunker();
+      if (r != null) {
+         return r;
+      }
+
+      List<ServerPlayer> candidatos = new ArrayList<>();
+      if (admin != null) {
+         candidatos.add(admin);
+         candidatos.addAll(admin.level().getServer().getPlayerList().getPlayers());
+      }
+
+      for (ServerPlayer p : candidatos) {
+         if (net.ruleta.bunker.RefugioHS.asegurar(p)) {
+            r = net.ruleta.bunker.RefugioHS.comoBunker();
+            if (r != null) {
+               return r;
+            }
+         }
+      }
+
+      return null;
    }
 
    public static void terminarPhora(MinecraftServer server) {
@@ -209,6 +241,19 @@ public final class MomentosBunker {
 
       if (quien == null) {
          return null;
+      }
+
+      if (net.ruleta.bunker.RefugioHS.disponible()) {
+         // Con Micosafío el búnker SIEMPRE es su refugio (nunca el búnker de Eón)
+         Bunkers.Bunker refugio = refugioMicosafio(admin);
+         if (refugio == null) {
+            admin.sendSystemMessage(Component.literal("No se pudo preparar el refugio de Micosafío (hace falta un jugador en el Overworld)."));
+            return "?";
+         }
+
+         bunker = refugio;
+         puerta = 0;
+         return "X: " + (int)Math.floor(bunker.mx()) + " // Z: " + (int)Math.floor(bunker.mz());
       }
 
       if (bunker == null || activo == null) {
