@@ -82,6 +82,11 @@ public class QumaraBrain {
          return null;
       } else {
          long now = this.boss.sw().getGameTime();
+         String forzado = System.getProperty("qumara.ataque");
+         if (forzado != null) {
+            // solo para las pruebas automáticas
+            return AttackType.valueOf(forzado);
+         }
          double dist = Math.hypot(this.target.getX() - this.boss.getX(), this.target.getZ() - this.boss.getZ());
          List<ServerPlayer> all = this.boss.players();
          int players = all.size();

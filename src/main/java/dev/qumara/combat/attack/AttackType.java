@@ -64,6 +64,13 @@ public enum AttackType {
          return (phase >= 1 || players >= 6) && !(n > 8.0) ? 5 + phase : 0;
       }
    },
+   BARRIDO(BarridoAttack::new, 300) {
+      @Override
+      public int weight(double d, int players, int phase) {
+         double n = d / 2.6F;
+         return !(n > 6.2) ? 6 + phase + Math.min(players - 1, 2) : 0;
+      }
+   },
    DEVOUR(DevourAttack::new, 420) {
       @Override
       public int weight(double d, int players, int phase) {
@@ -159,6 +166,7 @@ public enum AttackType {
          || this == GARDEN
          || this == THORN_RAIN
          || this == CYCLONE
+         || this == BARRIDO
          || this == ROAR
          || this == ROOT_WAVE
          || this == POISON_CLOUD
