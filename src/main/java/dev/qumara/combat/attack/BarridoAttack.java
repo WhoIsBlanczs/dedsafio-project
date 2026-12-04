@@ -87,13 +87,18 @@ public class BarridoAttack extends BossAttack {
       return new Vec3(p.x, b.groundY(p.x, p.z) + dy, p.z);
    }
 
+   /** Media luna blanca grande (el tamaño del barrido va en la velocidad X cuando count = 0). */
+   static void mediaLuna(ServerLevel w, double x, double y, double z, double tamano) {
+      w.sendParticles(ParticleTypes.SWEEP_ATTACK, x, y, z, 0, -2.0 * (tamano - 1.0), 0.0, 0.0, 1.0);
+   }
+
    /** Medias lunas blancas a lo largo del brazo, pegadas al suelo (como el golpe de barrido). */
    private void estela(QumaraEntity b, float psi) {
       ServerLevel w = b.sw();
       Vec3 dir = armDir(b, psi);
-      for (double r = 4.0; r <= 15.5; r += 1.6) {
-         Vec3 p = this.suelo(b, this.center.add(dir.scale(r)), 0.45);
-         w.sendParticles(ParticleTypes.SWEEP_ATTACK, p.x, p.y, p.z, 1, 0.25, 0.05, 0.25, 0.0);
+      for (double r = 4.0; r <= 16.0; r += 2.0) {
+         Vec3 p = this.suelo(b, this.center.add(dir.scale(r)), 0.6);
+         mediaLuna(w, p.x, p.y, p.z, 2.6 + b.getRandom().nextDouble() * 0.8);
       }
       Vec3 tip = this.suelo(b, this.center.add(dir.scale(ALCANCE)), 0.0);
       Vfx.drag(w, tip, dir);
@@ -162,7 +167,13 @@ public class BarridoAttack extends BossAttack {
             // cierre: anillo de medias lunas y polvo alrededor de todo el círculo
             Vec3 c = this.suelo(b, this.center, 0.0);
             for (double r = 5.0; r <= 15.0; r += 2.5) {
-               Vfx.ring(w, ParticleTypes.SWEEP_ATTACK, c, r, (int)(r * 4), 0.45, 0.0);
+               int n = (int)(r * 2.2);
+               for (int i = 0; i < n; i++) {
+                  double a = Math.PI * 2 * i / n;
+                  double px = c.x + Math.cos(a) * r;
+                  double pz = c.z + Math.sin(a) * r;
+                  mediaLuna(w, px, b.groundY(px, pz) + 0.6, pz, 3.0);
+               }
             }
             Vfx.ring(w, Vfx.DIRT, c, 14.0, 40, 0.2, 0.15);
             Vfx.ring(w, Vfx.LEAVES, c, 11.0, 30, 0.6, 0.1);
