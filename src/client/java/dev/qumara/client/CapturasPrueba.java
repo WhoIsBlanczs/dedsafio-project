@@ -11,6 +11,27 @@ public final class CapturasPrueba {
    private CapturasPrueba() {
    }
 
+   private static boolean probado;
+
+   /** Como pulsar F1: busca el booleano "oculto" del HUD por reflexión (solo pruebas). */
+   private static void ocultarHud(net.minecraft.client.Minecraft mc) {
+      if (probado) {
+         return;
+      }
+      probado = true;
+      for (String n : new String[]{"hidden", "hideGui"}) {
+         try {
+            java.lang.reflect.Field f = mc.gui.hud.getClass().getDeclaredField(n);
+            f.setAccessible(true);
+            f.setBoolean(mc.gui.hud, true);
+            System.out.println("HUD_OCULTO " + n);
+            return;
+         } catch (ReflectiveOperationException e) {
+         }
+      }
+      System.out.println("HUD_SIN_CAMPO " + java.util.Arrays.toString(mc.gui.hud.getClass().getDeclaredFields()));
+   }
+
    public static void init() {
       if (!Boolean.getBoolean("qumara.capturas")) {
          return;
@@ -26,6 +47,9 @@ public final class CapturasPrueba {
          }
       });
       ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+         if (mc.level != null && !mc.gui.hud.isHidden()) {
+            ocultarHud(mc);
+         }
          if (espera > 0 && --espera == 0) {
             espera = -1;
             Screenshot.grab(mc, false);
