@@ -2,7 +2,7 @@
   "repositorio": "WhoIsBlanczs/dedsafio-project",
   "minecraft": "26.3",
   "loader": "fabric",
-  "actualizado": "2026-12-04T03:34:15Z",
+  "actualizado": "2026-12-04T04:21:19Z",
   "mods": [
     {
       "id": "ruletafanproject",
@@ -138,18 +138,18 @@
       "nombre": "Ofidia + Qumara",
       "descripcion": "Mod de jefes para Fabric 26.3 con Qumara y Ofidia, el dragón espectral del Limbo.",
       "rama": "qumara-26.3",
-      "version": "1.0.0+build.246",
-      "build": 246,
+      "version": "1.0.0+build.252",
+      "build": 252,
       "minecraft": "~26.3",
       "loader": "fabric",
       "depende": {
         "fabric-api": "*"
       },
       "archivo": "qumara-26.3-1.0.0.jar",
-      "tamano": 23943804,
-      "sha256": "2fef45042ac9b9a4fcb6b74cedd763c9ac622260a2303d498ebf78f78463852a",
-      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/qumara-26.3-246/qumara-26.3-1.0.0.jar",
-      "publicado": "2026-12-04T01:14:58Z"
+      "tamano": 23963907,
+      "sha256": "7d0639a09599b1040d97430677fd7a305438e8ac264d4e8180faee4534c1bf6b",
+      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/qumara-26.3-252/qumara-26.3-1.0.0.jar",
+      "publicado": "2026-12-04T04:15:53Z"
     },
     {
       "id": "ruleta",
