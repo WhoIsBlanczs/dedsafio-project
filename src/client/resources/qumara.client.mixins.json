@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "dev.qumara.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "BossBarHudMixin",
+    "QumaraCinematicHudMixin",
+    "QumaraCinematicCameraMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

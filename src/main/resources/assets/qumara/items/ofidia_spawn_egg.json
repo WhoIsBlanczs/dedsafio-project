@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "qumara:item/spawn_egg_plantilla",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -14346688
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -2676519
+      }
+    ]
+  }
+}

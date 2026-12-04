@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "dev.qumara.compat.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "ItemPropertiesMixin",
+    "BlockPropertiesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

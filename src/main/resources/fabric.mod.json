@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "qumara",
+  "version": "${version}",
+  "name": "Ofidia + Qumara",
+  "description": "Mod de jefes para Fabric 26.3 con Qumara y Ofidia, el dragón espectral del Limbo.",
+  "authors": [
+    "DEDsafio"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.qumara.QumaraMod"
+    ],
+    "client": [
+      "dev.qumara.client.QumaraClient"
+    ]
+  },
+  "mixins": [
+    "qumara.compat.mixins.json",
+    {
+      "config": "qumara.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
