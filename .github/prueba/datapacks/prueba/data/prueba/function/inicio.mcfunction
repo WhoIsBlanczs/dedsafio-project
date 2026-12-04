@@ -1,1 +1,1 @@
-schedule function prueba:mobs 300t
+schedule function prueba:n1 300t

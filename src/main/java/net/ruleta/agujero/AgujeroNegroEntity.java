@@ -65,7 +65,7 @@ public class AgujeroNegroEntity extends Entity {
             }
 
             double fuerza = net.ruleta.MomentosBunker.agujerosFuerza();
-            if (fuerza > 0.08) {
+            if (fuerza > 0.01) {
                this.devorar(mundo, fuerza);
             } else {
                this.comido = -1.0;
@@ -78,6 +78,8 @@ public class AgujeroNegroEntity extends Entity {
 
    /** Radio hasta donde ya se está tragando el terreno (-1 = todavía no empezó). */
    private double comido = -1.0;
+   /** Cuánto hay del agujero al suelo de debajo (-1 = sin medir). */
+   private double suelo = -1.0;
    /** Bloques que se despegaron del suelo y van volando hacia el agujero. */
    private final java.util.List<Volando> volando = new java.util.ArrayList<>();
 
@@ -99,25 +101,36 @@ public class AgujeroNegroEntity extends Entity {
     */
    private void devorar(ServerLevel mundo, double fuerza) {
       double r0 = this.radio();
-      // 0..1 suavizado: casi nada al principio del contador, mucho al final
-      double f = Math.pow(Math.max(0.0, (fuerza - 0.08) / 0.92), 1.6);
+      // 0..1: poco al principio del contador, mucho al final
+      double f = Math.pow(Math.max(0.0, fuerza), 1.2);
       boolean tope = fuerza >= 1.0;
+      // los agujeros flotan alto: el alcance siempre llega al suelo que tienen debajo
+      if (this.tickCount % 20 == 0 || this.suelo < 0.0) {
+         net.minecraft.core.BlockPos aqui = this.blockPosition();
+         if (mundo.isLoaded(aqui)) {
+            int h = mundo.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, aqui.getX(), aqui.getZ());
+            this.suelo = Math.max(0.0, this.getY() - h);
+         }
+      }
 
+      double h = Math.max(0.0, this.suelo);
+
+      // this.comido = radio de la mancha de suelo que se come; R = alcance desde el agujero hasta el borde de esa mancha
       if (tope) {
          if (this.comido < r0 * 3.0) {
             this.comido = r0 * 3.0;
          }
 
-         double max = Math.max(r0 * 3.0, Math.min(r0 * 5.0, r0 + 160.0));
-         this.comido = Math.min(max, this.comido + 0.06);
+         this.comido = Math.min(r0 * 3.0 + 160.0, this.comido + 0.06);
       } else {
-         // con el contador el alcance crece hasta 3 veces el radio cuando se acaba el tiempo
-         this.comido = r0 * (0.8 + 2.2 * f);
+         // con el contador la mancha se va agrandando hasta 3 veces el radio cuando se acaba el tiempo
+         this.comido = r0 * (0.3 + 2.7 * f);
       }
 
-      double R = this.comido;
-      int presupuesto = tope ? 450 : (int)Math.round(3 + 160 * f);
-      int vuelan = tope ? 6 : (int)Math.round(1 + 4 * f);
+      double R = Math.sqrt(h * h + this.comido * this.comido) + 2.0;
+      double mancha = this.comido + 2.0;
+      int presupuesto = tope ? 450 : (int)Math.round(12 + 240 * f);
+      int vuelan = tope ? 7 : (int)Math.round(2 + 5 * f);
       net.minecraft.util.RandomSource rnd = this.getRandom();
       net.minecraft.core.BlockPos.MutableBlockPos p = new net.minecraft.core.BlockPos.MutableBlockPos();
       net.minecraft.world.level.block.state.BlockState aire = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
@@ -127,7 +140,7 @@ public class AgujeroNegroEntity extends Entity {
          if (rnd.nextInt(10) < 7) {
             // la superficie que queda debajo y alrededor: se va pelando el suelo de arriba hacia abajo
             double a = rnd.nextDouble() * Math.PI * 2.0;
-            double d = R * Math.sqrt(rnd.nextDouble());
+            double d = mancha * Math.sqrt(rnd.nextDouble());
             int bx = net.minecraft.util.Mth.floor(this.getX() + Math.cos(a) * d);
             int bz = net.minecraft.util.Mth.floor(this.getZ() + Math.sin(a) * d);
             p.set(bx, this.getY(), bz);
