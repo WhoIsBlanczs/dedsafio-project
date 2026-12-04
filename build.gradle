@@ -5,7 +5,7 @@ base { archivesName = rootProject.name }
 loom {
 	splitEnvironmentSourceSets()
 	mods { "main" { sourceSet sourceSets.main; sourceSet sourceSets.client } }
-	runs { client { vmArg "-Dqumara.capturas=true"; vmArg "-Dqumara.ataque=BARRIDO" } }
+	runs { client { vmArg "-Dqumara.capturas=true"; vmArg "-Dqumara.ataque=POISON_CLOUD" } }
 }
 repositories {
 	maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }

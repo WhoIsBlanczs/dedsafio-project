@@ -5,8 +5,13 @@ import dev.qumara.vfx.Vfx;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.server.level.ServerPlayer;
+import dev.qumara.net.NubePayload;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 
 public class ToxicCloud implements Lingering {
+   private static final net.minecraft.core.particles.ParticleOptions MORADO = new net.minecraft.core.particles.DustParticleOptions(0x9B2BE0, 2.2F);
+   private static final net.minecraft.core.particles.ParticleOptions CHISPA = new net.minecraft.core.particles.DustParticleOptions(0xF7A8E8, 0.7F);
    private final Vec3 c;
    private final double r0;
    private final double rMax;
@@ -25,17 +30,23 @@ public class ToxicCloud implements Lingering {
    @Override
    public boolean tick(QumaraEntity b) {
       this.t++;
+      if (this.t == 1) {
+         NubePayload pkt = new NubePayload(this.c.x, this.c.y, this.c.z, (float)this.r0, (float)this.rMax, this.grow, this.life);
+         for (ServerPlayer p : PlayerLookup.around(b.sw(), this.c, 128.0)) {
+            ServerPlayNetworking.send(p, pkt);
+         }
+      }
       double u = Math.min(1.0, (double)this.t / this.grow);
       double r = this.r0 + (this.rMax - this.r0) * (1.0 - (1.0 - u) * (1.0 - u));
       if (this.t % 2 == 0) {
-         Vfx.ring(b.sw(), Vfx.POISON_DUST, this.c, r, (int)(r * 5.0), 0.5 + 1.5 * b.rng().nextDouble(), 0.01);
+         Vfx.ring(b.sw(), MORADO, this.c, r, (int)(r * 3.0), 0.3 + 1.2 * b.rng().nextDouble(), 0.01);
 
-         for (int i = 0; i < Math.max(2, (int)(14.0 * Vfx.density)); i++) {
+         for (int i = 0; i < Math.max(2, (int)(10.0 * Vfx.density)); i++) {
             double a = b.rng().nextDouble() * Math.PI * 2.0;
             double d = Math.sqrt(b.rng().nextDouble()) * r;
             b.sw()
                .sendParticles(
-                  ParticleTypes.SNEEZE,
+                  i % 2 == 0 ? ParticleTypes.WITCH : CHISPA,
                   this.c.x + Math.cos(a) * d,
                   this.c.y + 0.4 + b.rng().nextDouble() * 3.0,
                   this.c.z + Math.sin(a) * d,

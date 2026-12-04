@@ -12,6 +12,7 @@ public final class QumaraNetworking {
       PayloadTypeRegistry.clientboundPlay().register(DangerZonePayload.ID, DangerZonePayload.CODEC);
       PayloadTypeRegistry.clientboundPlay().register(DangerZoneRemovePayload.ID, DangerZoneRemovePayload.CODEC);
       PayloadTypeRegistry.clientboundPlay().register(ShakePayload.ID, ShakePayload.CODEC);
+      PayloadTypeRegistry.clientboundPlay().register(NubePayload.ID, NubePayload.CODEC);
    }
 
    public static void shake(ServerLevel world, Vec3 center, double radius, int ticks, float intensity, int lookAtId, int lookTicks) {

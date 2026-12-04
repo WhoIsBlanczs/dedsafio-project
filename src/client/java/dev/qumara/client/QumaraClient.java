@@ -43,11 +43,15 @@ public class QumaraClient implements ClientModInitializer {
       );
       ClientPlayNetworking.registerGlobalReceiver(ShakePayload.ID, (payload, ctx) -> ctx.client().execute(() -> CameraFx.start(payload)));
       LevelRenderEvents.COLLECT_SUBMITS.register(DangerZoneRenderer::render);
+      LevelRenderEvents.COLLECT_SUBMITS.register(dev.qumara.client.fx.NubesVeneno::render);
+      ClientPlayNetworking.registerGlobalReceiver(dev.qumara.net.NubePayload.ID, (payload, ctx) -> ctx.client().execute(() -> dev.qumara.client.fx.NubesVeneno.agregar(payload)));
+      net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addFirst(net.minecraft.resources.Identifier.fromNamespaceAndPath("qumara", "nube_veneno"), dev.qumara.client.fx.NubesVeneno::hud);
       net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(net.minecraft.resources.Identifier.fromNamespaceAndPath("mod", "hud_65525_2586"), QumaraBossBarHud::render);
       ClientTickEvents.END_CLIENT_TICK.register((EndTick)client -> {
          OfidiaTextures.register();
          CameraFx.tick(client);
          ClientDangerZones.tick(client);
+         dev.qumara.client.fx.NubesVeneno.tick(client);
          qumara$cinematicMusic(client);
          qumara$cinematicRoar(client);
       });
