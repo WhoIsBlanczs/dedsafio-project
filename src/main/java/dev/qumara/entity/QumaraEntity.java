@@ -108,7 +108,7 @@ public class QumaraEntity extends Monster {
          .add(Attributes.MAX_HEALTH, 3000.0)
          .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
          .add(Attributes.ARMOR, 6.0)
-         .add(Attributes.FOLLOW_RANGE, 48.0)
+         .add(Attributes.FOLLOW_RANGE, 144.0)
          .add(Attributes.MOVEMENT_SPEED, 0.0)
          .add(Attributes.ATTACK_DAMAGE, 10.0);
    }
@@ -232,8 +232,8 @@ public class QumaraEntity extends Monster {
          .getPlayers(
             p -> !p.isSpectator()
                && p.isAlive()
-               && Math.hypot(p.getX() - this.getX(), p.getZ() - this.getZ()) <= 60.0
-               && Math.abs(p.getY() - this.getY()) <= 30.0
+               && Math.hypot(p.getX() - this.getX(), p.getZ() - this.getZ()) <= 180.0
+               && Math.abs(p.getY() - this.getY()) <= 90.0
          );
    }
 
@@ -251,7 +251,7 @@ public class QumaraEntity extends Monster {
    }
 
    public void shake(int ticks, float intensity) {
-      QumaraNetworking.shake(this.sw(), this.position(), 56.0, ticks, intensity, -1, 0);
+      QumaraNetworking.shake(this.sw(), this.position(), 168.0, ticks, intensity, -1, 0);
    }
 
    public void tick() {
@@ -279,7 +279,7 @@ public class QumaraEntity extends Monster {
 
             if (!this.spawned) {
                this.spawned = true;
-               Optional.ofNullable(sw.getNearestPlayer(this, 40.0)).ifPresent(p -> this.faceTowards(p, 360.0F));
+               Optional.ofNullable(sw.getNearestPlayer(this, 120.0)).ifPresent(p -> this.faceTowards(p, 360.0F));
                this.setState(QumaraState.SPAWN, "spawn", "lengua_idle_rage");
             }
 
@@ -362,7 +362,7 @@ public class QumaraEntity extends Monster {
       if (t == 24) {
          this.sound(ModSounds.CINEMATIC_RUMBLE, 6.0F, 0.8F);
          this.sound(ModSounds.CINEMATIC_CRACK, 5.0F, 0.6F);
-         QumaraNetworking.shake(sw, c, 64.0, 70, 0.22F, this.getId(), 120);
+         QumaraNetworking.shake(sw, c, 192.0, 70, 0.22F, this.getId(), 120);
       }
 
       if (t >= 120 && t < 160 && t % 8 == 0) {
@@ -386,7 +386,7 @@ public class QumaraEntity extends Monster {
       if (t == 110) {
          this.sound(ModSounds.CINEMATIC_RUMBLE, 6.0F, 0.55F);
          this.sound(ModSounds.CINEMATIC_ROOTS, 4.0F, 0.6F);
-         QumaraNetworking.shake(sw, c, 64.0, 50, 0.6F, this.getId(), 60);
+         QumaraNetworking.shake(sw, c, 192.0, 50, 0.6F, this.getId(), 60);
       }
 
       if (t == 124) {
@@ -397,7 +397,7 @@ public class QumaraEntity extends Monster {
             Vfx.burst(sw, Vfx.LEAVES, hand, 8, 0.45, 0.12);
          }
 
-         QumaraNetworking.shake(sw, c, 56.0, 10, 0.24F, this.getId(), 8);
+         QumaraNetworking.shake(sw, c, 168.0, 10, 0.24F, this.getId(), 8);
       }
 
       if (t == 136) {
@@ -423,13 +423,13 @@ public class QumaraEntity extends Monster {
 
       if (t == 196) {
          this.sound(ModSounds.CINEMATIC_WHOOSH, 5.0F, 0.52F);
-         QumaraNetworking.shake(sw, c, 56.0, 8, 0.28F, this.getId(), 6);
+         QumaraNetworking.shake(sw, c, 168.0, 8, 0.28F, this.getId(), 6);
       }
 
       if (t == 210) {
          this.sound(ModSounds.CINEMATIC_IMPACT, 8.0F, 0.7F);
          this.sound(ModSounds.CINEMATIC_CRACK, 5.0F, 0.7F);
-         QumaraNetworking.shake(sw, c, 64.0, 25, 1.0F, -1, 0);
+         QumaraNetworking.shake(sw, c, 192.0, 25, 1.0F, -1, 0);
          Vfx.slamImpact(sw, c.add(this.forward().scale(37.44F)));
          Vfx.blockLaunch(sw, c.add(this.forward().scale(26.519999)).add(0.0, 8.58, 0.0), 22);
       }
@@ -443,7 +443,7 @@ public class QumaraEntity extends Monster {
          this.setCinematicMainAnimation("drag");
          this.setCinematicTongueAnimation("lengua_rugir");
          this.sound(ModSounds.CINEMATIC_DRAG, 5.0F, 0.58F);
-         QumaraNetworking.shake(sw, c, 56.0, 14, 0.36F, this.getId(), 12);
+         QumaraNetworking.shake(sw, c, 168.0, 14, 0.36F, this.getId(), 12);
       }
 
       if (t >= 214 && t < 286 && (t - 214) % 4 == 0) {
@@ -475,7 +475,7 @@ public class QumaraEntity extends Monster {
          Vfx.burst(sw, Vfx.LEAVES, c.add(0.0, 32.418749, 0.0), 48, 3.6, 0.18);
          Vfx.blockLaunch(sw, c.add(this.forward().scale(24.96F)).add(0.0, 9.36F, 0.0), 36);
          Vfx.cinematicScream(sw, c.add(0.0, 33.271874, 0.0), 42.119998, 0);
-         QumaraNetworking.shake(sw, c, 72.0, 34, 1.05F, -1, 0);
+         QumaraNetworking.shake(sw, c, 216.0, 34, 1.05F, -1, 0);
       }
 
       if (t == 316 || t == 332 || t == 348 || t == 364 || t == 380 || t == 396) {
@@ -490,7 +490,7 @@ public class QumaraEntity extends Monster {
       if (t == 330) {
          this.setCinematicMainAnimation("grip_slam");
          this.sound(ModSounds.CINEMATIC_WARNING, 4.5F, 0.58F);
-         QumaraNetworking.shake(sw, c, 64.0, 10, 0.28F, this.getId(), 10);
+         QumaraNetworking.shake(sw, c, 192.0, 10, 0.28F, this.getId(), 10);
       }
 
       if (t == 371 || t == 387) {
@@ -502,7 +502,7 @@ public class QumaraEntity extends Monster {
          this.sound(ModSounds.CINEMATIC_CRACK, 4.5F, 0.7F);
          Vfx.cinematicImpact(sw, impact);
          Vfx.blockLaunch(sw, impact.add(0.0, 0.8, 0.0), t == 371 ? 20 : 16);
-         QumaraNetworking.shake(sw, impact, 64.0, t == 371 ? 22 : 18, t == 371 ? 0.78F : 0.68F, -1, 0);
+         QumaraNetworking.shake(sw, impact, 192.0, t == 371 ? 22 : 18, t == 371 ? 0.78F : 0.68F, -1, 0);
       }
 
       if (t == 397) {
@@ -511,7 +511,7 @@ public class QumaraEntity extends Monster {
          this.sound(ModSounds.CINEMATIC_TONGUE, 5.0F, 0.52F);
          Vfx.blockLaunch(sw, toss.add(0.0, 1.0, 0.0), 24);
          Vfx.burst(sw, Vfx.LEAVES, toss, 28, 2.4, 0.2);
-         QumaraNetworking.shake(sw, toss, 56.0, 14, 0.48F, -1, 0);
+         QumaraNetworking.shake(sw, toss, 168.0, 14, 0.48F, -1, 0);
       }
 
       if (t == 400) {
@@ -754,7 +754,7 @@ public class QumaraEntity extends Monster {
             Vfx.slamImpact(sw, c.add(this.forward().scale(37.44F)));
             Vfx.ring(sw, Vfx.PURPLE_DUST, c.add(0.0, 0.2, 0.0), 4.5, 40, 0.2, 0.0);
             this.addLingering(new Shockwave(c, 3.0, 70.199997, 12, 8.0F));
-            QumaraNetworking.shake(sw, c, 64.0, 25, 0.9F, -1, 0);
+            QumaraNetworking.shake(sw, c, 192.0, 25, 0.9F, -1, 0);
          }
 
          if (t >= 60) {
@@ -807,7 +807,7 @@ public class QumaraEntity extends Monster {
          Vfx.slamImpact(sw, c.add(this.right().scale(-38.999999)));
          Vfx.ring(sw, Vfx.PURPLE_DUST, c.add(0.0, 0.2, 0.0), 4.5, 48, 0.2, 0.0);
          this.addLingering(new Shockwave(c, 3.0, (12.0 + 3.0 * k) * 7.8F, 14, 8.0F));
-         QumaraNetworking.shake(sw, c, 72.0, 28, 1.0F, -1, 0);
+         QumaraNetworking.shake(sw, c, 216.0, 28, 1.0F, -1, 0);
       }
 
       if (t >= 80) {

@@ -64,7 +64,7 @@ public class RootsAttack extends BossAttack {
 
    private void tryAdd(List<Vec3> pts, Vec3 p, QumaraEntity b, double minSep) {
       if (!(p.distanceToSqr(b.position().x, p.y, b.position().z) < 243.36)
-         && !(p.distanceToSqr(b.position().x, p.y, b.position().z) > 1024.0)) {
+         && !(p.distanceToSqr(b.position().x, p.y, b.position().z) > 9216.0)) {
          for (Vec3 q : pts) {
             if (q.distanceToSqr(p.x, q.y, p.z) < minSep * minSep) {
                return;

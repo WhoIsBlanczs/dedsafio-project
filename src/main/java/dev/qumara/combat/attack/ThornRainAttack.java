@@ -84,7 +84,7 @@ public class ThornRainAttack extends BossAttack {
             p = base.add(Math.cos(a) * r, 0.0, Math.sin(a) * r);
          }
 
-         if (!(p.distanceToSqr(b.position().x, p.y, b.position().z) < 25.0)) {
+         if (!(p.distanceToSqr(b.position().x, p.y, b.position().z) < 225.0)) {
             boolean ok = true;
             Iterator y = pts.iterator();
 

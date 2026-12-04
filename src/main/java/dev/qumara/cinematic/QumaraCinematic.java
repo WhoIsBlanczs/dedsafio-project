@@ -367,7 +367,7 @@ public final class QumaraCinematic {
       }
 
       ServerPlayer openingPlayer = null;
-      double closest = 5184.0;
+      double closest = 46656.0;
 
       for (ServerPlayer playerx : world.players()) {
          if (playerx.isAlive()) {
@@ -390,7 +390,7 @@ public final class QumaraCinematic {
       }
 
       for (ServerPlayer playerxx : world.players()) {
-         if (playerxx.isAlive() && !(playerxx.distanceToSqr(boss) > 5184.0)) {
+         if (playerxx.isAlive() && !(playerxx.distanceToSqr(boss) > 46656.0)) {
             QumaraCinematic.Saved saved = new QumaraCinematic.Saved(
                world.dimension().identifier().toString(),
                boss.getStringUUID(),

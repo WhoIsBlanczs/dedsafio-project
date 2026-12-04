@@ -78,14 +78,14 @@ public class VenomRainAttack extends BossAttack {
             p = b.position().add(Math.cos(a) * r, 0.0, Math.sin(a) * r);
          }
 
-         if (!(p.distanceToSqr(b.position().x, p.y, b.position().z) < 36.0)) {
+         if (!(p.distanceToSqr(b.position().x, p.y, b.position().z) < 324.0)) {
             boolean ok = true;
             Iterator y = pts.iterator();
 
             while (true) {
                if (y.hasNext()) {
                   Vec3 q = (Vec3)y.next();
-                  if (!(q.distanceToSqr(p.x, q.y, p.z) < 25.0)) {
+                  if (!(q.distanceToSqr(p.x, q.y, p.z) < 225.0)) {
                      continue;
                   }
 

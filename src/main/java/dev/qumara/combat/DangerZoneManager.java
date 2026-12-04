@@ -49,7 +49,7 @@ public class DangerZoneManager {
 
    public void remove(DangerZone z) {
       if (this.active.remove(z)) {
-         for (ServerPlayer p : PlayerLookup.around(this.world, this.anchor, 128.0)) {
+         for (ServerPlayer p : PlayerLookup.around(this.world, this.anchor, 384.0)) {
             ServerPlayNetworking.send(p, new DangerZoneRemovePayload(z.id()));
          }
       }
@@ -59,7 +59,7 @@ public class DangerZoneManager {
       if (!this.active.isEmpty()) {
          this.active.clear();
 
-         for (ServerPlayer p : PlayerLookup.around(this.world, this.anchor, 128.0)) {
+         for (ServerPlayer p : PlayerLookup.around(this.world, this.anchor, 384.0)) {
             ServerPlayNetworking.send(p, new DangerZoneRemovePayload(-1));
          }
       }
@@ -86,7 +86,7 @@ public class DangerZoneManager {
       int age = (int)(this.world.getGameTime() - z.start());
       DangerZonePayload p = new DangerZonePayload(z.id(), z.shape(), z.y(), age, z.duration(), z.linger(), z.style());
 
-      for (ServerPlayer pl : PlayerLookup.around(this.world, this.anchor, 128.0)) {
+      for (ServerPlayer pl : PlayerLookup.around(this.world, this.anchor, 384.0)) {
          ServerPlayNetworking.send(pl, p);
       }
    }

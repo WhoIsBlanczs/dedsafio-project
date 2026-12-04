@@ -32,7 +32,7 @@ public class ToxicCloud implements Lingering {
       this.t++;
       if (this.t == 1) {
          NubePayload pkt = new NubePayload(this.c.x, this.c.y, this.c.z, (float)this.r0, (float)this.rMax, this.grow, this.life);
-         for (ServerPlayer p : PlayerLookup.around(b.sw(), this.c, 128.0)) {
+         for (ServerPlayer p : PlayerLookup.around(b.sw(), this.c, 384.0)) {
             ServerPlayNetworking.send(p, pkt);
          }
       }
