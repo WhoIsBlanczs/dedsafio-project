@@ -2,7 +2,7 @@
   "repositorio": "WhoIsBlanczs/dedsafio-project",
   "minecraft": "26.3",
   "loader": "fabric",
-  "actualizado": "2026-12-05T00:00:24Z",
+  "actualizado": "2026-12-05T00:57:24Z",
   "mods": [
     {
       "id": "ruletafanproject",
@@ -156,18 +156,18 @@
       "nombre": "Ruleta DEDsafío 4 (26.3)",
       "descripcion": "Menú G de la Ruleta de DEDsafío 4 con todo su contenido (mobs, ítems, bloques y Momentos Reviil), conectado con Hombrosafío y CasinoHS. De fan para fans, sin fines de lucro.",
       "rama": "ruleta-completa-26.3",
-      "version": "1.0.0+build.269",
-      "build": 269,
+      "version": "1.0.0+build.276",
+      "build": 276,
       "minecraft": "~26.3",
       "loader": "fabric",
       "depende": {
         "fabric-api": "*"
       },
       "archivo": "ruleta-dedsafio4-26.3-1.0.0.jar",
-      "tamano": 58759781,
-      "sha256": "69272c6f57db35935c319c2d0b2c707516e80b87fea9b06ac3db04bcb92ed417",
-      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/ruleta-completa-26.3-269/ruleta-dedsafio4-26.3-1.0.0.jar",
-      "publicado": "2026-12-04T23:58:54Z"
+      "tamano": 58771697,
+      "sha256": "f53521478d366c4ea16e36cb02ae44b5513d2ce506d62d68ea7ded3e5e308bcd",
+      "descarga": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/ruleta-completa-26.3-276/ruleta-dedsafio4-26.3-1.0.0.jar",
+      "publicado": "2026-12-05T00:52:16Z"
     },
     {
       "id": "modminds",
