@@ -404,6 +404,38 @@ public final class MomentosBunker {
             }
          }
       }
+
+      // como mínimo un agujero cerca de cada jugador (los que están en el búnker o el refugio no cuentan)
+      for (ServerPlayer p : jugadores) {
+         if (p.isCreative() || aSalvo(p)) {
+            continue;
+         }
+
+         boolean tiene = false;
+         for (AgujeroPayload.Agujero otro : ComandoAgujero.existentes()) {
+            tiene |= Math.hypot(p.getX() - otro.pos().x, p.getZ() - otro.pos().z) < 90.0 + otro.radio();
+         }
+
+         if (tiene) {
+            continue;
+         }
+
+         float radio = radioBase * ComandoAgujero.ESCALA;
+         for (int intento = 0; intento < 24; intento++) {
+            double ang = rnd.nextDouble() * Math.PI * 2.0;
+            double d = radio + 22.0 + rnd.nextDouble() * 25.0;
+            double x = p.getX() + Math.cos(ang) * d;
+            double z = p.getZ() + Math.sin(ang) * d;
+            if (centro != null && Math.hypot(x - centro.x, z - centro.z) < Math.min(lejos, 120.0) + radio) {
+               continue;
+            }
+
+            int suelo = superficie(mundo, (int)Math.floor(x), (int)Math.floor(z));
+            Vec3 sitio = new Vec3(x, Math.max(suelo, (int)p.getY()) + radio * 1.4 + 10.0, z);
+            ComandoAgujero.crearAgujero(mundo, sitio, radio);
+            break;
+         }
+      }
    }
 
    private static int superficie(ServerLevel mundo, int x, int z) {

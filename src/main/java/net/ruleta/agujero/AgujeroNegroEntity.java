@@ -129,8 +129,8 @@ public class AgujeroNegroEntity extends Entity {
 
       double R = Math.sqrt(h * h + this.comido * this.comido) + 2.0;
       double mancha = this.comido + 2.0;
-      int presupuesto = tope ? 450 : (int)Math.round(12 + 240 * f);
-      int vuelan = tope ? 7 : (int)Math.round(2 + 5 * f);
+      int presupuesto = tope ? 700 : (int)Math.round(30 + 420 * f);
+      int vuelan = tope ? 12 : (int)Math.round(4 + 8 * f);
       net.minecraft.util.RandomSource rnd = this.getRandom();
       net.minecraft.core.BlockPos.MutableBlockPos p = new net.minecraft.core.BlockPos.MutableBlockPos();
       net.minecraft.world.level.block.state.BlockState aire = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
@@ -176,7 +176,7 @@ public class AgujeroNegroEntity extends Entity {
          }
 
          // los que están a la vista se despegan del suelo y salen volando hacia el agujero
-         if (vuelan > 0 && this.volando.size() < 90 && mundo.getBlockState(p.above()).isAir() && (st.isSolidRender() || st.is(net.minecraft.tags.BlockTags.LEAVES))) {
+         if (vuelan > 0 && this.volando.size() < 160 && mundo.getBlockState(p.above()).isAir() && (st.isSolidRender() || st.is(net.minecraft.tags.BlockTags.LEAVES))) {
             net.minecraft.world.entity.item.FallingBlockEntity fb = net.minecraft.world.entity.item.FallingBlockEntity.fall(mundo, p.immutable(), st);
             fb.noPhysics = true;
             fb.setNoGravity(true);
@@ -201,7 +201,8 @@ public class AgujeroNegroEntity extends Entity {
 
       // mobs, objetos y demás entidades (los jugadores ya los atrae arriba)
       if (this.tickCount % 2 == 0) {
-         net.minecraft.world.phys.AABB caja = this.getBoundingBox().inflate(R * 1.3);
+         // succiona mobs, animales, objetos y demás entidades de todo su alcance
+         net.minecraft.world.phys.AABB caja = this.getBoundingBox().inflate(Math.max(R * 1.3, this.alcance() * 0.7));
 
          for (Entity e : mundo.getEntities(this, caja, x -> !(x instanceof ServerPlayer) && !(x instanceof AgujeroNegroEntity)
             && !(x instanceof net.minecraft.world.entity.item.FallingBlockEntity) && !(x instanceof net.minecraft.world.entity.Marker)
@@ -216,8 +217,17 @@ public class AgujeroNegroEntity extends Entity {
             if (dist < this.dentro()) {
                e.discard();
             } else {
-               double k = tope ? 1.0 : 0.35 + 0.65 * f;
-               e.setDeltaMovement(e.getDeltaMovement().scale(0.8).add(hacia.scale(k * Math.min(1.2, 6.0 / dist) / dist)));
+               double k = tope ? 1.0 : 0.5 + 0.5 * f;
+               Vec3 dir = hacia.scale(1.0 / dist);
+               Vec3 lado = new Vec3(-dir.z, 0.0, dir.x);
+               double fuerzaTiron = k * (0.18 + 1.2 * Math.max(0.0, 1.0 - dist / this.alcance()));
+               Vec3 nv = e.getDeltaMovement().scale(0.85).add(dir.scale(fuerzaTiron)).add(lado.scale(fuerzaTiron * 0.35)).add(0.0, 0.04, 0.0);
+               if (nv.length() > 2.2) {
+                  nv = nv.normalize().scale(2.2);
+               }
+
+               e.setDeltaMovement(nv);
+               e.fallDistance = 0.0F;
                e.needsSync = true;
             }
          }
@@ -292,21 +302,20 @@ public class AgujeroNegroEntity extends Entity {
    }
 
    private void atraer(ServerPlayer jugador) {
+      if (MinijuegoAgujero.atrapado(jugador) || MinijuegoAgujero.enRespiro(jugador)) {
+         return;
+      }
+
       Vec3 hacia = this.position().subtract(jugador.position().add(0.0, jugador.getBbHeight() * 0.5, 0.0));
       double d = hacia.length();
       double alcance = this.alcance();
       if (!(d > alcance) && !(d < 0.001)) {
          Vec3 dir = hacia.scale(1.0 / d);
          Vec3 v = jugador.getDeltaMovement();
-         if (d < this.dentro()) {
-            v = v.scale(0.6).add(dir.scale(0.08));
-            if (this.tickCount % (20 * Math.max(1, AjustesJuego.entero("agujeros.intervalo"))) == 0) {
-               jugador.setInvulnerableTime(0);
-               jugador.hurt(
-                  Ruleta.fuenteLetalPublica(jugador, "ruleta.agujero", " fue absorbido por un Agujero Negro de Reviil"),
-                  AjustesJuego.decimal("agujeros.dano") * 2.0F
-               );
-            }
+         if (d < this.dentro() + 3.0) {
+            // llegó al borde: lo atrapa y empieza el minijuego para escapar
+            MinijuegoAgujero.atrapar(jugador, this);
+            return;
          } else {
             double k = 1.0 - d / alcance;
             v = v.add(dir.scale(0.03 + 0.17 * Math.pow(k, 1.3)));

@@ -76,6 +76,7 @@ public final class ClienteEstado {
 			case "comerciante" -> PantallaComerciante.recibir(json.getAsJsonObject());
 			case "guia_mobs", "guia_misiones", "guia_receta", "guia_ocultos", "guia_categorias" -> PantallaGuia.recibir(tipo, json);
 			case "anuncio" -> HudAnuncio.mostrar(json.getAsJsonObject());
+			case "agujero_qte" -> PantallaAgujero.recibir(json);
 			case "detener" -> HudAnuncio.detener();
 			default -> {
 			}

@@ -62,6 +62,7 @@ public final class ServidorJuego {
       ServerTickEvents.END_SERVER_TICK.register(HerobrineAparicion::alTick);
       ServerTickEvents.END_SERVER_TICK.register(MomentoPhora::alTick);
       ServerTickEvents.END_SERVER_TICK.register(ComandoAgujero::alTick);
+      ServerTickEvents.END_SERVER_TICK.register(net.ruleta.agujero.MinijuegoAgujero::alTick);
       ServerTickEvents.END_SERVER_TICK.register(Luces::alTick);
       ServerTickEvents.END_SERVER_TICK.register(NuclearEvents::onServerTick);
       ServerTickEvents.END_SERVER_TICK.register(MomentoMeteoritos::alTick);
@@ -106,6 +107,7 @@ public final class ServidorJuego {
          net.ruleta.tornado.ComandoTornado.alEntrar(jugador);
       });
       ServerPlayConnectionEvents.DISCONNECT.register((handler, servidor) -> Luces.alSalir(handler.getPlayer()));
+      ServerPlayConnectionEvents.DISCONNECT.register((handler, servidor) -> net.ruleta.agujero.MinijuegoAgujero.alSalir(handler.getPlayer()));
       ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register((jugador, origen, destino) -> {
          Luces.alCambiarDimension(jugador);
          SupernovaEvents.onDimension(jugador);

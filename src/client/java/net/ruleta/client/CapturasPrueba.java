@@ -45,6 +45,10 @@ public final class CapturasPrueba {
       }
    }
 
+   private static int qte;
+   private static int qteTick;
+   private static int qteFin;
+
    public static void instalar() {
       if (!Boolean.getBoolean("ruleta.capturas")) {
          return;
@@ -93,6 +97,10 @@ public final class CapturasPrueba {
          if (mensaje.getString().contains("RULETA_G")) {
             ClienteEstado.admin = true;
             net.minecraft.client.Minecraft.getInstance().gui.setScreen(new PantallaRuleta());
+         }
+
+         if (mensaje.getString().contains("QTE_PULSAR")) {
+            qte = 15;
          }
 
          if (mensaje.getString().contains("CAJERO_ABRIR")) {
@@ -198,6 +206,34 @@ public final class CapturasPrueba {
          }
       });
       ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+         // minijuego del agujero negro: foto al aparecer, pulsa la tecla 15 veces (foto a mitad) y foto del final
+         if (qte > 0 && mc.gui.screen() instanceof PantallaAgujero pa) {
+            qteTick++;
+            if (qteTick == 30) {
+               Screenshot.grab(mc, false);
+               System.out.println("QTE_FOTO_INICIO");
+            }
+
+            if (qteTick > 40 && qteTick % 4 == 0 && qte > 0) {
+               pa.keyPressed(new net.minecraft.client.input.KeyEvent(pa.tecla(), 0, 0));
+               if (qte == 8) {
+                  Screenshot.grab(mc, false);
+               }
+
+               pa.keyReleased(new net.minecraft.client.input.KeyEvent(pa.tecla(), 0, 0));
+               qte--;
+               System.out.println("QTE_TECLA " + qte);
+               if (qte == 0) {
+                  qteFin = 10;
+               }
+            }
+         }
+
+         if (qteFin > 0 && --qteFin == 0) {
+            Screenshot.grab(mc, false);
+            System.out.println("QTE_FOTO_FIN");
+         }
+
          if (espera > 0 && --espera == 0) {
             espera = -1;
             Screenshot.grab(mc, false);

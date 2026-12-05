@@ -217,6 +217,10 @@ public final class Servidor {
 
 	// ---------------------------------------------------------------- envío
 
+	public static void enviarA(ServerPlayer p, String tipo, JsonElement json) {
+		enviar(p, tipo, json);
+	}
+
 	private static void enviar(ServerPlayer p, String tipo, JsonElement json) {
 		if (ServerPlayNetworking.canSend(p, Red.Datos.TYPE)) {
 			ServerPlayNetworking.send(p, new Red.Datos(tipo, json.toString()));
@@ -356,6 +360,12 @@ public final class Servidor {
 
 		if (tipo.equals("pedir")) {
 			alEntrar(p);
+			return;
+		}
+
+		// Minijuego del agujero negro: lo juega cualquiera
+		if (tipo.equals("agujero_tecla")) {
+			net.ruleta.agujero.MinijuegoAgujero.tecla(p, texto);
 			return;
 		}
 
