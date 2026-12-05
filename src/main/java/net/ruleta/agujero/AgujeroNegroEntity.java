@@ -58,6 +58,7 @@ public class AgujeroNegroEntity extends Entity {
          if (!ComandoAgujero.vivo(this.getUUID())) {
             this.discard();
          } else {
+            if (Boolean.getBoolean("ruleta.capturas") && this.tickCount % 40 == 0) System.out.println("AGDBG agujero " + this.position() + " r=" + this.radio() + " jugadores=" + mundo.players().size());
             for (ServerPlayer jugador : mundo.players()) {
                if (!jugador.isSpectator() && !jugador.isCreative() && jugador.isAlive() && !net.ruleta.MomentosBunker.aSalvo(jugador)) {
                   this.atraer(jugador);
@@ -328,6 +329,7 @@ public class AgujeroNegroEntity extends Entity {
 
          jugador.setDeltaMovement(v);
          jugador.needsSync = true;
+         if (Boolean.getBoolean("ruleta.capturas") && this.tickCount % 20 == 0) System.out.println("AGDBG d=" + d + " v=" + v + " vmax=" + vmax + " pos=" + jugador.position());
          jugador.fallDistance = 0.0F;
       }
    }
