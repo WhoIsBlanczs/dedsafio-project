@@ -317,6 +317,16 @@ public final class MomentosBunker {
       }
    }
 
+   /** Para el comando /bunker: mueve la puerta del búnker que está en uso. */
+   public static boolean puertaManual(MinecraftServer server, boolean abierta) {
+      if (bunker == null) {
+         return false;
+      }
+
+      ponerPuerta(server, abierta);
+      return true;
+   }
+
    private static void ponerPuerta(MinecraftServer server, boolean abierta) {
       puertaPedida = abierta;
       intentarPuerta(server, bunker, puerta);

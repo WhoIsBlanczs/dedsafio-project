@@ -22,7 +22,7 @@ import net.ruleta.Servidor;
  */
 public final class MinijuegoAgujero {
    public static final int VECES = 15;
-   private static final int TIEMPO = 8 * 20;
+   private static final int TIEMPO = 10 * 20;
    private static final int RESPIRO = 7 * 20;
    /** Teclas que no hacen nada por defecto en Minecraft (sin W A S D, E, Q, T, F, L, P...). */
    private static final int[] TECLAS = {'R', 'G', 'H', 'J', 'K', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', 'U', 'Y', 'I', 'O'};

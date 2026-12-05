@@ -82,6 +82,7 @@ public final class ServidorJuego {
          ComandoReviil.alRegistrar(dispatcher);
          SupernovaCommand.onRegister(dispatcher);
          ComandoEclipse.alRegistrar(dispatcher);
+         net.ruleta.bunker.ComandoPuertas.alRegistrar(dispatcher);
          if (Boolean.getBoolean("ruleta.capturas")) {
             dispatcher.register(net.minecraft.commands.Commands.literal("ruletaprueba")
                .then(net.minecraft.commands.Commands.argument("json", com.mojang.brigadier.arguments.StringArgumentType.greedyString())

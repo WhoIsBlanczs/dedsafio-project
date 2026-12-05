@@ -92,6 +92,7 @@ public class PantallaAgujero extends Screen {
 	@Override
 	public void tick() {
 		this.edad++;
+		this.revisarTeclado();
 		if (this.resultado >= 0 && ++this.cierre > 25) {
 			this.onClose();
 		}
@@ -111,20 +112,44 @@ public class PantallaAgujero extends Screen {
 		}
 
 		if (e.key() == this.tecla) {
-			if (this.suelta) {
-				this.suelta = false;
-				this.veces = Math.min(this.necesita, this.veces + 1);
-				this.pulso = 1.0F;
-				JsonObject j = new JsonObject();
-				j.addProperty("tecla", this.tecla);
-				ClienteEstado.accion("agujero_tecla", j);
-				this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 0.8F + 0.06F * this.veces));
-			}
+			this.pulsar();
 		} else {
 			this.error = 1.0F;
 		}
 
 		return true;
+	}
+
+	private void pulsar() {
+		if (!this.suelta || this.resultado >= 0) {
+			return;
+		}
+
+		this.suelta = false;
+		this.veces = Math.min(this.necesita, this.veces + 1);
+		this.pulso = 1.0F;
+		JsonObject j = new JsonObject();
+		j.addProperty("tecla", this.tecla);
+		ClienteEstado.accion("agujero_tecla", j);
+		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 0.8F + 0.06F * this.veces));
+	}
+
+	/**
+	 * Lee el teclado directamente (cada fotograma), por si otro mod se queda con los eventos de teclado de la pantalla.
+	 */
+	private void revisarTeclado() {
+		boolean abajo;
+		try {
+			abajo = com.mojang.blaze3d.platform.InputConstants.isKeyDown(this.tecla);
+		} catch (Throwable t) {
+			return;
+		}
+
+		if (abajo) {
+			this.pulsar();
+		} else {
+			this.suelta = true;
+		}
 	}
 
 	@Override
@@ -138,6 +163,7 @@ public class PantallaAgujero extends Screen {
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
+		this.revisarTeclado();
 		int w = this.width;
 		int h = this.height;
 		float t = this.edad + pt;
