@@ -129,4 +129,13 @@ public final class Compat {
       c.setRaining(lloviendo);
       c.setThundering(tormenta);
    }
+
+   /** Manda al cliente la velocidad nueva (a los jugadores hay que mandársela con un paquete). */
+   public static void sync(net.minecraft.world.entity.Entity e) {
+      e.needsSync = true;
+      e.syncVelocity = true;
+      if (e instanceof net.minecraft.server.level.ServerPlayer p && p.connection != null) {
+         p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(p));
+      }
+   }
 }

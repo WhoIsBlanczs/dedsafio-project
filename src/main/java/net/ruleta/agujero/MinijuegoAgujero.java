@@ -112,7 +112,7 @@ public final class MinijuegoAgujero {
       Vec3 fuera = p.position().subtract(a.agujero.position());
       fuera = fuera.lengthSqr() < 1.0E-4 ? new Vec3(1.0, 0.0, 0.0) : fuera.normalize();
       p.setDeltaMovement(fuera.x * 2.6, 0.9, fuera.z * 2.6);
-      p.needsSync = true;
+      net.ruleta.compat.Compat.sync(p);
       p.fallDistance = 0.0F;
       if (p.level() instanceof ServerLevel nivel) {
          nivel.sendParticles(ParticleTypes.REVERSE_PORTAL, p.getX(), p.getY() + 1.0, p.getZ(), 40, 0.6, 0.8, 0.6, 0.3);
@@ -168,7 +168,7 @@ public final class MinijuegoAgujero {
          Vec3 sitio = a.agujero.position().add(Math.cos(ang) * rr, -0.8 + Math.sin((tick - a.desde) * 0.2) * 0.4, Math.sin(ang) * rr);
          Vec3 v = sitio.subtract(p.position()).scale(0.35);
          p.setDeltaMovement(v);
-         p.needsSync = true;
+         net.ruleta.compat.Compat.sync(p);
          p.fallDistance = 0.0F;
          if ((tick - a.desde) % 4L == 0L && p.level() instanceof ServerLevel nivel) {
             nivel.sendParticles(ParticleTypes.PORTAL, p.getX(), p.getY() + 1.0, p.getZ(), 6, 0.4, 0.6, 0.4, 0.4);

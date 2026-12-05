@@ -389,7 +389,7 @@ public final class ComandoTornado {
                   }
 
                   en.setDeltaMovement(nx, m.y, nz);
-                  en.needsSync = true;
+                  net.ruleta.compat.Compat.sync(en);
                   if (golpe && d < nucleo && en instanceof LivingEntity viva && dano > 0.0F) {
                      if (viva instanceof ServerPlayer jugador) {
                         jugador.hurt(Ruleta.fuenteLetalPublica(jugador, "ruleta.tornado", " murió por el Tornado"), dano);
@@ -492,7 +492,7 @@ public final class ComandoTornado {
             }
 
             e.setDeltaMovement(vel.x, vel.y + 0.08, vel.z);
-            e.needsSync = true;
+            net.ruleta.compat.Compat.sync(e);
             e.fallDistance = 0.0F;
             if (e instanceof LivingEntity viva && !c.traga && danoGiro > 0.0F && c.ticks % 10 == 0) {
                viva.setInvulnerableTime(0);
@@ -518,7 +518,7 @@ public final class ComandoTornado {
          e.setDeltaMovement(e.getDeltaMovement().scale(0.3));
       }
 
-      e.needsSync = true;
+      net.ruleta.compat.Compat.sync(e);
    }
 
    private static TornadoPayload estado() {

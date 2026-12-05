@@ -58,7 +58,6 @@ public class AgujeroNegroEntity extends Entity {
          if (!ComandoAgujero.vivo(this.getUUID())) {
             this.discard();
          } else {
-            if (Boolean.getBoolean("ruleta.capturas") && this.tickCount % 40 == 0) System.out.println("AGDBG agujero " + this.position() + " r=" + this.radio() + " jugadores=" + mundo.players().size());
             for (ServerPlayer jugador : mundo.players()) {
                if (!jugador.isSpectator() && !jugador.isCreative() && jugador.isAlive() && !net.ruleta.MomentosBunker.aSalvo(jugador)) {
                   this.atraer(jugador);
@@ -184,7 +183,7 @@ public class AgujeroNegroEntity extends Entity {
             fb.disableDrop();
             fb.dropItem = false;
             fb.setDeltaMovement((rnd.nextDouble() - 0.5) * 0.04, 0.12 + rnd.nextDouble() * 0.08, (rnd.nextDouble() - 0.5) * 0.04);
-            fb.needsSync = true;
+            net.ruleta.compat.Compat.sync(fb);
             this.volando.add(new Volando(fb, rnd.nextDouble() * Math.PI * 2.0));
             mundo.levelEvent(2001, p, net.minecraft.world.level.block.Block.getId(st));
             vuelan--;
@@ -229,7 +228,7 @@ public class AgujeroNegroEntity extends Entity {
 
                e.setDeltaMovement(nv);
                e.fallDistance = 0.0F;
-               e.needsSync = true;
+               net.ruleta.compat.Compat.sync(e);
             }
          }
       }
@@ -284,7 +283,7 @@ public class AgujeroNegroEntity extends Entity {
          }
 
          e.setDeltaMovement(vel);
-         e.needsSync = true;
+         net.ruleta.compat.Compat.sync(e);
 
          if (v.edad % 4 == 0) {
             mundo.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, e.getX(), e.getY() + 0.5, e.getZ(), 1, 0.2, 0.2, 0.2, 0.0);
@@ -328,8 +327,7 @@ public class AgujeroNegroEntity extends Entity {
          }
 
          jugador.setDeltaMovement(v);
-         jugador.needsSync = true;
-         if (Boolean.getBoolean("ruleta.capturas") && this.tickCount % 20 == 0) System.out.println("AGDBG d=" + d + " v=" + v + " vmax=" + vmax + " pos=" + jugador.position());
+         net.ruleta.compat.Compat.sync(jugador);
          jugador.fallDistance = 0.0F;
       }
    }
