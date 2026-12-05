@@ -1,0 +1,24 @@
+
+xwininfo: Window id: 0x21f (the root window) (has no name)
+
+  Root window id: 0x21f (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     0 children.
+
+/usr/bin/xdotool
+total 5984
+drwxr-xr-x  2 runner runner   4096 Dec  5 04:00 .
+drwxr-xr-x 12 runner runner   4096 Dec  5 03:57 ..
+-rw-r--r--  1 runner runner 146070 Dec  5 03:57 2026-12-05_03.57.02.png
+-rw-r--r--  1 runner runner 144757 Dec  5 03:57 2026-12-05_03.57.06.png
+-rw-r--r--  1 runner runner 150093 Dec  5 03:57 2026-12-05_03.57.06_2.png
+-rw-r--r--  1 runner runner 598711 Dec  5 03:57 2026-12-05_03.57.38.png
+-rw-r--r--  1 runner runner 565433 Dec  5 03:57 2026-12-05_03.57.57.png
+-rw-r--r--  1 runner runner 700396 Dec  5 03:58 2026-12-05_03.58.27.png
+-rw-r--r--  1 runner runner 863174 Dec  5 03:58 2026-12-05_03.58.51.png
+-rw-r--r--  1 runner runner 880729 Dec  5 03:59 2026-12-05_03.59.04.png
+-rw-r--r--  1 runner runner 290108 Dec  5 03:59 2026-12-05_03.59.12.png
+-rw-r--r--  1 runner runner 356095 Dec  5 03:59 2026-12-05_03.59.29.png
+-rw-r--r--  1 runner runner 263554 Dec  5 03:59 2026-12-05_03.59.57.png
+-rw-r--r--  1 runner runner 662731 Dec  5 04:00 2026-12-05_04.00.22.png
+-rw-r--r--  1 runner runner 472726 Dec  5 04:00 2026-12-05_04.00.41.png
