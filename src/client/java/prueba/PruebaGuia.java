@@ -64,10 +64,9 @@ public class PruebaGuia implements ClientModInitializer {
                   }
                }
                case 2 -> {
+                  // como si el servidor mandara las misiones (sin Micosafío manda la lista vacía: se repite)
+                  pg.getMethod("recibir", String.class, JsonElement.class).invoke(null, "guia_misiones", JsonParser.parseString(MISIONES));
                   if (t == 10) {
-                     // como si el servidor mandara las misiones y se pulsara el botón Misiones
-                     JsonElement j = JsonParser.parseString(MISIONES);
-                     pg.getMethod("recibir", String.class, JsonElement.class).invoke(null, "guia_misiones", j);
                      Class<?> vista = Class.forName("net.ruleta.client.PantallaGuia$Vista");
                      Object mis = null;
                      for (Object o : vista.getEnumConstants()) {
@@ -88,6 +87,7 @@ public class PruebaGuia implements ClientModInitializer {
                   }
                }
                case 3 -> {
+                  pg.getMethod("recibir", String.class, JsonElement.class).invoke(null, "guia_misiones", JsonParser.parseString(MISIONES));
                   if (t == 5) {
                      java.lang.reflect.Field f = pg.getDeclaredField("misionElegida");
                      f.setAccessible(true);

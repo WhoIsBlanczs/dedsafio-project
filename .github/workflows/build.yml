@@ -27,7 +27,7 @@ jobs:
           printf 'onboardAccessibility:false\nnarrator:0\ntutorialStep:none\nskipMultiplayerWarning:true\nguiScale:2\nrenderDistance:6\npauseOnLostFocus:false\njoinedFirstServer:true\n' > run/options.txt
           Xvfb :99 -screen 0 1280x720x24 +extension GLX +render -noreset > /dev/null 2>&1 & export DISPLAY=:99; sleep 3
           export LIBGL_ALWAYS_SOFTWARE=1 MESA_GL_VERSION_OVERRIDE=4.6 MESA_GLSL_VERSION_OVERRIDE=460
-          (timeout 1500 ./gradlew runClient --console=plain --args="--quickPlaySingleplayer prueba" > client.log 2>&1) &
+          (timeout 1500 ./gradlew runClient --console=plain --args="--quickPlaySingleplayer prueba --width 1280 --height 720" > client.log 2>&1) &
           for i in $(seq 1 400); do sleep 3; grep -qE 'FIN_PRUEBA|PRUEBA_ERROR|Crash Report|Stopping!' client.log && { sleep 5; break; }; done
           pkill -f KnotClient; pkill -f gradle; sleep 5
           grep -E 'FOTO|PRUEBA|ERROR|Exception|Caused' client.log | head -80
