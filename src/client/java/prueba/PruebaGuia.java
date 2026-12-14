@@ -20,21 +20,31 @@ public class PruebaGuia implements ClientModInitializer {
       + "{\"numero\":5,\"titulo\":\"Misión Principal - Día 3\",\"objetivos\":[{\"item\":\"minecraft:obsidian\",\"cantidad\":10,\"tiene\":0}],\"premio_item\":\"minecraft:netherite_scrap\",\"premio_cantidad\":1}"
       + "]";
    private static int paso = -1;
+   private static int enMundo;
+   private static boolean hecho;
    private static int t;
    private static Screen guia;
 
    @Override
    public void onInitializeClient() {
       ClientReceiveMessageEvents.GAME.register((m, overlay) -> {
-         if (m.getString().contains("ABRIR_GUIA")) {
+         if (m.getString().contains("ABRIR_GUIA") && !hecho) {
             paso = 0;
             t = 0;
          }
       });
       ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+         // por si el aviso del chat no llega: se abre sola a los 40 s de estar en el mundo
+         if (mc.player != null && mc.level != null && ++enMundo == 800 && paso < 0 && !hecho) {
+            paso = 0;
+            t = 0;
+         }
+
          if (paso < 0) {
             return;
          }
+
+         hecho = true;
 
          t++;
          try {
