@@ -1,46 +1,9 @@
 {
-	"schemaVersion": 1,
-	"id": "ruleta",
-	"version": "${version}",
-	"name": "Ruleta DEDsafío 4 (26.3)",
-	"description": "Menú G de la Ruleta de DEDsafío 4 con todo su contenido (mobs, ítems, bloques y Momentos Reviil), conectado con Hombrosafío y CasinoHS. De fan para fans, sin fines de lucro.",
-	"authors": [
-		"DarkPlayer y colaboradores (obra original)",
-		"Adaptación 26.3"
-	],
-	"license": "CC-BY-NC-SA-4.0",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"net.ruleta.RuletaMod",
-			"net.ruleta.RuletaInicio"
-		],
-		"client": [
-			"net.ruleta.client.RuletaClient",
-			"net.ruleta.client.ClienteJuego"
-		]
-	},
-	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.3",
-		"java": ">=25",
-		"fabric-api": "*"
-	},
-	"custom": {
-		"credits": "Basado en DEDsafío 4 Ruleta Fan Project (CC BY-NC-SA 4.0) de DarkPlayer y colaboradores. Serie DEDsafío 4: Eufonia Studios."
-	},
-	"mixins": [
-		"ruleta.mixins.json",
-		{
-			"config": "ruleta.client.mixins.json",
-			"environment": "client"
-		},
-		"ruletafanproject.mixins.json",
-		"ruletafanproject.compat.mixins.json",
-		"ruleta.hombrosafio.mixins.json"
-	],
-	"suggests": {
-		"hombrosafio": "*",
-		"casinohs": "*"
-	}
+  "schemaVersion": 1,
+  "id": "pruebaguia",
+  "version": "1.0.0",
+  "name": "Prueba guía",
+  "environment": "*",
+  "entrypoints": { "client": ["prueba.PruebaGuia"] },
+  "depends": { "fabricloader": "*", "minecraft": "*" }
 }

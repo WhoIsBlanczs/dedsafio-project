@@ -1,6 +1,0 @@
-say VISTA5
-say VISTA6
-say VISTA7
-say VISTA8
-say VISTA9
-say VISTA10

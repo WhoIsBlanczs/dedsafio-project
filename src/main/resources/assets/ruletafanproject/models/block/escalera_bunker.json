@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "ruletafanproject:block/escalera_bunker",
-    "top": "ruletafanproject:block/escalera_bunker",
-    "side": "ruletafanproject:block/escalera_bunker"
-  }
-}
