@@ -108,7 +108,7 @@ public class PruebaGuia implements ClientModInitializer {
    }
 
    private static void foto(Minecraft mc, String n) {
-      Screenshot.grab(mc.gameDirectory, mc.getMainRenderTarget(), c -> {});
+      Screenshot.grab(mc, false);
       System.out.println("FOTO " + n);
    }
 }
