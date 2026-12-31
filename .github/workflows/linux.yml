@@ -1,0 +1,21 @@
+name: launcher-linux
+on:
+  push:
+    branches: [launcher-linux]
+permissions:
+  contents: write
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          sudo apt-get update -q; sudo apt-get install -yq xvfb openbox xdotool imagemagick libgl1-mesa-dri mesa-vulkan-drivers
+          sudo iptables -I OUTPUT -d 149.202.84.78 -j REJECT
+          tar xzf MicosafioLauncher-linux.tar.gz; sh MicosafioLauncher-linux/instalar.sh
+          env -u JAVA_HOME PATH=/usr/bin:/bin xvfb-run -a -s "-screen 0 1280x800x24" bash probar.sh > prueba.txt 2>&1 || true
+          cat prueba.txt; mkdir -p ~/sal; cp prueba.txt ~/sal/; cd ~/sal
+          git init -q -b launcher-linux-prueba . ; git add -A
+          git -c user.name=github-actions -c user.email=noreply@github.com commit -qm "prueba linux"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" launcher-linux-prueba
