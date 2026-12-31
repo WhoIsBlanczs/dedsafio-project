@@ -1,0 +1,23 @@
+{
+  "pack_name": "Micosafio 1",
+  "pack_version": "1.5.17",
+  "game_version": "26.3",
+  "loader_version": "0.20.1",
+  "remove_old": [
+    "micosafio*final*.jar",
+    "micosafio-espera*.jar",
+    "micosafio-pausa*.jar",
+    "xaerominimap-fabric-*.jar"
+  ],
+  "mods": [
+    {
+      "name": "Micosafio_Final_1_5_17.jar",
+      "url": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/micosafio-final-1.5.17/Micosafio_Final_1_5_17.jar",
+      "sha1": "146f23c11f247e960d706dd9b979bad69f40d1f5"
+    },
+    {
+      "name": "xaerominimap-fabric-26.3-26.6.3.jar",
+      "url": "https://cdn.modrinth.com/data/1bokaNcj/versions/nlWMQvIZ/xaerominimap-fabric-26.3-26.6.3.jar"
+    }
+  ]
+}
