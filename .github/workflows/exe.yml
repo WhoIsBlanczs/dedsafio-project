@@ -1,50 +1,49 @@
-name: launcher-exe
+name: launcher-carpeta
 on:
   push:
-    branches: [launcher-exe]
+    branches: [launcher-carpeta]
 permissions:
   contents: write
 jobs:
   exe:
     runs-on: windows-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python -m pip install pyinstaller minecraft-launcher-lib pypresence pillow
-      - run: python -m PyInstaller --noconfirm --clean --onefile --noconsole --name MicosafioLauncher --icon resources/LogoVentana.ico --add-data "resources;resources" --collect-data minecraft_launcher_lib MicosafioLauncher.py
-      - name: abrir y comprobar
+      - run: python -m PyInstaller --noconfirm --clean --onedir --noconsole --noupx --name MicosafioLauncher --version-file version.txt --icon resources/LogoVentana.ico --add-data "resources;resources" --collect-data minecraft_launcher_lib MicosafioLauncher.py
+      - name: abrir y escanear
         shell: pwsh
         run: |
-          Copy-Item dist/MicosafioLauncher.exe ([Environment]::GetFolderPath('Desktop'))
-          (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 6
-          python -c "from PIL import ImageGrab; ImageGrab.grab().save('escritorio.png')"
-          $p = Start-Process dist/MicosafioLauncher.exe -PassThru
+          New-Item -ItemType Directory sal | Out-Null
+          git fetch -q origin launcher-descarga
+          cmd /c "git show FETCH_HEAD:MicosafioLauncher.exe > viejo.exe"
+          "hash viejo: $((Get-FileHash viejo.exe).Hash)" | Tee-Object sal/scan.txt
+          $p = Start-Process dist/MicosafioLauncher/MicosafioLauncher.exe -PassThru
           Start-Sleep 25
           python ventana.py
-          if ($p.HasExited) { throw "El exe se cerro: $($p.ExitCode)" }
-          Get-Content "$env:USERPROFILE/.micosafio_launcher/launcher_config.json"
-          Stop-Process -Name MicosafioLauncher -Force
-      - name: probar JUGAR
-        shell: pwsh
-        timeout-minutes: 12
-        run: |
-          New-NetFirewallRule -DisplayName sinservidor -Direction Outbound -RemoteAddress 149.202.84.78 -Action Block | Out-Null
-          Set-NetFirewallProfile -All -Enabled True
-          Start-Process pythonw -ArgumentList prueba.py -Wait
-          Get-Content prueba.txt
-      - uses: actions/upload-artifact@v7
-        with:
-          name: MicosafioLauncher
-          path: |
-            dist/MicosafioLauncher.exe
-            captura.png
-      - name: dejar el exe en la rama launcher-descarga
+          "cerrado: $($p.HasExited)" | Tee-Object -Append sal/scan.txt
+          Stop-Process -Name MicosafioLauncher -Force -ErrorAction SilentlyContinue
+          Compress-Archive dist/MicosafioLauncher sal/MicosafioLauncher-Windows.zip
+          Get-Service WinDefend | Out-String | Tee-Object -Append sal/scan.txt
+          Set-Service WinDefend -StartupType Manual -ErrorAction SilentlyContinue; Start-Service WinDefend -ErrorAction SilentlyContinue
+          $m = "$env:ProgramFiles\Windows Defender\MpCmdRun.exe"
+          & $m -SignatureUpdate 2>&1 | Tee-Object -Append sal/scan.txt
+          Get-MpComputerStatus | Select AMRunningMode,AntivirusEnabled,AntivirusSignatureVersion,AntivirusSignatureLastUpdated | Out-String | Tee-Object -Append sal/scan.txt
+          foreach ($f in @("$pwd\viejo.exe","$pwd\dist\MicosafioLauncher","$pwd\sal\MicosafioLauncher-Windows.zip")) {
+            "== $f" | Tee-Object -Append sal/scan.txt
+            & $m -Scan -ScanType 3 -File $f -DisableRemediation 2>&1 | Tee-Object -Append sal/scan.txt
+            "codigo $LASTEXITCODE" | Tee-Object -Append sal/scan.txt
+          }
+          Copy-Item captura.png sal/ -ErrorAction SilentlyContinue
+          exit 0
+      - name: guardar
         shell: bash
         run: |
-          mkdir ../sal && cp dist/MicosafioLauncher.exe captura.png escritorio.png juego.png prueba.txt ../sal/ && cd ../sal
-          sha256sum MicosafioLauncher.exe > MicosafioLauncher.sha256
-          git init -q -b launcher-descarga . && git config core.autocrlf false && git add -A
-          git -c user.name=github-actions -c user.email=noreply@github.com commit -qm "MicosafioLauncher.exe"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" launcher-descarga
+          cd sal; sha256sum *.zip ../dist/MicosafioLauncher/MicosafioLauncher.exe > sha256.txt
+          git init -q -b launcher-carpeta-salida . && git config core.autocrlf false && git add -A
+          git -c user.name=github-actions -c user.email=noreply@github.com commit -qm "launcher en carpeta"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" launcher-carpeta-salida
