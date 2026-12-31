@@ -1,0 +1,92 @@
+9s Pack actualizado (2 mods) · v1.5.17
+32s mesa puesto
+32s minecraft lanzado; con servidor: False
+633s sigue abierto
+-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-mod-protocol-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, gancho_liana, ghostsafio, hexagonsafio2, hombrosafio, immersive-hotbar, immersiveui, infernal, invtools, kiwi, mcwfurnitures, mcwholidays, micosafio_espera, micosafio_menu, micosafio_nutria, micosafio_pausa, micosafio_qumara, micosafio_tab, micosafio_vara, modminds, my_photo_paintings, notenoughanimations, ok_zoomer, phora_mod, pooltable, prism, qumara, ruleta, shatterlib, snowrealmagic, sodium, template-mod, trampa_costal, trender, vitral_damagenumbers, voicechat, watonstudio, worldedit, wrench_wrapper, wrench_wrapper_backend, xaerolib, xaerominimap, yet_another_config_lib_v3, ruleta:banco_fan, decorationx_christmas:snowball_fun_lang
+[13:55:59] [Render thread/ERROR]: Invalid path in mod resource-pack ruleta: ruletafanproject:font/selawik_OFL.txt, ignoring
+[13:55:59] [Worker-Main-3/WARN]: File dedsafioimitationmod:sounds/muerte1.ogg does not exist, cannot add it to event dedsafioimitationmod:entity.nautilus_oseo_g.hurt
+[13:55:59] [Worker-Main-3/WARN]: File ruletadedsafio:sounds/olas.ogg does not exist, cannot add it to event ruletadedsafio:olas
+[13:55:59] [Worker-Main-3/WARN]: File ruletadedsafio:sounds/viento.ogg does not exist, cannot add it to event ruletadedsafio:viento
+[13:55:59] [Worker-Main-3/WARN]: File watonstudio:sounds/notify.ogg does not exist, cannot add it to event watonstudio:notify
+[13:55:59] [Worker-Main-3/WARN]: File watonstudio:sounds/nutria.ogg does not exist, cannot add it to event watonstudio:nutria
+[13:55:59] [Worker-Main-3/WARN]: File watonstudio:sounds/revil_music.ogg does not exist, cannot add it to event watonstudio:revil_music
+[13:55:59] [Worker-Main-3/WARN]: File watonstudio:sounds/revil_appear.ogg does not exist, cannot add it to event watonstudio:revil_appear
+[13:55:59] [Worker-Main-3/WARN]: File watonstudio:sounds/rise.ogg does not exist, cannot add it to event watonstudio:rise
+[13:55:59] [Worker-Main-3/WARN]: File watonstudio:sounds/boom.ogg does not exist, cannot add it to event watonstudio:boom
+[13:55:59] [Worker-Main-3/WARN]: File watonstudio:sounds/crack.ogg does not exist, cannot add it to event watonstudio:crack
+[13:55:59] [Worker-Main-2/INFO]: Generated snowy variants for 304 blocks at minimum intensity 0
+[13:56:00] [Worker-Main-3/INFO]: Found unifont_all_no_pua-17.0.01.hex, loading
+[13:56:00] [Worker-Main-1/INFO]: Found unifont_pua-17.0.01.hex, loading
+[13:56:00] [Worker-Main-3/INFO]: Found unifont_jp_patch-17.0.01.hex, loading
+[13:56:00] [Worker-Main-2/WARN]: Texture decorationx_christmas:block/fairy_light_strand_blue_post_on with size 8x8 limits mip level from 4 to 3
+[13:56:00] [Worker-Main-2/WARN]: Texture ghostsafio:block/tierra_jurasica with size 14x14 limits mip level from 3 to 1
+[13:56:00] [Worker-Main-2/WARN]: Texture modminds:block/mirender with size 885x886 limits mip level from 1 to 0
+[13:56:00] [Worker-Main-2/WARN]: minecraft:textures/atlas/blocks.png: dropping miplevel from 4 to 0, because of minimum power of two: 1
+[13:56:04] [Render thread/INFO]: Thread[#3,Render thread,5,main]
+[13:56:04] [Render thread/INFO]: OpenGL Vendor: Mesa
+[13:56:04] [Render thread/INFO]: OpenGL Renderer: llvmpipe (LLVM 23.1.8, 256 bits)
+[13:56:04] [Render thread/INFO]: OpenGL Version: 4.6 (Compatibility Profile) Mesa 26.3.3 (git-d49ebef131)
+[13:56:04] [Render thread/INFO]: Canceling Microsoft telemetry
+[13:56:04] [Render thread/INFO]: [Ok Zoomer] #w# what's this
+[13:56:04] [Render thread/INFO]: Loading Xaero's Minimap - Stage 2/3
+[13:56:06] [Render thread/INFO]: Registered player tracker system: minimap_synced
+[13:56:06] [Render thread/INFO]: Loading Xaero's Minimap - Stage 3/3
+[13:56:06] [Worker-Main-1/WARN]: Missing textures in model watonstudio:item/aldeano_phora:
+    watonstudio:entity/robot_monitor
+[13:56:06] [Worker-Main-1/WARN]: Missing texture references in model phora_mod:block/sarex_pilar_calado:
+    particle
+[13:56:06] [Worker-Main-1/WARN]: Missing texture references in model phora_mod:block/sarex_jaula_cubo:
+    particle
+[13:56:06] [Worker-Main-1/WARN]: Missing texture references in model phora_mod:block/puerta4x4/spikes_tooth:
+    particle
+[13:56:06] [Worker-Main-1/WARN]: Missing texture references in model minecraft:item/fake_generated:
+    particle
+[13:56:06] [Worker-Main-1/WARN]: Missing texture references in model phora_mod:block/puerta4x4/empty:
+    particle
+[13:56:07] [Worker-Main-1/WARN]: Missing model for variant: 'Block{nexo:caca_dinosaurio}'
+[13:56:08] [Render thread/INFO]: Loading XaeroLib common 2/2!
+[13:56:08] [Render thread/INFO]: Loading XaeroLib client 2/3!
+[13:56:08] [Render thread/INFO]: Loading XaeroLib client 3/3!
+[13:56:09] [Render thread/WARN]: Missing sound for event: mcwfurnitures:drawer_open
+[13:56:09] [Render thread/WARN]: Missing sound for event: mcwfurnitures:drawer_close
+[13:56:09] [Render thread/WARN]: Missing sound for event: mcwfurnitures:cabinet_open
+[13:56:09] [Render thread/WARN]: Missing sound for event: mcwfurnitures:cabinet_close
+[13:56:09] [Render thread/ERROR]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at knot//com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:274)
+	at knot//com.mojang.blaze3d.audio.Library.init(Library.java:149)
+	at knot//net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:121)
+	at knot//net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:110)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:122)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:41)
+	at knot//net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:15)
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503)
+	at knot//net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:59)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:173)
+	at knot//net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:147)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:127)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1240)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java:967)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+[13:56:09] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/particles.png-atlas
+[13:56:09] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[13:56:09] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[13:56:09] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[13:56:09] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[13:56:09] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[13:56:09] [Render thread/INFO]: Created: 8192x8192x0 minecraft:textures/atlas/blocks.png-atlas
+[13:56:09] [Render thread/INFO]: Created: 4096x4096x0 minecraft:textures/atlas/items.png-atlas
+[13:56:10] [Render thread/INFO]: Created: 4096x2048x0 minecraft:textures/atlas/gui.png-atlas
+[13:56:10] [Render thread/INFO]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[13:56:10] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[13:56:10] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[13:56:11] [Render thread/INFO]: Loaded 149 models and 139 animations from resources
+[13:56:11] [Render thread/INFO]: Loaded 0 built-in, 0 custom biome tags
+[13:56:11] [Render thread/INFO]: Loaded 0 built-in, 0 custom block tags
+[13:56:11] [Render thread/INFO]: Loaded 0 built-in, 0 custom entity tags
+[13:56:11] [Render thread/INFO]: Loaded 6 built-in, 0 custom item tags
