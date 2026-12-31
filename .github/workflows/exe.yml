@@ -1,0 +1,31 @@
+name: launcher-exe
+on:
+  push:
+    branches: [launcher-exe]
+permissions:
+  contents: read
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyinstaller minecraft-launcher-lib pypresence pillow
+      - run: python -m PyInstaller --noconfirm --clean --onefile --noconsole --name MicosafioLauncher --icon resources/LogoVentana.ico --add-data "resources;resources" --collect-data minecraft_launcher_lib MicosafioLauncher.py
+      - name: abrir y comprobar
+        shell: pwsh
+        run: |
+          $p = Start-Process dist/MicosafioLauncher.exe -PassThru
+          Start-Sleep 25
+          python -c "from PIL import ImageGrab; ImageGrab.grab().save('captura.png')"
+          if ($p.HasExited) { throw "El exe se cerro: $($p.ExitCode)" }
+          Get-Content "$env:USERPROFILE/.micosafio_launcher/launcher_config.json"
+          Stop-Process -Name MicosafioLauncher -Force
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MicosafioLauncher
+          path: |
+            dist/MicosafioLauncher.exe
+            captura.png
