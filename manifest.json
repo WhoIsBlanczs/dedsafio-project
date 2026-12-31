@@ -1,6 +1,7 @@
 {
   "pack_name": "Micosafio 1",
   "pack_version": "1.5.17",
+  "server_ip": "149.202.84.78:25638",
   "game_version": "26.3",
   "loader_version": "0.20.1",
   "remove_old": [
