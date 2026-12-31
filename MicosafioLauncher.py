@@ -3,7 +3,6 @@ import ctypes
 import fnmatch
 import hashlib
 import json
-import math
 import os
 import shutil
 import subprocess
@@ -90,13 +89,10 @@ MANIFEST_URL = "https://raw.githubusercontent.com/WhoIsBlanczs/dedsafio-project/
 # Los mods se controlan desde la lista de internet; esto queda vacío a propósito.
 DIRECT_MOD_DOWNLOADS = []
 
+SERVER_ADDRESS = "149.202.84.78:25638"
+
 DEFAULT_MC_VERSION = "26.3"
 DEFAULT_LOADER_VERSION = "0.20.1"
-
-# TODO: REEMPLAZAR TEXTO DE NOTICIAS AQUÍ
-NEWS_ITEMS = [
-
-]
 
 # TODO: REEMPLAZAR MOMENTOS REVEAL Y CAMBIOS DE DIFICULTAD AQUÍ
 TWISTS_ITEMS = [
@@ -108,7 +104,7 @@ TWISTS_ITEMS = [
 DEFAULT_CONFIG = {
     "player_name": "",
     "memory_gb": 8,
-    "server_address": "",
+    "server_address": SERVER_ADDRESS,
     "update_url": MANIFEST_URL,
     "close_on_launch": False,
     "logo_path": MAIN_LOGO_PATH,
@@ -829,12 +825,10 @@ class LauncherApp:
         self._tab_anim_id: str | None = None
         self._tab_bar_x = 0.0
         self._tab_bar_w = 0.0
-        self._laying_out_news = False
         self._raw_bg = None
         self.bg_photo = None
         self._raw_logo = None
         self.logo_photo = None
-        self._news_logo_photo = None
         self._twists_logo_photo = None
         self._brand_icon_photo = None
         self._launching = False
@@ -872,7 +866,6 @@ class LauncherApp:
         pack_name, mc_ver = self._get_pack_meta()
         nickname = self.name_var.get().strip()
         tab_states = {
-            "news": "Noticias",
             "twists": "Giros",
         }
         if self._active_tab in tab_states:
@@ -1100,7 +1093,6 @@ class LauncherApp:
         total_h = max(120, self.root.winfo_height() - top_h)
 
         overlay_map = (
-            ("news", "news_below_topbar"),
             ("twists", "twists_below_topbar"),
         )
         for key, attr in overlay_map:
@@ -1119,13 +1111,11 @@ class LauncherApp:
     def _on_root_resize(self, _event=None) -> None:
         if not self.root.winfo_exists():
             return
-        if self._active_tab in ("news", "twists"):
+        if self._active_tab == "twists":
             self._position_overlay_tabs()
-            if self._active_tab == "news" and hasattr(self, "_relayout_news_squares"):
-                self._relayout_news_squares()
 
     def _select_tab(self, tab_key: str) -> None:
-        if tab_key not in ("profile", "news", "twists"):
+        if tab_key not in ("profile", "twists"):
             return
         self._active_tab = tab_key
 
@@ -1139,11 +1129,7 @@ class LauncherApp:
 
         self._position_overlay_tabs()
 
-        if tab_key == "news":
-            self._refresh_section_logo("news_logo_label", "_news_logo_photo")
-            if hasattr(self, "_relayout_news_squares"):
-                self.root.after(20, self._relayout_news_squares)
-        elif tab_key == "twists":
+        if tab_key == "twists":
             self._refresh_section_logo("twists_logo_label", "_twists_logo_photo")
 
         self._animate_tab_underline(tab_key)
@@ -1206,300 +1192,6 @@ class LauncherApp:
         photo = raw.subsample(step, step) if step > 1 else raw
         setattr(self, photo_attr, photo)
         lbl.configure(image=photo, text="")
-
-    def _build_news_below_topbar(self) -> None:
-        self.news_below_topbar = tk.Frame(self.root, bg="#0B0E14")
-
-        news_header = tk.Frame(self.news_below_topbar, bg="#0B0E14")
-        news_header.pack(fill="x", padx=28, pady=(8, 6))
-
-        self.news_logo_label = tk.Label(news_header, bg="#0B0E14", bd=0)
-        self.news_logo_label.pack(side="left")
-        self._refresh_section_logo("news_logo_label", "_news_logo_photo")
-
-        scroll_canvas = tk.Canvas(
-            self.news_below_topbar,
-            bg="#0B0E14",
-            highlightthickness=0,
-            bd=0,
-        )
-        scroll_canvas.pack(fill="both", expand=True, padx=28, pady=(4, 18))
-
-        square_cards = []
-
-        for item in NEWS_ITEMS:
-            title_text = str(item.get("title") or "Actualización")
-            img_text = str(item.get("image_placeholder") or "imagen")
-            raw_added = item.get("added", "")
-            raw_removed = item.get("removed", "")
-
-            parts = []
-            if isinstance(raw_added, list):
-                added_clean = "\n".join(str(x).strip() for x in raw_added if str(x).strip())
-            else:
-                added_clean = str(raw_added or "").strip()
-            if added_clean:
-                parts.append(added_clean)
-
-            if isinstance(raw_removed, list):
-                removed_clean = "\n".join(str(x).strip() for x in raw_removed if str(x).strip())
-            else:
-                removed_clean = str(raw_removed or "").strip()
-            if removed_clean:
-                parts.append(f"Quitamos: {removed_clean}")
-
-            full_changes_text = "\n".join(parts).strip()
-
-            card = tk.Canvas(scroll_canvas, bg="#0B0E14", highlightthickness=0, bd=0)
-
-            title_lbl = tk.Label(
-                card,
-                text=title_text,
-                bg="#111622",
-                fg="#F4F7FC",
-                font=("Segoe UI", 11, "bold"),
-                anchor="w",
-                justify="left",
-            )
-            title_win = card.create_window(0, 0, window=title_lbl, anchor="nw")
-
-            img_box = tk.Canvas(card, bg="#151C2B", highlightthickness=0, bd=0)
-            img_win = card.create_window(0, 0, window=img_box, anchor="nw")
-
-            changes_lbl = tk.Label(
-                card,
-                text=full_changes_text,
-                bg="#111622",
-                fg="#DCE3F0",
-                font=("Segoe UI", 9),
-                anchor="nw",
-                justify="left",
-            )
-            changes_win = card.create_window(0, 0, window=changes_lbl, anchor="nw")
-
-            read_more_lbl = tk.Label(
-                card,
-                text="",
-                bg="#111622",
-                fg="#F2B84B",
-                font=("Segoe UI", 8, "bold"),
-                cursor="hand2",
-                anchor="w",
-            )
-            read_more_win = card.create_window(-200, -200, window=read_more_lbl, anchor="nw")
-
-            entry_ref = {
-                "card": card,
-                "title_lbl": title_lbl,
-                "title_win": title_win,
-                "img_box": img_box,
-                "img_win": img_win,
-                "img_text": img_text,
-                "changes_lbl": changes_lbl,
-                "changes_win": changes_win,
-                "full_text": full_changes_text,
-                "read_more_lbl": read_more_lbl,
-                "read_more_win": read_more_win,
-                "expanded": False,
-            }
-
-            def _toggle_read_more(_e=None, ent=entry_ref):
-                ent["expanded"] = not ent["expanded"]
-                if hasattr(self, "_relayout_news_squares"):
-                    self.root.after(10, self._relayout_news_squares)
-
-            read_more_lbl.bind("<Button-1>", _toggle_read_more)
-            square_cards.append(entry_ref)
-
-        def _estimate_lines(text: str, inner_w: int, avg_char_w: float = 6.6) -> int:
-            chars_per_line = max(14, int(inner_w / avg_char_w))
-            total_lines = 0
-            for paragraph in (text or "").split("\n"):
-                total_lines += max(1, math.ceil(len(paragraph) / chars_per_line))
-            return total_lines
-
-        def _truncate_to_lines(text: str, max_lines: int, inner_w: int) -> str:
-            chars_per_line = max(14, int(inner_w / 6.6))
-            max_chars = max(24, max_lines * chars_per_line - 4)
-            if len(text) <= max_chars:
-                return text
-            cut = text[:max_chars].rsplit(" ", 1)[0].strip()
-            if not cut:
-                cut = text[:max_chars].strip()
-            return cut + "..."
-
-        def _render_single_square(entry: dict, side: int) -> tuple[int, int]:
-            side = max(210, side)
-            card = entry["card"]
-            title_lbl = entry["title_lbl"]
-            title_win = entry["title_win"]
-            img_box = entry["img_box"]
-            img_win = entry["img_win"]
-            img_text = entry["img_text"]
-            changes_lbl = entry["changes_lbl"]
-            changes_win = entry["changes_win"]
-            full_text = entry["full_text"]
-            read_more_lbl = entry["read_more_lbl"]
-            read_more_win = entry["read_more_win"]
-            expanded = bool(entry["expanded"])
-
-            pad = 14
-            inner_w = max(140, side - pad * 2)
-            title_lines = _estimate_lines(entry["title_lbl"].cget("text"), inner_w, avg_char_w=8.2)
-            title_h = max(22, title_lines * 18)
-
-            img_h = max(62, min(92, int(side * 0.28)))
-            img_box.configure(width=inner_w, height=img_h)
-            img_box.delete("all")
-            draw_rounded_rect(
-                img_box, 0, 0, inner_w, img_h, 8,
-                fill="#151C2B", outline="#28344D", width=1,
-            )
-            img_box.create_text(
-                inner_w // 2,
-                img_h // 2,
-                text=img_text,
-                fill="#8A96AE",
-                font=("Segoe UI", 9, "bold"),
-            )
-
-            line_h = 15
-            more_h = 18
-            avail_text_h = max(30, side - pad * 2 - title_h - 8 - img_h - 8 - more_h - 4)
-            max_lines_fit = max(1, avail_text_h // line_h)
-
-            total_text_lines = _estimate_lines(full_text, inner_w)
-            needs_more = total_text_lines > max_lines_fit
-
-            if needs_more and not expanded:
-                shown_text = _truncate_to_lines(full_text, max_lines_fit, inner_w)
-                read_more_lbl.configure(text="Leer más")
-            elif needs_more and expanded:
-                shown_text = full_text
-                read_more_lbl.configure(text="Leer menos")
-            else:
-                shown_text = full_text
-                read_more_lbl.configure(text="")
-
-            shown_lines = _estimate_lines(shown_text, inner_w)
-            actual_text_h = max(24, shown_lines * line_h + 4)
-            actual_more_h = more_h if read_more_lbl.cget("text") else 0
-
-            if expanded and needs_more:
-                card_h = max(side, pad * 2 + title_h + 8 + img_h + 8 + actual_text_h + 6 + actual_more_h)
-            else:
-                card_h = side
-
-            card.configure(width=side, height=card_h)
-            card.delete("bg_box")
-            bg_id = draw_rounded_rect(
-                card, 1, 1, side - 1, card_h - 1, 12,
-                fill="#111622", outline="#222B40", width=1,
-            )
-            card.itemconfigure(bg_id, tags="bg_box")
-            card.tag_lower("bg_box")
-
-            title_lbl.configure(wraplength=inner_w)
-            changes_lbl.configure(text=shown_text, wraplength=inner_w)
-
-            y_cur = pad
-            card.coords(title_win, pad, y_cur)
-            card.itemconfigure(title_win, width=inner_w, height=title_h)
-            y_cur += title_h + 8
-
-            card.coords(img_win, pad, y_cur)
-            card.itemconfigure(img_win, width=inner_w, height=img_h)
-            y_cur += img_h + 8
-
-            card.coords(changes_win, pad, y_cur)
-            card.itemconfigure(changes_win, width=inner_w, height=actual_text_h)
-            y_cur += actual_text_h + 6
-
-            if actual_more_h > 0:
-                card.coords(read_more_win, pad, y_cur)
-                card.itemconfigure(read_more_win, width=inner_w, height=actual_more_h)
-            else:
-                card.coords(read_more_win, -200, -200)
-
-            return side, card_h
-
-        def _relayout_news_squares(_e=None) -> None:
-            if self._laying_out_news:
-                return
-            self._laying_out_news = True
-            try:
-                if not scroll_canvas.winfo_exists():
-                    return
-                avail_w = scroll_canvas.winfo_width()
-                if avail_w <= 20:
-                    avail_w = max(300, self.root.winfo_width() - 56)
-
-                view_h = scroll_canvas.winfo_height()
-                if view_h <= 20:
-                    view_h = max(240, self.root.winfo_height() - 150)
-
-                gap = 14
-                cols = 3
-                if avail_w < 680:
-                    cols = 2
-                if avail_w < 440:
-                    cols = 1
-
-                max_by_cols = (avail_w - gap * (cols - 1)) // cols
-                side = max(210, min(310, max_by_cols))
-
-                row_w = cols * side + max(0, cols - 1) * gap
-                start_x = max(0, (avail_w - row_w) // 2)
-
-                scroll_canvas.delete("news_square")
-                row_y = 0
-                max_row_h = 0
-
-                for idx, entry in enumerate(square_cards):
-                    c_idx = idx % cols
-                    if c_idx == 0 and idx > 0:
-                        row_y += max_row_h + gap
-                        max_row_h = 0
-
-                    x = start_x + c_idx * (side + gap)
-                    w_box, h_box = _render_single_square(entry, side)
-                    max_row_h = max(max_row_h, h_box)
-
-                    scroll_canvas.create_window(
-                        x,
-                        row_y,
-                        window=entry["card"],
-                        width=w_box,
-                        height=h_box,
-                        anchor="nw",
-                        tags="news_square",
-                    )
-
-                content_bottom = row_y + max_row_h + gap if square_cards else 0
-                total_h = max(view_h, content_bottom)
-                scroll_canvas.configure(scrollregion=(0, 0, avail_w, total_h))
-            finally:
-                self._laying_out_news = False
-
-        self._relayout_news_squares = _relayout_news_squares
-        scroll_canvas.bind("<Configure>", _relayout_news_squares)
-
-        def _on_wheel(event):
-            if self._active_tab != "news" or not scroll_canvas.winfo_exists():
-                return
-            region = scroll_canvas.cget("scrollregion")
-            if not region:
-                return
-            parts = region.split()
-            if len(parts) == 4:
-                content_h = float(parts[3])
-                view_h = float(scroll_canvas.winfo_height())
-                if content_h <= view_h:
-                    return
-            delta = int(-1 * (event.delta / 120) * 36)
-            scroll_canvas.yview_scroll(delta, "units")
-
-        scroll_canvas.bind_all("<MouseWheel>", _on_wheel, add="+")
 
     def _build_twists_below_topbar(self) -> None:
         self.twists_below_topbar = tk.Frame(self.root, bg="#0B0E14")
@@ -1636,7 +1328,6 @@ class LauncherApp:
         self.tab_labels = {}
         tab_defs = (
             ("profile", "Configuración de usuario"),
-            ("news", "Noticias"),
             ("twists", "Giros"),
         )
         for idx, (key, label_text) in enumerate(tab_defs):
@@ -1996,7 +1687,6 @@ class LauncherApp:
             parent_bg="#0B0E14",
         ).pack(side="right")
 
-        self._build_news_below_topbar()
         self._build_twists_below_topbar()
 
     def _on_right_resize(self, _e) -> None:
@@ -2069,7 +1759,6 @@ class LauncherApp:
         else:
             self._raw_logo = None
         self._update_scaled_logo()
-        self._refresh_section_logo("news_logo_label", "_news_logo_photo")
         self._refresh_section_logo("twists_logo_label", "_twists_logo_photo")
 
     def _update_scaled_logo(self) -> None:
@@ -2422,8 +2111,12 @@ class LauncherApp:
                 self.root.after(0, self._draw_hero_overlays)
 
             remote_ip = str(manifest.get("server_ip", "")).strip()
-            if remote_ip and not self.cfg.get("server_address", "").strip():
+            current_ip = self.cfg.get("server_address", "").strip()
+            known_ip = str(self.cfg.get("last_server_ip") or SERVER_ADDRESS)
+            # Si el jugador no puso otra IP a mano, sigue siempre a la de la lista.
+            if remote_ip and current_ip in ("", known_ip) and (current_ip != remote_ip or known_ip != remote_ip):
                 self.cfg["server_address"] = remote_ip
+                self.cfg["last_server_ip"] = remote_ip
                 save_config(self.cfg)
                 if self.root.winfo_exists():
                     self.root.after(0, lambda ip=remote_ip: self.server_var.set(ip))
