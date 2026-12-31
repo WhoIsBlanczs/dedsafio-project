@@ -2852,5 +2852,11 @@ class LauncherApp:
 if __name__ == "__main__":
     set_windows_app_id()
     root = tk.Tk()
-    LauncherApp(root)
+    # Se muestra recién con el icono ya puesto; si no, la barra de tareas se queda con el de Tk.
+    root.withdraw()
+    app = LauncherApp(root)
+    root.deiconify()
+    apply_window_icon(root)
+    root.after(400, lambda: apply_window_icon(root))
+    root.after(500, lambda: app._select_tab("profile"))
     root.mainloop()
