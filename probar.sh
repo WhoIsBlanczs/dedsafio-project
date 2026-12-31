@@ -10,7 +10,8 @@ xdotool mousemove 936 662 click 1
 for i in $(seq 100); do sleep 3; p=$(pgrep -f KnotClient | head -1); [ -n "$p" ] && break; done
 echo "java pid $p"; import -window root $S/3_jugar.png
 tr '\0' '\n' < /proc/$p/environ | grep -E '^(LD_|TCL|TK_)' || echo "entorno de java limpio"
-for i in 1 2 3 4 5 6; do sleep 45; import -window root $S/m$i.png; done
+sleep 100; import -window root $S/m1.png; xdotool mousemove 636 607 click 1
+for i in 2 3 4 5; do sleep 12; import -window root $S/m$i.png; done
 kill -0 $p && echo "minecraft sigue abierto"
 cp $G/logs/latest.log $S/ ; cp $G/crash-reports/* $S/ ; ls $G $G/mods_no_permitidos
 true

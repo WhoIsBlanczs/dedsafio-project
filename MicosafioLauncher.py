@@ -1965,10 +1965,8 @@ class LauncherApp:
                 "jvmArguments": jvm_args,
             }
             if server_addr:
-                host, _, port = server_addr.partition(":")
-                options["server"] = host
-                if port.isdigit():
-                    options["port"] = port
+                # Minecraft 26.3 ignora --server/--port: ahora se entra con quickPlayMultiplayer.
+                options["quickPlayMultiplayer"] = server_addr
 
             cmd = mll.command.get_minecraft_command(fabric_version_id, game_dir, options)
 
