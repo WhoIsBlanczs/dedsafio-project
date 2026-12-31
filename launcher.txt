@@ -1,0 +1,2 @@
+XIO:  fatal IO error 11 (Resource temporarily unavailable) on X server ":99"
+      after 4543 requests (4543 known processed) with 0 events remaining.

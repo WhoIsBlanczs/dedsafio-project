@@ -1,0 +1,27 @@
+Openbox-Message: Unable to find a valid menu file "/var/lib/openbox/debian-menu.xml"
+total 382088
+drwxr-xr-x 2 runner runner      4096 Dec 31 15:57 .
+drwxr-xr-x 3 runner runner      4096 Dec 31 15:57 ..
+-rw-r--r-- 1 runner runner 389005697 Dec 31 15:57 Micosafio_Final_1_5_22.jar
+-rw-r--r-- 1 runner runner   2233178 Dec 31 15:57 xaerominimap-fabric-26.3-26.6.3.jar
+java pid 3243
+entorno de java limpio
+minecraft sigue abierto
+cp: cannot stat '/home/runner/.micosafio_mc/crash-reports/*': No such file or directory
+ls: cannot access '/home/runner/.micosafio_mc/mods_no_permitidos': No such file or directory
+/home/runner/.micosafio_mc:
+assets
+config
+data
+downloads
+libraries
+logs
+mods
+options.txt
+resourcepacks
+runtime
+saves
+servers.dat
+versions
+xaero
+X connection to :99 broken (explicit kill or server shutdown).
