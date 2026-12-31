@@ -1,0 +1,2 @@
+31d700d10636564926e09f80d1b37317bf56ec6b425264dc39f944442528f639 *MicosafioLauncher-Windows.zip
+39f258ffb3cc4a4f792f7b22f2a30730b90e54add5adbb6f703824157823548a *../dist/MicosafioLauncher/MicosafioLauncher.exe
