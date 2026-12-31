@@ -94,13 +94,6 @@ SERVER_ADDRESS = "149.202.84.78:25638"
 DEFAULT_MC_VERSION = "26.3"
 DEFAULT_LOADER_VERSION = "0.20.1"
 
-# TODO: REEMPLAZAR MOMENTOS REVEAL Y CAMBIOS DE DIFICULTAD AQUÍ
-TWISTS_ITEMS = [
-    
-        
-            
-]
-
 DEFAULT_CONFIG = {
     "player_name": "",
     "memory_gb": 8,
@@ -821,15 +814,10 @@ class LauncherApp:
         self.mem_var = tk.IntVar(value=int(self.cfg.get("memory_gb", 8)))
         self.server_var = tk.StringVar(value=self.cfg.get("server_address", ""))
         self.status_var = tk.StringVar(value="")
-        self._active_tab = "profile"
-        self._tab_anim_id: str | None = None
-        self._tab_bar_x = 0.0
-        self._tab_bar_w = 0.0
         self._raw_bg = None
         self.bg_photo = None
         self._raw_logo = None
         self.logo_photo = None
-        self._twists_logo_photo = None
         self._brand_icon_photo = None
         self._launching = False
         self._updating = False
@@ -843,7 +831,6 @@ class LauncherApp:
         self.root.protocol("WM_DELETE_WINDOW", self._on_close)
         self.name_var.trace_add("write", self._on_name_changed)
         self.server_var.trace_add("write", self._on_server_changed)
-        self.root.bind("<Configure>", self._on_root_resize)
         self._build_ui()
         self._load_background()
         self._load_logo()
@@ -865,13 +852,7 @@ class LauncherApp:
             return
         pack_name, mc_ver = self._get_pack_meta()
         nickname = self.name_var.get().strip()
-        tab_states = {
-            "twists": "Giros",
-        }
-        if self._active_tab in tab_states:
-            state = tab_states[self._active_tab]
-        else:
-            state = f"Jugador: {nickname}" if nickname else "Configuración de usuario"
+        state = f"Jugador: {nickname}" if nickname else "Configuración de usuario"
         self._rpc.set_activity(
             details=f"{pack_name} · En el launcher",
             state=state,
@@ -1041,244 +1022,6 @@ class LauncherApp:
             except tk.TclError:
                 self._brand_icon_photo = None
 
-    def _format_short_dir(self, path: str) -> str:
-        home = os.path.expanduser("~")
-        display = path
-        if path.lower().startswith(home.lower()):
-            display = "~" + path[len(home):]
-        if len(display) > 56:
-            return "..." + display[-53:]
-        return display
-
-    def _get_tab_underline_rect(self, tab_key: str) -> tuple[float, float]:
-        if not self.root.winfo_exists():
-            return 0.0, 60.0
-        self.root.update_idletasks()
-        lbl = self.tab_labels.get(tab_key)
-        if lbl is None or not lbl.winfo_exists():
-            return 0.0, 60.0
-        x = float(lbl.winfo_x())
-        w = float(lbl.winfo_width())
-        return x, max(24.0, w)
-
-    def _draw_tab_indicator(self) -> None:
-        if not hasattr(self, "nav_tabs_canvas") or not self.nav_tabs_canvas.winfo_exists():
-            return
-        c = self.nav_tabs_canvas
-        c.delete("underline")
-        if self._tab_bar_w <= 0:
-            target_x, target_w = self._get_tab_underline_rect(self._active_tab)
-            self._tab_bar_x = target_x
-            self._tab_bar_w = target_w
-        y1 = float(c.winfo_height()) - 3.0
-        y2 = float(c.winfo_height()) - 1.0
-        if y1 <= 0:
-            return
-        x1 = self._tab_bar_x
-        x2 = self._tab_bar_x + self._tab_bar_w
-        c.create_rectangle(x1, y1, x2, y2, fill="#FFFFFF", outline="", tags="underline")
-
-    def _get_top_bar_height(self) -> int:
-        if hasattr(self, "top_bar") and self.top_bar.winfo_exists():
-            self.top_bar.update_idletasks()
-            h = self.top_bar.winfo_height()
-            if h > 10:
-                return h + self.top_bar.winfo_y()
-        return 56
-
-    def _position_overlay_tabs(self) -> None:
-        if not self.root.winfo_exists():
-            return
-        top_h = self._get_top_bar_height()
-        total_h = max(120, self.root.winfo_height() - top_h)
-
-        overlay_map = (
-            ("twists", "twists_below_topbar"),
-        )
-        for key, attr in overlay_map:
-            frame = getattr(self, attr, None)
-            if frame is None or not frame.winfo_exists():
-                continue
-            if self._active_tab == key:
-                frame.place(x=0, y=top_h, relwidth=1.0, height=total_h)
-                frame.lift()
-            else:
-                frame.place_forget()
-
-        if hasattr(self, "top_bar") and self.top_bar.winfo_exists():
-            self.top_bar.lift()
-
-    def _on_root_resize(self, _event=None) -> None:
-        if not self.root.winfo_exists():
-            return
-        if self._active_tab == "twists":
-            self._position_overlay_tabs()
-
-    def _select_tab(self, tab_key: str) -> None:
-        if tab_key not in ("profile", "twists"):
-            return
-        self._active_tab = tab_key
-
-        for key, lbl in self.tab_labels.items():
-            if not lbl.winfo_exists():
-                continue
-            if key == tab_key:
-                lbl.configure(fg="#FFFFFF")
-            else:
-                lbl.configure(fg="#7E899E")
-
-        self._position_overlay_tabs()
-
-        if tab_key == "twists":
-            self._refresh_section_logo("twists_logo_label", "_twists_logo_photo")
-
-        self._animate_tab_underline(tab_key)
-        self._update_rpc_menu()
-
-    def _animate_tab_underline(self, tab_key: str) -> None:
-        if self._tab_anim_id is not None:
-            try:
-                self.root.after_cancel(self._tab_anim_id)
-            except tk.TclError:
-                pass
-            self._tab_anim_id = None
-
-        target_x, target_w = self._get_tab_underline_rect(tab_key)
-        if self._tab_bar_w <= 0:
-            self._tab_bar_x = target_x
-            self._tab_bar_w = target_w
-            self._draw_tab_indicator()
-            return
-
-        def _step() -> None:
-            if not self.root.winfo_exists():
-                return
-            dx = target_x - self._tab_bar_x
-            dw = target_w - self._tab_bar_w
-            if abs(dx) < 0.8 and abs(dw) < 0.8:
-                self._tab_bar_x = target_x
-                self._tab_bar_w = target_w
-                self._draw_tab_indicator()
-                self._tab_anim_id = None
-                return
-            self._tab_bar_x += dx * 0.28
-            self._tab_bar_w += dw * 0.28
-            self._draw_tab_indicator()
-            self._tab_anim_id = self.root.after(12, _step)
-
-        _step()
-
-    def _refresh_section_logo(self, label_attr: str, photo_attr: str) -> None:
-        lbl = getattr(self, label_attr, None)
-        if lbl is None or not lbl.winfo_exists():
-            return
-        raw = self._raw_logo
-        if raw is None:
-            logo_path = self.cfg.get("logo_path") or MAIN_LOGO_PATH
-            if not os.path.exists(logo_path):
-                logo_path = resolve_resource_file(WINDOW_LOGO_PATH, "LogoVentana.png")
-            if os.path.exists(logo_path):
-                try:
-                    raw = tk.PhotoImage(file=logo_path)
-                    self._raw_logo = raw
-                except tk.TclError:
-                    raw = None
-        if raw is None:
-            lbl.configure(text="MICOSAFIO", fg="#F2B84B", font=("Segoe UI", 18, "bold"))
-            return
-        step = 1
-        while (raw.width() // step) > 220 or (raw.height() // step) > 74:
-            step += 1
-        photo = raw.subsample(step, step) if step > 1 else raw
-        setattr(self, photo_attr, photo)
-        lbl.configure(image=photo, text="")
-
-    def _build_twists_below_topbar(self) -> None:
-        self.twists_below_topbar = tk.Frame(self.root, bg="#0B0E14")
-
-        header = tk.Frame(self.twists_below_topbar, bg="#0B0E14")
-        header.pack(fill="x", padx=28, pady=(8, 6))
-
-        self.twists_logo_label = tk.Label(header, bg="#0B0E14", bd=0)
-        self.twists_logo_label.pack(side="left")
-        self._refresh_section_logo("twists_logo_label", "_twists_logo_photo")
-
-        tk.Label(
-            header,
-            text="Giros y dificultad · Basado en el servidor de el desafío",
-            bg="#0B0E14",
-            fg="#8792A6",
-            font=("Segoe UI", 9, "bold"),
-        ).pack(side="left", padx=(16, 0))
-
-        cards_wrap = tk.Frame(self.twists_below_topbar, bg="#0B0E14")
-        cards_wrap.pack(fill="both", expand=True, padx=28, pady=(6, 20))
-
-        for idx, twist in enumerate(TWISTS_ITEMS):
-            tag_text = str(twist.get("tag") or "GIRO").strip()
-            title_text = str(twist.get("title") or "Evento").strip()
-            desc_text = str(twist.get("description") or "").strip()
-
-            card = tk.Canvas(cards_wrap, bg="#0B0E14", highlightthickness=0, bd=0, height=120)
-            card.pack(fill="x", pady=(0 if idx == 0 else 12, 0))
-
-            inner = tk.Frame(card, bg="#111622")
-            win_id = card.create_window(18, 14, window=inner, anchor="nw")
-
-            top_row = tk.Frame(inner, bg="#111622")
-            top_row.pack(fill="x")
-
-            badge_color = "#F2B84B" if tag_text.upper() == "REVEAL" else "#60A5FA"
-            tk.Label(
-                top_row,
-                text=tag_text.upper(),
-                bg="#192133",
-                fg=badge_color,
-                font=("Segoe UI", 8, "bold"),
-                padx=8,
-                pady=2,
-            ).pack(side="left", padx=(0, 10))
-
-            tk.Label(
-                top_row,
-                text=title_text,
-                bg="#111622",
-                fg="#F4F7FC",
-                font=("Segoe UI", 11, "bold"),
-                anchor="w",
-            ).pack(side="left", fill="x")
-
-            desc_lbl = tk.Label(
-                inner,
-                text=desc_text,
-                bg="#111622",
-                fg="#C7D0E0",
-                font=("Segoe UI", 9),
-                anchor="w",
-                justify="left",
-                wraplength=820,
-            )
-            desc_lbl.pack(fill="x", pady=(8, 0))
-
-            def _redraw_twist(e, c=card, wid=win_id, dlbl=desc_lbl):
-                if not c.winfo_exists():
-                    return
-                w = e.width
-                h = e.height
-                if w <= 2 or h <= 2:
-                    return
-                c.delete("card_bg")
-                rid = draw_rounded_rect(
-                    c, 1, 1, w - 1, h - 1, 12,
-                    fill="#111622", outline="#222B40", width=1,
-                )
-                c.itemconfigure(rid, tags="card_bg")
-                c.tag_lower("card_bg")
-                c.itemconfigure(wid, width=max(100, w - 36))
-                dlbl.configure(wraplength=max(120, w - 40))
-
-            card.bind("<Configure>", _redraw_twist)
-
     def _build_ui(self) -> None:
         self._load_brand_icon()
 
@@ -1311,54 +1054,6 @@ class LauncherApp:
             fg="#F2B84B",
             font=("Segoe UI", 10, "bold"),
         ).pack(side="left", padx=(5, 0))
-
-        self.nav_tabs_canvas = tk.Canvas(
-            brand_left,
-            bg="#0B0E14",
-            highlightthickness=0,
-            bd=0,
-            height=28,
-            width=460,
-        )
-        self.nav_tabs_canvas.pack(side="left", padx=(18, 0))
-
-        tabs_row = tk.Frame(self.nav_tabs_canvas, bg="#0B0E14")
-        self.nav_tabs_canvas.create_window(0, 0, window=tabs_row, anchor="nw")
-
-        self.tab_labels = {}
-        tab_defs = (
-            ("profile", "Configuración de usuario"),
-            ("twists", "Giros"),
-        )
-        for idx, (key, label_text) in enumerate(tab_defs):
-            lbl = tk.Label(
-                tabs_row,
-                text=label_text,
-                bg="#0B0E14",
-                fg="#FFFFFF" if key == self._active_tab else "#7E899E",
-                font=("Segoe UI", 9, "bold"),
-                cursor="hand2",
-                padx=2,
-                pady=3,
-            )
-            lbl.pack(side="left", padx=(0 if idx == 0 else 14, 0))
-            lbl.bind("<Button-1>", lambda _e, k=key: self._select_tab(k))
-            self.tab_labels[key] = lbl
-
-        def _sync_tabs_width(_e=None):
-            if not self.root.winfo_exists() or not tabs_row.winfo_exists():
-                return
-            self.root.update_idletasks()
-            req_w = max(120, tabs_row.winfo_reqwidth())
-            self.nav_tabs_canvas.configure(width=req_w)
-            target_x, target_w = self._get_tab_underline_rect(self._active_tab)
-            if self._tab_anim_id is None:
-                self._tab_bar_x = target_x
-                self._tab_bar_w = target_w
-            self._draw_tab_indicator()
-
-        tabs_row.bind("<Configure>", _sync_tabs_width)
-        self.nav_tabs_canvas.bind("<Configure>", lambda _e: self._draw_tab_indicator())
 
         badge_pill = tk.Frame(brand_left, bg="#131926", padx=9, pady=3)
         badge_pill.pack(side="left", padx=(12, 0))
@@ -1402,7 +1097,7 @@ class LauncherApp:
         ).pack(side="left")
 
         main_frame = tk.Frame(self.root, bg="#0B0E14")
-        main_frame.pack(fill="both", expand=True, padx=28, pady=(4, 10))
+        main_frame.pack(fill="both", expand=True, padx=28, pady=(4, 20))
         main_frame.columnconfigure(0, weight=7)
         main_frame.columnconfigure(1, weight=3, minsize=340)
         main_frame.rowconfigure(0, weight=1)
@@ -1657,37 +1352,6 @@ class LauncherApp:
         )
         self.play_btn.pack(fill="x")
 
-        bottom_bar = tk.Frame(self.root, bg="#0B0E14")
-        bottom_bar.pack(fill="x", padx=28, pady=(0, 14))
-
-        game_dir_display = self._format_short_dir(self.cfg.get("game_dir", ""))
-        self.footer_dir_label = tk.Label(
-            bottom_bar,
-            text=f"Carpeta del juego: {game_dir_display}",
-            bg="#0B0E14",
-            fg="#5D677B",
-            font=("Segoe UI", 8),
-            anchor="w",
-        )
-        self.footer_dir_label.pack(side="left")
-
-        RoundedButton(
-            bottom_bar,
-            text="Abrir carpeta del juego ↗",
-            command=self._open_game_dir,
-            bg="#10141E",
-            hover_bg="#171D2B",
-            active_bg="#0D1018",
-            fg="#8D98AD",
-            border="#1F2636",
-            hover_border="#2F3950",
-            radius=7,
-            height=27,
-            font=("Segoe UI", 8, "bold"),
-            parent_bg="#0B0E14",
-        ).pack(side="right")
-
-        self._build_twists_below_topbar()
 
     def _on_right_resize(self, _e) -> None:
         if not self.right_canvas.winfo_exists():
@@ -1759,7 +1423,6 @@ class LauncherApp:
         else:
             self._raw_logo = None
         self._update_scaled_logo()
-        self._refresh_section_logo("twists_logo_label", "_twists_logo_photo")
 
     def _update_scaled_logo(self) -> None:
         if self._raw_logo is None:
@@ -1997,11 +1660,6 @@ class LauncherApp:
 
         self._copy_reset_after_id = self.root.after(1400, _restore_copy)
 
-    def _open_game_dir(self) -> None:
-        game_dir = self.cfg.get("game_dir", "")
-        os.makedirs(game_dir, exist_ok=True)
-        os.startfile(game_dir)
-
     def _sync_bundled_mods(self, game_dir: str) -> None:
         if str(self.cfg.get("update_url") or "").strip():
             # Con la lista de internet activa no se copian los mods que traiga el .exe,
@@ -2069,6 +1727,28 @@ class LauncherApp:
                 self._set_progress(idx / total)
 
         self._sync_bundled_mods(game_dir)
+
+    def _lock_mods_folder(self, game_dir: str) -> None:
+        """Deja solo los mods de la lista y oculta la carpeta. Lo ajeno se aparta, no se borra."""
+        mods_dir = os.path.join(game_dir, "mods")
+        os.makedirs(mods_dir, exist_ok=True)
+        if sys.platform == "win32":
+            try:
+                ctypes.windll.kernel32.SetFileAttributesW(ctypes.c_wchar_p(mods_dir), 0x02 | 0x10)
+            except Exception:
+                pass
+        manifest = self._remote_manifest
+        if not isinstance(manifest, dict) or not manifest.get("only_listed_mods", False):
+            return
+        mods_list = manifest.get("mods", [])
+        allowed = {str(m.get("name", "")).strip().lower() for m in mods_list if isinstance(m, dict)} - {""}
+        if not allowed:
+            return
+        aside = os.path.join(game_dir, "mods_no_permitidos")
+        for entry in os.listdir(mods_dir):
+            if entry.lower().endswith(".jar") and entry.lower() not in allowed:
+                os.makedirs(aside, exist_ok=True)
+                os.replace(os.path.join(mods_dir, entry), os.path.join(aside, entry))
 
     def _start_update_check(self) -> None:
         if self._updating or self._launching:
@@ -2245,6 +1925,7 @@ class LauncherApp:
             fabric_version_id = f"fabric-loader-{loader_version}-{mc_version}"
 
             self._sync_bundled_mods(game_dir)
+            self._lock_mods_folder(game_dir)
 
             self._set_progress(0.85)
             player_uuid = str(uuid.uuid3(uuid.NAMESPACE_DNS, f"OfflinePlayer:{nickname}"))
@@ -2588,9 +2269,8 @@ if __name__ == "__main__":
     root = tk.Tk()
     # Se muestra recién con el icono ya puesto; si no, la barra de tareas se queda con el de Tk.
     root.withdraw()
-    app = LauncherApp(root)
+    LauncherApp(root)
     root.deiconify()
     apply_window_icon(root)
     root.after(400, lambda: apply_window_icon(root))
-    root.after(500, lambda: app._select_tab("profile"))
     root.mainloop()

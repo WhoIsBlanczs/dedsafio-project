@@ -22,7 +22,7 @@ jobs:
           python -c "from PIL import ImageGrab; ImageGrab.grab().save('escritorio.png')"
           $p = Start-Process dist/MicosafioLauncher.exe -PassThru
           Start-Sleep 25
-          python -c "from PIL import ImageGrab; ImageGrab.grab().save('captura.png')"
+          python ventana.py
           if ($p.HasExited) { throw "El exe se cerro: $($p.ExitCode)" }
           Get-Content "$env:USERPROFILE/.micosafio_launcher/launcher_config.json"
           Stop-Process -Name MicosafioLauncher -Force

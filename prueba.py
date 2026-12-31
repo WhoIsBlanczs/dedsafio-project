@@ -19,6 +19,7 @@ P0=subprocess.Popen.__init__
 def P(self,*a,**k):log.append('PROCESO '+str(a[0] if a else k.get('args'))[:160]);P0(self,*a,**k);self._t=time.time()
 subprocess.Popen.__init__=P
 app.name_var.set('Prueba');app.mem_var.set(4)
+os.makedirs(os.path.expanduser('~/.micosafio_mc/mods'),exist_ok=True);open(os.path.expanduser('~/.micosafio_mc/mods/xray_ajeno.jar'),'wb').write(b'x')
 def jugar():
     if app._updating:root.after(1000,jugar);return
     app._on_play();log.append('JUGAR')
@@ -32,7 +33,7 @@ def mira():
     if (last[1] and time.time()-last[1]>45) or time.time()-t0>420:
         ImageGrab.grab().save('juego.png')
         lg=os.path.expanduser('~/.micosafio_mc/logs/latest.log')
-        log.append('CONSOLAS NUEVAS '+str(nuevas))
+        log.append('CONSOLAS NUEVAS '+str(nuevas));g=os.path.expanduser('~/.micosafio_mc');log.append('MODS '+str(os.listdir(g+'/mods'))+' APARTADOS '+str(os.listdir(g+'/mods_no_permitidos') if os.path.isdir(g+'/mods_no_permitidos') else None)+' OCULTA '+str(bool(ctypes.windll.kernel32.GetFileAttributesW(g+'/mods')&2)))
         if os.path.exists(lg):log.append(open(lg,encoding='utf-8',errors='replace').read()[-3500:])
         open('prueba.txt','w',encoding='utf-8').write('\n'.join(log));os._exit(0)
     root.after(100,mira)
