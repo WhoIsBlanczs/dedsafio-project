@@ -26,6 +26,12 @@ jobs:
           if ($p.HasExited) { throw "El exe se cerro: $($p.ExitCode)" }
           Get-Content "$env:USERPROFILE/.micosafio_launcher/launcher_config.json"
           Stop-Process -Name MicosafioLauncher -Force
+      - name: probar JUGAR
+        shell: pwsh
+        timeout-minutes: 12
+        run: |
+          Start-Process pythonw -ArgumentList prueba.py -Wait
+          Get-Content prueba.txt
       - uses: actions/upload-artifact@v7
         with:
           name: MicosafioLauncher
@@ -35,7 +41,7 @@ jobs:
       - name: dejar el exe en la rama launcher-descarga
         shell: bash
         run: |
-          mkdir ../sal && cp dist/MicosafioLauncher.exe captura.png escritorio.png ../sal/ && cd ../sal
+          mkdir ../sal && cp dist/MicosafioLauncher.exe captura.png escritorio.png juego.png prueba.txt ../sal/ && cd ../sal
           sha256sum MicosafioLauncher.exe > MicosafioLauncher.sha256
           git init -q -b launcher-descarga . && git config core.autocrlf false && git add -A
           git -c user.name=github-actions -c user.email=noreply@github.com commit -qm "MicosafioLauncher.exe"

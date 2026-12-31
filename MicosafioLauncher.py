@@ -24,6 +24,22 @@ except ImportError:
     DiscordPresence = None
 
 
+def hide_console_windows() -> None:
+    """Evita las ventanas negras de cmd que abren Java y el instalador de Fabric."""
+    if sys.platform != "win32":
+        return
+    original_init = subprocess.Popen.__init__
+
+    def _init(self, *args, **kwargs):
+        kwargs["creationflags"] = kwargs.get("creationflags", 0) | subprocess.CREATE_NO_WINDOW
+        original_init(self, *args, **kwargs)
+
+    subprocess.Popen.__init__ = _init
+
+
+hide_console_windows()
+
+
 def get_script_dir() -> str:
     if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
         return os.path.abspath(sys._MEIPASS)
@@ -2543,7 +2559,13 @@ class LauncherApp:
                 start_ts=int(time.time()),
                 large_text=f"Minecraft {mc_version} · Fabric · {mem_gb} GB RAM",
             )
-            proc = subprocess.Popen(cmd, cwd=game_dir)
+            proc = subprocess.Popen(
+                cmd,
+                cwd=game_dir,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
 
             if close_after:
                 if self.root.winfo_exists():
