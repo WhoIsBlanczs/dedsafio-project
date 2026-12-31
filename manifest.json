@@ -4,6 +4,7 @@
   "server_ip": "149.202.84.78:25638",
   "game_version": "26.3",
   "loader_version": "0.20.1",
+  "only_listed_mods": true,
   "remove_old": [
     "micosafio*final*.jar",
     "micosafio-espera*.jar",
