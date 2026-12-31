@@ -1,0 +1,27 @@
+name: probar-menu
+on:
+  push:
+    branches: [launcher-prueba]
+permissions:
+  contents: write
+jobs:
+  menu:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: python -m pip install minecraft-launcher-lib pypresence pillow
+      - shell: bash
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh release download -R pal1000/mesa-dist-win -p '*release-msvc.7z' -O mesa.7z && 7z x -y -omesa mesa.7z > /dev/null; ls mesa/x64
+      - shell: pwsh
+        run: Start-Process pythonw -ArgumentList menu.py -Wait
+      - if: always()
+        shell: bash
+        run: |
+          mkdir ../sal; cp menu*.png menu.txt ../sal/ || true; cd ../sal; git init -q -b launcher-prueba-salida . ; git add -A
+          git -c user.name=github-actions -c user.email=noreply@github.com commit -qm prueba
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" launcher-prueba-salida
