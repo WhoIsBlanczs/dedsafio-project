@@ -3,6 +3,8 @@ import MicosafioLauncher as L
 from PIL import ImageGrab
 L.messagebox.showerror=lambda *a,**k:log.append('ERROR '+str(a))
 log=[]
+os.environ['PATH']=os.pathsep.join(x for x in os.environ['PATH'].split(os.pathsep) if not os.path.exists(os.path.join(x,'java.exe')))
+import shutil;log.append('java en PATH: '+str(shutil.which('java')))
 def consolas():
     u=ctypes.windll.user32;r=[]
     @ctypes.WINFUNCTYPE(ctypes.c_bool,ctypes.c_void_p,ctypes.c_void_p)

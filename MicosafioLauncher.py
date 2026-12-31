@@ -11,6 +11,7 @@ import sys
 import threading
 import time
 import tkinter as tk
+import types
 import urllib.error
 import urllib.request
 import uuid
@@ -35,6 +36,9 @@ def hide_console_windows() -> None:
         original_init(self, *args, **kwargs)
 
     subprocess.Popen.__init__ = _init
+
+    # Al instalar Java, la librería lanza "chmod" por cada archivo; en Windows no sirve para nada.
+    mll.runtime.subprocess = types.SimpleNamespace(run=lambda *_a, **_k: None)
 
 
 hide_console_windows()
@@ -2504,6 +2508,16 @@ class LauncherApp:
                 if self.root.winfo_exists():
                     self.root.after(0, self._update_rpc_menu)
 
+    def _get_game_java(self, mc_version: str, game_dir: str) -> str | None:
+        """El Java que descarga el launcher, para no depender de que el jugador tenga uno instalado."""
+        try:
+            info = mll.runtime.get_version_runtime_information(mc_version, game_dir)
+            if info:
+                return mll.runtime.get_executable_path(info["name"], game_dir)
+        except Exception:
+            pass
+        return None
+
     def _launch_worker(self, nickname: str, mem_gb: int, server_addr: str, game_dir: str, close_after: bool) -> None:
         proc = None
         try:
@@ -2529,7 +2543,12 @@ class LauncherApp:
             self._set_progress(0.6)
             if not loader_version:
                 loader_version = mll.fabric.get_latest_loader_version()
-            mll.fabric.install_fabric(mc_version, game_dir, loader_version=loader_version)
+            mll.fabric.install_fabric(
+                mc_version,
+                game_dir,
+                loader_version=loader_version,
+                java=self._get_game_java(mc_version, game_dir),
+            )
             fabric_version_id = f"fabric-loader-{loader_version}-{mc_version}"
 
             self._sync_bundled_mods(game_dir)
