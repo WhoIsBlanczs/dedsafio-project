@@ -1435,8 +1435,8 @@ class LauncherApp:
             self.logo_photo = self._raw_logo
             return
 
-        max_w = max(80, int(cw * 0.54))
-        max_h = max(80, int(ch * 0.34))
+        max_w = max(80, int(cw * 0.90))
+        max_h = max(80, int(ch * 0.60))
         img_w = self._raw_logo.width()
         img_h = self._raw_logo.height()
 
@@ -1613,8 +1613,8 @@ class LauncherApp:
 
         self._update_scaled_logo()
         if self.logo_photo is not None:
-            top_margin = max(20, int(h * 0.055))
-            logo_y = top_margin + (self.logo_photo.height() // 2)
+            # Centrado en la parte visible, sin contar la barra de abajo.
+            logo_y = (h - 70) // 2
             self.left_canvas.create_image(cx, logo_y, image=self.logo_photo)
 
         self._draw_hero_overlays()
