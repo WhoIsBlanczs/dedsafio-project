@@ -43,6 +43,34 @@ def hide_console_windows() -> None:
 hide_console_windows()
 
 
+def prepare_linux_binary() -> None:
+    """El ejecutable de Linux lleva sus propias librerías: Java y Minecraft deben usar las del sistema."""
+    if not sys.platform.startswith("linux") or not getattr(sys, "frozen", False):
+        return
+    clean_env = dict(os.environ)
+    for key in ("LD_LIBRARY_PATH", "TCL_LIBRARY", "TK_LIBRARY"):
+        original = clean_env.pop(key + "_ORIG", None)
+        clean_env.pop(key, None)
+        if original:
+            clean_env[key] = original
+    if "SSL_CERT_FILE" not in os.environ:
+        # Cada distribución guarda los certificados en un sitio distinto.
+        import certifi
+
+        os.environ["SSL_CERT_FILE"] = certifi.where()
+    original_init = subprocess.Popen.__init__
+
+    def _init(self, *args, **kwargs):
+        if kwargs.get("env") is None:
+            kwargs["env"] = clean_env
+        original_init(self, *args, **kwargs)
+
+    subprocess.Popen.__init__ = _init
+
+
+prepare_linux_binary()
+
+
 def get_script_dir() -> str:
     if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
         return os.path.abspath(sys._MEIPASS)
@@ -1937,10 +1965,8 @@ class LauncherApp:
                 "jvmArguments": jvm_args,
             }
             if server_addr:
-                host, _, port = server_addr.partition(":")
-                options["server"] = host
-                if port.isdigit():
-                    options["port"] = port
+                # Minecraft 26.3 ignora --server/--port: ahora se entra con quickPlayMultiplayer.
+                options["quickPlayMultiplayer"] = server_addr
 
             cmd = mll.command.get_minecraft_command(fabric_version_id, game_dir, options)
 

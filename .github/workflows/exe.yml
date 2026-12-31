@@ -30,6 +30,8 @@ jobs:
         shell: pwsh
         timeout-minutes: 12
         run: |
+          New-NetFirewallRule -DisplayName sinservidor -Direction Outbound -RemoteAddress 149.202.84.78 -Action Block | Out-Null
+          Set-NetFirewallProfile -All -Enabled True
           Start-Process pythonw -ArgumentList prueba.py -Wait
           Get-Content prueba.txt
       - uses: actions/upload-artifact@v7
