@@ -1,0 +1,53 @@
+java en PATH: None
+0s 
+0s Verificando actualizaciones...
+1s Todo actualizado · v1.5.22
+JUGAR
+3s Preparando Minecraft y Fabric...
+PROCESO ['C:\\Users\\runneradmin\\.micosafio_mc\\runtime\\java-runtime-epsilon\\windows-x64\\java-runtime-epsilon\\bin\\java.exe', '-jar', 'C:\\Users\\RUNNER~1\\AppData
+PROCESO ['C:\\Users\\runneradmin\\.micosafio_mc\\runtime\\java-runtime-epsilon\\windows-x64\\java-runtime-epsilon\\bin\\java.exe', '-Xms4G', '-Xmx4G', '-XX:HeapDumpPath
+27s minecraft iniciado nos vemos adentro
+58s 
+CONSOLAS NUEVAS set()
+MODS ['Micosafio_Final_1_5_22.jar', 'xaerominimap-fabric-26.3-26.6.3.jar'] APARTADOS ['xray_ajeno.jar'] OCULTA True
+hread/WARN]: Missing translation key for rename: gamerule.category.updates
+[15:59:46] [Render thread/WARN]: Missing translation key for rename: selecteWorld.backupRequiredTooltip
+[15:59:46] [Render thread/WARN]: Missing translation key for rename: subtitles.entity.baby_chicken.hurts
+[15:59:46] [Render thread/WARN]: Missing translation key for rename: attribute.name.nameplate_distance
+[15:59:46] [Render thread/WARN]: Missing translation key for rename: subtitles.entity.sulfur_cube.squish
+[15:59:46] [Render thread/WARN]: Missing translation key for rename: key.keyboard.new
+[15:59:46] [Render thread/WARN]: Missing translation key for rename: key.keyboard.save
+[15:59:46] [Render thread/INFO]: [STDOUT]: [TRender] Initializing Client...
+[15:59:46] [Render thread/INFO]: [voicechat] Initializing Opus
+[15:59:46] [Render thread/INFO]: [voicechat] Successfully initialized Opus
+[15:59:46] [Render thread/INFO]: [voicechat] Initializing RNNoise
+[15:59:46] [Render thread/INFO]: [voicechat] Successfully initialized RNNoise
+[15:59:46] [Render thread/INFO]: [voicechat] Initializing Speex
+[15:59:46] [Render thread/INFO]: [voicechat] Successfully initialized Speex
+[15:59:46] [Render thread/INFO]: [voicechat] Initializing LAME
+[15:59:46] [Render thread/INFO]: [voicechat] Successfully initialized LAME
+[15:59:46] [Render thread/INFO]: Registering common data for channel xaerolib:main!
+[15:59:46] [Render thread/INFO]: Registering client data for channel xaerolib:main!
+[15:59:46] [Render thread/INFO]: Loading primary common config for channel xaerolib:main!
+[15:59:46] [Render thread/INFO]: Loading server config profiles for channel xaerolib:main!
+[15:59:46] [Render thread/INFO]: Loading primary client config for channel xaerolib:main!
+[15:59:46] [Render thread/INFO]: Loading client config profiles for channel xaerolib:main!
+[15:59:46] [Render thread/INFO]: Loading XaeroLib common 1/2!
+[15:59:46] [Render thread/INFO]: Loading XaeroLib client 1/3!
+[15:59:48] [Render thread/INFO]: No Optifine!
+[15:59:48] [Render thread/INFO]: Xaero's Minimap: No Vivecraft!
+[15:59:48] [Render thread/INFO]: Registering common data for channel xaerominimap:main!
+[15:59:48] [Render thread/INFO]: Registering client data for channel xaerominimap:main!
+[15:59:48] [Render thread/INFO]: Loading primary common config for channel xaerominimap:main!
+[15:59:48] [Render thread/INFO]: Loading server config profiles for channel xaerominimap:main!
+[15:59:48] [Render thread/INFO]: Loading primary client config for channel xaerominimap:main!
+[15:59:48] [Render thread/INFO]: Loading client config profiles for channel xaerominimap:main!
+[15:59:48] [Render thread/INFO]: Loading Xaero's Minimap - Stage 1/3
+[15:59:48] [Render thread/INFO]: Config file 'C:\Users\runneradmin\.micosafio_mc\config\yacl.json5' does not exist. Creating it with default values.
+[15:59:48] [Render thread/INFO]: Serializing class dev.isxander.yacl3.platform.YACLConfig to 'C:\Users\runneradmin\.micosafio_mc\config\yacl.json5'
+[15:59:48] [Render thread/INFO]: Setting exclusive fullscreen to true by default, as the user is using a language that likely does not need an IME.
+[15:59:48] [Render thread/INFO]: Backend library: LWJGL version 3.4.3-snapshot
+[15:59:48] [Render thread/INFO]: SDL [SYSTEM]: App name: Minecraft
+[15:59:48] [Render thread/INFO]: SDL [SYSTEM]: App version: 26.3
+[15:59:48] [Render thread/INFO]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[15:59:48] [Render thread/INFO]: SDL [SYSTEM]: SDL revision: SDL-3.4.14-62f10da
