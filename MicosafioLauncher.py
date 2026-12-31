@@ -1614,7 +1614,7 @@ class LauncherApp:
         self._update_scaled_logo()
         if self.logo_photo is not None:
             # Centrado en la parte visible, sin contar la barra de abajo.
-            logo_y = (h - 70) // 2
+            logo_y = (h - 70) // 2 - int(h * 0.07)
             self.left_canvas.create_image(cx, logo_y, image=self.logo_photo)
 
         self._draw_hero_overlays()
@@ -1928,7 +1928,7 @@ class LauncherApp:
             self._lock_mods_folder(game_dir)
 
             self._set_progress(0.85)
-            player_uuid = str(uuid.uuid3(uuid.NAMESPACE_DNS, f"OfflinePlayer:{nickname}"))
+            player_uuid = str(uuid.UUID(bytes=hashlib.md5(f"OfflinePlayer:{nickname}".encode("utf-8")).digest(), version=3))
             jvm_args = [f"-Xms{mem_gb}G", f"-Xmx{mem_gb}G"]
             options = {
                 "username": nickname,
