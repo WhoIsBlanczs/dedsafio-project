@@ -1,6 +1,6 @@
 {
   "pack_name": "Micosafio 1",
-  "pack_version": "1.5.22",
+  "pack_version": "1.5.25",
   "server_ip": "149.202.84.78:25638",
   "game_version": "26.3",
   "loader_version": "0.20.1",
@@ -13,9 +13,9 @@
   ],
   "mods": [
     {
-      "name": "Micosafio_Final_1_5_22.jar",
-      "url": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/micosafio-final-1.5.22/Micosafio_Final_1_5_22.jar",
-      "sha1": "f45207d7faab6c2414b1c5f2aef5077ea4ee91b1"
+      "name": "Micosafio_Final_1_5_25.jar",
+      "url": "https://github.com/WhoIsBlanczs/dedsafio-project/releases/download/micosafio-final-1.5.25/Micosafio_Final_1_5_25.jar",
+      "sha1": "d2f8f4d897e737db02b6d4a827cc9b72e4b54b25"
     },
     {
       "name": "xaerominimap-fabric-26.3-26.6.3.jar",
