@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "hombrosafio:block/cube_conduit",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "hombrosafio:block/cube_conduit"
+    },
+    "axis=z": {
+      "model": "hombrosafio:block/cube_conduit",
+      "x": 90
+    }
+  }
+}

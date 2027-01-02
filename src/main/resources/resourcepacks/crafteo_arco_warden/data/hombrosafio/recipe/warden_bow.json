@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"equipment","pattern":[" ND","NH "," ND"],"key":{"N":{"item":"minecraft:netherite_ingot"},"D":{"item":"minecraft:diamond"},"H":{"item":"hombrosafio:warden_heart"}},"result":{"id":"hombrosafio:warden_bow","count":1}}

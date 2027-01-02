@@ -1,0 +1,186 @@
+# Convierte recursos y datos de la 26.3 (en O) a la 1.21.1. Se puede repetir: rehace assets/ data/ resourcepacks/ gulag/
+import re,os,json,shutil,glob,collections
+O='/tmp/rbn/';R='/home/claude/w/h121t/src/main/resources/'
+AV=collections.Counter()
+for d in('assets','data','resourcepacks','gulag'):shutil.rmtree(R+d,ignore_errors=True)
+def w(p,j):
+    os.makedirs(os.path.dirname(p),exist_ok=True)
+    open(p,'w').write(j if isinstance(j,str) else json.dumps(j,ensure_ascii=False,separators=(',',':')))
+L=lambda f:json.load(open(f))
+def cp(a,b):os.makedirs(os.path.dirname(b),exist_ok=True);shutil.copy(a,b)
+ID=lambda s:s if ':' in s else 'minecraft:'+s
+# ---- recursos visuales
+TIN={};ESP={}
+def modelo(j):
+    t=j.get('textures')
+    if t:j['textures']={k:(v['sprite'] if isinstance(v,dict) else v) for k,v in t.items()}
+    for e in j.get('elements',[]):
+        r=e.get('rotation')
+        if r and 'angle' not in r:
+            ej=[(a,r[a]) for a in'xyz' if r.get(a)]
+            if len(ej)>1:AV['giro multiple en modelo']+=1
+            a,v=max(ej,key=lambda q:abs(q[1])) if ej else('y',0)
+            e['rotation']=r={'origin':r.get('origin',[8,8,8]),'axis':a,'angle':v,**({'rescale':True} if r.get('rescale') else {})}
+        if r:
+            v=min((-45,-22.5,0,22.5,45),key=lambda q:abs(q-r['angle']))
+            if abs(v-r['angle'])>.01:AV['angulo redondeado']+=1
+            r['angle']=v
+    return j
+for f in glob.glob(O+'assets/**',recursive=True):
+    if not os.path.isfile(f):continue
+    r=os.path.relpath(f,O);p=r.split('/');ns=p[1]
+    if p[2] in('items','equipment','shaders'):continue
+    if p[2]=='geckolib':
+        b='/'.join(p[4:]);cp(f,R+f'assets/{ns}/'+('geo/' if p[3]=='models' else 'animations/')+b);continue
+    if 'entity/equipment' in r:
+        capa=2 if 'leggings' in r else 1;cp(f,R+f'assets/{ns}/textures/models/armor/{os.path.basename(f)[:-4]}_layer_{capa}.png');continue
+    if p[2]=='models':w(R+r,modelo(L(f)));continue
+    cp(f,R+r)
+def hoja(m):
+    while m['type']!='minecraft:model':
+        if m['type'].endswith('condition'):m=m['on_false']
+        elif m['type'].endswith('select'):m=m['cases'][0]['model']
+        elif m['type'].endswith('range_dispatch'):m=m['fallback']
+        elif m['type'].endswith('special'):return m['base']
+        else:raise Exception(m)
+    return m['model']
+for f in glob.glob(O+'assets/*/items/*.json'):
+    ns=f.split('/')[-3];n=os.path.basename(f)[:-5];m=L(f)['model'];t=m['type'].split(':')[1];d=R+f'assets/{ns}/models/item/{n}.json';base=hoja(m)
+    if t=='model' and 'tints' in m:TIN[f'{ns}:{n}']=m['tints']
+    ov=[]
+    if t=='condition' and 'bow' in n:
+        k=m['on_true'];ov=[{'predicate':{'pulling':1},'model':k['fallback']['model']}]+[{'predicate':{'pulling':1,'pull':e['threshold']},'model':e['model']['model']} for e in k['entries']]
+    elif t=='range_dispatch':ov=[{'predicate':{'custom_model_data':e['threshold']},'model':e['model']['model']} for e in m['entries']]
+    elif t!='model':ESP[f'{ns}:{n}']=m
+    if base==f'{ns}:item/{n}':
+        if ov:j=L(d);j['overrides']=ov;w(d,j)
+    else:w(d,{'parent':base,**({'overrides':ov} if ov else {})})
+w(R+'assets/hombrosafio/tintes.json',TIN);w(R+'assets/hombrosafio/especiales.json',ESP)
+# ---- datos
+def ing(x):
+    if isinstance(x,list):return [ing(y) for y in x]
+    return {'tag':x[1:]} if x.startswith('#') else {'item':x}
+def receta(j):
+    if j['type']=='minecraft:crafting_dye':return None
+    for k in('template','base','addition','ingredient'):
+        if k in j:j[k]=ing(j[k])
+    if 'ingredients' in j:j['ingredients']=[ing(x) for x in j['ingredients']]
+    if 'key' in j:j['key']={k:ing(v) for k,v in j['key'].items()}
+    return j
+def pred(x):
+    if isinstance(x,dict):return {(k[10:] if k.startswith('minecraft:') and k!='minecraft:enchantments' else k):pred(v) for k,v in x.items()}
+    return [pred(y) for y in x] if isinstance(x,list) else x
+SEDA=[{'condition':'minecraft:match_tool','predicate':{'predicates':{'minecraft:enchantments':[{'enchantments':'minecraft:silk_touch','levels':{'min':1}}]}}}]
+def cond(c):
+    if isinstance(c,list):return [x for y in c for x in cond(y)]
+    if isinstance(c,str):
+        if 'silk' in c:return SEDA
+        if 'shear' in c:return [{'condition':'minecraft:match_tool','predicate':{'items':'minecraft:shears'}}]
+        AV['condicion '+c]+=1;return []
+    c=dict(c);c['condition']=c.pop('type',c.get('condition')).replace('match_block','block_state_property')
+    if 'block_state' in c['condition'] and 'blocks' in c:c['block']=c.pop('blocks');c['properties']=c.pop('state')
+    if 'entity_prop' in c['condition']:c['predicate']=pred(c['predicate'])
+    return [c]
+def fun(m):
+    o=[]
+    for x in m if isinstance(m,list) else [m]:
+        x=dict(x);x['function']=x.pop('type',x.get('function'))
+        if 'condition' in x:x['conditions']=cond(x.pop('condition'))
+        o.append(x)
+    return o
+def nodo(e):
+    e=dict(e)
+    if 'modifier' in e:e['functions']=fun(e.pop('modifier'))
+    if 'condition' in e:e['conditions']=cond(e.pop('condition'))
+    if e.get('type')=='minecraft:tag' and 'items' in e:e['name']=e.pop('items').lstrip('#')
+    for k in('children','entries','pools'):
+        if k in e:e[k]=[nodo(x) for x in e[k]]
+    return e
+def arbol(x):
+    "condiciones de entidad dentro de logros"
+    if isinstance(x,dict):
+        if str(x.get('type','')).startswith('minecraft:entity_prop'):return cond(x)
+        return {k:arbol(v) for k,v in x.items()}
+    return [arbol(y) for y in x] if isinstance(x,list) else x
+col=lambda h:int(h.lstrip('#')[-6:],16)
+DT={'limbo':'hombrosafio/dimension_type/limbo','red_planet':'hombrosafio/dimension_type/red_planet','selva_ancestral':'hombrosafio/dimension_type/selva_ancestral','thalassa':'hombrosafio/dimension_type/thalassa','selva_jurasica':'hombroafio/dimension_type/jurassic','llanura_primitiva':'hombroafio/dimension_type/jurassic','pantano_cretacico':'hombroafio/dimension_type/jurassic'}
+tiempo={'thalassa':13500,'space':18000,'red_planet':6000,'limbo':6000,'selva_ancestral':6000}
+def estado(s):
+    if isinstance(s,str):return {'Name':ID(s)}
+    if 'Name' in s:return s
+    q={'Name':ID(s['id'])}
+    if s.get('properties'):q['Properties']={k:v for k,v in s['properties'].items() if k=='axis'} or s['properties']
+    return q
+def prov(p):return p if isinstance(p,dict) and 'type' in p else {'type':'minecraft:simple_state_provider','state':estado(p)}
+ETI=collections.defaultdict(list)
+ETQ={'block/supports_vegetation':'block/dirt','item/cauldron_can_remove_dye':'item/dyeable'}
+def dato(f,base):
+    r=os.path.relpath(f,base);p=r.split('/')
+    if not f.endswith('.json') or p[0]!='data':return cp(f,D+r) if 'src' not in r else None
+    t=p[2];n=os.path.basename(f)[:-5]
+    if t in('mountain','coliseo','cpm'):return cp(f,D+r)
+    j=L(f)
+    if t=='recipe':
+        j=receta(j)
+        if j:w(D+r,j)
+    elif t=='loot_table':
+        j=nodo(j);j.setdefault('random_sequence',p[1]+':'+'/'.join(p[3:])[:-5]);w(D+r,j)
+    elif t=='advancement':w(D+r,arbol(j))
+    elif t=='tags':
+        k='/'.join(p[3:])[:-5]
+        if k=='enchantment/tooltip_order':return
+        k=ETQ.get(k,k);v=[({'id':x,'required':False} if isinstance(x,str) else x) for x in j['values']]
+        ETI[(D,p[1],k)]+=v
+        if j.get('replace'):ETI[(D,p[1],k,'r')]=1
+    elif t=='dimension_type':
+        q={'ultrawarm':False,'natural':False,'coordinate_scale':1.0,'has_skylight':j['has_skylight'],'has_ceiling':j['has_ceiling'],'ambient_light':0.9 if n=='space' else j['ambient_light'],'piglin_safe':False,'bed_works':False,'respawn_anchor_works':False,'has_raids':False,'logical_height':j['logical_height'],'min_y':j['min_y'],'height':j['height'],'infiniburn':j['infiniburn'],'effects':f'{p[1]}:{n}','monster_spawn_light_level':j['monster_spawn_light_level'],'monster_spawn_block_light_limit':j['monster_spawn_block_light_limit']}
+        if n in tiempo:q['fixed_time']=tiempo[n]
+        w(D+r,q)
+    elif t=='dimension':w(D+r,json.loads(json.dumps(j).replace('minecraft:the_void','hombrosafio:espacio') if 'space' in n else json.dumps(j)))
+    elif t=='worldgen':
+        k=p[3]
+        if k in('noise_settings','material_rule','density_function'):return
+        if k=='configured_feature':return
+        if k=='biome':
+            a={**L(O+'data/'+DT[n]+'.json')['attributes'],**j['attributes']};g=lambda k,d:col(a.get('minecraft:visual/'+k,d))
+            e={k:col(v) if str(v).startswith('#') else v for k,v in j['effects'].items()};e.update(fog_color=g('fog_color','#c0d8ff'),sky_color=g('sky_color','#78a7ff'),water_fog_color=g('water_fog_color','#050533'));e.setdefault('water_color',0x3f76e4)
+            sp=a.get('minecraft:gameplay/natural_mob_spawns') or j.get('spawners') or {}
+            if sp:AV['bioma con apariciones '+n]+=1
+            w(D+r,{'has_precipitation':j['has_precipitation'],'temperature':j['temperature'],'downfall':j['downfall'],'effects':e,'spawners':j.get('spawners') or {},'spawn_costs':{},'carvers':{'air':j['carvers']} if j['carvers'] else {},'features':j['features']})
+        elif k=='feature':
+            ty=j.pop('type');c=j
+            if 'trunk_provider' in j:
+                j.pop('below_trunk_provider',None);j['trunk_provider']=prov(j['trunk_provider']);j['foliage_provider']=prov(j['foliage_provider']);j['dirt_provider']=prov({'id':'minecraft:dirt'});j['force_dirt']=False
+            for x in j.get('targets',[]):x['state']=estado(x['state'])
+            w(D+'/'.join(p[:3]+['configured_feature']+p[4:]),{'type':ty,'config':c})
+        else:w(D+r,j)
+    else:w(D+r,j)
+D=R
+for f in glob.glob(O+'data/**',recursive=True):
+    if os.path.isfile(f):dato(f,O)
+w(R+'data/hombrosafio/worldgen/biome/espacio.json',{'has_precipitation':False,'temperature':0.5,'downfall':0.0,'effects':{'fog_color':0x000206,'sky_color':0x000206,'water_color':0x3f76e4,'water_fog_color':0x050533},'spawners':{},'spawn_costs':{},'carvers':{},'features':[]})
+for q in sorted(glob.glob(O+'resourcepacks/*/')):
+    n=q.rstrip('/').split('/')[-1];D=R+f'resourcepacks/{n}/'
+    for f in glob.glob(q+'**',recursive=True):
+        if os.path.isfile(f):dato(f,q)
+    w(D+'pack.mcmeta',{'pack':{'pack_format':48,'description':'Micosafio '+n}})
+D=R
+def eti(k,v):ETI[(R,'minecraft',k)]+=[{'id':x,'required':False} for x in v]
+eti('entity_type/can_breathe_under_water',['hombrosafio:leviatan','hombrosafio:leviatan_boss','hombrosafio:cube_drone','hombrosafio:cube_reactor'])
+for k,v in ETI.items():
+    if len(k)==4:continue
+    w(k[0]+f'data/{k[1]}/tags/{k[2]}.json',{'replace':bool(ETI.get(k+('r',))),'values':v})
+for f in glob.glob(O+'gulag/*'):cp(f,R+'gulag/'+os.path.basename(f))
+for f in glob.glob(O+'*')+glob.glob(O+'credits/*'):
+    if os.path.isfile(f) and re.search(r'LICENSE|COPYING|CREDITS|NOTICE|credits/',f):cp(f,R+os.path.relpath(f,O))
+# ---- fabric.mod.json y mixins
+J=L(O+'fabric.mod.json');SRC='src/main/java/'
+hay=lambda c:os.path.exists('/home/claude/w/h121t/'+SRC+c.replace('.','/')+'.java')
+E={k:[c for c in v if hay(c)] for k,v in J['entrypoints'].items()}
+E['main'].insert(0,'ar.hombrosafio.compat.Arranque');E={k:v for k,v in E.items() if v and k!='cpmapi'}
+M=L(O+'hombrosafio.mixins.json');P='ar.hombrosafio.mixin.'
+alg=sorted(os.path.basename(f)[:-5] for f in glob.glob('/home/claude/w/h121t/'+SRC+'ar/hombrosafio/mixin/*.java'))
+cli=set(M['client'])|{'RiftNieblaMixin'};M['mixins']=[m for m in alg if m not in cli and not open('/home/claude/w/h121t/'+SRC+f'ar/hombrosafio/mixin/{m}.java').read().count('//CLIENTE')];M['client']=[m for m in alg if m not in M['mixins']]
+M['compatibilityLevel']='JAVA_21';w(R+'hombrosafio.mixins.json',json.dumps(M,indent=1))
+J.update(version='0.33.13-micosafio.28+1.21.1',entrypoints=E,mixins=['hombrosafio.mixins.json'],depends={'fabricloader':'>=0.16.0','minecraft':'1.21.1','java':'>=21','fabric-api':'*','geckolib':'>=4.7'});w(R+'fabric.mod.json',json.dumps(J,ensure_ascii=False,indent=1))
+print(dict(AV));print('especiales',list(ESP))

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "hombrosafio:block/viga_de_acero"
+    },
+    "axis=z": {
+      "model": "hombrosafio:block/viga_de_acero",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "hombrosafio:block/viga_de_acero",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

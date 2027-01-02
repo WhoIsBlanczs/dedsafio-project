@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"equipment","pattern":[" C ","PGP","PGP"],"key":{"C":{"item":"minecraft:copper_ingot"},"P":{"item":"hombrosafio:steel_plate"},"G":{"item":"minecraft:glass_bottle"}},"result":{"id":"hombrosafio:oxygen_tank_medium","count":1}}

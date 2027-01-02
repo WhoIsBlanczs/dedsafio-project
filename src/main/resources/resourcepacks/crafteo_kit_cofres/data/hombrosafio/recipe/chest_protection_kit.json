@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"misc","pattern":["IRI","RHR","IGI"],"key":{"I":{"item":"minecraft:iron_ingot"},"R":{"item":"minecraft:redstone"},"H":{"item":"minecraft:tripwire_hook"},"G":{"item":"minecraft:gold_nugget"}},"result":{"id":"hombrosafio:chest_protection_kit","count":1}}

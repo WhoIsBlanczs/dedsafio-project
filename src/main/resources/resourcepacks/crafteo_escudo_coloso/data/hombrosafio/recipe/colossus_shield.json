@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"equipment","pattern":["AAA","ASA","ANA"],"key":{"A":{"item":"hombrosafio:amber"},"S":{"item":"minecraft:shield"},"N":{"item":"hombrosafio:fossil_core"}},"result":{"id":"hombrosafio:colossus_shield","count":1}}

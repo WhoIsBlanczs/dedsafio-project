@@ -57,7 +57,7 @@ public class CubeReactor extends Monster {
    public void push(double x, double y, double z) {
    }
 
-   public boolean causeFallDamage(double distance, float multiplier, DamageSource source) {
+   public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
       return false;
    }
 

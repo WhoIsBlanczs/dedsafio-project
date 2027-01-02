@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"misc","pattern":["FCF","CUC","FCF"],"key":{"F":{"item":"hombrosafio:primitive_fiber"},"C":{"item":"hombrosafio:bone_necklace"},"U":{"item":"minecraft:netherite_upgrade_smithing_template"}},"result":{"id":"hombrosafio:ancestral_upgrade_template","count":1}}

@@ -502,8 +502,8 @@ public final class AmberColossus extends PathfinderMob implements GeoEntity {
       return entity instanceof LivingEntity living && this.startAttack(AmberColossus.Action.SWEEP, living);
    }
 
-   public float getSecondsToDisableBlocking() {
-      return 3.0F;
+   public boolean canDisableShield() {
+      return true;
    }
 
    private void play(String sound, float volume, float pitch) {

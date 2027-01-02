@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"misc","pattern":["PGP","PKP","PRP"],"key":{"P":{"item":"hombrosafio:steel_plate"},"G":{"item":"minecraft:glass"},"K":{"item":"minecraft:kelp"},"R":{"item":"minecraft:redstone"}},"result":{"id":"hombrosafio:oxygen_station","count":1}}

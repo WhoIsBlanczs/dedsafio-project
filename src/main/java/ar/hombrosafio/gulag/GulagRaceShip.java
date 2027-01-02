@@ -82,7 +82,7 @@ public final class GulagRaceShip extends Entity {
       return false;
    }
 
-   public boolean canBeCollidedWith(Entity e) {
+   public boolean canBeCollidedWith() {
       return false;
    }
 

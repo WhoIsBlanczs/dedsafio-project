@@ -1,0 +1,1 @@
+{"type":"minecraft:smithing_transform","template":{"item":"hombrosafio:magic_upgrade_template"},"base":{"item":"hombrosafio:limbo_sword"},"addition":{"item":"hombrosafio:cristal_magia_azul"},"result":{"id":"hombrosafio:magic_sword"}}

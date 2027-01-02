@@ -1,0 +1,44 @@
+{
+  "variants": {
+    "facing=north,half=lower": {
+      "model": "hombrosafio:block/personal_safe_lower",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=north,half=upper": {
+      "model": "hombrosafio:block/personal_safe_upper",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=east,half=lower": {
+      "model": "hombrosafio:block/personal_safe_lower",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,half=upper": {
+      "model": "hombrosafio:block/personal_safe_upper",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south,half=lower": {
+      "model": "hombrosafio:block/personal_safe_lower",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,half=upper": {
+      "model": "hombrosafio:block/personal_safe_upper",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west,half=lower": {
+      "model": "hombrosafio:block/personal_safe_lower",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,half=upper": {
+      "model": "hombrosafio:block/personal_safe_upper",
+      "y": 270,
+      "uvlock": true
+    }
+  }
+}

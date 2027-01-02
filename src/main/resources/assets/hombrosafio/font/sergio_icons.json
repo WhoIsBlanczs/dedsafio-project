@@ -1,0 +1,32 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "hombrosafio:font/sergio_icons.png",
+   "ascent": 27,
+   "height": 27,
+   "chars": [
+    "\ue200\ue201\ue202\ue203\ue204\ue205\ue206\ue207\ue208\ue209\ue20a\ue20b"
+   ]
+  },
+  {
+   "type": "space",
+   "advances": {
+    "\ue220": 1,
+    "\ue230": -1,
+    "\ue221": 2,
+    "\ue231": -2,
+    "\ue222": 4,
+    "\ue232": -4,
+    "\ue223": 8,
+    "\ue233": -8,
+    "\ue224": 16,
+    "\ue234": -16,
+    "\ue225": 32,
+    "\ue235": -32,
+    "\ue226": 64,
+    "\ue236": -64
+   }
+  }
+ ]
+}

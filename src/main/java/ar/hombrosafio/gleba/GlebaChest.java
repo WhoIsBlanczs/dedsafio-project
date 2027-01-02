@@ -209,7 +209,7 @@ public final class GlebaChest {
          return true;
       }
 
-      protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+      protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
          return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
       }
 

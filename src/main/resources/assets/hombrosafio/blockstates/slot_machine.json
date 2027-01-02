@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "facing=north,part=base": {
+      "model": "hombrosafio:block/slot_base",
+      "y": 0
+    },
+    "facing=east,part=base": {
+      "model": "hombrosafio:block/slot_base",
+      "y": 90
+    },
+    "facing=south,part=base": {
+      "model": "hombrosafio:block/slot_base",
+      "y": 180
+    },
+    "facing=west,part=base": {
+      "model": "hombrosafio:block/slot_base",
+      "y": 270
+    },
+    "facing=north,part=reels": {
+      "model": "hombrosafio:block/slot_reels",
+      "y": 0
+    },
+    "facing=east,part=reels": {
+      "model": "hombrosafio:block/slot_reels",
+      "y": 90
+    },
+    "facing=south,part=reels": {
+      "model": "hombrosafio:block/slot_reels",
+      "y": 180
+    },
+    "facing=west,part=reels": {
+      "model": "hombrosafio:block/slot_reels",
+      "y": 270
+    },
+    "facing=north,part=top": {
+      "model": "hombrosafio:block/slot_top",
+      "y": 0
+    },
+    "facing=east,part=top": {
+      "model": "hombrosafio:block/slot_top",
+      "y": 90
+    },
+    "facing=south,part=top": {
+      "model": "hombrosafio:block/slot_top",
+      "y": 180
+    },
+    "facing=west,part=top": {
+      "model": "hombrosafio:block/slot_top",
+      "y": 270
+    }
+  }
+}

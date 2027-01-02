@@ -1,0 +1,25 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.venom_glob.fly": {
+      "animation_length": 0.8,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.8": [
+              0,
+              0,
+              360
+            ]
+          }
+        }
+      },
+      "loop": true
+    }
+  }
+}

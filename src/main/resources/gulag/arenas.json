@@ -1,0 +1,98 @@
+{
+  "aldea": {
+    "name": "aldea",
+    "x": -332.0866390242954,
+    "y": 65.0,
+    "z": 49.951406691961765,
+    "radius": 80,
+    "description": "Arena personalizada"
+  },
+  "ancient_city": {
+    "name": "ancient_city",
+    "x": 480.5,
+    "y": -49.0,
+    "z": 1280.5,
+    "radius": 110,
+    "description": "Ancient City Subterranea"
+  },
+  "cueva": {
+    "name": "cueva",
+    "x": 384.5,
+    "y": 2.0,
+    "z": -224.5,
+    "radius": 80,
+    "description": "Cueva Frondosa"
+  },
+  "trial_chambers": {
+    "name": "trial_chambers",
+    "x": 16.5,
+    "y": -43.0,
+    "z": 208.5,
+    "radius": 75,
+    "description": "Camaras de Desafio"
+  },
+  "mansion": {
+    "name": "mansion",
+    "x": -2155.3834848947827,
+    "y": 96.0625,
+    "z": 1843.0079406791126,
+    "radius": 50,
+    "description": "Arena personalizada"
+  },
+  "trial": {
+    "name": "trial",
+    "x": 50.606500171105935,
+    "y": -20.0,
+    "z": 252.39263728873442,
+    "radius": 40,
+    "description": "Arena personalizada"
+  },
+  "aldea2": {
+    "name": "aldea2",
+    "x": -1857.8767472425432,
+    "y": 64.0,
+    "z": -904.1541456924483,
+    "radius": 20,
+    "description": "Arena personalizada"
+  },
+  "aldae3": {
+    "name": "aldae3",
+    "x": 784.3215419400362,
+    "y": 134.0,
+    "z": 2252.1811388735105,
+    "radius": 80,
+    "description": "Arena personalizada"
+  },
+  "aldae4": {
+    "name": "aldae4",
+    "x": 784.3215419400362,
+    "y": 134.0,
+    "z": 2252.1811388735105,
+    "radius": 40,
+    "description": "Arena personalizada"
+  },
+  "taiga": {
+    "name": "taiga",
+    "x": 781.4235572438249,
+    "y": 108.0,
+    "z": 1639.165537193635,
+    "radius": 45,
+    "description": "Arena personalizada"
+  },
+  "desierto": {
+    "name": "desierto",
+    "x": -6183.748154430659,
+    "y": 63.0,
+    "z": -5167.84050934941,
+    "radius": 80,
+    "description": "Arena personalizada"
+  },
+  "desierto1": {
+    "name": "desierto1",
+    "x": -6183.748154430659,
+    "y": 63.0,
+    "z": -5167.84050934941,
+    "radius": 40,
+    "description": "Arena personalizada"
+  }
+}

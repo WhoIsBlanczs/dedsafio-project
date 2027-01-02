@@ -1,0 +1,2847 @@
+{
+  "death": {
+    "sounds": [
+      {
+        "name": "hombrosafio:death",
+        "stream": false
+      }
+    ]
+  },
+  "roulette.spin": {
+    "sounds": [
+      {
+        "name": "hombrosafio:ruleta",
+        "stream": false
+      }
+    ]
+  },
+  "roulette.nutria": {
+    "sounds": [
+      {
+        "name": "hombrosafio:nutria",
+        "stream": false
+      }
+    ]
+  },
+  "roulette.appear": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.wind_burst",
+        "type": "event"
+      }
+    ]
+  },
+  "roulette.sparkle": {
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event"
+      }
+    ]
+  },
+  "roulette.tick": {
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.hat",
+        "type": "event"
+      }
+    ]
+  },
+  "roulette.land": {
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.basedrum",
+        "type": "event"
+      }
+    ]
+  },
+  "roulette.revil": {
+    "sounds": [
+      {
+        "name": "hombrosafio:reviil",
+        "stream": false
+      }
+    ]
+  },
+  "roulette.result": {
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.bell",
+        "type": "event"
+      }
+    ]
+  },
+  "roulette.disappear": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.wind_burst",
+        "type": "event"
+      }
+    ]
+  },
+  "merchant.idle": {
+    "subtitle": "subtitles.hombrosafio.merchant.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:merchant/idle_1",
+        "volume": 0.4,
+        "attenuation_distance": 12,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:merchant/idle_2",
+        "volume": 0.4,
+        "attenuation_distance": 12,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:merchant/idle_3",
+        "volume": 0.4,
+        "attenuation_distance": 12,
+        "stream": false
+      }
+    ]
+  },
+  "merchant.trade": {
+    "subtitle": "subtitles.hombrosafio.merchant.trade",
+    "sounds": [
+      {
+        "name": "hombrosafio:merchant/trade",
+        "volume": 0.7,
+        "attenuation_distance": 12,
+        "stream": false
+      }
+    ]
+  },
+  "merchant.ready": {
+    "subtitle": "subtitles.hombrosafio.merchant.ready",
+    "sounds": [
+      {
+        "name": "hombrosafio:merchant/ready",
+        "volume": 0.7,
+        "attenuation_distance": 12,
+        "stream": false
+      }
+    ]
+  },
+  "merchant.error": {
+    "subtitle": "subtitles.hombrosafio.merchant.error",
+    "sounds": [
+      {
+        "name": "hombrosafio:merchant/error",
+        "volume": 0.7,
+        "attenuation_distance": 12,
+        "stream": false
+      }
+    ]
+  },
+  "merchant.hurt": {
+    "subtitle": "subtitles.hombrosafio.merchant.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:merchant/hurt_1",
+        "volume": 0.7,
+        "attenuation_distance": 12,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:merchant/hurt_2",
+        "volume": 0.7,
+        "attenuation_distance": 12,
+        "stream": false
+      }
+    ]
+  },
+  "merchant.shutdown": {
+    "subtitle": "subtitles.hombrosafio.merchant.shutdown",
+    "sounds": [
+      {
+        "name": "hombrosafio:merchant/shutdown",
+        "volume": 0.7,
+        "attenuation_distance": 12,
+        "stream": false
+      }
+    ]
+  },
+  "merchant.activate": {
+    "subtitle": "subtitles.hombrosafio.merchant.activate",
+    "sounds": [
+      {
+        "name": "hombrosafio:merchant/activate",
+        "volume": 0.7,
+        "attenuation_distance": 12,
+        "stream": false
+      }
+    ]
+  },
+  "merchant.pickup": {
+    "subtitle": "subtitles.hombrosafio.merchant.pickup",
+    "sounds": [
+      {
+        "name": "hombrosafio:merchant/pickup",
+        "volume": 0.7,
+        "attenuation_distance": 12,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.rexodon.idle": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.rexodon.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/rexodon/idle_1",
+        "volume": 0.68,
+        "attenuation_distance": 30,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:dinosaur/rexodon/idle_2",
+        "volume": 0.68,
+        "attenuation_distance": 30,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.rexodon.hurt": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.rexodon.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/rexodon/hurt",
+        "volume": 0.72,
+        "attenuation_distance": 30,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.rexodon.death": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.rexodon.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/rexodon/death",
+        "volume": 0.72,
+        "attenuation_distance": 30,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.rexodon.attack": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.rexodon.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/rexodon/attack",
+        "volume": 0.72,
+        "attenuation_distance": 30,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.rexodon.step": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.rexodon.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/rexodon/step_1",
+        "volume": 0.45,
+        "attenuation_distance": 30,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:dinosaur/rexodon/step_2",
+        "volume": 0.45,
+        "attenuation_distance": 30,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.veloxar.idle": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.veloxar.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/veloxar/idle_1",
+        "volume": 0.68,
+        "attenuation_distance": 18,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:dinosaur/veloxar/idle_2",
+        "volume": 0.68,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.veloxar.hurt": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.veloxar.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/veloxar/hurt",
+        "volume": 0.72,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.veloxar.death": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.veloxar.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/veloxar/death",
+        "volume": 0.72,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.veloxar.attack": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.veloxar.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/veloxar/attack",
+        "volume": 0.72,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.veloxar.step": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.veloxar.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/veloxar/step_1",
+        "volume": 0.45,
+        "attenuation_distance": 18,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:dinosaur/veloxar/step_2",
+        "volume": 0.45,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.toxilofo.idle": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.toxilofo.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/toxilofo/idle_1",
+        "volume": 0.68,
+        "attenuation_distance": 18,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:dinosaur/toxilofo/idle_2",
+        "volume": 0.68,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.toxilofo.hurt": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.toxilofo.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/toxilofo/hurt",
+        "volume": 0.72,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.toxilofo.death": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.toxilofo.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/toxilofo/death",
+        "volume": 0.72,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.toxilofo.attack": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.toxilofo.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/toxilofo/attack",
+        "volume": 0.72,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.toxilofo.step": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.toxilofo.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/toxilofo/step_1",
+        "volume": 0.45,
+        "attenuation_distance": 18,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:dinosaur/toxilofo/step_2",
+        "volume": 0.45,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.toxilofo.spit": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.toxilofo.spit",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/toxilofo/spit",
+        "volume": 0.72,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.espinotor.idle": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.espinotor.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/espinotor/idle_1",
+        "volume": 0.68,
+        "attenuation_distance": 18,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:dinosaur/espinotor/idle_2",
+        "volume": 0.68,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.espinotor.hurt": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.espinotor.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/espinotor/hurt",
+        "volume": 0.72,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.espinotor.death": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.espinotor.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/espinotor/death",
+        "volume": 0.72,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.espinotor.attack": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.espinotor.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/espinotor/attack",
+        "volume": 0.72,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.espinotor.step": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.espinotor.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/espinotor/step_1",
+        "volume": 0.45,
+        "attenuation_distance": 18,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:dinosaur/espinotor/step_2",
+        "volume": 0.45,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.espinotor.shoot": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.espinotor.shoot",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/espinotor/shoot",
+        "volume": 0.8,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.titanodon.idle": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.titanodon.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/titanodon/idle_1",
+        "volume": 0.62,
+        "attenuation_distance": 30,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:dinosaur/titanodon/idle_2",
+        "volume": 0.62,
+        "attenuation_distance": 30,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.titanodon.hurt": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.titanodon.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/titanodon/hurt",
+        "volume": 0.62,
+        "attenuation_distance": 30,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.titanodon.death": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.titanodon.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/titanodon/death",
+        "volume": 0.62,
+        "attenuation_distance": 30,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.titanodon.attack": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.titanodon.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/titanodon/attack",
+        "volume": 0.62,
+        "attenuation_distance": 30,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.titanodon.step": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.titanodon.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/titanodon/step_1",
+        "volume": 0.45,
+        "attenuation_distance": 30,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:dinosaur/titanodon/step_2",
+        "volume": 0.45,
+        "attenuation_distance": 30,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.titanodon.eat": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.titanodon.eat",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/titanodon/eat",
+        "volume": 0.48,
+        "attenuation_distance": 30,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.titanodon.poop": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.titanodon.poop",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/titanodon/poop",
+        "volume": 0.48,
+        "attenuation_distance": 30,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.ancient_mosquito.idle": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.ancient_mosquito.idle",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bee.loop",
+        "type": "event",
+        "volume": 0.35,
+        "pitch": 1.35
+      }
+    ]
+  },
+  "dinosaur.ancient_mosquito.hurt": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.ancient_mosquito.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/ancient_mosquito/hurt",
+        "volume": 0.55,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.ancient_mosquito.death": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.ancient_mosquito.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/ancient_mosquito/death",
+        "volume": 0.55,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.ancient_mosquito.attack": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.ancient_mosquito.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/ancient_mosquito/attack",
+        "volume": 0.55,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.ancient_mosquito.step": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.ancient_mosquito.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/ancient_mosquito/step_1",
+        "volume": 0.45,
+        "attenuation_distance": 18,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:dinosaur/ancient_mosquito/step_2",
+        "volume": 0.45,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "dinosaur.ancient_mosquito.sting": {
+    "subtitle": "subtitles.hombrosafio.dinosaur.ancient_mosquito.sting",
+    "sounds": [
+      {
+        "name": "hombrosafio:dinosaur/ancient_mosquito/sting",
+        "volume": 0.55,
+        "attenuation_distance": 18,
+        "stream": false
+      }
+    ]
+  },
+  "queen.idle": {
+    "subtitle": "subtitles.hombrosafio.queen.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:queen/idle_1",
+        "volume": 0.48,
+        "attenuation_distance": 28,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:queen/idle_2",
+        "volume": 0.48,
+        "attenuation_distance": 28,
+        "stream": false
+      }
+    ]
+  },
+  "queen.hurt": {
+    "subtitle": "subtitles.hombrosafio.queen.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:queen/hurt_1",
+        "volume": 0.65,
+        "attenuation_distance": 28,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:queen/hurt_2",
+        "volume": 0.65,
+        "attenuation_distance": 28,
+        "stream": false
+      }
+    ]
+  },
+  "queen.emerge": {
+    "subtitle": "subtitles.hombrosafio.queen.emerge",
+    "sounds": [
+      {
+        "name": "hombrosafio:queen/emerge",
+        "volume": 0.9,
+        "attenuation_distance": 40,
+        "stream": false
+      }
+    ]
+  },
+  "queen.roots": {
+    "subtitle": "subtitles.hombrosafio.queen.roots",
+    "sounds": [
+      {
+        "name": "hombrosafio:queen/roots",
+        "volume": 0.9,
+        "attenuation_distance": 28,
+        "stream": false
+      }
+    ]
+  },
+  "queen.spit": {
+    "subtitle": "subtitles.hombrosafio.queen.spit",
+    "sounds": [
+      {
+        "name": "hombrosafio:queen/spit",
+        "volume": 0.9,
+        "attenuation_distance": 28,
+        "stream": false
+      }
+    ]
+  },
+  "queen.slam": {
+    "subtitle": "subtitles.hombrosafio.queen.slam",
+    "sounds": [
+      {
+        "name": "hombrosafio:queen/slam",
+        "volume": 0.9,
+        "attenuation_distance": 28,
+        "stream": false
+      }
+    ]
+  },
+  "queen.summon": {
+    "subtitle": "subtitles.hombrosafio.queen.summon",
+    "sounds": [
+      {
+        "name": "hombrosafio:queen/summon",
+        "volume": 0.9,
+        "attenuation_distance": 28,
+        "stream": false
+      }
+    ]
+  },
+  "queen.enraged": {
+    "subtitle": "subtitles.hombrosafio.queen.enraged",
+    "sounds": [
+      {
+        "name": "hombrosafio:queen/enraged",
+        "volume": 0.9,
+        "attenuation_distance": 40,
+        "stream": false
+      }
+    ]
+  },
+  "queen.death": {
+    "subtitle": "subtitles.hombrosafio.queen.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:queen/death",
+        "volume": 0.9,
+        "attenuation_distance": 40,
+        "stream": false
+      }
+    ]
+  },
+  "queen.root_impact": {
+    "subtitle": "subtitles.hombrosafio.queen.root_impact",
+    "sounds": [
+      {
+        "name": "hombrosafio:queen/root_impact",
+        "volume": 0.65,
+        "attenuation_distance": 28,
+        "stream": false
+      }
+    ]
+  },
+  "queen.poison_impact": {
+    "subtitle": "subtitles.hombrosafio.queen.poison_impact",
+    "sounds": [
+      {
+        "name": "hombrosafio:queen/poison_impact",
+        "volume": 0.65,
+        "attenuation_distance": 28,
+        "stream": false
+      }
+    ]
+  },
+  "juggernaut.idle": {
+    "subtitle": "subtitles.hombrosafio.juggernaut.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:juggernaut/idle_1",
+        "volume": 0.72,
+        "attenuation_distance": 32,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:juggernaut/idle_2",
+        "volume": 0.72,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "juggernaut.step": {
+    "subtitle": "subtitles.hombrosafio.juggernaut.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:juggernaut/step_1",
+        "volume": 0.65,
+        "attenuation_distance": 28,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:juggernaut/step_2",
+        "volume": 0.65,
+        "attenuation_distance": 28,
+        "stream": false
+      }
+    ]
+  },
+  "juggernaut.hurt": {
+    "subtitle": "subtitles.hombrosafio.juggernaut.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:juggernaut/hurt_1",
+        "volume": 0.85,
+        "attenuation_distance": 32,
+        "stream": false
+      },
+      {
+        "name": "hombrosafio:juggernaut/hurt_2",
+        "volume": 0.85,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "juggernaut.death": {
+    "subtitle": "subtitles.hombrosafio.juggernaut.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:juggernaut/death",
+        "volume": 0.95,
+        "attenuation_distance": 40,
+        "stream": false
+      }
+    ]
+  },
+  "juggernaut.roar": {
+    "subtitle": "subtitles.hombrosafio.juggernaut.roar",
+    "sounds": [
+      {
+        "name": "hombrosafio:juggernaut/roar",
+        "volume": 1.0,
+        "attenuation_distance": 42,
+        "stream": false
+      }
+    ]
+  },
+  "juggernaut.charge": {
+    "subtitle": "subtitles.hombrosafio.juggernaut.charge",
+    "sounds": [
+      {
+        "name": "hombrosafio:juggernaut/charge",
+        "volume": 0.92,
+        "attenuation_distance": 36,
+        "stream": false
+      }
+    ]
+  },
+  "juggernaut.cleave": {
+    "subtitle": "subtitles.hombrosafio.juggernaut.cleave",
+    "sounds": [
+      {
+        "name": "hombrosafio:juggernaut/cleave",
+        "volume": 0.95,
+        "attenuation_distance": 36,
+        "stream": false
+      }
+    ]
+  },
+  "juggernaut.slam": {
+    "subtitle": "subtitles.hombrosafio.juggernaut.slam",
+    "sounds": [
+      {
+        "name": "hombrosafio:juggernaut/slam",
+        "volume": 1.0,
+        "attenuation_distance": 40,
+        "stream": false
+      }
+    ]
+  },
+  "colossus.idle": {
+    "subtitle": "subtitles.hombrosafio.colossus.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:colossus/idle",
+        "volume": 1
+      }
+    ]
+  },
+  "colossus.step": {
+    "subtitle": "subtitles.hombrosafio.colossus.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:colossus/step",
+        "volume": 1
+      }
+    ]
+  },
+  "colossus.hurt": {
+    "subtitle": "subtitles.hombrosafio.colossus.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:colossus/hurt",
+        "volume": 1
+      }
+    ]
+  },
+  "colossus.death": {
+    "subtitle": "subtitles.hombrosafio.colossus.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:colossus/death",
+        "volume": 1
+      }
+    ]
+  },
+  "colossus.emerge": {
+    "subtitle": "subtitles.hombrosafio.colossus.emerge",
+    "sounds": [
+      {
+        "name": "hombrosafio:colossus/emerge",
+        "volume": 1
+      }
+    ]
+  },
+  "colossus.roar": {
+    "subtitle": "subtitles.hombrosafio.colossus.roar",
+    "sounds": [
+      {
+        "name": "hombrosafio:colossus/roar",
+        "volume": 1
+      }
+    ]
+  },
+  "colossus.charge": {
+    "subtitle": "subtitles.hombrosafio.colossus.charge",
+    "sounds": [
+      {
+        "name": "hombrosafio:colossus/charge",
+        "volume": 1
+      }
+    ]
+  },
+  "colossus.sweep": {
+    "subtitle": "subtitles.hombrosafio.colossus.sweep",
+    "sounds": [
+      {
+        "name": "hombrosafio:colossus/sweep",
+        "volume": 1
+      }
+    ]
+  },
+  "colossus.stomp": {
+    "subtitle": "subtitles.hombrosafio.colossus.stomp",
+    "sounds": [
+      {
+        "name": "hombrosafio:colossus/stomp",
+        "volume": 1
+      }
+    ]
+  },
+  "colossus.volley": {
+    "subtitle": "subtitles.hombrosafio.colossus.volley",
+    "sounds": [
+      {
+        "name": "hombrosafio:colossus/volley",
+        "volume": 1
+      }
+    ]
+  },
+  "colossus.fracture": {
+    "subtitle": "subtitles.hombrosafio.colossus.fracture",
+    "sounds": [
+      {
+        "name": "hombrosafio:colossus/fracture",
+        "volume": 1
+      }
+    ]
+  },
+  "colossus.impact": {
+    "subtitle": "subtitles.hombrosafio.colossus.impact",
+    "sounds": [
+      {
+        "name": "hombrosafio:colossus/impact",
+        "volume": 1
+      }
+    ]
+  },
+  "gulag.floor_music": {
+    "sounds": [
+      {
+        "name": "hombrosafio:gulag/floor_music",
+        "stream": true
+      }
+    ]
+  },
+  "gulag.race_music": {
+    "sounds": [
+      {
+        "name": "hombrosafio:gulag/race_music",
+        "stream": true
+      }
+    ]
+  },
+  "crypt.guard.idle": {
+    "subtitle": "subtitles.hombrosafio.crypt.guard.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/guard_idle",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.guard.hurt": {
+    "subtitle": "subtitles.hombrosafio.crypt.guard.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/guard_hurt",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.guard.death": {
+    "subtitle": "subtitles.hombrosafio.crypt.guard.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/guard_death",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.guard.attack": {
+    "subtitle": "subtitles.hombrosafio.crypt.guard.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/guard_attack",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.guard.step": {
+    "subtitle": "subtitles.hombrosafio.crypt.guard.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/guard_step",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.archer.idle": {
+    "subtitle": "subtitles.hombrosafio.crypt.archer.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/archer_idle",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.archer.hurt": {
+    "subtitle": "subtitles.hombrosafio.crypt.archer.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/archer_hurt",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.archer.death": {
+    "subtitle": "subtitles.hombrosafio.crypt.archer.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/archer_death",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.archer.attack": {
+    "subtitle": "subtitles.hombrosafio.crypt.archer.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/archer_attack",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.archer.step": {
+    "subtitle": "subtitles.hombrosafio.crypt.archer.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/archer_step",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.cantor.idle": {
+    "subtitle": "subtitles.hombrosafio.crypt.cantor.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/cantor_idle",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.cantor.hurt": {
+    "subtitle": "subtitles.hombrosafio.crypt.cantor.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/cantor_hurt",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.cantor.death": {
+    "subtitle": "subtitles.hombrosafio.crypt.cantor.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/cantor_death",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.cantor.attack": {
+    "subtitle": "subtitles.hombrosafio.crypt.cantor.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/cantor_attack",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.cantor.step": {
+    "subtitle": "subtitles.hombrosafio.crypt.cantor.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/cantor_step",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.roach.idle": {
+    "subtitle": "subtitles.hombrosafio.crypt.roach.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/roach_idle",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.roach.hurt": {
+    "subtitle": "subtitles.hombrosafio.crypt.roach.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/roach_hurt",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.roach.death": {
+    "subtitle": "subtitles.hombrosafio.crypt.roach.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/roach_death",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.roach.attack": {
+    "subtitle": "subtitles.hombrosafio.crypt.roach.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/roach_attack",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.roach.step": {
+    "subtitle": "subtitles.hombrosafio.crypt.roach.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/roach_step",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.chant": {
+    "subtitle": "subtitles.hombrosafio.crypt.chant",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/chant",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.spit": {
+    "subtitle": "subtitles.hombrosafio.crypt.spit",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/spit",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crypt.impact": {
+    "subtitle": "subtitles.hombrosafio.crypt.impact",
+    "sounds": [
+      {
+        "name": "hombrosafio:crypt/impact",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "gleba.nautilus.idle": {
+    "subtitle": "subtitles.hombrosafio.gleba.nautilus.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/nautilus/idle_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/nautilus/idle_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.nautilus.hurt": {
+    "subtitle": "subtitles.hombrosafio.gleba.nautilus.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/nautilus/hurt_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/nautilus/hurt_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.nautilus.death": {
+    "subtitle": "subtitles.hombrosafio.gleba.nautilus.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/nautilus/death_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/nautilus/death_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.nautilus.attack": {
+    "subtitle": "subtitles.hombrosafio.gleba.nautilus.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/nautilus/attack_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/nautilus/attack_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.nautilus.step": {
+    "subtitle": "subtitles.hombrosafio.gleba.nautilus.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/nautilus/step_1",
+        "attenuation_distance": 9
+      },
+      {
+        "name": "hombrosafio:gleba/nautilus/step_2",
+        "attenuation_distance": 9
+      }
+    ]
+  },
+  "gleba.creeper.idle": {
+    "subtitle": "subtitles.hombrosafio.gleba.creeper.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/creeper/idle_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/creeper/idle_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.creeper.hurt": {
+    "subtitle": "subtitles.hombrosafio.gleba.creeper.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/creeper/hurt_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/creeper/hurt_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.creeper.death": {
+    "subtitle": "subtitles.hombrosafio.gleba.creeper.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/creeper/death_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/creeper/death_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.creeper.attack": {
+    "subtitle": "subtitles.hombrosafio.gleba.creeper.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/creeper/attack_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/creeper/attack_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.creeper.step": {
+    "subtitle": "subtitles.hombrosafio.gleba.creeper.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/creeper/step_1",
+        "attenuation_distance": 9
+      },
+      {
+        "name": "hombrosafio:gleba/creeper/step_2",
+        "attenuation_distance": 9
+      }
+    ]
+  },
+  "gleba.yellow_brain.idle": {
+    "subtitle": "subtitles.hombrosafio.gleba.yellow_brain.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/yellow_brain/idle_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/yellow_brain/idle_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.yellow_brain.hurt": {
+    "subtitle": "subtitles.hombrosafio.gleba.yellow_brain.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/yellow_brain/hurt_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/yellow_brain/hurt_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.yellow_brain.death": {
+    "subtitle": "subtitles.hombrosafio.gleba.yellow_brain.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/yellow_brain/death_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/yellow_brain/death_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.yellow_brain.attack": {
+    "subtitle": "subtitles.hombrosafio.gleba.yellow_brain.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/yellow_brain/attack_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/yellow_brain/attack_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.yellow_brain.step": {
+    "subtitle": "subtitles.hombrosafio.gleba.yellow_brain.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/yellow_brain/step_1",
+        "attenuation_distance": 9
+      },
+      {
+        "name": "hombrosafio:gleba/yellow_brain/step_2",
+        "attenuation_distance": 9
+      }
+    ]
+  },
+  "gleba.red_brain.idle": {
+    "subtitle": "subtitles.hombrosafio.gleba.red_brain.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/red_brain/idle_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/red_brain/idle_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.red_brain.hurt": {
+    "subtitle": "subtitles.hombrosafio.gleba.red_brain.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/red_brain/hurt_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/red_brain/hurt_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.red_brain.death": {
+    "subtitle": "subtitles.hombrosafio.gleba.red_brain.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/red_brain/death_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/red_brain/death_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.red_brain.attack": {
+    "subtitle": "subtitles.hombrosafio.gleba.red_brain.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/red_brain/attack_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/red_brain/attack_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.red_brain.step": {
+    "subtitle": "subtitles.hombrosafio.gleba.red_brain.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/red_brain/step_1",
+        "attenuation_distance": 9
+      },
+      {
+        "name": "hombrosafio:gleba/red_brain/step_2",
+        "attenuation_distance": 9
+      }
+    ]
+  },
+  "gleba.worm.idle": {
+    "subtitle": "subtitles.hombrosafio.gleba.worm.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/worm/idle_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/worm/idle_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.worm.hurt": {
+    "subtitle": "subtitles.hombrosafio.gleba.worm.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/worm/hurt_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/worm/hurt_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.worm.death": {
+    "subtitle": "subtitles.hombrosafio.gleba.worm.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/worm/death_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/worm/death_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.worm.attack": {
+    "subtitle": "subtitles.hombrosafio.gleba.worm.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/worm/attack_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/worm/attack_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.worm.step": {
+    "subtitle": "subtitles.hombrosafio.gleba.worm.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/worm/step_1",
+        "attenuation_distance": 9
+      },
+      {
+        "name": "hombrosafio:gleba/worm/step_2",
+        "attenuation_distance": 9
+      }
+    ]
+  },
+  "gleba.flyer.idle": {
+    "subtitle": "subtitles.hombrosafio.gleba.flyer.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/flyer/idle_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/flyer/idle_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.flyer.hurt": {
+    "subtitle": "subtitles.hombrosafio.gleba.flyer.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/flyer/hurt_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/flyer/hurt_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.flyer.death": {
+    "subtitle": "subtitles.hombrosafio.gleba.flyer.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/flyer/death_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/flyer/death_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.flyer.attack": {
+    "subtitle": "subtitles.hombrosafio.gleba.flyer.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/flyer/attack_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/flyer/attack_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.flyer.step": {
+    "subtitle": "subtitles.hombrosafio.gleba.flyer.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/flyer/step_1",
+        "attenuation_distance": 9
+      },
+      {
+        "name": "hombrosafio:gleba/flyer/step_2",
+        "attenuation_distance": 9
+      }
+    ]
+  },
+  "gleba.tick.idle": {
+    "subtitle": "subtitles.hombrosafio.gleba.tick.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/tick/idle_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/tick/idle_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.tick.hurt": {
+    "subtitle": "subtitles.hombrosafio.gleba.tick.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/tick/hurt_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/tick/hurt_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.tick.death": {
+    "subtitle": "subtitles.hombrosafio.gleba.tick.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/tick/death_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/tick/death_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.tick.attack": {
+    "subtitle": "subtitles.hombrosafio.gleba.tick.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/tick/attack_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/tick/attack_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.tick.step": {
+    "subtitle": "subtitles.hombrosafio.gleba.tick.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/tick/step_1",
+        "attenuation_distance": 9
+      },
+      {
+        "name": "hombrosafio:gleba/tick/step_2",
+        "attenuation_distance": 9
+      }
+    ]
+  },
+  "gleba.octopus.idle": {
+    "subtitle": "subtitles.hombrosafio.gleba.octopus.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/octopus/idle_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/octopus/idle_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.octopus.hurt": {
+    "subtitle": "subtitles.hombrosafio.gleba.octopus.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/octopus/hurt_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/octopus/hurt_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.octopus.death": {
+    "subtitle": "subtitles.hombrosafio.gleba.octopus.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/octopus/death_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/octopus/death_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.octopus.attack": {
+    "subtitle": "subtitles.hombrosafio.gleba.octopus.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/octopus/attack_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/octopus/attack_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.octopus.step": {
+    "subtitle": "subtitles.hombrosafio.gleba.octopus.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/octopus/step_1",
+        "attenuation_distance": 9
+      },
+      {
+        "name": "hombrosafio:gleba/octopus/step_2",
+        "attenuation_distance": 9
+      }
+    ]
+  },
+  "gleba.devourer.idle": {
+    "subtitle": "subtitles.hombrosafio.gleba.devourer.idle",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/devourer/idle_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "hombrosafio:gleba/devourer/idle_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "gleba.devourer.hurt": {
+    "subtitle": "subtitles.hombrosafio.gleba.devourer.hurt",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/devourer/hurt_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "hombrosafio:gleba/devourer/hurt_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "gleba.devourer.death": {
+    "subtitle": "subtitles.hombrosafio.gleba.devourer.death",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/devourer/death_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "hombrosafio:gleba/devourer/death_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "gleba.devourer.attack": {
+    "subtitle": "subtitles.hombrosafio.gleba.devourer.attack",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/devourer/attack_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "hombrosafio:gleba/devourer/attack_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "gleba.devourer.step": {
+    "subtitle": "subtitles.hombrosafio.gleba.devourer.step",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/devourer/step_1",
+        "attenuation_distance": 9
+      },
+      {
+        "name": "hombrosafio:gleba/devourer/step_2",
+        "attenuation_distance": 9
+      }
+    ]
+  },
+  "gleba.yellow_brain.attach": {
+    "subtitle": "subtitles.hombrosafio.gleba.yellow_brain.attach",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/yellow_brain/attach_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/yellow_brain/attach_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.red_brain.attach": {
+    "subtitle": "subtitles.hombrosafio.gleba.red_brain.attach",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/red_brain/attach_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/red_brain/attach_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.creeper.fuse": {
+    "subtitle": "subtitles.hombrosafio.gleba.creeper.fuse",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/creeper/fuse_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/creeper/fuse_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.creeper.explode": {
+    "subtitle": "subtitles.hombrosafio.gleba.creeper.explode",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/creeper/explode_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:gleba/creeper/explode_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gleba.devourer.roar": {
+    "subtitle": "subtitles.hombrosafio.gleba.devourer.roar",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/devourer/roar_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "hombrosafio:gleba/devourer/roar_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "gleba.devourer.heartbeat": {
+    "subtitle": "subtitles.hombrosafio.gleba.devourer.heartbeat",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/devourer/heartbeat_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "hombrosafio:gleba/devourer/heartbeat_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "gleba.devourer.grab": {
+    "subtitle": "subtitles.hombrosafio.gleba.devourer.grab",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/devourer/grab_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "hombrosafio:gleba/devourer/grab_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "gleba.devourer.spill": {
+    "subtitle": "subtitles.hombrosafio.gleba.devourer.spill",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/devourer/spill_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "hombrosafio:gleba/devourer/spill_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "gleba.devourer.impact": {
+    "subtitle": "subtitles.hombrosafio.gleba.devourer.impact",
+    "sounds": [
+      {
+        "name": "hombrosafio:gleba/devourer/impact_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "hombrosafio:gleba/devourer/impact_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "limbo.ghost.idle": {
+    "sounds": [
+      {
+        "name": "hombrosafio:limbo/spirit_idle_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:limbo/spirit_idle_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "hombrosafio:limbo/spirit_idle_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "limbo.ghost.hurt": {
+    "sounds": [
+      {
+        "name": "hombrosafio:limbo/spirit_hurt",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "limbo.ghost.death": {
+    "sounds": [
+      {
+        "name": "hombrosafio:limbo/spirit_death",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "limbo.ghost.attack": {
+    "sounds": [
+      {
+        "name": "hombrosafio:limbo/spirit_attack",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "limbo.flashbang.ringing": {
+    "sounds": [
+      {
+        "name": "hombrosafio:limbo/flashbang_ringing",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.hombrosafio.flashbang.ringing"
+  },
+  "limbo.flashbang.bang": {
+    "sounds": [
+      {
+        "name": "hombrosafio:limbo/flashbang_bang",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.hombrosafio.flashbang.bang"
+  },
+  "crystal.golem.ambient": {
+    "subtitle": "subtitles.hombrosafio.crystal.golem.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/resonate1",
+        "pitch": 0.5,
+        "volume": 0.9,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate2",
+        "pitch": 0.5,
+        "volume": 0.9,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate3",
+        "pitch": 0.5,
+        "volume": 0.9,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate4",
+        "pitch": 0.5,
+        "volume": 0.9,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/bell/resonate",
+        "pitch": 0.55,
+        "volume": 0.35,
+        "weight": 1
+      }
+    ]
+  },
+  "crystal.golem.hurt": {
+    "subtitle": "subtitles.hombrosafio.crystal.golem.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/break1",
+        "pitch": 0.7,
+        "volume": 1.0,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/break2",
+        "pitch": 0.7,
+        "volume": 1.0,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/break3",
+        "pitch": 0.7,
+        "volume": 1.0,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/break4",
+        "pitch": 0.7,
+        "volume": 1.0,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:random/glass1",
+        "pitch": 0.6,
+        "volume": 0.6,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:random/glass2",
+        "pitch": 0.6,
+        "volume": 0.6,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:random/glass3",
+        "pitch": 0.6,
+        "volume": 0.6,
+        "weight": 1
+      }
+    ]
+  },
+  "crystal.golem.death": {
+    "subtitle": "subtitles.hombrosafio.crystal.golem.death",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst_cluster/break1",
+        "pitch": 0.55,
+        "volume": 1.3,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break2",
+        "pitch": 0.55,
+        "volume": 1.3,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break3",
+        "pitch": 0.55,
+        "volume": 1.3,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break4",
+        "pitch": 0.55,
+        "volume": 1.3,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:random/glass1",
+        "pitch": 0.5,
+        "volume": 1,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:random/glass2",
+        "pitch": 0.5,
+        "volume": 1,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:random/glass3",
+        "pitch": 0.5,
+        "volume": 1,
+        "weight": 1
+      }
+    ]
+  },
+  "crystal.golem.step": {
+    "subtitle": "subtitles.hombrosafio.crystal.golem.step",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/step1",
+        "pitch": 0.55,
+        "volume": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step2",
+        "pitch": 0.55,
+        "volume": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step3",
+        "pitch": 0.55,
+        "volume": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step4",
+        "pitch": 0.55,
+        "volume": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step5",
+        "pitch": 0.55,
+        "volume": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step6",
+        "pitch": 0.55,
+        "volume": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step7",
+        "pitch": 0.55,
+        "volume": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step8",
+        "pitch": 0.55,
+        "volume": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step9",
+        "pitch": 0.55,
+        "volume": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step10",
+        "pitch": 0.55,
+        "volume": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step11",
+        "pitch": 0.55,
+        "volume": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step12",
+        "pitch": 0.55,
+        "volume": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step13",
+        "pitch": 0.55,
+        "volume": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step14",
+        "pitch": 0.55,
+        "volume": 0.7,
+        "weight": 1
+      }
+    ]
+  },
+  "crystal.golem.attack": {
+    "subtitle": "subtitles.hombrosafio.crystal.golem.attack",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst_cluster/place1",
+        "pitch": 0.6,
+        "volume": 1,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place2",
+        "pitch": 0.6,
+        "volume": 1,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place3",
+        "pitch": 0.6,
+        "volume": 1,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place4",
+        "pitch": 0.6,
+        "volume": 1,
+        "weight": 1
+      }
+    ]
+  },
+  "crystal.wisp.ambient": {
+    "subtitle": "subtitles.hombrosafio.crystal.wisp.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:note/icechime",
+        "pitch": 1.4,
+        "volume": 0.45,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:note/icechime",
+        "pitch": 1.7,
+        "volume": 0.4,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/shimmer",
+        "pitch": 1.3,
+        "volume": 0.6,
+        "weight": 1
+      }
+    ]
+  },
+  "crystal.wisp.hurt": {
+    "subtitle": "subtitles.hombrosafio.crystal.wisp.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/break1",
+        "pitch": 1.5,
+        "volume": 0.8,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/break2",
+        "pitch": 1.5,
+        "volume": 0.8,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/break3",
+        "pitch": 1.5,
+        "volume": 0.8,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/break4",
+        "pitch": 1.5,
+        "volume": 0.8,
+        "weight": 1
+      }
+    ]
+  },
+  "crystal.wisp.death": {
+    "subtitle": "subtitles.hombrosafio.crystal.wisp.death",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst_cluster/break1",
+        "pitch": 1.4,
+        "volume": 1,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break2",
+        "pitch": 1.4,
+        "volume": 1,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break3",
+        "pitch": 1.4,
+        "volume": 1,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break4",
+        "pitch": 1.4,
+        "volume": 1,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:random/glass1",
+        "pitch": 1.4,
+        "volume": 0.8,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:random/glass2",
+        "pitch": 1.4,
+        "volume": 0.8,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:random/glass3",
+        "pitch": 1.4,
+        "volume": 0.8,
+        "weight": 1
+      }
+    ]
+  },
+  "crystal.wisp.charge": {
+    "subtitle": "subtitles.hombrosafio.crystal.wisp.charge",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/shimmer",
+        "pitch": 1.6,
+        "volume": 1,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:note/icechime",
+        "pitch": 2,
+        "volume": 0.7,
+        "weight": 1
+      }
+    ]
+  },
+  "crystal.geode.hurt": {
+    "subtitle": "subtitles.hombrosafio.crystal.geode.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/break1",
+        "pitch": 0.9,
+        "volume": 1.0,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/break2",
+        "pitch": 0.9,
+        "volume": 1.0,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/break3",
+        "pitch": 0.9,
+        "volume": 1.0,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/break4",
+        "pitch": 0.9,
+        "volume": 1.0,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place1",
+        "pitch": 0.8,
+        "volume": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place2",
+        "pitch": 0.8,
+        "volume": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place3",
+        "pitch": 0.8,
+        "volume": 0.7,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place4",
+        "pitch": 0.8,
+        "volume": 0.7,
+        "weight": 1
+      }
+    ]
+  },
+  "crystal.geode.death": {
+    "subtitle": "subtitles.hombrosafio.crystal.geode.death",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst_cluster/break1",
+        "pitch": 0.75,
+        "volume": 1.2,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break2",
+        "pitch": 0.75,
+        "volume": 1.2,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break3",
+        "pitch": 0.75,
+        "volume": 1.2,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break4",
+        "pitch": 0.75,
+        "volume": 1.2,
+        "weight": 1
+      }
+    ]
+  },
+  "crystal.geode.step": {
+    "subtitle": "subtitles.hombrosafio.crystal.geode.step",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/step1",
+        "pitch": 0.8,
+        "volume": 0.45,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step2",
+        "pitch": 0.8,
+        "volume": 0.45,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step3",
+        "pitch": 0.8,
+        "volume": 0.45,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step4",
+        "pitch": 0.8,
+        "volume": 0.45,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step5",
+        "pitch": 0.8,
+        "volume": 0.45,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step6",
+        "pitch": 0.8,
+        "volume": 0.45,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step7",
+        "pitch": 0.8,
+        "volume": 0.45,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step8",
+        "pitch": 0.8,
+        "volume": 0.45,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step9",
+        "pitch": 0.8,
+        "volume": 0.45,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step10",
+        "pitch": 0.8,
+        "volume": 0.45,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step11",
+        "pitch": 0.8,
+        "volume": 0.45,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step12",
+        "pitch": 0.8,
+        "volume": 0.45,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step13",
+        "pitch": 0.8,
+        "volume": 0.45,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/step14",
+        "pitch": 0.8,
+        "volume": 0.45,
+        "weight": 1
+      }
+    ]
+  },
+  "crystal.geode.fuse": {
+    "subtitle": "subtitles.hombrosafio.crystal.geode.fuse",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/resonate1",
+        "pitch": 1.6,
+        "volume": 1.4,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate2",
+        "pitch": 1.6,
+        "volume": 1.4,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate3",
+        "pitch": 1.6,
+        "volume": 1.4,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate4",
+        "pitch": 1.6,
+        "volume": 1.4,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/bell/resonate",
+        "pitch": 1.4,
+        "volume": 0.8,
+        "weight": 1
+      }
+    ]
+  },
+  "crystal.nautilus.ambient": {
+    "subtitle": "subtitles.hombrosafio.crystal.nautilus.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/resonate1",
+        "pitch": 0.8,
+        "volume": 0.8,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate2",
+        "pitch": 0.8,
+        "volume": 0.8,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate3",
+        "pitch": 0.8,
+        "volume": 0.8,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate4",
+        "pitch": 0.8,
+        "volume": 0.8,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:note/bell",
+        "pitch": 0.6,
+        "volume": 0.5,
+        "weight": 1
+      }
+    ]
+  },
+  "crystal.nautilus.hurt": {
+    "subtitle": "subtitles.hombrosafio.crystal.nautilus.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/break1",
+        "pitch": 1.05,
+        "volume": 1.0,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/break2",
+        "pitch": 1.05,
+        "volume": 1.0,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/break3",
+        "pitch": 1.05,
+        "volume": 1.0,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst/break4",
+        "pitch": 1.05,
+        "volume": 1.0,
+        "weight": 1
+      }
+    ]
+  },
+  "crystal.nautilus.death": {
+    "subtitle": "subtitles.hombrosafio.crystal.nautilus.death",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst_cluster/break1",
+        "pitch": 0.7,
+        "volume": 1.2,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break2",
+        "pitch": 0.7,
+        "volume": 1.2,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break3",
+        "pitch": 0.7,
+        "volume": 1.2,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break4",
+        "pitch": 0.7,
+        "volume": 1.2,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/bell/bell_use01",
+        "pitch": 0.5,
+        "volume": 0.6,
+        "weight": 1
+      }
+    ]
+  },
+  "crystal.nautilus.attack": {
+    "subtitle": "subtitles.hombrosafio.crystal.nautilus.attack",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst_cluster/place1",
+        "pitch": 1.2,
+        "volume": 1.0,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place2",
+        "pitch": 1.2,
+        "volume": 1.0,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place3",
+        "pitch": 1.2,
+        "volume": 1.0,
+        "weight": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place4",
+        "pitch": 1.2,
+        "volume": 1.0,
+        "weight": 1
+      }
+    ]
+  },
+  "crystal.nautilus.swim": {
+    "subtitle": "subtitles.hombrosafio.crystal.nautilus.swim",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/shimmer",
+        "pitch": 0.8,
+        "volume": 0.25,
+        "weight": 1
+      }
+    ]
+  },
+  "music.clark": {
+    "sounds": [
+      {
+        "name": "hombrosafio:music/clark",
+        "stream": true
+      }
+    ]
+  },
+  "music.sweden": {
+    "sounds": [
+      {
+        "name": "hombrosafio:music/sweden",
+        "stream": true
+      }
+    ]
+  },
+  "roulette.break": {
+    "sounds": [
+      {
+        "name": "hombrosafio:ruleta_rota",
+        "stream": true
+      }
+    ]
+  },
+  "ship.motor": {
+    "sounds": [
+      {
+        "name": "hombrosafio:nave/motor",
+        "stream": false
+      }
+    ]
+  },
+  "ship.encendido": {
+    "sounds": [
+      {
+        "name": "hombrosafio:nave/encendido",
+        "stream": false
+      }
+    ]
+  },
+  "ship.cuenta": {
+    "sounds": [
+      {
+        "name": "hombrosafio:nave/cuenta",
+        "stream": false
+      }
+    ]
+  },
+  "ship.despegue": {
+    "sounds": [
+      {
+        "name": "hombrosafio:nave/despegue",
+        "stream": false
+      }
+    ]
+  },
+  "ship.salto": {
+    "sounds": [
+      {
+        "name": "hombrosafio:nave/salto",
+        "stream": false
+      }
+    ]
+  },
+  "ship.aterrizaje": {
+    "sounds": [
+      {
+        "name": "hombrosafio:nave/aterrizaje",
+        "stream": false
+      }
+    ]
+  },
+  "ship.cabina_abre": {
+    "sounds": [
+      {
+        "name": "minecraft:block.piston.contract",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "ship.cabina_cierra": {
+    "sounds": [
+      {
+        "name": "minecraft:block.iron_door.close",
+        "type": "event",
+        "pitch": 0.85
+      }
+    ]
+  },
+  "ritual.revive": {
+    "sounds": [
+      {
+        "name": "hombrosafio:ritual_revive",
+        "stream": false
+      }
+    ]
+  },
+  "mission.pedestal_claim": {
+    "sounds": [
+      {
+        "name": "hombrosafio:mission_pedestal_claim",
+        "stream": false
+      }
+    ]
+  },
+  "blaster.fire": {
+    "sounds": [
+      {
+        "name": "hombrosafio:blaster_fire",
+        "stream": false
+      }
+    ]
+  },
+  "blaster.sniper_fire": {
+    "sounds": [
+      {
+        "name": "hombrosafio:blaster_sniper_fire",
+        "stream": false
+      }
+    ]
+  },
+  "blaster.pistol_fire": {
+    "sounds": [
+      {
+        "name": "hombrosafio:blaster_pistol_fire",
+        "stream": false
+      }
+    ]
+  },
+  "blaster.empty": {
+    "sounds": [
+      {
+        "name": "hombrosafio:blaster_empty",
+        "stream": false
+      }
+    ]
+  },
+  "blaster.reload_start": {
+    "sounds": [
+      {
+        "name": "hombrosafio:blaster_reload_start",
+        "stream": false
+      }
+    ]
+  },
+  "blaster.reload_finish": {
+    "sounds": [
+      {
+        "name": "hombrosafio:blaster_reload_finish",
+        "stream": false
+      }
+    ]
+  },
+  "blaster.hit": {
+    "sounds": [
+      {
+        "name": "hombrosafio:blaster_hit",
+        "stream": false
+      }
+    ]
+  },
+  "blaster.headshot": {
+    "sounds": [
+      {
+        "name": "hombrosafio:blaster_headshot",
+        "stream": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"redstone","pattern":["IGI","CNC","IPI"],"key":{"I":{"item":"minecraft:iron_block"},"G":{"item":"minecraft:glass"},"C":{"item":"minecraft:copper_block"},"N":{"item":"minecraft:netherite_ingot"},"P":{"item":"hombrosafio:primitive_glue"}},"result":{"id":"hombrosafio:distillation_tower","count":1}}

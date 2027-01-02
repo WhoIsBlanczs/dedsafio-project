@@ -488,8 +488,8 @@ public final class Spaceship extends Entity {
       return false;
    }
 
-   public boolean canBeCollidedWith(Entity e) {
-      return !this.isRemoved() && !this.racing && !(e instanceof Spaceship s && s.racing) && (e == null || !e.isPassengerOfSameVehicle(this));
+   public boolean canBeCollidedWith() {
+      return !this.isRemoved() && !this.racing;
    }
 
    public void push(Entity e) {
@@ -607,7 +607,7 @@ public final class Spaceship extends Entity {
       return this.position().add(0.0, 0.3, 2.0);
    }
 
-   public InteractionResult interact(Player who, InteractionHand hand, Vec3 hit) {
+   public InteractionResult interact(Player who, InteractionHand hand) {
       if (this.level().isClientSide()) {
          return InteractionResult.SUCCESS;
       }

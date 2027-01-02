@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {"type":"bitmap","file":"hombrosafio:font/roulette_rojo.png","ascent":8,"height":9,"chars":[""]},
+    {"type":"bitmap","file":"hombrosafio:font/roulette_rosa.png","ascent":8,"height":9,"chars":[""]},
+    {"type":"bitmap","file":"hombrosafio:font/roulette_morado.png","ascent":8,"height":9,"chars":[""]},
+    {"type":"bitmap","file":"hombrosafio:font/roulette_azul.png","ascent":8,"height":9,"chars":[""]},
+    {"type":"bitmap","file":"hombrosafio:font/roulette_cian.png","ascent":8,"height":9,"chars":[""]},
+    {"type":"bitmap","file":"hombrosafio:font/roulette_verde.png","ascent":8,"height":9,"chars":[""]},
+    {"type":"bitmap","file":"hombrosafio:font/roulette_amarillo.png","ascent":8,"height":9,"chars":[""]},
+    {"type":"bitmap","file":"hombrosafio:font/roulette_naranja.png","ascent":8,"height":9,"chars":[""]},
+    {"type":"bitmap","file":"hombrosafio:font/roulette_multi.png","ascent":8,"height":9,"chars":[""]}
+  ]
+}

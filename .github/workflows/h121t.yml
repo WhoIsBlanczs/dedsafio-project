@@ -22,7 +22,7 @@ jobs:
           J=$(find . ~/.gradle -name 'minecraft-merged*1.21.1*.jar' ! -name '*sources*' | head -5); echo "$J" > sal/jars.txt
           if [ -s preguntas.txt ]; then for c in $(cat preguntas.txt); do echo "== $c"; javap -protected -cp $(echo $J | tr ' ' ':'):$(find ~/.gradle .gradle -name '*geckolib*.jar' -o -name 'fabric-*.jar' | tr '\n' ':') "$c" 2>&1; done > sal/firmas.txt; fi
           for j in $J $(find ~/.gradle .gradle -name 'geckolib-fabric*.jar' -o -name 'fabric-*.jar' | grep -v sources); do unzip -Z1 $j | grep '\.class$' | sed 's/.class$//' ; done | sort -u | gzip > sal/clases.gz
-          if [ -d build/classes/java/main ]; then java -cp build/classes/java/main:$(find ~/.gradle .gradle -name '*.jar' ! -name '*sources*' | tr '\n' ':') util/Revisa.java build/classes/java/main > sal/revisa.txt 2>&1 || true; fi
+          if [ -d build/classes/java/main ]; then java -cp build/classes/java/main:$(find ~/.gradle .gradle -name '*.jar' ! -name '*sources*' | tr '\n' ':') util/Revisa.java build/classes/java/main > sal/revisa.txt 2>&1 || true; java -cp build/classes/java/main:$(echo $J | tr ' ' '\n' | head -1):$(find ~/.gradle -name '*.jar' ! -name '*sources*' | tr '\n' ':') util/Mixines.java build/classes/java/main/ar/hombrosafio/mixin > sal/mixines.txt 2>&1 || true; fi
           cd sal; gzip -f compila.txt; git init -q -b hombrosafio-1.21.1-todo-salida .; git add -A
           git -c user.name=github-actions -c user.email=noreply@github.com commit -qm "salida ${GITHUB_SHA}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" hombrosafio-1.21.1-todo-salida

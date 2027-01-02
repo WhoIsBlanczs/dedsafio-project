@@ -1,0 +1,182 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.nuclear_creeper.walk": {
+      "loop": true,
+      "bones": {
+        "leg0": {
+          "rotation": [
+            "math.cos(query.anim_time * 380) * 32",
+            0,
+            0
+          ]
+        },
+        "leg1": {
+          "rotation": [
+            "-math.cos(query.anim_time * 380) * 32",
+            0,
+            0
+          ]
+        },
+        "leg2": {
+          "rotation": [
+            "-math.cos(query.anim_time * 380) * 32",
+            0,
+            0
+          ]
+        },
+        "leg3": {
+          "rotation": [
+            "math.cos(query.anim_time * 380) * 32",
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 190) * 2.5"
+          ]
+        }
+      }
+    },
+    "animation.nuclear_creeper.idle": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "scale": [
+            1,
+            "1 + math.sin(query.anim_time * 120) * 0.015",
+            1
+          ]
+        },
+        "head": {
+          "rotation": [
+            "math.sin(query.anim_time * 90) * 2",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.nuclear_creeper.swell": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1.5,
+      "bones": {
+        "body": {
+          "scale": {
+            "0.0": [
+              1,
+              1,
+              1
+            ],
+            "0.5": [
+              1.08,
+              1.04,
+              1.08
+            ],
+            "1.0": [
+              1.22,
+              1.1,
+              1.22
+            ],
+            "1.5": [
+              1.38,
+              1.18,
+              1.38
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 1600) * 3"
+          ]
+        },
+        "head": {
+          "scale": {
+            "0.0": [
+              1,
+              1,
+              1
+            ],
+            "1.0": [
+              1.18,
+              1.15,
+              1.18
+            ],
+            "1.5": [
+              1.35,
+              1.25,
+              1.35
+            ]
+          },
+          "rotation": [
+            "math.cos(query.anim_time * 1800) * 4",
+            0,
+            "math.sin(query.anim_time * 1800) * 4"
+          ]
+        }
+      }
+    },
+    "animation.nuclear_creeper.defuse": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1.5,
+      "bones": {
+        "body": {
+          "scale": {
+            "0.0": [
+              1.38,
+              1.18,
+              1.38
+            ],
+            "0.5": [
+              1.22,
+              1.1,
+              1.22
+            ],
+            "1.0": [
+              1.08,
+              1.04,
+              1.08
+            ],
+            "1.5": [
+              1,
+              1,
+              1
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            "math.clamp(1.5 - query.anim_time, 0, 1.5) / 1.5 * math.sin(query.anim_time * 1600) * 3"
+          ]
+        },
+        "head": {
+          "scale": {
+            "0.0": [
+              1.35,
+              1.25,
+              1.35
+            ],
+            "0.5": [
+              1.18,
+              1.15,
+              1.18
+            ],
+            "1.5": [
+              1,
+              1,
+              1
+            ]
+          },
+          "rotation": [
+            "math.clamp(1.5 - query.anim_time, 0, 1.5) / 1.5 * math.cos(query.anim_time * 1800) * 4",
+            0,
+            "math.clamp(1.5 - query.anim_time, 0, 1.5) / 1.5 * math.sin(query.anim_time * 1800) * 4"
+          ]
+        }
+      }
+    }
+  }
+}

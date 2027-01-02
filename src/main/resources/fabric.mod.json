@@ -1,1 +1,56 @@
-{"schemaVersion":1,"id":"hombrosafio","version":"0.2.0","accessWidener":"hombrosafio.accesswidener"}
+{
+ "schemaVersion": 1,
+ "id": "hombrosafio",
+ "version": "0.33.13-micosafio.28+1.21.1",
+ "name": "Micosafío",
+ "description": "Resurrecciones, santuario, casino, ruleta, cielo Revil, armadura de azufre y Selva Ancestral: dimensión jurásica subterránea con dinosaurios, cultivos y evento de la Reina Carnívora.",
+ "environment": "*",
+ "accessWidener": "hombrosafio.accesswidener",
+ "mixins": [
+  "hombrosafio.mixins.json"
+ ],
+ "entrypoints": {
+  "main": [
+   "ar.hombrosafio.compat.Arranque",
+   "ar.hombrosafio.CasinoBootstrap",
+   "ar.hombrosafio.Hombrosafio",
+   "ar.hombrosafio.Fogatas",
+   "com.nahuel.hombroafio.HombroafioMod",
+   "com.alvaro842.remake.Dedsafio4Remake",
+   "ar.hombrosafio.jurasico.JurassicContent",
+   "ar.hombrosafio.nuclear.NuclearCreepers",
+   "ar.hombrosafio.missions.DailyMissions",
+   "ar.hombrosafio.missions.TokenBlanczsInicio",
+   "ar.hombrosafio.gulag.ColiseoInicio",
+   "ar.hombrosafio.DimensionesFuera",
+   "ar.hombrosafio.juggernaut.PiglinJuggernauts",
+   "ar.hombrosafio.wardenbow.WardenBows",
+   "ar.hombrosafio.auction.AuctionHouse",
+   "ar.hombrosafio.ModerationTools",
+   "ar.hombrosafio.colossus.AmberColossi",
+   "ar.hombrosafio.sergio.SergioContent",
+   "ar.hombrosafio.juggernaut.InfernalExtras"
+  ],
+  "voicechat": [
+   "ar.hombrosafio.sergio.SergioVoice"
+  ]
+ },
+ "depends": {
+  "fabricloader": ">=0.16.0",
+  "minecraft": "1.21.1",
+  "java": ">=21",
+  "fabric-api": "*",
+  "geckolib": ">=4.7"
+ },
+ "breaks": {
+  "dedsafio4remake": "*"
+ },
+ "license": "LGPL-3.0",
+ "authors": [
+  "Hombrosafío",
+  "Alvaro842 (animación original de grieta)"
+ ],
+ "suggests": {
+  "voicechat": "*"
+ }
+}

@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"hombrosafio:comerciante_apagado"}],"conditions":[{"condition":"minecraft:survives_explosion"}]}],"random_sequence":"hombrosafio:blocks/comerciante_apagado"}

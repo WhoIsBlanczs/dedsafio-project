@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/cube","textures":{"down":"hombrosafio:block/compressor_top","up":"hombrosafio:block/compressor_top","north":"hombrosafio:block/compressor_front","south":"hombrosafio:block/compressor_side","west":"hombrosafio:block/compressor_side","east":"hombrosafio:block/compressor_side","particle":"hombrosafio:block/compressor_side"}}

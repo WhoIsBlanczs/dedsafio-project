@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "status=0": {
+      "model": "hombrosafio:block/event_nuclear_bomb_0"
+    },
+    "status=1": {
+      "model": "hombrosafio:block/event_nuclear_bomb_1"
+    },
+    "status=2": {
+      "model": "hombrosafio:block/event_nuclear_bomb_2"
+    }
+  }
+}

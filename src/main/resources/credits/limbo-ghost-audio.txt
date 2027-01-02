@@ -1,0 +1,4 @@
+Ghostly Sigh.wav — HorrorAudio
+Source: https://freesound.org/people/HorrorAudio/sounds/359153/
+License: CC0 1.0 Universal https://creativecommons.org/publicdomain/zero/1.0/
+Adapted: mono, rumble removal, gentle upper-frequency rolloff, short fades, small upward pitch/rate variations, peak limited to 0.45. No low-pitched growl layer.

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "hombrosafio:block/chip_exchange_pedestal_lower"
+    },
+    "half=upper": {
+      "model": "hombrosafio:block/chip_exchange_pedestal_upper"
+    }
+  }
+}

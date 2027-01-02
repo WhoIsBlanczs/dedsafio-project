@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"misc","pattern":["CRC","RGR","CCC"],"key":{"C":{"item":"hombrosafio:primitive_cloth"},"R":{"item":"hombrosafio:reinforced_rope"},"G":{"item":"hombrosafio:primitive_glue"}},"result":{"id":"hombrosafio:primitive_bag","count":1}}

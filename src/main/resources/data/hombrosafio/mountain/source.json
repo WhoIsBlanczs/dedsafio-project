@@ -1,0 +1,181 @@
+{
+  "source": "C:\\Users\\nahue\\AppData\\Roaming\\.minecraft\\saves\\DEDSAFIO 3 - By TheNeitorLoL\\dimensions\\minecraft\\overworld",
+  "bounds": [
+    -725,
+    -380,
+    -400,
+    -120,
+    60,
+    239
+  ],
+  "anchor": [
+    -540,
+    203,
+    -268
+  ],
+  "dimensions": [
+    346,
+    180,
+    281
+  ],
+  "palette": 781,
+  "runs": 623611,
+  "sourceChunks": 414,
+  "columns": 75850,
+  "blockCells": 13653000,
+  "compressedBytes": 590575,
+  "sha256": "97b0eeef38a59f806140aff9f03a085f9f5594eb5c060c7566a2881a89de5fe0",
+  "entities": 0,
+  "persistentLeaves": true,
+  "topStates": [
+    [
+      "minecraft:air",
+      8829010
+    ],
+    [
+      "minecraft:stone",
+      1700979
+    ],
+    [
+      "minecraft:cyan_terracotta",
+      688447
+    ],
+    [
+      "minecraft:basalt",
+      663941
+    ],
+    [
+      "minecraft:dirt",
+      610762
+    ],
+    [
+      "minecraft:acacia_wood",
+      273660
+    ],
+    [
+      "minecraft:light_gray_concrete",
+      118318
+    ],
+    [
+      "minecraft:stripped_jungle_wood",
+      105631
+    ],
+    [
+      "minecraft:coarse_dirt",
+      95365
+    ],
+    [
+      "minecraft:lime_terracotta",
+      65137
+    ],
+    [
+      "minecraft:gray_concrete",
+      60987
+    ],
+    [
+      "minecraft:bedrock",
+      48105
+    ],
+    [
+      "minecraft:andesite",
+      45422
+    ],
+    [
+      "minecraft:cobbled_deepslate",
+      31777
+    ],
+    [
+      "minecraft:grass_block",
+      27498
+    ],
+    [
+      "minecraft:water",
+      27327
+    ],
+    [
+      "minecraft:smooth_basalt",
+      18738
+    ],
+    [
+      "minecraft:oak_leaves[distance=7,persistent=true,waterlogged=false]",
+      18127
+    ],
+    [
+      "minecraft:oak_leaves[distance=2,persistent=true,waterlogged=false]",
+      11251
+    ],
+    [
+      "minecraft:moss_block",
+      10353
+    ],
+    [
+      "minecraft:mangrove_planks",
+      9797
+    ],
+    [
+      "minecraft:oak_leaves[distance=1,persistent=true,waterlogged=false]",
+      9640
+    ],
+    [
+      "minecraft:jungle_planks",
+      9566
+    ],
+    [
+      "minecraft:birch_planks",
+      9507
+    ],
+    [
+      "minecraft:oak_leaves[distance=3,persistent=true,waterlogged=false]",
+      8937
+    ],
+    [
+      "minecraft:oak_wood",
+      7710
+    ],
+    [
+      "minecraft:oak_leaves[distance=4,persistent=true,waterlogged=false]",
+      7229
+    ],
+    [
+      "minecraft:polished_andesite",
+      7177
+    ],
+    [
+      "minecraft:warped_planks",
+      6391
+    ],
+    [
+      "minecraft:oak_leaves[distance=5,persistent=true,waterlogged=false]",
+      5651
+    ]
+  ],
+  "blockEntities": 434,
+  "tileTypes": {
+    "minecraft:banner": 344,
+    "minecraft:campfire": 41,
+    "minecraft:smoker": 8,
+    "minecraft:ender_chest": 22,
+    "minecraft:sign": 14,
+    "minecraft:lectern": 1,
+    "minecraft:beehive": 1,
+    "minecraft:chest": 2,
+    "minecraft:hanging_sign": 1
+  },
+  "disabledSourceMapCommands": true,
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:cold_ocean",
+    "minecraft:beach",
+    "minecraft:jungle",
+    "minecraft:river",
+    "minecraft:sparse_jungle",
+    "minecraft:forest",
+    "minecraft:bamboo_jungle",
+    "minecraft:the_void",
+    "minecraft:deep_ocean",
+    "minecraft:dark_forest",
+    "minecraft:deep_cold_ocean",
+    "minecraft:frozen_ocean",
+    "minecraft:deep_frozen_ocean"
+  ]
+}

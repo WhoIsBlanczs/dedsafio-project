@@ -610,8 +610,8 @@ public final class GlebaDevourer extends PathfinderMob {
       return entity instanceof LivingEntity target && this.startAttack(GlebaDevourer.Action.SWIPE, target);
    }
 
-   public float getSecondsToDisableBlocking() {
-      return 3.0F;
+   public boolean canDisableShield() {
+      return true;
    }
 
    public boolean hurt(DamageSource source, float amount) {

@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"equipment","pattern":["CNC","PGP","PGP"],"key":{"C":{"item":"minecraft:copper_ingot"},"N":{"item":"minecraft:nautilus_shell"},"P":{"item":"hombrosafio:steel_plate"},"G":{"item":"minecraft:glass_bottle"}},"result":{"id":"hombrosafio:oxygen_tank_large","count":1}}

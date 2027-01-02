@@ -70,7 +70,7 @@ public final class CrystalGiant extends Entity {
       return false;
    }
 
-   public boolean canBeCollidedWith(Entity other) {
+   public boolean canBeCollidedWith() {
       return false;
    }
 

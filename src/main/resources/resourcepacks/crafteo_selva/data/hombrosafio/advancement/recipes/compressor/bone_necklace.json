@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"has_material":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"hombrosafio:primitive_tooth"}]}},"has_recipe":{"trigger":"minecraft:recipe_unlocked","conditions":{"recipes":["hombrosafio:bone_necklace"]}}},"requirements":[["has_material","has_recipe"]],"rewards":{"recipes":["hombrosafio:bone_necklace"]}}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "hombrosafio:block/daily_mission_pedestal_lower"
+    },
+    "half=upper": {
+      "model": "hombrosafio:block/daily_mission_pedestal_upper"
+    }
+  }
+}

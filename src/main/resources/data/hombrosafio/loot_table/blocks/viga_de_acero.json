@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"hombrosafio:viga_de_acero"}],"conditions":[{"condition":"minecraft:survives_explosion"}]}],"random_sequence":"hombrosafio:blocks/viga_de_acero"}

@@ -1,0 +1,61 @@
+/execute in minecraft:overworld run tp @s -506.86 128.24 52.60 -182.12 45.15
+
+/execute in minecraft:overworld run tp @s -937.03 74.00 -85.12 -2086.13 47.97
+
+/execute in minecraft:overworld run tp @s -526.98 75.26 680.84 -17.55 17.85
+
+/execute in minecraft:overworld run tp @s -614.43 117.50 185.38 -273.91 19.80
+
+/execute in minecraft:overworld run tp @s 0.93 231.01 -15.60 -175.90 68.70
+
+/execute in minecraft:overworld run tp @s 344.19 73.52 -339.56 -1052.35 18.60
+
+/execute in minecraft:overworld run tp @s 244.60 81.81 -980.70 -280.30 31.05
+
+/execute in minecraft:overworld run tp @s -447.13 75.40 -95.01 -299.24 35.70
+
+/execute in minecraft:overworld run tp @s -687.74 99.41 41.48 -349.04 43.20
+
+/execute in minecraft:overworld run tp @s 221.43 121.85 326.67 -1366.95 33.60
+
+/execute in minecraft:overworld run tp @s -507.67 81.35 -327.79 -163.35 39.45
+
+/execute in minecraft:overworld run tp @s -503.90 82.85 -536.84 -327.30 45.45
+
+/execute in minecraft:overworld run tp @s -158.48 82.85 -515.07 -503.40 71.70
+
+/execute in minecraft:overworld run tp @s 220.00 73.84 94.84 -292.80 50.10
+
+/execute in minecraft:overworld run tp @s 652.43 78.34 280.53 -550.80 52.50
+
+/execute in hombrosafio:selva_ancestral run tp @s 798.81 110.71 446.60 -44.25 16.35
+
+/execute in hombrosafio:selva_ancestral run tp @s 218.23 48.01 -1620.57 99.75 34.95
+
+/execute in minecraft:overworld run tp @s 699.89 274.82 410.48 -1210.54 15.38
+
+/execute in minecraft:overworld run tp @s 316.85 132.92 826.39 -2420.89 42.38
+
+/execute in minecraft:overworld run tp @s -609.47 135.45 174.51 -376.54 41.33
+
+/execute in minecraft:overworld run tp @s 471.22 -38.55 831.30 -754.54 26.03
+
+/execute in hombrosafio:limbo run tp @s 9366.21 52.20 864.94 128.85 65.80
+
+/execute in hombrosafio:red_planet run tp @s 1021.62 180.81 3.09 -206.40 42.40
+
+/execute in hombrosafio:red_planet run tp @s 990.11 19.63 1517.15 -678.90 39.30
+
+/execute in hombrosafio:red_planet run tp @s 758.91 75.13 1855.75 -883.65 50.40
+
+/execute in minecraft:the_nether run tp @s 40.84 52.03 -38.80 -786.30 37.90
+
+/execute in minecraft:the_nether run tp @s 503.13 70.05 222.72 -750.90 29.05
+
+/execute in hombrosafio:limbo run tp @s 8509.40 82.09 -141.22 -265.80 31.45
+
+/execute in hombrosafio:limbo run tp @s 8783.25 82.09 -273.25 -509.10 53.20
+
+/execute in minecraft:overworld run tp @s 1531.21 81.82 1610.57 -187.00 49.50
+/execute in minecraft:overworld run tp @s -7.04 161.52 -23.60 -3154.05 21.00
+/execute in minecraft:the_end run tp @s 10.5 ~ 0.5 90.00 0.00

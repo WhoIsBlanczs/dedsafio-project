@@ -99,7 +99,7 @@ public final class DormantMerchantEntity extends Entity implements GeoEntity {
       return !this.isRemoved();
    }
 
-   public boolean canBeCollidedWith(Entity entity) {
+   public boolean canBeCollidedWith() {
       return !this.isRemoved();
    }
 
@@ -111,7 +111,7 @@ public final class DormantMerchantEntity extends Entity implements GeoEntity {
       return new ItemStack(GreenMerchants.DORMANT_ITEM);
    }
 
-   public InteractionResult interact(Player player, InteractionHand hand, Vec3 hit) {
+   public InteractionResult interact(Player player, InteractionHand hand) {
       return InteractionResult.PASS;
    }
 

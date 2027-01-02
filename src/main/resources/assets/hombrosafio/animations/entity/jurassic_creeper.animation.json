@@ -1,0 +1,134 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.jurassic_creeper.walk": {
+      "loop": true,
+      "bones": {
+        "leg0": {
+          "rotation": [
+            "math.cos(query.anim_time * 360) * 34",
+            0,
+            0
+          ]
+        },
+        "leg1": {
+          "rotation": [
+            "-math.cos(query.anim_time * 360) * 34",
+            0,
+            0
+          ]
+        },
+        "leg2": {
+          "rotation": [
+            "-math.cos(query.anim_time * 360) * 34",
+            0,
+            0
+          ]
+        },
+        "leg3": {
+          "rotation": [
+            "math.cos(query.anim_time * 360) * 34",
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            "math.sin(query.anim_time * 360) * 4",
+            "math.cos(query.anim_time * 180) * 6",
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            "-8 + math.sin(query.anim_time * 360) * 4",
+            "math.cos(query.anim_time * 360) * 22",
+            0
+          ]
+        }
+      }
+    },
+    "animation.jurassic_creeper.idle": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "scale": [
+            1,
+            "1 + math.sin(query.anim_time * 110) * 0.02",
+            1
+          ]
+        },
+        "head": {
+          "rotation": [
+            "math.sin(query.anim_time * 85) * 3",
+            0,
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 140) * 10",
+            0
+          ]
+        }
+      }
+    },
+    "animation.jurassic_creeper.swell": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1.5,
+      "bones": {
+        "body": {
+          "scale": {
+            "0.0": [
+              1,
+              1,
+              1
+            ],
+            "0.5": [
+              1.1,
+              1.05,
+              1.1
+            ],
+            "1.0": [
+              1.24,
+              1.12,
+              1.24
+            ],
+            "1.5": [
+              1.4,
+              1.2,
+              1.4
+            ]
+          }
+        },
+        "head": {
+          "rotation": [
+            "-15 + math.cos(query.anim_time * 1600) * 5",
+            0,
+            "math.sin(query.anim_time * 1600) * 4"
+          ],
+          "scale": {
+            "0.0": [
+              1,
+              1,
+              1
+            ],
+            "1.5": [
+              1.32,
+              1.25,
+              1.32
+            ]
+          }
+        },
+        "tail": {
+          "rotation": [
+            "15",
+            "math.sin(query.anim_time * 1200) * 28",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

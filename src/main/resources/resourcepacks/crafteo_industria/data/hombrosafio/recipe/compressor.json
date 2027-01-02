@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"misc","pattern":["NPN","P P","NPN"],"key":{"N":{"item":"minecraft:netherite_ingot"},"P":{"item":"hombrosafio:pale_crystal"}},"result":{"id":"hombrosafio:compressor","count":1}}

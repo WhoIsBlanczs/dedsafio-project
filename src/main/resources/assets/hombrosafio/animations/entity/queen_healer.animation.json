@@ -1,0 +1,74 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.queen_healer.idle": {
+      "loop": true,
+      "animation_length": 2,
+      "bones": {
+        "head": {
+          "rotation": {
+            "0": [
+              0,
+              -8,
+              0
+            ],
+            "1": [
+              0,
+              8,
+              0
+            ],
+            "2": [
+              0,
+              -8,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.queen_healer.walk": {
+      "loop": true,
+      "animation_length": 0.6,
+      "bones": {
+        "leg_left": {
+          "rotation": {
+            "0": [
+              25,
+              0,
+              0
+            ],
+            ".3": [
+              -25,
+              0,
+              0
+            ],
+            ".6": [
+              25,
+              0,
+              0
+            ]
+          }
+        },
+        "leg_right": {
+          "rotation": {
+            "0": [
+              -25,
+              0,
+              0
+            ],
+            ".3": [
+              25,
+              0,
+              0
+            ],
+            ".6": [
+              -25,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -67,7 +67,7 @@ public class CubeDrone extends Monster {
       return false;
    }
 
-   public boolean causeFallDamage(double distance, float multiplier, DamageSource source) {
+   public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
       return false;
    }
 

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "hombroafio:block/jurassic_portal_ns"
+    },
+    "axis=z": {
+      "model": "hombroafio:block/jurassic_portal_ew"
+    }
+  }
+}

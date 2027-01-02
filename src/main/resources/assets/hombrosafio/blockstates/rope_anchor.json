@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "hombrosafio:block/rope_anchor"
+    },
+    "axis=x": {
+      "model": "hombrosafio:block/rope_anchor",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "hombrosafio:block/rope_anchor",
+      "x": 90
+    }
+  }
+}

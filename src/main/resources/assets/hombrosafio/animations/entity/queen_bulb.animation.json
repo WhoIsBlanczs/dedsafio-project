@@ -1,0 +1,30 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.queen_bulb.idle": {
+      "loop": true,
+      "animation_length": 2,
+      "bones": {
+        "bud": {
+          "scale": {
+            "0": [
+              1,
+              1,
+              1
+            ],
+            "1": [
+              1.05,
+              0.96,
+              1.05
+            ],
+            "2": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "providers": [
+    {"type":"bitmap","file":"hombrosafio:item/chip_red.png","ascent":8,"height":9,"chars":["\ue7c0"]},
+    {"type":"bitmap","file":"hombrosafio:item/chip_green.png","ascent":8,"height":9,"chars":["\ue7c1"]},
+    {"type":"bitmap","file":"hombrosafio:item/chip_blue.png","ascent":8,"height":9,"chars":["\ue7c2"]}
+  ]
+}

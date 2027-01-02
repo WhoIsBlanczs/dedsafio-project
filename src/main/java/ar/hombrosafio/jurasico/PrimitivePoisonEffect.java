@@ -16,7 +16,8 @@ public final class PrimitivePoisonEffect extends MobEffect {
       return time % Math.max(5, 20 >> Math.min(amplifier, 2)) == 0;
    }
 
-   public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
+   public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+      net.minecraft.world.level.Level level = entity.level();
       if (entity.getHealth() > 1.0F) {
          P.hurtServer(entity, level, entity.damageSources().magic(), Math.min(2.0F, entity.getHealth() - 1.0F));
       }

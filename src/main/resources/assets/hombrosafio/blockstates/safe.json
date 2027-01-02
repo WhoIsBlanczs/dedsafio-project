@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "hombrosafio:block/safe_invisible"
+      }
+    }
+  ]
+}

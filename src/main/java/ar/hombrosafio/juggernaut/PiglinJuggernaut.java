@@ -505,8 +505,8 @@ public final class PiglinJuggernaut extends PathfinderMob implements GeoEntity {
       }
    }
 
-   public float getSecondsToDisableBlocking() {
-      return 5.0F;
+   public boolean canDisableShield() {
+      return true;
    }
 
    private boolean isValidTarget(LivingEntity candidate) {

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "hombroafio:block/amber_tree_log"
+    },
+    "axis=z": {
+      "model": "hombroafio:block/amber_tree_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "hombroafio:block/amber_tree_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

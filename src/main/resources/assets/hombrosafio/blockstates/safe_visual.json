@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hombrosafio:block/safe_visual"
+    },
+    "facing=east": {
+      "model": "hombrosafio:block/safe_visual",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "hombrosafio:block/safe_visual",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "hombrosafio:block/safe_visual",
+      "y": 270
+    }
+  }
+}

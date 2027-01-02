@@ -1,0 +1,118 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.boss_root",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [
+          0,
+          1.0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "body",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.0,
+                0.0,
+                -5.0
+              ],
+              "size": [
+                10.0,
+                19.235384061671343,
+                10.0
+              ],
+              "uv": [
+                0,
+                0
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -8.972626614896393,
+                0,
+                -0.0
+              ]
+            },
+            {
+              "origin": [
+                -3.0,
+                18.0,
+                -6.0
+              ],
+              "size": [
+                6.0,
+                18.681541692269406,
+                6.0
+              ],
+              "uv": [
+                42,
+                0
+              ],
+              "pivot": [
+                0,
+                18,
+                -3
+              ],
+              "rotation": [
+                -15.524110996754258,
+                0,
+                -0.0
+              ]
+            },
+            {
+              "origin": [
+                -1.0,
+                35.0,
+                -9.0
+              ],
+              "size": [
+                2.0,
+                14.317821063276353,
+                2.0
+              ],
+              "uv": [
+                68,
+                0
+              ],
+              "pivot": [
+                0,
+                35,
+                -8
+              ],
+              "rotation": [
+                -24.77514056883192,
+                0,
+                -0.0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
