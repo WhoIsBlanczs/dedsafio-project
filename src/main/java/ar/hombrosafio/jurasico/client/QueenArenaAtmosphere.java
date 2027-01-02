@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico.client;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.jurasico.QueenArena;
 import ar.hombrosafio.jurasico.QueenArenaInfo;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -28,9 +29,9 @@ public final class QueenArenaAtmosphere {
    }
 
    public static void apply(FogData fog, Camera camera, ClientLevel level, int chunks) {
-      if (info != null && info.ready() && level.dimension().identifier().equals(info.dimension()) && camera.getFluidInCamera() == FogType.NONE) {
-         if (!(camera.entity() instanceof LivingEntity e && (e.hasEffect(MobEffects.BLINDNESS) || e.hasEffect(MobEffects.DARKNESS)))) {
-            Vec3 p = camera.position();
+      if (info != null && info.ready() && level.dimension().location().equals(info.dimension()) && camera.getFluidInCamera() == FogType.NONE) {
+         if (!(C.entity(camera) instanceof LivingEntity e && (e.hasEffect(MobEffects.BLINDNESS) || e.hasEffect(MobEffects.DARKNESS)))) {
+            Vec3 p = C.position(camera);
             double distance = Math.hypot(p.x - info.center().getX(), p.z - info.center().getZ());
             double amount = Math.clamp((96.0 - distance) / 20.0, 0.0, 1.0)
                * Math.clamp((QueenArena.maxY(info.center()) + 8 - p.y) / 14.0, 0.0, 1.0)

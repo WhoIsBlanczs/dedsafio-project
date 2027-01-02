@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.config.Settings;
 import ar.hombrosafio.gulag.GulagHud;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -130,7 +131,7 @@ public final class SpaceClient {
                   }
 
                   if (ship != null && ship.getFirstPassenger() == mc.player) {
-                     boolean held = mc.screen == null && mc.isWindowActive() && (InputConstants.isKeyDown(224) || InputConstants.isKeyDown(228));
+                     boolean held = mc.screen == null && mc.isWindowActive() && (C.isKeyDown(224) || C.isKeyDown(228));
                      boolean free = ship.phase() == 15;
                      boolean focused = mc.screen == null && mc.isWindowActive();
                      int thrust = free && focused ? (mc.options.keyUp.isDown() ? 1 : (mc.options.keyDown.isDown() ? -1 : 0)) : 0;
@@ -444,8 +445,8 @@ public final class SpaceClient {
    }
 
    public static double[] project(Minecraft mc, Vec3 d, int w, int h) {
-      Camera camera = mc.gameRenderer.mainCamera();
-      Vec3 forward = Vec3.directionFromRotation(camera.xRot(), camera.yRot());
+      Camera camera = C.mainCamera(mc.gameRenderer);
+      Vec3 forward = Vec3.directionFromRotation(C.xRot(camera), C.yRot(camera));
       double ahead = d.dot(forward);
       if (ahead <= 0.05 * d.length()) {
          return null;
@@ -453,13 +454,13 @@ public final class SpaceClient {
 
       Vec3 right = forward.cross(new Vec3(0.0, 1.0, 0.0)).normalize();
       Vec3 up = right.cross(forward);
-      double focal = h / 2.0 / Math.tan(Math.toRadians(camera.getFov() / 2.0));
+      double focal = h / 2.0 / Math.tan(Math.toRadians(C.getFov(camera) / 2.0));
       return new double[]{w / 2.0 + focal * d.dot(right) / ahead, h / 2.0 - focal * d.dot(up) / ahead};
    }
 
    static double screenAngle(Minecraft mc, Vec3 d) {
-      Camera camera = mc.gameRenderer.mainCamera();
-      Vec3 forward = Vec3.directionFromRotation(camera.xRot(), camera.yRot());
+      Camera camera = C.mainCamera(mc.gameRenderer);
+      Vec3 forward = Vec3.directionFromRotation(C.xRot(camera), C.yRot(camera));
       Vec3 right = forward.cross(new Vec3(0.0, 1.0, 0.0)).normalize();
       Vec3 up = right.cross(forward);
       return Math.atan2(-d.dot(up), d.dot(right));

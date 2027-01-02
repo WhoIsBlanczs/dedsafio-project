@@ -1,5 +1,6 @@
 package ar.hombrosafio.nuclear.client;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.nuclear.NuclearCreepers;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.NoRenderParticle;
@@ -29,7 +30,7 @@ public final class NuclearExplosionParticle extends NoRenderParticle {
 
    public void tick() {
       if (this.age == 0) {
-         this.emit(ColorParticleOption.create(ParticleTypes.FLASH, -2752648), 0.0, 1.0, 0.0, 0.0, 0.0, 0.0);
+         this.emit(P.create(ParticleTypes.FLASH, -2752648), 0.0, 1.0, 0.0, 0.0, 0.0, 0.0);
          this.level.playLocalSound(this.x, this.y, this.z, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 3.0F, 0.55F, false);
       }
 

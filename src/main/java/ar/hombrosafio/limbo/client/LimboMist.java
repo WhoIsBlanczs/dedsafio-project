@@ -1,5 +1,7 @@
 package ar.hombrosafio.limbo.client;
 
+import ar.hombrosafio.compat.cliente.C;
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.limbo.Limbo;
 import ar.hombrosafio.limbo.LimboLayout;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -49,7 +51,7 @@ public final class LimboMist {
 
                for (int y = feet.getY() + 2; y >= feet.getY() - 4; y--) {
                   pos.set(x, y, z);
-                  if (level.getBlockState(pos).isAir() && level.getBlockState(pos.below()).isSolidRender()) {
+                  if (level.getBlockState(pos).isAir() && P.isSolidRender(level.getBlockState(pos.below()))) {
                      level.addParticle(
                         Limbo.MIST, x, y + 0.05 + random.nextDouble() * 0.75, z, (random.nextDouble() - 0.5) * 0.015, 0.0, (random.nextDouble() - 0.5) * 0.015
                      );
@@ -108,7 +110,7 @@ public final class LimboMist {
       }
 
       public void extract(QuadParticleRenderState state, Camera camera, float partial) {
-         Vec3 eye = camera.position();
+         Vec3 eye = C.position(camera);
          double dx = this.x - eye.x;
          double dy = (this.y - eye.y) * 2.5;
          double dz = this.z - eye.z;

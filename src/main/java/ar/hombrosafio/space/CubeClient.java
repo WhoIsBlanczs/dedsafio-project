@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.cliente.C;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
@@ -100,14 +101,14 @@ public final class CubeClient {
       if (mc.player != null && !mc.options.hideGui && CubeWorld.is(mc.level) && standing()) {
          int w = g.guiWidth();
          int h = g.guiHeight();
-         Camera camera = mc.gameRenderer.mainCamera();
-         Vec3 d = Vec3.atCenterOf(center).subtract(camera.position());
+         Camera camera = C.mainCamera(mc.gameRenderer);
+         Vec3 d = Vec3.atCenterOf(center).subtract(C.position(camera));
          double dist = d.length();
-         if (!(dist < 51.0) && !inside(mc, camera.position())) {
+         if (!(dist < 51.0) && !inside(mc, C.position(camera))) {
             double[] at = SpaceClient.project(mc, d, w, h);
             double view = mc.options.getEffectiveRenderDistance() * 16.0;
             if (at != null && dist > view - 24.0) {
-               miniCube(g, mc, camera.position(), w, h, (float)Math.clamp((dist - (view - 24.0)) / 32.0, 0.0, 1.0));
+               miniCube(g, mc, C.position(camera), w, h, (float)Math.clamp((dist - (view - 24.0)) / 32.0, 0.0, 1.0));
             }
 
             int cyan = -6033935;
@@ -121,7 +122,7 @@ public final class CubeClient {
             if (at != null && at[0] > margin && at[0] < w - margin && at[1] > margin && at[1] < h - margin) {
                int x = (int)Math.round(at[0]);
                int y = (int)Math.round(at[1]);
-               double focal = h / 2.0 / Math.tan(Math.toRadians(camera.getFov() / 2.0));
+               double focal = h / 2.0 / Math.tan(Math.toRadians(C.getFov(camera) / 2.0));
                int s = (int)Math.clamp(focal * 79.0 / dist / 2.0 + 4.0, 10.0, 200.0);
 
                for (int sx = -1; sx <= 1; sx += 2) {

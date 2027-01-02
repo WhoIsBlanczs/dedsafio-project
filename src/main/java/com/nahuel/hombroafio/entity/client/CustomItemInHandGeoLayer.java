@@ -1,5 +1,6 @@
 package com.nahuel.hombroafio.entity.client;
 
+import ar.hombrosafio.compat.cliente.C;
 import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.cache.object.GeoBone;
 import ar.hombrosafio.compat.cliente.GeoRenderState;
@@ -33,7 +34,7 @@ public class CustomItemInHandGeoLayer<T extends LivingEntity & GeoAnimatable, R 
          poseStack.pushPose();
          boolean isLeft = displayContext == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
          poseStack.translate((isLeft ? -1.0F : 1.0F) / 16.0F, -0.625F, 0.0F);
-         poseStack.rotateDegrees(Axis.XP, -90.0F);
+         C.rotateDegrees(poseStack, Axis.XP, -90.0F);
          poseStack.translate(0.0F, 0.125F, -0.0625F);
          int outlineColor = 0;
          if (geoRenderState instanceof EntityRenderState entityRenderState) {

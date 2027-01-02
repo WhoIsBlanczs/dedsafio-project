@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.limbo.Limbo;
 import ar.hombrosafio.limbo.client.LimboAtmosphere;
 import com.mojang.blaze3d.pipeline.RenderTarget;
@@ -80,18 +81,18 @@ public final class OrbitSkyRenderer {
       if (minecraft.level != null && enabled(minecraft.level) && !skyHidden(minecraft)) {
          boolean limbo = Limbo.is(minecraft.level);
          float blend = limbo ? 1.0F : amount();
-         double cameraY = minecraft.gameRenderer.mainCamera().position().y;
+         double cameraY = C.mainCamera(minecraft.gameRenderer).position().y;
          double atmosphereY = FlightVisuals.atmosphereY(cameraY, redPlanet());
          float clouds = limbo ? 0.0F : cloudsAt(atmosphereY);
          if (!(blend <= 0.0F) || !(clouds <= 0.0F)) {
             TIMING.set((float)(minecraft.level.getGameTime() % 240000L) / 20.0F, blend, (float)atmosphereY, clouds);
-            if (limbo && LimboAtmosphere.interior(minecraft.gameRenderer.mainCamera())) {
+            if (limbo && LimboAtmosphere.interior(C.mainCamera(minecraft.gameRenderer))) {
                TIMING.y = 0.25F;
             }
 
             EXTRA.set(
-               (float)(minecraft.gameRenderer.mainCamera().position().x * 2.0E-5),
-               (float)(minecraft.gameRenderer.mainCamera().position().z * 2.0E-5),
+               (float)(C.mainCamera(minecraft.gameRenderer).position().x * 2.0E-5),
+               (float)(C.mainCamera(minecraft.gameRenderer).position().z * 2.0E-5),
                coverAt(atmosphereY)
             );
             PLANET_PARAMETERS.identity()
@@ -103,8 +104,8 @@ public final class OrbitSkyRenderer {
                .m21(destinationRed() ? 1.0F : 0.0F)
                .m23(here().away() ? 0.0F : 1.0F)
                .m13(jumpingToThalassa() ? 1.0F : 0.0F)
-               .m30((float)(minecraft.gameRenderer.mainCamera().position().x * 3.5E-4))
-               .m31((float)(minecraft.gameRenderer.mainCamera().position().z * 3.5E-4));
+               .m30((float)(C.mainCamera(minecraft.gameRenderer).position().x * 3.5E-4))
+               .m31((float)(C.mainCamera(minecraft.gameRenderer).position().z * 3.5E-4));
             boolean low = atmosphereY < 340.0;
             ar.hombrosafio.compat.cliente.CuboCielo.dibuja(
                limbo ? LIMBO_PIPELINE : PIPELINE, TIMING, EXTRA, PLANET_PARAMETERS,
@@ -120,7 +121,7 @@ public final class OrbitSkyRenderer {
    }
 
    private static boolean skyHidden(Minecraft minecraft) {
-      FogType fluid = minecraft.gameRenderer.mainCamera().getFluidInCamera();
+      FogType fluid = C.mainCamera(minecraft.gameRenderer).getFluidInCamera();
       return fluid != FogType.LAVA && fluid != FogType.POWDER_SNOW && (fluid != FogType.WATER || !here().away())
          ? minecraft.getCameraEntity() instanceof LivingEntity living && (living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.DARKNESS))
          : true;
@@ -129,7 +130,7 @@ public final class OrbitSkyRenderer {
    public static float amount() {
       Minecraft mc = Minecraft.getInstance();
       if (mc.level != null && enabled(mc.level) && !skyHidden(mc)) {
-         double y = FlightVisuals.atmosphereY(mc.gameRenderer.mainCamera().position().y, redPlanet());
+         double y = FlightVisuals.atmosphereY(C.mainCamera(mc.gameRenderer).position().y, redPlanet());
          return here().away() && y < 340.0 ? 1.0F : blendAt(y);
       } else {
          return 0.0F;
@@ -159,7 +160,7 @@ public final class OrbitSkyRenderer {
 
    private static Planet here() {
       Minecraft mc = Minecraft.getInstance();
-      return Planet.at(mc.level, mc.gameRenderer.mainCamera().position().x);
+      return Planet.at(mc.level, C.mainCamera(mc.gameRenderer).position().x);
    }
 
    public static Planet planetBelow() {
@@ -198,7 +199,7 @@ public final class OrbitSkyRenderer {
    public static float jumpProgress() {
       Spaceship ship = cameraShip();
       return ship != null && ship.jumping()
-         ? Math.clamp((ship.progress() + Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)) / 200.0F, 0.0F, 1.0F)
+         ? Math.clamp((ship.progress() + C.getDeltaTracker(Minecraft.getInstance()).getGameTimeDeltaPartialTick(false)) / 200.0F, 0.0F, 1.0F)
          : -1.0F;
    }
 
@@ -213,7 +214,7 @@ public final class OrbitSkyRenderer {
          && enabled(mc.level)
          && !SpaceWorld.is(mc.level)
          && !skyHidden(mc)
-         && FlightVisuals.atmosphereY(mc.gameRenderer.mainCamera().position().y, redPlanet()) >= 340.0;
+         && FlightVisuals.atmosphereY(C.mainCamera(mc.gameRenderer).position().y, redPlanet()) >= 340.0;
    }
 
    private static float smooth(double value) {
@@ -224,9 +225,9 @@ public final class OrbitSkyRenderer {
    public static void tintFog(FogData data) {
       Minecraft mc = Minecraft.getInstance();
       if (mc.level != null && enabled(mc.level) && !skyHidden(mc)) {
-         double height = FlightVisuals.atmosphereY(mc.gameRenderer.mainCamera().position().y, redPlanet());
+         double height = FlightVisuals.atmosphereY(C.mainCamera(mc.gameRenderer).position().y, redPlanet());
          if (here().away() && height < 300.0) {
-            if (mc.gameRenderer.mainCamera().getFluidInCamera() != FogType.WATER) {
+            if (C.mainCamera(mc.gameRenderer).getFluidInCamera() != FogType.WATER) {
                if (ThalassaWorld.is(mc.level)) {
                   data.color.set(0.025F, 0.06F, 0.24F, 1.0F);
                } else {
@@ -281,7 +282,7 @@ public final class OrbitSkyRenderer {
       } else {
          return RedPlanetWorld.is(mc.level)
             ? argb & 16777215
-            : (int)((argb >>> 24 & 0xFF) * (1.0F - coverAt(mc.gameRenderer.mainCamera().position().y))) << 24 | argb & 16777215;
+            : (int)((argb >>> 24 & 0xFF) * (1.0F - coverAt(C.mainCamera(mc.gameRenderer).position().y))) << 24 | argb & 16777215;
       }
    }
 

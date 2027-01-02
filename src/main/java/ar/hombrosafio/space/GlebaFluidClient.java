@@ -1,8 +1,8 @@
 package ar.hombrosafio.space;
 
+import net.minecraft.client.resources.model.Material;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.minecraft.client.renderer.block.FluidModel.Unbaked;
-import net.minecraft.client.resources.model.sprite.Material;
 
 public final class GlebaFluidClient {
    public static void register() {

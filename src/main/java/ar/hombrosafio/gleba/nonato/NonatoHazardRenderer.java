@@ -1,5 +1,6 @@
 package ar.hombrosafio.gleba.nonato;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.space.Spaceflight;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -358,7 +359,7 @@ public final class NonatoHazardRenderer extends EntityRenderer<NonatoHazard, Non
             float phase = (s.age * 0.05F + ring * 0.25F) % 1.0F;
             float size = (1.0F - phase) * 26.0F + 1.0F;
             p.pushPose();
-            p.rotate(camera.orientation);
+            C.rotate(p, camera.orientation);
             float width = 0.4F + (1.0F - phase) * 0.5F;
             add(n, p, RenderTypes.eyes(SOLID), m -> m.circle(size - width, size, 48, fade(13162751, 0.0F), fade(13162751, phase * t)));
             p.popPose();
@@ -473,7 +474,7 @@ public final class NonatoHazardRenderer extends EntityRenderer<NonatoHazard, Non
    private static void sprite(SubmitNodeCollector n, PoseStack p, CameraRenderState camera, ResourceLocation texture, float size, int color) {
       if (!(size <= 0.0F)) {
          p.pushPose();
-         p.rotate(camera.orientation);
+         C.rotate(p, camera.orientation);
          add(n, p, RenderTypes.eyes(texture), m -> m.sprite(size, color));
          p.popPose();
       }

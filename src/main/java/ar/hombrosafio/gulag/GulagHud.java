@@ -1,5 +1,6 @@
 package ar.hombrosafio.gulag;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.gulag.GulagPayload.Row;
 import java.util.HashMap;
 import java.util.Map;
@@ -47,7 +48,7 @@ public final class GulagHud {
          if (!(state.visible() && state.phase().startsWith("Build Battle · Construcción") && mc.screen instanceof CreativeModeInventoryScreen screen)) {
             buildInventory = null;
          } else if (buildInventory != screen) {
-            CreativeModeTab tab = (CreativeModeTab)BuiltInRegistries.CREATIVE_MODE_TAB.getValue(ResourceLocation.fromNamespaceAndPath("hombrosafio", "build_battle"));
+            CreativeModeTab tab = (CreativeModeTab)P.getValue(BuiltInRegistries.CREATIVE_MODE_TAB, ResourceLocation.fromNamespaceAndPath("hombrosafio", "build_battle"));
             FabricCreativeModeInventoryScreen pages = screen;
             int page = pages.getPage(tab);
             if (page >= 0) {

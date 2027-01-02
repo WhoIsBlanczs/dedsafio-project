@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico.client;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.jurasico.CarnivorousQueen;
 import ar.hombrosafio.jurasico.JurassicContent;
 import ar.hombrosafio.jurasico.JurassicDinosaur;
@@ -94,8 +95,8 @@ public final class JurassicClient implements ClientModInitializer {
 
       protected void applyRotations(RenderPassInfo<EntityRenderState> pass, PoseStack poses, float scale) {
          GeoRenderState state = pass.renderState();
-         poses.rotateDegrees(Axis.YP, 180.0F + (Float)state.getOrDefaultGeckolibData(JurassicClient.SHOT_YAW, 0.0F));
-         poses.rotateDegrees(Axis.XP, (Float)state.getOrDefaultGeckolibData(JurassicClient.SHOT_PITCH, 0.0F));
+         C.rotateDegrees(poses, Axis.YP, 180.0F + (Float)state.getOrDefaultGeckolibData(JurassicClient.SHOT_YAW, 0.0F));
+         C.rotateDegrees(poses, Axis.XP, (Float)state.getOrDefaultGeckolibData(JurassicClient.SHOT_PITCH, 0.0F));
       }
    }
 

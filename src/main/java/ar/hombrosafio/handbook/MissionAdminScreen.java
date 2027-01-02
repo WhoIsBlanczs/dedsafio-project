@@ -1,5 +1,6 @@
 package ar.hombrosafio.handbook;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.auction.AuctionMoney;
 import ar.hombrosafio.missions.MissionGoals;
 import ar.hombrosafio.missions.SecondaryMissions;
@@ -735,7 +736,7 @@ public final class MissionAdminScreen extends ar.hombrosafio.compat.cliente.Pant
 
    static ItemStack chipIcon(long chips) {
       String path = chips >= 10000L ? "casino_token_red" : (chips >= 100L ? "casino_token_green" : "casino_token_blue");
-      Item item = (Item)BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath("hombrosafio", path));
+      Item item = (Item)P.getValue(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath("hombrosafio", path));
       return item == null ? ItemStack.EMPTY : new ItemStack(item);
    }
 

@@ -1,5 +1,6 @@
 package ar.hombrosafio.limbo.client;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.limbo.Limbo;
 import ar.hombrosafio.limbo.LimboLayout;
 import net.minecraft.client.Camera;
@@ -12,14 +13,14 @@ import org.joml.Vector4f;
 
 public final class LimboAtmosphere {
    public static boolean interior(Camera camera) {
-      return LimboLayout.logicalX((int)Math.floor(camera.position().x)) < 242;
+      return LimboLayout.logicalX((int)Math.floor(C.position(camera).x)) < 242;
    }
 
    private static boolean applies(Camera camera, ClientLevel level) {
       return Limbo.is(level)
          && interior(camera)
          && camera.getFluidInCamera() == FogType.NONE
-         && !(camera.entity() instanceof LivingEntity e && (e.hasEffect(MobEffects.BLINDNESS) || e.hasEffect(MobEffects.DARKNESS)));
+         && !(C.entity(camera) instanceof LivingEntity e && (e.hasEffect(MobEffects.BLINDNESS) || e.hasEffect(MobEffects.DARKNESS)));
    }
 
    public static boolean color(Vector4f color, Camera camera, ClientLevel level) {

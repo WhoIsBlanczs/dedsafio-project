@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.cliente.C;
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.ViewSnapshot.Fallen;
 import java.util.ArrayList;
 import java.util.List;
@@ -225,7 +227,7 @@ public final class ClientUi {
          return 0;
       }
 
-      for (ItemStack s : mc.player.getInventory().getNonEquipmentItems()) {
+      for (ItemStack s : P.getNonEquipmentItems(mc.player.getInventory())) {
          if (Casino.tierOf(s) == tier) {
             n += s.getCount();
          }
@@ -375,19 +377,19 @@ public final class ClientUi {
       }
 
       public boolean keyPressed(KeyEvent event) {
-         if (event.key() != 69 && !event.isEscape() && (this.minecraft == null || !this.minecraft.options.keyInventory.matches(event))) {
+         if (event.key() != 69 && !event.isEscape() && (this.minecraft == null || !C.matches(this.minecraft.options.keyInventory, event))) {
             if (event.isConfirmation()) {
                this.redBox.setFocused(false);
                this.greenBox.setFocused(false);
                this.blueBox.setFocused(false);
                this.setFocused(null);
                return true;
-            } else if (this.redBox.isFocused() && this.redBox.keyPressed(event)) {
+            } else if (this.redBox.isFocused() && C.keyPressed(this.redBox, event)) {
                return true;
-            } else if (this.greenBox.isFocused() && this.greenBox.keyPressed(event)) {
+            } else if (this.greenBox.isFocused() && C.keyPressed(this.greenBox, event)) {
                return true;
             } else {
-               return this.blueBox.isFocused() && this.blueBox.keyPressed(event) ? true : super.keyPressed(event);
+               return this.blueBox.isFocused() && C.keyPressed(this.blueBox, event) ? true : super.keyPressed(event);
             }
          } else {
             this.onClose();

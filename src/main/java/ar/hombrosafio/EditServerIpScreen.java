@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.cliente.C;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import ar.hombrosafio.compat.cliente.GuiGraphicsExtractor;
@@ -90,7 +91,7 @@ public final class EditServerIpScreen extends ar.hombrosafio.compat.cliente.Pant
             return true;
          }
 
-         if (this.ipBox.keyPressed(event)) {
+         if (C.keyPressed(this.ipBox, event)) {
             return true;
          }
       }

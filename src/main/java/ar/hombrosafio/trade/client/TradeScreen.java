@@ -1,5 +1,6 @@
 package ar.hombrosafio.trade.client;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.trade.TradeActionPayload;
 import ar.hombrosafio.trade.TradeMenu;
 import ar.hombrosafio.trade.TradeSyncPayload;
@@ -311,7 +312,7 @@ public final class TradeScreen extends ar.hombrosafio.compat.cliente.PantallaCof
    }
 
    public boolean keyPressed(KeyEvent event) {
-      if (event.key() != 69 && !event.isEscape() && (this.minecraft == null || !this.minecraft.options.keyInventory.matches(event))
+      if (event.key() != 69 && !event.isEscape() && (this.minecraft == null || !C.matches(this.minecraft.options.keyInventory, event))
          || this.redBox != null && this.redBox.isFocused()
          || this.greenBox != null && this.greenBox.isFocused()
          || this.blueBox != null && this.blueBox.isFocused()) {
@@ -331,12 +332,12 @@ public final class TradeScreen extends ar.hombrosafio.compat.cliente.PantallaCof
             this.setFocused(null);
             this.commitBoxes();
             return true;
-         } else if (this.redBox != null && this.redBox.isFocused() && this.redBox.keyPressed(event)) {
+         } else if (this.redBox != null && this.redBox.isFocused() && C.keyPressed(this.redBox, event)) {
             return true;
-         } else if (this.greenBox != null && this.greenBox.isFocused() && this.greenBox.keyPressed(event)) {
+         } else if (this.greenBox != null && this.greenBox.isFocused() && C.keyPressed(this.greenBox, event)) {
             return true;
          } else {
-            return this.blueBox != null && this.blueBox.isFocused() && this.blueBox.keyPressed(event) ? true : super.keyPressed(event);
+            return this.blueBox != null && this.blueBox.isFocused() && C.keyPressed(this.blueBox, event) ? true : super.keyPressed(event);
          }
       } else {
          this.onClose();

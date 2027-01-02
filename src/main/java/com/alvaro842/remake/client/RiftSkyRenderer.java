@@ -1,5 +1,6 @@
 package com.alvaro842.remake.client;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.space.OrbitSkyRenderer;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -59,7 +60,7 @@ public final class RiftSkyRenderer {
    public static void renderSky() {
       Minecraft minecraft = Minecraft.getInstance();
       if (!skyHidden(minecraft) && !(OrbitSkyRenderer.amount() >= 0.999F)) {
-         if (ClientRiftState.update(minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(false))) {
+         if (ClientRiftState.update(C.getDeltaTracker(minecraft).getGameTimeDeltaPartialTick(false))) {
             TIMING.set(ClientRiftState.seconds, ClientRiftState.spread, ClientRiftState.line, ClientRiftState.open);
             EXTRA.set(ClientRiftState.fade * (1.0F - OrbitSkyRenderer.amount()), ClientRiftState.seed, ClientRiftState.sweep);
             ar.hombrosafio.compat.cliente.CuboCielo.dibuja(PIPELINE, TIMING, EXTRA, IDENTITY);
@@ -68,7 +69,7 @@ public final class RiftSkyRenderer {
    }
 
    private static boolean skyHidden(Minecraft minecraft) {
-      FogType fluid = minecraft.gameRenderer.mainCamera().getFluidInCamera();
+      FogType fluid = C.mainCamera(minecraft.gameRenderer).getFluidInCamera();
       return fluid != FogType.LAVA && fluid != FogType.POWDER_SNOW
          ? minecraft.getCameraEntity() instanceof LivingEntity living && (living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.DARKNESS))
          : true;
@@ -94,7 +95,7 @@ public final class RiftSkyRenderer {
    }
 
    public static int tintClouds(int argb) {
-      float amount = ClientRiftState.coverage(Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false));
+      float amount = ClientRiftState.coverage(C.getDeltaTracker(Minecraft.getInstance()).getGameTimeDeltaPartialTick(false));
       if (amount <= 0.0F) {
          return argb;
       }

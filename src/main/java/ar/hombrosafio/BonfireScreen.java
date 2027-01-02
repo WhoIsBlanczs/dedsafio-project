@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.ViewSnapshot.Fallen;
 import java.util.List;
 import java.util.UUID;
@@ -243,7 +244,7 @@ public final class BonfireScreen extends ar.hombrosafio.compat.cliente.Pantalla 
    }
 
    public boolean keyPressed(KeyEvent event) {
-      if (this.minecraft != null && this.minecraft.options.keyInventory.matches(event)) {
+      if (this.minecraft != null && C.matches(this.minecraft.options.keyInventory, event)) {
          this.onClose();
          return true;
       } else {

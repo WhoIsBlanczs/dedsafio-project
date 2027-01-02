@@ -1,5 +1,6 @@
 package ar.hombrosafio.limbo;
 
+import net.minecraft.client.resources.model.Material;
 import ar.hombrosafio.limbo.client.FlashbangClient;
 import ar.hombrosafio.limbo.client.LimboMist;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
@@ -17,7 +18,6 @@ import ar.hombrosafio.compat.cliente.MobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import ar.hombrosafio.compat.cliente.LivingEntityRenderState;
 import ar.hombrosafio.compat.cliente.RenderTypes;
-import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;

@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.space.ThalassaAnimals.Kind;
 import ar.hombrosafio.space.ThalassaAnimals.SeaBeast;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -245,7 +246,7 @@ public final class ThalassaAnimalsClient {
 
       public void extractRenderState(SeaBeast e, ThalassaAnimalsClient.State s, float partial) {
          super.extractRenderState(e, s, partial);
-         s.pitch = e.getXRot(partial);
+         s.pitch = C.getXRot(e, partial);
       }
 
       public ResourceLocation getTextureLocation(ThalassaAnimalsClient.State s) {
@@ -259,7 +260,7 @@ public final class ThalassaAnimalsClient {
       protected void setupRotations(ThalassaAnimalsClient.State s, PoseStack pose, float bodyRot, float scale) {
          super.setupRotations(s, pose, bodyRot, scale);
          pose.translate(0.0F, s.boundingBoxHeight * 0.5F, 0.0F);
-         pose.rotateDegrees(Axis.XP, s.pitch);
+         C.rotateDegrees(pose, Axis.XP, s.pitch);
          pose.translate(0.0F, -s.boundingBoxHeight * 0.5F, 0.0F);
       }
    }

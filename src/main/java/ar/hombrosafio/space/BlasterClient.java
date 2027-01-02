@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.space.PhoraBlaster.Fire;
 import ar.hombrosafio.space.PhoraBlaster.Hit;
 import ar.hombrosafio.space.PhoraBlaster.Magazine;
@@ -108,7 +109,7 @@ public final class BlasterClient {
    }
 
    public static float adsProgress() {
-      return adsProgress(Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true));
+      return adsProgress(C.getDeltaTracker(Minecraft.getInstance()).getGameTimeDeltaPartialTick(true));
    }
 
    public static float adsProgress(float partial) {
@@ -117,7 +118,7 @@ public final class BlasterClient {
 
    public static float adsFovZoom() {
       Minecraft mc = Minecraft.getInstance();
-      float partial = mc.getDeltaTracker().getGameTimeDeltaPartialTick(true);
+      float partial = C.getDeltaTracker(mc).getGameTimeDeltaPartialTick(true);
       return Mth.lerp(smooth(adsProgress(partial)), 1.0F, heldSpec().adsFov());
    }
 
@@ -127,7 +128,7 @@ public final class BlasterClient {
       } else {
          Minecraft mc = Minecraft.getInstance();
          if (mc.options.getCameraType().isFirstPerson() && heldSpec().scoped()) {
-            float partial = mc.getDeltaTracker().getGameTimeDeltaPartialTick(true);
+            float partial = C.getDeltaTracker(mc).getGameTimeDeltaPartialTick(true);
             return smooth(adsProgress(partial)) > 0.72F;
          } else {
             return false;
@@ -367,9 +368,9 @@ public final class BlasterClient {
             rz += recoil * recoilSide * 1.6F;
             pose.pushPose();
             pose.translate(tx, ty, tz);
-            pose.rotateDegrees(Axis.YP, ry);
-            pose.rotateDegrees(Axis.XP, rx);
-            pose.rotateDegrees(Axis.ZP, rz);
+            C.rotateDegrees(pose, Axis.YP, ry);
+            C.rotateDegrees(pose, Axis.XP, rx);
+            C.rotateDegrees(pose, Axis.ZP, rz);
             pose.pushPose();
             float ms = spec.modelScale();
             pose.scale(ms, ms, ms);
@@ -389,7 +390,7 @@ public final class BlasterClient {
    private static void submitMuzzleFlash(PoseStack pose, SubmitNodeCollector collector, float muzzleZ, float half, float rollDeg, float alpha) {
       pose.pushPose();
       pose.translate(0.0F, 0.014F, muzzleZ);
-      pose.rotateDegrees(Axis.ZP, rollDeg);
+      C.rotateDegrees(pose, Axis.ZP, rollDeg);
       int a = Mth.clamp(Math.round(alpha * 255.0F), 0, 255);
       int col = a << 24 | 16777215;
       collector.submitCustomGeometry(pose, RenderTypes.eyes(MUZZLE_FLASH_TEX), (p, vc) -> {
@@ -528,9 +529,9 @@ public final class BlasterClient {
    ) {
       pose.pushPose();
       pose.translate(anchorX, anchorY, anchorZ);
-      pose.rotateDegrees(Axis.YP, yawDeg);
-      pose.rotateDegrees(Axis.XP, pitchDeg);
-      pose.rotateDegrees(Axis.ZP, rollDeg);
+      C.rotateDegrees(pose, Axis.YP, yawDeg);
+      C.rotateDegrees(pose, Axis.XP, pitchDeg);
+      C.rotateDegrees(pose, Axis.ZP, rollDeg);
       pose.scale(armThick, armLen, armThick);
       pose.translate(armSign * 0.375F, -0.67F, 0.0F);
       if (arm == HumanoidArm.RIGHT) {

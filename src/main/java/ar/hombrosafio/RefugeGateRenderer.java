@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.cliente.C;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
@@ -43,13 +44,13 @@ public final class RefugeGateRenderer implements BlockEntityRenderer<RefugeGateE
 
    public void submit(RefugeGateRenderer.State state, PoseStack pose, SubmitNodeCollector nodes, CameraRenderState camera) {
       pose.pushPose();
-      pose.rotateDegrees(Axis.YP, state.yaw);
+      C.rotateDegrees(pose, Axis.YP, state.yaw);
       int light = state.lightCoords;
 
       for (int side = 0; side < 2; side++) {
          pose.pushPose();
          pose.translate(side == 0 ? 1.0 : 17.0, 0.0, 0.5);
-         pose.rotateDegrees(Axis.YP, (side == 0 ? 1 : -1) * 90 * (1.0F - state.closure));
+         C.rotateDegrees(pose, Axis.YP, (side == 0 ? 1 : -1) * 90 * (1.0F - state.closure));
          if (side == 1) {
             pose.scale(-1.0F, 1.0F, 1.0F);
          }

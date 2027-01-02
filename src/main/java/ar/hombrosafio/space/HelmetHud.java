@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.missions.MissionGoals;
 import java.lang.reflect.Field;
 import java.util.Locale;
@@ -276,8 +277,8 @@ public final class HelmetHud {
       boolean space = SpaceWorld.is(mc.level);
       boolean cube = CubeClient.inside(mc, p.position());
       Planet planet = Planet.at(mc.level, p.getX());
-      String id = mc.level.dimension().identifier().toString();
-      String named = (String)MissionGoals.worlds().getOrDefault(id, mc.level.dimension().identifier().getPath().replace('_', ' '));
+      String id = mc.level.dimension().location().toString();
+      String named = (String)MissionGoals.worlds().getOrDefault(id, mc.level.dimension().location().getPath().replace('_', ' '));
       String place = cube
          ? "CUBO PHORA"
          : (
@@ -316,14 +317,14 @@ public final class HelmetHud {
          }
 
          if (nearest != null) {
-            Camera camera = mc.gameRenderer.mainCamera();
-            Vec3 d = nearest.position().add(nearest.cabinOffset(new Vec3(0.0, 2.6, 0.0), 1.0F)).subtract(camera.position());
+            Camera camera = C.mainCamera(mc.gameRenderer);
+            Vec3 d = nearest.position().add(nearest.cabinOffset(new Vec3(0.0, 2.6, 0.0), 1.0F)).subtract(C.position(camera));
             double dist = d.length();
             if (!(dist < 12.0)) {
-               Vec3 forward = Vec3.directionFromRotation(camera.xRot(), camera.yRot());
+               Vec3 forward = Vec3.directionFromRotation(C.xRot(camera), C.yRot(camera));
                Vec3 right = forward.cross(new Vec3(0.0, 1.0, 0.0)).normalize();
                Vec3 up = right.cross(forward);
-               double focal = h / 2.0 / Math.tan(Math.toRadians(camera.getFov() / 2.0));
+               double focal = h / 2.0 / Math.tan(Math.toRadians(C.getFov(camera) / 2.0));
                double ahead = d.dot(forward);
                int cx = w / 2;
                int cy = h / 2;

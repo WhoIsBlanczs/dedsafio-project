@@ -1,5 +1,7 @@
 package ar.hombrosafio.handbook;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.RouletteDifficultyChange;
 import ar.hombrosafio.WoodUi;
 import ar.hombrosafio.WoodUi.WoodButton;
@@ -998,7 +1000,7 @@ public final class HandbookScreen extends ar.hombrosafio.compat.cliente.Pantalla
 
    public boolean keyPressed(KeyEvent event) {
       if (!this.search.isFocused()) {
-         if (HandbookClient.OPEN_KEY.matches(event)) {
+         if (C.matches(HandbookClient.OPEN_KEY, event)) {
             this.onClose();
             return true;
          }
@@ -1049,7 +1051,7 @@ public final class HandbookScreen extends ar.hombrosafio.compat.cliente.Pantalla
 
    private static ItemStack stack(String id) {
       ResourceLocation key = ResourceLocation.tryParse(id);
-      Item item = key == null ? null : (Item)BuiltInRegistries.ITEM.getValue(key);
+      Item item = key == null ? null : (Item)P.getValue(BuiltInRegistries.ITEM, key);
       return item == null ? ItemStack.EMPTY : item.getDefaultInstance();
    }
 

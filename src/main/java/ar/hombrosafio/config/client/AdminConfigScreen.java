@@ -1,5 +1,6 @@
 package ar.hombrosafio.config.client;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.config.AdminConfigMenu;
 import ar.hombrosafio.config.Category;
 import ar.hombrosafio.config.Feature;
@@ -326,7 +327,7 @@ public final class AdminConfigScreen extends ar.hombrosafio.compat.cliente.Panta
          }
 
          if (event.input() != 256) {
-            box.keyPressed(event);
+            C.keyPressed(box, event);
             return true;
          }
       }

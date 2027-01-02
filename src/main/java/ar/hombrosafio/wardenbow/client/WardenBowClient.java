@@ -1,5 +1,6 @@
 package ar.hombrosafio.wardenbow.client;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.wardenbow.WardenBows;
 import ar.hombrosafio.wardenbow.WardenEcho;
 import software.bernie.geckolib.constant.dataticket.DataTicket;
@@ -55,8 +56,8 @@ public final class WardenBowClient implements ClientModInitializer {
 
       protected void applyRotations(RenderPassInfo<EntityRenderState> pass, PoseStack poses, float scale) {
          GeoRenderState state = pass.renderState();
-         poses.rotateDegrees(Axis.YP, 180.0F + (Float)state.getOrDefaultGeckolibData(WardenBowClient.YAW, 0.0F));
-         poses.rotateDegrees(Axis.XP, (Float)state.getOrDefaultGeckolibData(WardenBowClient.PITCH, 0.0F));
+         C.rotateDegrees(poses, Axis.YP, 180.0F + (Float)state.getOrDefaultGeckolibData(WardenBowClient.YAW, 0.0F));
+         C.rotateDegrees(poses, Axis.XP, (Float)state.getOrDefaultGeckolibData(WardenBowClient.PITCH, 0.0F));
       }
 
       protected int getBlockLightLevel(WardenEcho echo, BlockPos pos) {

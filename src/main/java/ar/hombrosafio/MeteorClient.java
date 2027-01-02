@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.cliente.C;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -260,7 +261,7 @@ public final class MeteorClient {
          poseStack.pushPose();
          Vec3 comaCenter = flightDir.scale(0.35 * size);
          poseStack.translate(comaCenter.x, comaCenter.y, comaCenter.z);
-         poseStack.rotate(camera.orientation);
+         C.rotate(poseStack, camera.orientation);
          float haloHalf = 2.4F * size;
          collector.submitCustomGeometry(
             poseStack,

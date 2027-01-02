@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.space.OrbitSkyRenderer;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -207,8 +208,8 @@ public final class RitualClient {
    public static float cosmicAmount() {
       Minecraft mc = Minecraft.getInstance();
       if (mc.level != null && ritualActive && !(OrbitSkyRenderer.amount() > 0.4F)) {
-         double t = elapsedTime(mc.getDeltaTracker().getGameTimeDeltaPartialTick(false));
-         return cosmicEnvelope(t) * ritualVisibility(mc.gameRenderer.mainCamera().position(), 72.0, 24.0);
+         double t = elapsedTime(C.getDeltaTracker(mc).getGameTimeDeltaPartialTick(false));
+         return cosmicEnvelope(t) * ritualVisibility(C.mainCamera(mc.gameRenderer).position(), 72.0, 24.0);
       } else {
          return 0.0F;
       }
@@ -219,7 +220,7 @@ public final class RitualClient {
       if (mc.level != null && !skyHidden(mc)) {
          float cosmic = cosmicAmount();
          if (!(cosmic <= 0.002F)) {
-            double t = elapsedTime(mc.getDeltaTracker().getGameTimeDeltaPartialTick(false));
+            double t = elapsedTime(C.getDeltaTracker(mc).getGameTimeDeltaPartialTick(false));
             SKY_TIMING.set((float)(t / 20.0 % 1200.0), cosmic, supernovaFlash(t), 0.0F);
             ar.hombrosafio.compat.cliente.CuboCielo.dibuja(SKY_PIPELINE, SKY_TIMING, ZERO_VEC, IDENTITY_MAT);
          }
@@ -231,7 +232,7 @@ public final class RitualClient {
       if (!(cosmic <= 0.002F)) {
          Minecraft mc = Minecraft.getInstance();
          if (!skyHidden(mc)) {
-            double t = elapsedTime(mc.getDeltaTracker().getGameTimeDeltaPartialTick(false));
+            double t = elapsedTime(C.getDeltaTracker(mc).getGameTimeDeltaPartialTick(false));
             float flash = supernovaFlash(t) * 0.08F;
             data.color.x = Mth.lerp(cosmic, data.color.x, 0.004F + flash * 0.35F);
             data.color.y = Mth.lerp(cosmic, data.color.y, 0.008F + flash * 0.65F);
@@ -417,9 +418,9 @@ public final class RitualClient {
             float levitationPitch = Mth.lerp(sProg, 12.0F, 0.0F);
             poseStack.pushPose();
             poseStack.translate(soul.x, soul.y, soul.z);
-            poseStack.rotateDegrees(Axis.YP, 180.0F + gentleYaw);
+            C.rotateDegrees(poseStack, Axis.YP, 180.0F + gentleYaw);
             poseStack.translate(0.0F, 0.9F, 0.0F);
-            poseStack.rotateDegrees(Axis.XP, levitationPitch);
+            C.rotateDegrees(poseStack, Axis.XP, levitationPitch);
             poseStack.translate(0.0F, -0.9F, 0.0F);
             poseStack.scale(-0.9375F, -0.9375F, 0.9375F);
             poseStack.translate(0.0F, -1.501F, 0.0F);
@@ -515,7 +516,7 @@ public final class RitualClient {
    }
 
    private static boolean skyHidden(Minecraft mc) {
-      FogType fluid = mc.gameRenderer.mainCamera().getFluidInCamera();
+      FogType fluid = C.mainCamera(mc.gameRenderer).getFluidInCamera();
       return fluid != FogType.LAVA && fluid != FogType.POWDER_SNOW
          ? mc.getCameraEntity() instanceof LivingEntity living && (living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.DARKNESS))
          : true;

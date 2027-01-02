@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.cliente.C;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -62,8 +63,8 @@ public final class ShipRenderer extends EntityRenderer<Spaceship, ShipRenderer.S
 
    public void submit(ShipRenderer.State s, PoseStack p, SubmitNodeCollector nodes, CameraRenderState camera) {
       p.pushPose();
-      p.rotateDegrees(Axis.YP, 180.0F - s.yaw);
-      p.rotateDegrees(Axis.XP, -s.tilt);
+      C.rotateDegrees(p, Axis.YP, 180.0F - s.yaw);
+      C.rotateDegrees(p, Axis.XP, -s.tilt);
 
       for (ShipRenderer.Mesh mesh : this.meshes) {
          int color = mesh.tint ? 0xFF000000 | bright(s.color) : -1;

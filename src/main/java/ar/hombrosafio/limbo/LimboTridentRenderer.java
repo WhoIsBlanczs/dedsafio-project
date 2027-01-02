@@ -1,5 +1,6 @@
 package ar.hombrosafio.limbo;
 
+import ar.hombrosafio.compat.cliente.C;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -37,8 +38,8 @@ public final class LimboTridentRenderer extends ThrownTridentRenderer {
          super.submit(state, poses, collector, camera);
       } else {
          poses.pushPose();
-         poses.rotateDegrees(Axis.YP, s.yRot - 90.0F);
-         poses.rotateDegrees(Axis.ZP, s.xRot + 90.0F);
+         C.rotateDegrees(poses, Axis.YP, s.yRot - 90.0F);
+         C.rotateDegrees(poses, Axis.ZP, s.xRot + 90.0F);
          if (s.isFoil) {
             collector.submitModel(
                this.model,

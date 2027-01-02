@@ -1,5 +1,6 @@
 package ar.hombrosafio.missions;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.space.OrbitSkyRenderer;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -154,7 +155,7 @@ public final class MissionPedestalClient {
       );
       if (mc.level != null
          && mc.player != null
-         && mc.level.dimension().identifier().equals(payload.dimension())
+         && mc.level.dimension().location().equals(payload.dimension())
          && withinRange(mc.player.position(), entry.pos, 48.0, 28.0)) {
          entry.sound = new SimpleSoundInstance(
             CLAIM_SOUND_ID, SoundSource.PLAYERS, 1.0F, 1.0F, RandomSource.create(), false, 0, Attenuation.NONE, 0.0, 0.0, 0.0, true
@@ -195,8 +196,8 @@ public final class MissionPedestalClient {
 
    private static MissionPedestalClient.ActivePedestal strongestNearby(Minecraft mc, float partial, double[] outCosmic, double[] outElapsed) {
       if (mc.level != null && !ACTIVE.isEmpty() && !(OrbitSkyRenderer.amount() > 0.4F)) {
-         ResourceLocation dim = mc.level.dimension().identifier();
-         Vec3 camPos = mc.gameRenderer.mainCamera().position();
+         ResourceLocation dim = mc.level.dimension().location();
+         Vec3 camPos = C.mainCamera(mc.gameRenderer).position();
          MissionPedestalClient.ActivePedestal best = null;
          double bestWeight = 0.0;
          double bestElapsed = 0.0;
@@ -229,7 +230,7 @@ public final class MissionPedestalClient {
 
    public static float cosmicAmount() {
       Minecraft mc = Minecraft.getInstance();
-      float partial = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+      float partial = C.getDeltaTracker(mc).getGameTimeDeltaPartialTick(false);
       double[] weight = new double[1];
       double[] elapsed = new double[1];
       strongestNearby(mc, partial, weight, elapsed);
@@ -239,7 +240,7 @@ public final class MissionPedestalClient {
    public static void renderSky() {
       Minecraft mc = Minecraft.getInstance();
       if (mc.level != null && !skyHidden(mc)) {
-         float partial = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+         float partial = C.getDeltaTracker(mc).getGameTimeDeltaPartialTick(false);
          double[] weight = new double[1];
          double[] elapsed = new double[1];
          if (strongestNearby(mc, partial, weight, elapsed) != null && !(weight[0] <= 0.002)) {
@@ -253,7 +254,7 @@ public final class MissionPedestalClient {
    public static void tintFog(FogData data) {
       Minecraft mc = Minecraft.getInstance();
       if (mc.level != null && !skyHidden(mc)) {
-         float partial = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+         float partial = C.getDeltaTracker(mc).getGameTimeDeltaPartialTick(false);
          double[] weight = new double[1];
          double[] elapsed = new double[1];
          if (strongestNearby(mc, partial, weight, elapsed) != null && !(weight[0] <= 0.002)) {
@@ -298,7 +299,7 @@ public final class MissionPedestalClient {
    private static void collectSubmits(LevelRenderContext ctx) {
       Minecraft mc = Minecraft.getInstance();
       if (mc.level != null && !ACTIVE.isEmpty()) {
-         ResourceLocation dim = mc.level.dimension().identifier();
+         ResourceLocation dim = mc.level.dimension().location();
          Vec3 camPos = ctx.levelState().cameraRenderState.pos;
          float partial = ctx.levelState().worldPartialTicks;
          Quaternionf camOrient = ctx.levelState().cameraRenderState.orientation;
@@ -425,7 +426,7 @@ public final class MissionPedestalClient {
    }
 
    private static boolean skyHidden(Minecraft mc) {
-      FogType fluid = mc.gameRenderer.mainCamera().getFluidInCamera();
+      FogType fluid = C.mainCamera(mc.gameRenderer).getFluidInCamera();
       return fluid != FogType.LAVA && fluid != FogType.POWDER_SNOW
          ? mc.getCameraEntity() instanceof LivingEntity living && (living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.DARKNESS))
          : true;

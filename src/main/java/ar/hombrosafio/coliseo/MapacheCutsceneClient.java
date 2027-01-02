@@ -1,5 +1,6 @@
 package ar.hombrosafio.coliseo;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.coliseo.MapacheCutscene.Payload;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -77,7 +78,7 @@ public final class MapacheCutsceneClient {
                end(mc);
             }
 
-            camera = (Marker)EntityType.MARKER.create(mc.level, EntitySpawnReason.LOAD);
+            camera = (Marker)P.create(EntityType.MARKER, mc.level, EntitySpawnReason.LOAD);
             if (camera != null) {
                active = true;
                tick = 0;

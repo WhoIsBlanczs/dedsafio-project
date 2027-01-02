@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.cliente.C;
+import ar.hombrosafio.compat.P;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -78,7 +80,7 @@ public final class PinChestRenderer implements BlockEntityRenderer<PinChestEntit
       state.paired = false;
       state.skip = false;
       if (state.type != ChestType.SINGLE && entity.getLevel() != null) {
-         BlockPos neighborPos = ChestBlock.getConnectedBlockPos(entity.getBlockPos(), entity.getBlockState());
+         BlockPos neighborPos = P.getConnectedBlockPos(entity.getBlockPos(), entity.getBlockState());
          if (entity.getLevel().hasChunkAt(neighborPos) && entity.getLevel().getBlockEntity(neighborPos) instanceof PinChestEntity other) {
             BlockState neighbor = other.getBlockState();
             state.paired = neighbor.is(ProtectedChests.BLOCK)
@@ -105,7 +107,7 @@ public final class PinChestRenderer implements BlockEntityRenderer<PinChestEntit
             case WEST -> 90.0F;
             default -> 0.0F;
          };
-         pose.rotateDegrees(Axis.YP, angle);
+         C.rotateDegrees(pose, Axis.YP, angle);
          pose.translate(-0.5, 0.0, -0.5);
          int light = state.lightCoords;
 
@@ -114,7 +116,7 @@ public final class PinChestRenderer implements BlockEntityRenderer<PinChestEntit
          }
 
          pose.translate(0.5, 0.5625, 0.9375);
-         pose.rotateDegrees(Axis.XP, 90.0F * state.open);
+         C.rotateDegrees(pose, Axis.XP, 90.0F * state.open);
          pose.translate(-0.5, -0.5625, -0.9375);
 
          for (PinChestRenderer.Mesh mesh : parts) {

@@ -1,5 +1,6 @@
 package ar.hombrosafio.handbook;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.WoodUi;
 import ar.hombrosafio.auction.AuctionMoney;
 import ar.hombrosafio.handbook.HandbookPayload.Goal;
@@ -385,7 +386,7 @@ final class MissionsPage {
 
    static ItemStack stack(String id) {
       ResourceLocation key = ResourceLocation.tryParse(id);
-      Item item = key == null ? null : (Item)BuiltInRegistries.ITEM.getValue(key);
+      Item item = key == null ? null : (Item)P.getValue(BuiltInRegistries.ITEM, key);
       return item == null ? ItemStack.EMPTY : item.getDefaultInstance();
    }
 

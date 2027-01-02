@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.BankRankings.Row;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -109,7 +110,7 @@ public final class BankRankingsClient {
             if (info != null) {
                PlayerFaceExtractor.extractRenderState(g, info.getSkin(), nameX, y, 9);
             } else {
-               PlayerFaceExtractor.extractRenderState(
+               C.extractRenderState(
                   g, (ResolvableProfile)profiles.computeIfAbsent(r.playerId(), id -> ResolvableProfile.createUnresolved(r.name())), nameX, y, 9
                );
             }

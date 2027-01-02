@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico.client;
 
+import ar.hombrosafio.compat.cliente.C;
 import ar.hombrosafio.jurasico.JurassicContent;
 import ar.hombrosafio.jurasico.QueenHazard;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -93,7 +94,7 @@ public final class QueenHazardRenderer extends EntityRenderer<QueenHazard, Queen
             double r = i == 0 ? 0.0 : 2.1;
             p.pushPose();
             p.translate(Math.cos(a) * r, 0.9 + Math.sin(i * 1.7 + s.age * 0.015) * 0.15, Math.sin(a) * r);
-            p.rotate(camera.orientation);
+            C.rotate(p, camera.orientation);
             float halfWidth = 1.65F + i % 3 * 0.1F;
             int color = alpha << 24 | 10500559;
             n.submitCustomGeometry(

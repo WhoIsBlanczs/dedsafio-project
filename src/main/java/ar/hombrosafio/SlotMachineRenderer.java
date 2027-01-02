@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.cliente.C;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
@@ -159,7 +160,7 @@ public final class SlotMachineRenderer implements BlockEntityRenderer<SlotMachin
          pose.pushPose();
          pose.translate(0.5, 0.0, 0.5);
 
-         pose.rotateDegrees(Axis.YP, switch (state.facing) {
+         C.rotateDegrees(pose, Axis.YP, switch (state.facing) {
             case EAST -> -90.0F;
             case SOUTH -> 180.0F;
             case WEST -> 90.0F;
@@ -199,7 +200,7 @@ public final class SlotMachineRenderer implements BlockEntityRenderer<SlotMachin
             pose.popPose();
             pose.pushPose();
             pose.translate(0.896875F, 1.01875F, -0.225F);
-            pose.rotate(Axis.XP, -0.44F - pull);
+            C.rotate(pose, Axis.XP, -0.44F - pull);
             nodes.submitCustomGeometry(pose, RenderTypes.entityCutout(CABINET_TEX), (p, vc) -> drawQuads(LEVER_ARM_QUADS, p, vc, light));
             pose.popPose();
             float minCos = distSq < 784.0 ? 0.1F : 0.8F;
@@ -209,7 +210,7 @@ public final class SlotMachineRenderer implements BlockEntityRenderer<SlotMachin
                float angle = Casino.reelAngle(state.ticks, 46 + reel * 20);
                pose.pushPose();
                pose.translate((7.15F - reel * 7.15F) * 0.0625F, 1.49375F, -0.0875F);
-               pose.rotate(Axis.XP, angle);
+               C.rotate(pose, Axis.XP, angle);
                nodes.submitCustomGeometry(pose, RenderTypes.entityCutout(CABINET_TEX), (p, vc) -> drawQuads(REEL_DRUM_QUADS, p, vc, reelLight));
                if (drawItems) {
                   for (int facet = 0; facet < 8; facet++) {
@@ -232,12 +233,12 @@ public final class SlotMachineRenderer implements BlockEntityRenderer<SlotMachin
    private void submitFacetItem(PoseStack pose, SubmitNodeCollector nodes, float facetAngle, int itemIdx) {
       pose.pushPose();
       if (facetAngle != 0.0F) {
-         pose.rotate(Axis.XP, facetAngle);
+         C.rotate(pose, Axis.XP, facetAngle);
       }
 
       pose.translate(0.0F, 0.0F, -0.37675F);
       pose.scale(0.235F, 0.235F, 0.235F);
-      pose.rotateDegrees(Axis.YP, 180.0F);
+      C.rotateDegrees(pose, Axis.YP, 180.0F);
       this.symbols[itemIdx].submit(pose, nodes, 15728880, OverlayTexture.NO_OVERLAY, 0);
       pose.popPose();
    }

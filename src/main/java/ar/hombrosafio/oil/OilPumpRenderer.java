@@ -1,5 +1,6 @@
 package ar.hombrosafio.oil;
 
+import ar.hombrosafio.compat.cliente.C;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import java.util.ArrayList;
@@ -51,7 +52,7 @@ public final class OilPumpRenderer implements BlockEntityRenderer<OilPumpEntity,
          p.pushPose();
          p.translate(0.5, 0.0, 0.5);
 
-         p.rotateDegrees(Axis.YP, switch (s.facing) {
+         C.rotateDegrees(p, Axis.YP, switch (s.facing) {
             case EAST -> -90.0F;
             case SOUTH -> 180.0F;
             case WEST -> 90.0F;
@@ -62,12 +63,12 @@ public final class OilPumpRenderer implements BlockEntityRenderer<OilPumpEntity,
          float angle = s.running ? (float)Math.sin(phase) * 0.18F : 0.0F;
          p.pushPose();
          p.translate(1.05, 2.35, 0.5);
-         p.rotate(Axis.ZP, angle);
+         C.rotate(p, Axis.ZP, angle);
          render(BOOM, p, nodes, s.lightCoords);
          p.popPose();
          p.pushPose();
          p.translate(2.0, 0.9, 1.2);
-         p.rotate(Axis.ZP, phase);
+         C.rotate(p, Axis.ZP, phase);
          render(CRANK, p, nodes, s.lightCoords);
          p.popPose();
          double headX = 1.05 - 1.27 * Math.cos(angle);
@@ -92,7 +93,7 @@ public final class OilPumpRenderer implements BlockEntityRenderer<OilPumpEntity,
       float length = (float)Math.hypot(dx, dy);
       p.pushPose();
       p.translate(x, y, z);
-      p.rotate(Axis.ZP, (float)Math.atan2(-dx, dy));
+      C.rotate(p, Axis.ZP, (float)Math.atan2(-dx, dy));
       p.scale(1.0F, length, 1.0F);
       render(List.of(ROD), p, n, light);
       p.popPose();

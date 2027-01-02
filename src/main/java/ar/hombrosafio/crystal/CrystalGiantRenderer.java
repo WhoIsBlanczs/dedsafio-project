@@ -1,5 +1,6 @@
 package ar.hombrosafio.crystal;
 
+import ar.hombrosafio.compat.cliente.C;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
@@ -44,7 +45,7 @@ public final class CrystalGiantRenderer extends EntityRenderer<CrystalGiant, Cry
 
    public void submit(CrystalGiantRenderer.State s, PoseStack p, SubmitNodeCollector n, CameraRenderState camera) {
       p.pushPose();
-      p.rotate(CrystalGiantShape.rotation(s.yaw, s.lean));
+      C.rotate(p, CrystalGiantShape.rotation(s.yaw, s.lean));
       CrystalGiantRenderer.Shape shape = new CrystalGiantRenderer.Shape(CrystalGiantShape.of(s.seed));
       n.submitCustomGeometry(p, RenderTypes.entityTranslucentEmissive(SKIN), (pose, v) -> shape.draw(pose, v, 1.0F, s.rgb, 0.94F, true));
       p.popPose();

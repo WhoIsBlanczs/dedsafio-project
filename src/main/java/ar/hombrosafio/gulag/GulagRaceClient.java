@@ -1,5 +1,6 @@
 package ar.hombrosafio.gulag;
 
+import ar.hombrosafio.compat.cliente.C;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
@@ -84,16 +85,16 @@ public final class GulagRaceClient {
       public void extractRenderState(GulagRaceShip e, GulagRaceClient.State s, float partial) {
          super.extractRenderState(e, s, partial);
          s.color = e.color();
-         s.yaw = e.getYRot(partial);
-         s.pitch = e.getXRot(partial);
+         s.yaw = C.getYRot(e, partial);
+         s.pitch = C.getXRot(e, partial);
          s.boost = e.boost() > 0;
       }
 
       public void submit(GulagRaceClient.State s, PoseStack p, SubmitNodeCollector n, CameraRenderState camera) {
          p.pushPose();
          p.translate(0.0, 0.05, 0.0);
-         p.rotateDegrees(Axis.YP, 180.0F - s.yaw);
-         p.rotateDegrees(Axis.XP, -s.pitch * 0.6F);
+         C.rotateDegrees(p, Axis.YP, 180.0F - s.yaw);
+         C.rotateDegrees(p, Axis.XP, -s.pitch * 0.6F);
          int tint = 0xFF000000 | s.color;
          int light = s.lightCoords;
          n.submitCustomGeometry(p, RenderTypes.entityCutout(GulagRaceClient.TEXTURE), (pose, vc) -> {
