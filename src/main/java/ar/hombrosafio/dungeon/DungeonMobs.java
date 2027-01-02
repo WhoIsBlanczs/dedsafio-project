@@ -51,7 +51,7 @@ public final class DungeonMobs {
          case "guardian" -> AmberColossi.TYPE;
          default -> throw new IllegalArgumentException("Rol desconocido");
       };
-      if (!(type.create(level, EntitySpawnReason.COMMAND) instanceof Mob mob)) {
+      if (!(ar.hombrosafio.compat.P.create(type, level, EntitySpawnReason.COMMAND) instanceof Mob mob)) {
          throw new IllegalStateException("No se pudo crear el enemigo");
       } else {
          mob.setUUID(instance.mobId(plan));

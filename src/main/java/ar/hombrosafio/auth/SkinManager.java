@@ -162,7 +162,7 @@ public final class SkinManager {
                               try {
                                  Multimap<String, Property> map = ArrayListMultimap.create();
 
-                                 for P.properties((Entry<String, Property> entry : player.getGameProfile()).entries()) {
+                                 for (Entry<String, Property> entry : P.properties(player.getGameProfile()).entries()) {
                                     if (!"textures".equals(entry.getKey())) {
                                        map.put((String)entry.getKey(), (Property)entry.getValue());
                                     }

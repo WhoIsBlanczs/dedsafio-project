@@ -27,7 +27,7 @@ public final class MissionRewards {
    }
 
    public static boolean canEdit(ServerPlayer player) {
-      return player.isCreative() && player.createCommandSourceStack()).hasPermission(Permissions.COMMANDS_GAMEMASTER);
+      return player.isCreative() && P.permissions(player.createCommandSourceStack()).hasPermission(Permissions.COMMANDS_GAMEMASTER);
    }
 
    public static boolean atPedestal(ServerPlayer player, BlockPos pos) {
@@ -191,4 +191,4 @@ public final class MissionRewards {
          }
       };
    }
-}P.permissions(
+}

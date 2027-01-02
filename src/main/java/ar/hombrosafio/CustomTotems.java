@@ -136,7 +136,7 @@ public final class CustomTotems {
    }
 
    public static ItemStack inventoryEon(Player player) {
-      for P.getNonEquipmentItems((ItemStack stack : player.getInventory())) {
+      for (ItemStack stack : P.getNonEquipmentItems(player.getInventory())) {
          if (stack.is(EON) && stack.has(DataComponents.DEATH_PROTECTION)) {
             return stack;
          }

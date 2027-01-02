@@ -138,7 +138,7 @@ public final class LeviatanBoss extends PathfinderMob {
 
    private ServerBossEvent bar() {
       if (this.bar == null) {
-         this.bar = new ServerBossEvent(this.getUUID(), Component.translatable("boss.hombrosafio.leviatan"), BossBarColor.PURPLE, BossBarOverlay.NOTCHED_10);
+         this.bar = new ServerBossEvent(Component.translatable("boss.hombrosafio.leviatan"), BossBarColor.PURPLE, BossBarOverlay.NOTCHED_10);
       }
 
       return this.bar;
@@ -278,7 +278,7 @@ public final class LeviatanBoss extends PathfinderMob {
       if (this.invulnerableNow()) {
          return false;
       } else {
-         return source.getEntity() != null && source.getEntity()).contains(this.ownerTag())
+         return source.getEntity() != null && P.entityTags(source.getEntity()).contains(this.ownerTag())
             ? false
             : this.landed(super.hurt(source, amount));
       }
@@ -293,7 +293,7 @@ public final class LeviatanBoss extends PathfinderMob {
       if (this.invulnerableNow()) {
          return false;
       } else {
-         return source.getEntity() != null && source.getEntity()).contains(this.ownerTag())
+         return source.getEntity() != null && P.entityTags(source.getEntity()).contains(this.ownerTag())
             ? false
             : this.landed(super.hurt(source, amount));
       }
@@ -757,7 +757,7 @@ public final class LeviatanBoss extends PathfinderMob {
       for (int i = 0; i < 12; i++) {
          LeviatanPart part = (LeviatanPart)this.bodyParts.get(i);
          if (part == null || part.isRemoved()) {
-            part = (LeviatanPart)Leviatan.PART.create(l, EntitySpawnReason.EVENT);
+            part = (LeviatanPart)ar.hombrosafio.compat.P.create(Leviatan.PART, l, EntitySpawnReason.EVENT);
             if (part == null) {
                continue;
             }
@@ -806,7 +806,7 @@ public final class LeviatanBoss extends PathfinderMob {
       if (!types.isEmpty()) {
          for (int n = 0; n < count; n++) {
             EntityType<LimboGhost> type = (EntityType<LimboGhost>)types.get(n % 3 == 2 ? 1 : (n % 2 == 0 ? 3 : 0));
-            LimboGhost ghost = (LimboGhost)type.create(l, EntitySpawnReason.EVENT);
+            LimboGhost ghost = (LimboGhost)ar.hombrosafio.compat.P.create(type, l, EntitySpawnReason.EVENT);
             if (ghost != null) {
                double angle = this.getRandom().nextDouble() * Math.PI * 2.0;
                double radius = 8.0 + this.getRandom().nextDouble() * 33.0;
@@ -853,7 +853,7 @@ public final class LeviatanBoss extends PathfinderMob {
                p.teleportTo(mouth.x, mouth.y - 1.0, mouth.z);
             }
 
-            p.fallDistance = 0.0;
+            p.fallDistance = (float)(0.0);
             if (--this.grabTicks % 20 == 0) {
                this.hit(l, p, 5.0F);
             }
@@ -1154,4 +1154,4 @@ public final class LeviatanBoss extends PathfinderMob {
          this.angle = angle;
       }
    }
-}P.entityTags(P.entityTags(
+}

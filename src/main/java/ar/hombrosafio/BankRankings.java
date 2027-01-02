@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.Hombrosafio.PlayerState;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.team.Team;
@@ -123,7 +124,7 @@ public record BankRankings(List<BankRankings.Row> players, List<BankRankings.Row
       for (Team team : TeamManager.getInstance().getAllTeams()) {
          TeamSafeStorage bank = team.getSafe();
          BankRankings.Row entry = row(team.getName(), bank.red, bank.green, bank.blue);
-         groups.add(new BankRankings.Row(entry.name(), entry.red(), entry.green(), entry.blue(), null, team.getColor().textColor().getValue()));
+         groups.add(new BankRankings.Row(entry.name(), entry.red(), entry.green(), entry.blue(), null, P.textColor(team.getColor()).getValue()));
       }
 
       return new BankRankings(top(individuals), top(groups));

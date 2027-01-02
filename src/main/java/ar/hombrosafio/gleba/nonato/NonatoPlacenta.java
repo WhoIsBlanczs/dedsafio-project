@@ -81,7 +81,7 @@ public final class NonatoPlacenta extends PathfinderMob implements GeoEntity {
    }
 
    public void registerControllers(ControllerRegistrar controllers) {
-      controllers.add(new AnimationController("body", 4, event -> event.setAndContinue(RawAnimation.begin().thenLoop("animation.nonato_placenta.idle"))));
+      controllers.add(new AnimationController(this, "body", 4, event -> event.setAndContinue(RawAnimation.begin().thenLoop("animation.nonato_placenta.idle"))));
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

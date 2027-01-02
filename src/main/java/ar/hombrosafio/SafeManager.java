@@ -139,7 +139,7 @@ public final class SafeManager {
       String tag = displayTag(origin);
       List<BlockDisplay> existing = level.getEntitiesOfClass(BlockDisplay.class, new AABB(origin).inflate(6.0), e -> P.entityTags(e).contains(tag));
       if (existing.isEmpty()) {
-         BlockDisplay display = (BlockDisplay)EntityType.BLOCK_DISPLAY.create(level, EntitySpawnReason.COMMAND);
+         BlockDisplay display = (BlockDisplay)ar.hombrosafio.compat.P.create(EntityType.BLOCK_DISPLAY, level, EntitySpawnReason.COMMAND);
          if (display != null) {
             display.setPos(origin.getX(), origin.getY(), origin.getZ());
             display.setBlockState((BlockState)SAFE_VISUAL_BLOCK.defaultBlockState().setValue(SafeBlock.FACING, facing));
@@ -304,7 +304,7 @@ public final class SafeManager {
          Item item = Casino.chip(tier);
          int have = 0;
 
-         for P.getNonEquipmentItems((ItemStack stack : player.getInventory())) {
+         for (ItemStack stack : P.getNonEquipmentItems(player.getInventory())) {
             if (stack.is(item)) {
                have += stack.getCount();
             }
@@ -324,7 +324,7 @@ public final class SafeManager {
 
          int left = take;
 
-         for P.getNonEquipmentItems((ItemStack stack : player.getInventory())) {
+         for (ItemStack stack : P.getNonEquipmentItems(player.getInventory())) {
             if (stack.is(item) && left > 0) {
                int n = Math.min(left, stack.getCount());
                stack.shrink(n);
@@ -354,7 +354,7 @@ public final class SafeManager {
          ItemStack prototype = new ItemStack(Casino.chip(tier));
          int capacity = 0;
 
-         for P.getNonEquipmentItems((ItemStack stack : player.getInventory())) {
+         for (ItemStack stack : P.getNonEquipmentItems(player.getInventory())) {
             if (stack.isEmpty()) {
                capacity += prototype.getMaxStackSize();
             } else if (ItemStack.isSameItemSameComponents(stack, prototype)) {
@@ -513,7 +513,7 @@ public final class SafeManager {
       Session(ServerPlayer player, SafeManager.Account account, BlockPos anchor) {
          this.player = player;
          this.account = account;
-         this.level = player.level());
+         this.level = ((net.minecraft.server.level.ServerLevel)player.level());
          this.anchor = anchor == null ? null : anchor.immutable();
       }
 
@@ -567,4 +567,4 @@ public final class SafeManager {
          }
       }
    }
-}((net.minecraft.server.level.ServerLevel)
+}

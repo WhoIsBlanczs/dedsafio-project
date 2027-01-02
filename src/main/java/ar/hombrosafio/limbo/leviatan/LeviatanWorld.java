@@ -922,7 +922,7 @@ public final class LeviatanWorld {
    }
 
    public static LeviatanCanoe spawnCanoe(ServerLevel level, double x, double y, double z, float yaw) {
-      LeviatanCanoe canoe = (LeviatanCanoe)Leviatan.CANOE.create(level, EntitySpawnReason.EVENT);
+      LeviatanCanoe canoe = (LeviatanCanoe)ar.hombrosafio.compat.P.create(Leviatan.CANOE, level, EntitySpawnReason.EVENT);
       if (canoe == null) {
          return null;
       }
@@ -996,7 +996,7 @@ public final class LeviatanWorld {
          }
       }
 
-      LeviatanBoss boss = (LeviatanBoss)Leviatan.BOSS.create(level, EntitySpawnReason.COMMAND);
+      LeviatanBoss boss = (LeviatanBoss)ar.hombrosafio.compat.P.create(Leviatan.BOSS, level, EntitySpawnReason.COMMAND);
       if (boss == null) {
          return "No se pudo crear a Nyxaroth.";
       }
@@ -1021,7 +1021,7 @@ public final class LeviatanWorld {
       int placed = 0;
 
       for (int i = 0; i < count; i++) {
-         Mannequin dummy = (Mannequin)EntityType.MANNEQUIN.create(level, EntitySpawnReason.COMMAND);
+         Mannequin dummy = (Mannequin)ar.hombrosafio.compat.P.create(EntityType.MANNEQUIN, level, EntitySpawnReason.COMMAND);
          if (dummy != null) {
             double angle = (Math.PI * 2) * i / count + random.nextDouble() * 0.3;
             double radius = i % 2 == 0 ? 42.0 : 10.0 + random.nextDouble() * 24.0;

@@ -44,7 +44,7 @@ public final class DimensionesFuera implements ModInitializer {
       BlockPos var3 = var1.adjustSpawnLocation(var2, P.getRespawnData(var2).pos());
       var1.stopRiding();
       P.teleportTo(var1, var2, var3.getX() + 0.5, var3.getY(), var3.getZ() + 0.5, Set.of(), var1.getYRot(), var1.getXRot(), true);
-      var1.fallDistance = 0.0;
+      var1.fallDistance = (float)(0.0);
       var1.sendSystemMessage(Component.literal("§eEsa dimensión ya no existe. Volviste al spawn."));
    }
 }

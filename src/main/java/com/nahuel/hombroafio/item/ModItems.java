@@ -88,7 +88,7 @@ public class ModItems {
 
    private static Item registerSpawnEgg(String name, EntityType<?> entityType) {
       ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("hombroafio", name));
-      Properties properties = new Properties().spawnEgg(entityType);
+      Properties properties = new Properties()/*huevo:entityType*/;
       return (Item)Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(properties));
    }
 

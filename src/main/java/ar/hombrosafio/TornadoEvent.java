@@ -164,7 +164,7 @@ public final class TornadoEvent {
 
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                if (eligible(player)) {
-                  ServerLevel level = player.level());
+                  ServerLevel level = ((net.minecraft.server.level.ServerLevel)player.level());
                   if (!level.dimensionType().hasCeiling() && !Gulag.inMap(level) && !SpaceWorld.is(level)) {
                      List<TornadoEntity> active = (List<TornadoEntity>)activeByLevel.computeIfAbsent(
                         level, l -> new ArrayList(l.getEntities(TYPE, Entity::isAlive))
@@ -215,7 +215,7 @@ public final class TornadoEvent {
    }
 
    public static TornadoEntity spawnNear(ServerPlayer player) {
-      ServerLevel level = player.level());
+      ServerLevel level = ((net.minecraft.server.level.ServerLevel)player.level());
       RandomSource random = level.getRandom();
 
       for (int attempt = 0; attempt < 10; attempt++) {
@@ -260,4 +260,4 @@ public final class TornadoEvent {
    public static void clear(MinecraftServer server) {
       clearCount(server);
    }
-}((net.minecraft.server.level.ServerLevel)((net.minecraft.server.level.ServerLevel)
+}

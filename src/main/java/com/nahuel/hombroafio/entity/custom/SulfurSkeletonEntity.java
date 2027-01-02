@@ -51,8 +51,7 @@ public class SulfurSkeletonEntity extends Skeleton implements GeoEntity {
 
    public void registerControllers(ControllerRegistrar controllers) {
       controllers.add(
-         new AnimationController(
-            "movement",
+         new AnimationController(this, "movement",
             4,
             event -> event.isMoving()
                ? event.setAndContinue(RawAnimation.begin().thenLoop("animation.sulfur_skeleton.walk"))
@@ -60,8 +59,7 @@ public class SulfurSkeletonEntity extends Skeleton implements GeoEntity {
          )
       );
       controllers.add(
-         new AnimationController(
-            "attack",
+         new AnimationController(this, "attack",
             4,
             event -> !this.isAggressive() && !this.isUsingItem() && !P.isSwinging(this)
                ? PlayState.STOP

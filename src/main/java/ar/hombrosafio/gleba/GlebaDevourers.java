@@ -56,10 +56,10 @@ public final class GlebaDevourers {
          }
       }));
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Spaceflight.id("gleba_devourer"));
-      TYPE = (EntityType<GlebaDevourer>)P.build(Registry.register(
+      TYPE = (EntityType<GlebaDevourer>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(GlebaDevourer::new, MobCategory.MONSTER).sized(3.6F, 3.7F).eyeHeight(3.15F).clientTrackingRange(12).updateInterval(2), key)
+         P.build(Builder.of(GlebaDevourer::new, MobCategory.MONSTER).sized(3.6F, 3.7F).eyeHeight(3.15F).clientTrackingRange(12).updateInterval(2), key)
       );
       FabricDefaultAttributeRegistry.register(TYPE, GlebaDevourer.attributes());
       ResourceKey<Item> core = ResourceKey.create(Registries.ITEM, Spaceflight.id("gleba_heart"));
@@ -71,7 +71,7 @@ public final class GlebaDevourers {
          }
       });
       ResourceKey<Item> egg = ResourceKey.create(Registries.ITEM, Spaceflight.id("gleba_devourer_spawn_egg"));
-      EGG = (Item)Registry.register(BuiltInRegistries.ITEM, egg, new SpawnEggItem(new Properties().spawnEgg(TYPE)));
+      EGG = (Item)Registry.register(BuiltInRegistries.ITEM, egg, new SpawnEggItem(TYPE, 0xFFFFFF, 0xFFFFFF, new Properties()));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register((ModifyEntries)out -> out.accept(HEART));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register((ModifyEntries)out -> out.accept(EGG));
       ServerPlayConnectionEvents.DISCONNECT.register((Disconnect)(handler, server) -> {
@@ -105,7 +105,7 @@ public final class GlebaDevourers {
 
    private static int summon(CommandSourceStack source, Vec3 pos) {
       ServerLevel level = source.getLevel();
-      GlebaDevourer boss = (GlebaDevourer)TYPE.create(level, EntitySpawnReason.COMMAND);
+      GlebaDevourer boss = (GlebaDevourer)ar.hombrosafio.compat.P.create(TYPE, level, EntitySpawnReason.COMMAND);
       if (boss == null) {
          return 0;
       }

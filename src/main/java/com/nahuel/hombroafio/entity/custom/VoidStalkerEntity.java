@@ -50,8 +50,7 @@ public class VoidStalkerEntity extends Monster implements GeoEntity {
 
    public void registerControllers(ControllerRegistrar controllers) {
       controllers.add(
-         new AnimationController(
-            "controller",
+         new AnimationController(this, "controller",
             4,
             event -> {
                if (P.isSwinging(this)) {

@@ -34,7 +34,7 @@ public final class MissionRewardMenu extends AbstractContainerMenu {
       super(DailyMissions.REWARD_MENU, id);
       this.client = false;
       this.owner = (ServerPlayer)inventory.player;
-      this.level = this.owner.level());
+      this.level = ((net.minecraft.server.level.ServerLevel)this.owner.level());
       this.data = data;
       this.storageKey = storageKey;
       this.pos = pos == null ? null : pos.immutable();
@@ -218,4 +218,4 @@ public final class MissionRewardMenu extends AbstractContainerMenu {
          }
       }
    }
-}((net.minecraft.server.level.ServerLevel)
+}

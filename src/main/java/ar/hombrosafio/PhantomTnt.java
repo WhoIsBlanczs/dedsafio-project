@@ -74,7 +74,7 @@ public final class PhantomTnt {
             }
          }
 
-         BlockDisplay tnt = (BlockDisplay)EntityType.BLOCK_DISPLAY.create(level, EntitySpawnReason.EVENT);
+         BlockDisplay tnt = (BlockDisplay)ar.hombrosafio.compat.P.create(EntityType.BLOCK_DISPLAY, level, EntitySpawnReason.EVENT);
          if (tnt != null) {
             tnt.setBlockState(Blocks.TNT.defaultBlockState());
             float size = 0.55F;

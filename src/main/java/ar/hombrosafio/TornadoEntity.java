@@ -227,11 +227,11 @@ public final class TornadoEntity extends Entity {
                      vx = -dirX * 0.48 - dirZ * 0.35;
                      vz = -dirZ * 0.48 + dirX * 0.35;
                      vy = 0.06;
-                     entity.fallDistance = Math.min(entity.fallDistance, 14.0);
+                     entity.fallDistance = (float)(Math.min(entity.fallDistance, 14.0));
                   } else {
                      double heightRatio = Mth.clamp(dy / 32.0, 0.0, 1.0);
                      vy = 0.14 + 0.18 * (1.0 - heightRatio);
-                     entity.fallDistance = Math.min(entity.fallDistance, 4.0);
+                     entity.fallDistance = (float)(Math.min(entity.fallDistance, 4.0));
                   }
                }
 

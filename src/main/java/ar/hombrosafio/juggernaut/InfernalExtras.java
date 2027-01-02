@@ -280,7 +280,7 @@ public final class InfernalExtras implements ModInitializer {
                var0x -> var0x.getType() == PiglinJuggernauts.TYPE
             );
             if (var9.isEmpty()) {
-               Entity var10 = PiglinJuggernauts.TYPE.create(var0, EntitySpawnReason.STRUCTURE);
+               Entity var10 = ar.hombrosafio.compat.P.create(PiglinJuggernauts.TYPE, var0, EntitySpawnReason.STRUCTURE);
                if (var10 != null) {
                   BlockPos var11 = var1.blockPosition();
                   double[] var12 = null;

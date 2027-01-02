@@ -78,7 +78,7 @@ public final class SecondaryMissions {
             try {
                after = before.credit(1L, mission.chips());
             } catch (IllegalArgumentException | ArithmeticException e) {
-               P.name(LOG.warn("No se pudo acreditar la misión {} a {}: {}", new Object[]{mission.day(), player.getGameProfile()), e.getMessage()});
+               LOG.warn("No se pudo acreditar la misión {} a {}: {}", new Object[]{mission.day(), P.name(player.getGameProfile()), e.getMessage()});
                return false;
             }
 
@@ -94,14 +94,14 @@ public final class SecondaryMissions {
                account.safeGreen = before.green();
                account.safeBlue = before.blue();
                account.missionChipReceipts.remove(receipt);
-               P.name(LOG.error("No se pudo guardar el pago de la misión {} a {}; queda pendiente", new Object[]{mission.day(), player.getGameProfile()), e});
+               LOG.error("No se pudo guardar el pago de la misión {} a {}; queda pendiente", new Object[]{mission.day(), P.name(player.getGameProfile()), e});
                return false;
             }
 
             paid = mission.chips();
-            P.name(LOG.info(
+            LOG.info(
                "Misión secundaria {} pagó {} a {} ({} → {})",
-               new Object[]{mission.day(), AuctionMoney.format(paid), player.getGameProfile()), before, after}
+               new Object[]{mission.day(), AuctionMoney.format(paid), P.name(player.getGameProfile()), before, after}
             );
          }
 

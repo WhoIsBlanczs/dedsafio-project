@@ -171,7 +171,7 @@ public final class CubeWreck {
       level.getChunk(x >> 4, z >> 4);
       int ground = ground(level, x, z);
       job = new CubeWreck.Job(level, x, z, ground, level.getRandom().nextLong(), source);
-      level.getChunkSource(), TICKET, job.chunk(), 10);
+      P.addTicketWithRadius(level.getChunkSource(), TICKET, job.chunk(), 10);
       return "Un Cubo Phora caído se está estrellando en " + x + " " + ground + " " + z + ". Tarda unos segundos; avisa cuando termina.";
    }
 
@@ -182,7 +182,7 @@ public final class CubeWreck {
 
       level.getChunk(x >> 4, z >> 4);
       job = new CubeWreck.Job(level, x, z, ground(level, x, z), seed, null);
-      level.getChunkSource(), TICKET, job.chunk(), 10);
+      P.addTicketWithRadius(level.getChunkSource(), TICKET, job.chunk(), 10);
       CubeWreck.Job current = job;
 
       while (job != null) {
@@ -210,7 +210,7 @@ public final class CubeWreck {
          return "No se pudo leer la copia del terreno: " + e.getMessage();
       }
 
-      level.getChunkSource(), TICKET, undo.chunk, 10);
+      P.addTicketWithRadius(level.getChunkSource(), TICKET, undo.chunk, 10);
       return "Deshaciendo el Cubo Phora caído de " + undo.chunk.getMiddleBlockX() + " " + undo.chunk.getMiddleBlockZ() + ": vuelve el terreno de antes.";
    }
 
@@ -279,7 +279,7 @@ public final class CubeWreck {
                decor(j, plan);
                save(j);
                j.result = new CubeWreck.Result(j.center(), j.ground, plan.chests, j.before.size());
-               j.level.getChunkSource(), TICKET, j.chunk(), 10);
+               P.removeTicketWithRadius(j.level.getChunkSource(), TICKET, j.chunk(), 10);
                job = null;
                BlockPos c = j.center();
 
@@ -306,7 +306,7 @@ public final class CubeWreck {
                }
          }
       } catch (RuntimeException e) {
-         j.level.getChunkSource(), TICKET, j.chunk(), 10);
+         P.removeTicketWithRadius(j.level.getChunkSource(), TICKET, j.chunk(), 10);
          job = null;
 
          try {
@@ -770,7 +770,7 @@ public final class CubeWreck {
          double a = r.nextDouble() * Math.PI * 2.0;
          double d = placed < 5 ? r.nextDouble() * 30.0 : 42.0 + r.nextDouble() * 16.0;
          BlockPos top = topOf(l, j.x + (int)Math.round(Math.cos(a) * d), j.z + (int)Math.round(Math.sin(a) * d));
-         if P.isSolidRender((l.getBlockState(top)) && l.getBlockState(top.above()).isAir()) {
+         if (P.isSolidRender(l.getBlockState(top)) && l.getBlockState(top.above()).isAir()) {
             set(j, top.above(), smoke);
             placed++;
          }
@@ -974,7 +974,7 @@ public final class CubeWreck {
       }
 
       if (u.index >= u.pos.length) {
-         l.getChunkSource(), TICKET, u.chunk, 10);
+         P.removeTicketWithRadius(l.getChunkSource(), TICKET, u.chunk, 10);
          undo = null;
          AABB box = new AABB(
             u.chunk.getMiddleBlockX() - 130,
@@ -1129,4 +1129,4 @@ public final class CubeWreck {
          this.chunk = chunk;
       }
    }
-}P.removeTicketWithRadius(P.removeTicketWithRadius(P.removeTicketWithRadius(P.addTicketWithRadius(P.addTicketWithRadius(P.addTicketWithRadius(
+}

@@ -5,8 +5,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
-import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer.FoliageAttachment;
@@ -26,10 +24,10 @@ public class AraucariaFoliagePlacer extends FoliagePlacer {
    }
 
    protected void createFoliage(
-      WorldGenLevel level,
+      net.minecraft.world.level.LevelSimulatedReader level,
       FoliageSetter foliageSetter,
       RandomSource random,
-      TreeFeature treeFeature,
+      net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration treeFeature,
       int maxFreeTreeHeight,
       FoliageAttachment attachment,
       int foliageHeight,
@@ -43,7 +41,7 @@ public class AraucariaFoliagePlacer extends FoliagePlacer {
       }
    }
 
-   public int foliageHeight(RandomSource random, int height, TreeFeature treeFeature) {
+   public int foliageHeight(RandomSource random, int height, net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration treeFeature) {
       return 2;
    }
 

@@ -1,5 +1,6 @@
 package ar.hombrosafio.team;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.ChatPresentation;
 import ar.hombrosafio.ModeratorAccess;
 import com.google.gson.Gson;
@@ -191,7 +192,7 @@ public final class TeamManager {
                ScoreAccess score = scoreboard.getOrCreatePlayerScore(player, obj);
                score.set(1);
                score.numberFormatOverride(
-                  new FixedFormat(Component.literal("[" + team.getName() + "]").withStyle(s -> s.withColor(team.getColor().textColor()).withBold(true)))
+                  new FixedFormat(Component.literal("[" + team.getName() + "]").withStyle(s -> s.withColor(P.textColor(team.getColor())).withBold(true)))
                );
             }
 
@@ -201,7 +202,7 @@ public final class TeamManager {
                pt = scoreboard.addPlayerTeam(vTeamId);
             }
 
-            pt.setDisplayName(Component.literal(team.getName()).withStyle(s -> s.withColor(team.getColor().textColor())));
+            pt.setDisplayName(Component.literal(team.getName()).withStyle(s -> s.withColor(P.textColor(team.getColor()))));
             pt.setColor(Optional.of(team.getColor()));
             pt.setPlayerPrefix(Component.empty());
             pt.setPlayerSuffix(Component.empty());
@@ -348,7 +349,7 @@ public final class TeamManager {
             .withStyle(ChatFormatting.GREEN)
             .append(Component.literal(target.getName().getString()).withStyle(ChatFormatting.YELLOW))
             .append(Component.literal(" para unirse a [").withStyle(ChatFormatting.GREEN))
-            .append(Component.literal(team.getName()).withStyle(s -> s.withColor(team.getColor().textColor()).withBold(true)))
+            .append(Component.literal(team.getName()).withStyle(s -> s.withColor(P.textColor(team.getColor())).withBold(true)))
             .append(Component.literal("].").withStyle(ChatFormatting.GREEN))
       );
       MutableComponent inviteBox = Component.literal("\n")
@@ -356,7 +357,7 @@ public final class TeamManager {
          .append(Component.literal("✉ INVITACIÓN DE EQUIPO\n").withStyle(new ChatFormatting[]{ChatFormatting.YELLOW, ChatFormatting.BOLD}))
          .append(Component.literal(inviter.getName().getString()).withStyle(new ChatFormatting[]{ChatFormatting.WHITE, ChatFormatting.BOLD}))
          .append(Component.literal(" te ha invitado a unirte al equipo ").withStyle(ChatFormatting.GRAY))
-         .append(Component.literal("[" + team.getName() + "]").withStyle(s -> s.withColor(team.getColor().textColor()).withBold(true)))
+         .append(Component.literal("[" + team.getName() + "]").withStyle(s -> s.withColor(P.textColor(team.getColor())).withBold(true)))
          .append(Component.literal(".\n\n").withStyle(ChatFormatting.GRAY));
       MutableComponent acceptBtn = Component.literal("[✔ ACEPTAR]")
          .withStyle(
@@ -483,7 +484,7 @@ public final class TeamManager {
          player.sendSystemMessage(
             Component.literal("Has salido del equipo ")
                .withStyle(ChatFormatting.YELLOW)
-               .append(Component.literal("[" + team.getName() + "]").withStyle(s -> s.withColor(team.getColor().textColor()).withBold(true)))
+               .append(Component.literal("[" + team.getName() + "]").withStyle(s -> s.withColor(P.textColor(team.getColor())).withBold(true)))
                .append(Component.literal(".").withStyle(ChatFormatting.YELLOW))
          );
       }
@@ -521,7 +522,7 @@ public final class TeamManager {
             onlineTarget.sendSystemMessage(
                Component.literal("Fuiste expulsado del equipo ")
                   .withStyle(ChatFormatting.RED)
-                  .append(Component.literal("[" + team.getName() + "]").withStyle(s -> s.withColor(team.getColor().textColor()).withBold(true)))
+                  .append(Component.literal("[" + team.getName() + "]").withStyle(s -> s.withColor(P.textColor(team.getColor())).withBold(true)))
                   .append(Component.literal(".").withStyle(ChatFormatting.RED))
             );
          }
@@ -557,7 +558,7 @@ public final class TeamManager {
          team,
          Component.literal("El equipo ")
             .withStyle(ChatFormatting.RED)
-            .append(Component.literal("[" + team.getName() + "]").withStyle(s -> s.withColor(team.getColor().textColor()).withBold(true)))
+            .append(Component.literal("[" + team.getName() + "]").withStyle(s -> s.withColor(P.textColor(team.getColor())).withBold(true)))
             .append(Component.literal(" ha sido disuelto.").withStyle(ChatFormatting.RED))
       );
 
@@ -661,7 +662,7 @@ public final class TeamManager {
          team,
          Component.literal("El color del equipo ha cambiado a ")
             .withStyle(ChatFormatting.GREEN)
-            .append(Component.literal(newColor.name().toLowerCase()).withStyle(s -> s.withColor(newColor.textColor()).withBold(true)))
+            .append(Component.literal(newColor.name().toLowerCase()).withStyle(s -> s.withColor(P.textColor(newColor)).withBold(true)))
             .append(Component.literal(".").withStyle(ChatFormatting.GREEN))
       );
    }
@@ -677,7 +678,7 @@ public final class TeamManager {
       }
 
       MutableComponent chat = Component.literal("[" + team.getName() + "] ")
-         .withStyle(s -> s.withColor(team.getColor().textColor()).withBold(true))
+         .withStyle(s -> s.withColor(P.textColor(team.getColor())).withBold(true))
          .append(ChatPresentation.plainPlayerName(sender))
          .append(Component.literal(" » ").withStyle(ChatFormatting.DARK_GRAY))
          .append(Component.literal(message).withStyle(ChatFormatting.WHITE));

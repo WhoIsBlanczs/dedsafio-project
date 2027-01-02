@@ -364,7 +364,7 @@ public final class LimboExterior {
 
    private void addChest(Set<BlockPos> out, int x, int z) {
       int y = this.floor(x, z) + 1;
-      if P.isSolidRender((this.state(x, y, z).isAir() && this.state(x, y + 1, z).isAir() && this.state(x, y - 1, z))) {
+      if (this.state(x, y, z).isAir() && this.state(x, y + 1, z).isAir() && P.isSolidRender(this.state(x, y - 1, z))) {
          out.add(new BlockPos(8192 + x, y, z));
       }
    }

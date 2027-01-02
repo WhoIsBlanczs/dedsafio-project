@@ -64,7 +64,7 @@ public class BloodNautilus extends Monster {
    public void tick() {
       super.tick();
       this.setNoGravity(true);
-      this.fallDistance = 0.0;
+      this.fallDistance = (float)(0.0);
       if (this.level() instanceof ServerLevel l && this.isAlive() && !this.isNoAi()) {
          if (this.attackDelay > 0) {
             this.attackDelay--;

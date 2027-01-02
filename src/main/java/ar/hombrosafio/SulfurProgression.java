@@ -85,7 +85,7 @@ public final class SulfurProgression {
          )
       );
       ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id("sulfur_ore"));
-      ORE_ITEM = (Item)Registry.register(BuiltInRegistries.ITEM, itemKey, P.useBlockDescriptionPrefix(new BlockItem(ORE, new Properties())));
+      ORE_ITEM = (Item)Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(ORE, P.useBlockDescriptionPrefix(new Properties())));
       FRAGMENT = item("sulfur_fragment");
       CORE = item("sulfur_core");
       ALLOY = item("sulfur_alloy");
@@ -162,7 +162,7 @@ public final class SulfurProgression {
 
    static void reward(LivingEntity mob, DamageSource damage) {
       if (mob.level() instanceof ServerLevel level && P.entityTags(mob).contains("hs_sulfur") && !P.entityTags(mob).contains("hs_sulfur_paid")) {
-         if (damage.getEntity() instanceof ServerPlayer || mob.getLastHurtByPlayerMemoryTime() > 0 && P.getLastHurtByPlayer(mob) instanceof ServerPlayer) {
+         if (damage.getEntity() instanceof ServerPlayer || P.getLastHurtByPlayerMemoryTime(mob) > 0 && P.getLastHurtByPlayer(mob) instanceof ServerPlayer) {
             if ((Boolean)level.getGameRules().get(GameRules.MOB_DROPS)) {
                mob.addTag("hs_sulfur_paid");
                level.addFreshEntity(new ItemEntity(level, mob.getX(), mob.getY() + 0.5, mob.getZ(), new ItemStack(CORE)));

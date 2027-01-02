@@ -51,8 +51,7 @@ public class ClockworkGolemEntity extends Monster implements GeoEntity {
 
    public void registerControllers(ControllerRegistrar controllers) {
       controllers.add(
-         new AnimationController(
-            "controller",
+         new AnimationController(this, "controller",
             5,
             event -> {
                if (P.isSwinging(this)) {

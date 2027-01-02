@@ -54,7 +54,7 @@ public final class MissionPedestalEntity extends BlockEntity {
                   ((TextDisplay)existing.get(i)).discard();
                }
             } else {
-               text = (TextDisplay)EntityType.TEXT_DISPLAY.create(level, EntitySpawnReason.COMMAND);
+               text = (TextDisplay)ar.hombrosafio.compat.P.create(EntityType.TEXT_DISPLAY, level, EntitySpawnReason.COMMAND);
                text.setPos(this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 3.15, this.worldPosition.getZ() + 0.5);
                text.setBillboardConstraints(BillboardConstraints.CENTER);
                text.setBackgroundColor(0);

@@ -125,8 +125,7 @@ public class DappledTreantEntity extends PathfinderMob implements GeoEntity {
 
    public void registerControllers(ControllerRegistrar controllers) {
       controllers.add(
-         new AnimationController(
-            "controller",
+         new AnimationController(this, "controller",
             4,
             event -> {
                if (this.attackAnimationTick > 0 || P.isSwinging(this)) {

@@ -33,7 +33,7 @@ public final class SpaceshipItem extends Item {
 
    public static Component ownerDescription(ItemStack stack) {
       CustomData data = (CustomData)stack.get(DataComponents.CUSTOM_DATA);
-      String name = data == null ? "" : data.copyTag(), "ShipOwnerName", "");
+      String name = data == null ? "" : P.getStringOr(data.copyTag(), "ShipOwnerName", "");
       return Component.literal("Dueño original: " + (name.isBlank() ? "desconocido" : name))
          .withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false));
    }
@@ -42,7 +42,7 @@ public final class SpaceshipItem extends Item {
       Consumer<Component> tooltip = tooltip$::add;
       super.appendHoverText(stack, context, tooltip$, flag);
       CustomData data = (CustomData)stack.get(DataComponents.CUSTOM_DATA);
-      if P.getStringOr((data != null && !data.copyTag(), "ShipOwnerName", "").isBlank()) {
+      if (data != null && !P.getStringOr(data.copyTag(), "ShipOwnerName", "").isBlank()) {
          ItemLore lore = (ItemLore)stack.getOrDefault(DataComponents.LORE, ItemLore.EMPTY);
          if (lore.lines().stream().noneMatch(line -> line.getString().startsWith("Dueño original: "))) {
             tooltip.accept(ownerDescription(stack));
@@ -155,4 +155,4 @@ public final class SpaceshipItem extends Item {
          return InteractionResult.FAIL;
       }
    }
-}P.getStringOr(
+}

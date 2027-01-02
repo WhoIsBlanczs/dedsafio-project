@@ -366,12 +366,12 @@ public final class MissionAdmin {
 
    private static void handle(ServerPlayer player, MissionAdmin.Action a) {
       if (!allowed(player)) {
-         P.name(LOG.info("{} pidió '{}' en el menú de misiones sin permiso de admin", player.getGameProfile()), a.action());
+         LOG.info("{} pidió '{}' en el menú de misiones sin permiso de admin", P.name(player.getGameProfile()), a.action());
       } else {
          long now = Util.getMillis();
          Long last = (Long)LAST_ACTION.put(player.getUUID(), now);
          if (last != null && now - last < 100L && !a.action().equals("refresh")) {
-            P.name(LOG.info("{}: '{}' rechazada por clics muy seguidos", player.getGameProfile()), a.action());
+            LOG.info("{}: '{}' rechazada por clics muy seguidos", P.name(player.getGameProfile()), a.action());
             send(player, false, MissionAdmin.Result.fail("Más despacio."), 0);
          } else {
             MinecraftServer server = player.level().getServer();
@@ -455,7 +455,7 @@ public final class MissionAdmin {
                      MissionAdmin.Result var17 = MissionAdmin.Result.fail("Para editar premios necesitás OP y estar en creativo.");
                      yield var17;
                   } else if (MissionRewards.openEditor(player, null, m.id())) {
-                     LoggerFactory.getLogger("MissionAdmin").info("{} abrió los premios de la misión {}", player.getGameProfile()), m.day());
+                     LoggerFactory.getLogger("MissionAdmin").info("{} abrió los premios de la misión {}", P.name(player.getGameProfile()), m.day());
                      Object var18 = null;
                      yield var18;
                   } else {
@@ -470,13 +470,13 @@ public final class MissionAdmin {
             };
             if (result != null) {
                if (a.action().equals("open")) {
-                  P.name(LOG.info("{} abrió el menú de misiones", player.getGameProfile()));
+                  LOG.info("{} abrió el menú de misiones", P.name(player.getGameProfile()));
                }
 
                if (result.ok() && !result.message().isEmpty()) {
-                  P.name(LOG.info("{}: {} (misión {})", new Object[]{player.getGameProfile()), a.action(), a.number()});
+                  LOG.info("{}: {} (misión {})", new Object[]{P.name(player.getGameProfile()), a.action(), a.number()});
                } else if (!result.ok()) {
-                  P.name(LOG.info("{}: '{}' no se pudo: {}", new Object[]{player.getGameProfile()), a.action(), result.message()});
+                  LOG.info("{}: '{}' no se pudo: {}", new Object[]{P.name(player.getGameProfile()), a.action(), result.message()});
                }
 
                send(player, a.action().equals("open"), result, focus);
@@ -636,4 +636,4 @@ public final class MissionAdmin {
          return TYPE;
       }
    }
-}P.name(
+}

@@ -61,10 +61,10 @@ public final class LimboFlashbang extends Monster {
 
    public static void register() {
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Limbo.id("limbo_flashbang"));
-      TYPE = (EntityType<LimboFlashbang>)P.build(Registry.register(
+      TYPE = (EntityType<LimboFlashbang>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(LimboFlashbang::new, MobCategory.MONSTER).sized(0.75F, 2.0F).eyeHeight(1.72F).clientTrackingRange(10), key)
+         P.build(Builder.of(LimboFlashbang::new, MobCategory.MONSTER).sized(0.75F, 2.0F).eyeHeight(1.72F).clientTrackingRange(10), key)
       );
       FabricDefaultAttributeRegistry.register(
          TYPE,
@@ -171,7 +171,7 @@ public final class LimboFlashbang extends Monster {
    }
 
    public static boolean trySpawn(ServerPlayer p) {
-      ServerLevel l = p.level());
+      ServerLevel l = ((net.minecraft.server.level.ServerLevel)p.level());
       if (Limbo.is(l)
          && Limbo.eligible(p)
          && LimboAccess.allowed(p)
@@ -202,11 +202,11 @@ public final class LimboFlashbang extends Monster {
             if (layout.walkable(LimboLayout.logicalX(x), z) && l.hasChunkAt(new BlockPos(x, p.blockPosition().getY(), z))) {
                for (int y = p.blockPosition().getY() + 4; y >= p.blockPosition().getY() - 6; y--) {
                   BlockPos pos = new BlockPos(x, y, z);
-                  if P.isSolidRender((l.getBlockState(pos).isAir()
+                  if (l.getBlockState(pos).isAir()
                      && l.getBlockState(pos.above()).isAir()
-                     && l.getBlockState(pos.below()))
+                     && P.isSolidRender(l.getBlockState(pos.below()))
                      && l.getFluidState(pos.below()).isEmpty()) {
-                     LimboFlashbang mob = (LimboFlashbang)TYPE.create(l, EntitySpawnReason.NATURAL);
+                     LimboFlashbang mob = (LimboFlashbang)ar.hombrosafio.compat.P.create(TYPE, l, EntitySpawnReason.NATURAL);
                      if (mob == null) {
                         return false;
                      }
@@ -274,4 +274,4 @@ public final class LimboFlashbang extends Monster {
          return TYPE;
       }
    }
-}((net.minecraft.server.level.ServerLevel)
+}

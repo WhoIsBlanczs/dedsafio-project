@@ -69,14 +69,14 @@ public final class NuclearCreepers implements ModInitializer {
 
    public void onInitialize() {
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id("nuclear_creeper"));
-      TYPE = (EntityType<NuclearCreeper>)P.build(Registry.register(
+      TYPE = (EntityType<NuclearCreeper>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(NuclearCreeper::new, MobCategory.MONSTER).sized(0.7F, 1.9F).eyeHeight(1.6F).fireImmune().clientTrackingRange(12), key)
+         P.build(Builder.of(NuclearCreeper::new, MobCategory.MONSTER).sized(0.7F, 1.9F).eyeHeight(1.6F).fireImmune().clientTrackingRange(12), key)
       );
       FabricDefaultAttributeRegistry.register(TYPE, NuclearCreeper.createAttributes());
       ResourceKey<Item> eggKey = ResourceKey.create(Registries.ITEM, id("nuclear_creeper_spawn_egg"));
-      SPAWN_EGG = (Item)Registry.register(BuiltInRegistries.ITEM, eggKey, new SpawnEggItem(new Properties().spawnEgg(TYPE)));
+      SPAWN_EGG = (Item)Registry.register(BuiltInRegistries.ITEM, eggKey, new SpawnEggItem(TYPE, 0xFFFFFF, 0xFFFFFF, new Properties()));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register((ModifyEntries)output -> output.accept(SPAWN_EGG));
       ResourceKey<Item> sphereKey = ResourceKey.create(Registries.ITEM, id("esfera_radiactiva"));
       ESFERA_RADIACTIVA = (Item)Registry.register(
@@ -173,7 +173,7 @@ public final class NuclearCreepers implements ModInitializer {
          null, level.damageSources().explosion(null, null), SAFE_NUCLEAR_EXPLOSION, cx + 0.5, surfaceY + 1.0, cz + 0.5, 5.0F, false, ExplosionInteraction.NONE
       );
       sculptNuclearCrater(level, cx, surfaceY, cz);
-      NuclearCreeper creeper = (NuclearCreeper)TYPE.create(level, EntitySpawnReason.COMMAND);
+      NuclearCreeper creeper = (NuclearCreeper)ar.hombrosafio.compat.P.create(TYPE, level, EntitySpawnReason.COMMAND);
       if (creeper == null) {
          return null;
       }

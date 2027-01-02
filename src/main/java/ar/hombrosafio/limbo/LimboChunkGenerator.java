@@ -22,7 +22,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.level.levelgen.blending.Blender;
-import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 
 public final class LimboChunkGenerator extends ChunkGenerator {
    public static final MapCodec<LimboChunkGenerator> CODEC = BiomeSource.CODEC.fieldOf("biome_source").xmap(LimboChunkGenerator::new, g -> g.biomeSource);
@@ -111,7 +110,7 @@ public final class LimboChunkGenerator extends ChunkGenerator {
    public void spawnOriginalMobs(WorldGenRegion r) {
    }
 
-   public void addDebugScreenInfo(List<String> out, RandomState r, BlockPos p, SamplerContext c) {
+   public void addDebugScreenInfo(List<String> out, RandomState r, BlockPos p) {
       out.add("Limbo: laberinto / corredor / torres");
    }
 

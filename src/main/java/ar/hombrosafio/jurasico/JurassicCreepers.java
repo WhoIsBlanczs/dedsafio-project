@@ -32,15 +32,15 @@ public final class JurassicCreepers {
 
    public static void register() {
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, JurassicContent.id("jurassic_creeper"));
-      TYPE = (EntityType<JurassicCreeper>)P.build(Registry.register(
+      TYPE = (EntityType<JurassicCreeper>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(JurassicCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).eyeHeight(1.45F).clientTrackingRange(10), key)
+         P.build(Builder.of(JurassicCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).eyeHeight(1.45F).clientTrackingRange(10), key)
       );
       FabricDefaultAttributeRegistry.register(TYPE, JurassicCreeper.createAttributes());
       SpawnPlacements.register(TYPE, SpawnPlacementTypes.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
       ResourceKey<Item> eggKey = ResourceKey.create(Registries.ITEM, JurassicContent.id("jurassic_creeper_spawn_egg"));
-      SPAWN_EGG = (Item)Registry.register(BuiltInRegistries.ITEM, eggKey, new SpawnEggItem(new Properties().spawnEgg(TYPE)));
+      SPAWN_EGG = (Item)Registry.register(BuiltInRegistries.ITEM, eggKey, new SpawnEggItem(TYPE, 0xFFFFFF, 0xFFFFFF, new Properties()));
       JurassicContent.ITEMS.put("jurassic_creeper_spawn_egg", SPAWN_EGG);
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register((ModifyEntries)out -> out.accept(SPAWN_EGG));
       VineTrapManager.register();

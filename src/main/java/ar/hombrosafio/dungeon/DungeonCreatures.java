@@ -60,7 +60,7 @@ public final class DungeonCreatures {
 
    private static <T extends Mob> EntityType<T> register(String name, Builder<T> builder) {
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id(name));
-      return (EntityType<T>)P.build(Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.clientTrackingRange(10), key));
+      return (EntityType<T>)Registry.register(BuiltInRegistries.ENTITY_TYPE, key, P.build(builder.clientTrackingRange(10), key));
    }
 
    public static final class Archer extends Pillager {

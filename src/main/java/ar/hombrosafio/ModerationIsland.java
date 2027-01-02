@@ -383,7 +383,7 @@ public final class ModerationIsland {
                      p.stopRiding();
                      P.teleportTo(p, s.overworld(), d.x + 0.5, 221.0, d.z + 0.5, Set.of(), p.getYRot(), 0.0F, true);
                      p.setDeltaMovement(Vec3.ZERO);
-                     p.fallDistance = 0.0;
+                     p.fallDistance = (float)(0.0);
                   }
                }
             } else if (state.moderatorIslandConfined) {

@@ -56,10 +56,10 @@ public final class GlebaMobs {
       GlebaSounds.register();
       PayloadTypeRegistry.playS2C().register(FluidHallucinationPayload.TYPE, FluidHallucinationPayload.CODEC);
       ResourceKey<EntityType<?>> n = ResourceKey.create(Registries.ENTITY_TYPE, Spaceflight.id("blood_nautilus"));
-      NAUTILUS = (EntityType<BloodNautilus>)P.build(Registry.register(
+      NAUTILUS = (EntityType<BloodNautilus>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          n,
-         Builder.of(BloodNautilus::new, MobCategory.MONSTER).sized(1.7F, 1.6F).clientTrackingRange(10).updateInterval(2), n)
+         P.build(Builder.of(BloodNautilus::new, MobCategory.MONSTER).sized(1.7F, 1.6F).clientTrackingRange(10).updateInterval(2), n)
       );
       FabricDefaultAttributeRegistry.register(
          NAUTILUS,
@@ -73,18 +73,18 @@ public final class GlebaMobs {
             .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
       );
       ResourceKey<EntityType<?>> c = ResourceKey.create(Registries.ENTITY_TYPE, Spaceflight.id("yellow_creeper"));
-      CREEPER = (EntityType<YellowCreeper>)P.build(Registry.register(
-         BuiltInRegistries.ENTITY_TYPE, c, Builder.of(YellowCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).clientTrackingRange(10), c)
+      CREEPER = (EntityType<YellowCreeper>)Registry.register(
+         BuiltInRegistries.ENTITY_TYPE, c, P.build(Builder.of(YellowCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).clientTrackingRange(10), c)
       );
       FabricDefaultAttributeRegistry.register(
          CREEPER,
          Creeper.createAttributes().add(Attributes.MAX_HEALTH, Profile.FLUID_CREEPER.health).add(Attributes.SCALE, 0.92).add(Attributes.MOVEMENT_SPEED, 0.34)
       );
       ResourceKey<EntityType<?>> h = ResourceKey.create(Registries.ENTITY_TYPE, Spaceflight.id("gleba_headcrab"));
-      HEADCRAB = (EntityType<GlebaHeadcrab>)P.build(Registry.register(
+      HEADCRAB = (EntityType<GlebaHeadcrab>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          h,
-         Builder.of(GlebaHeadcrab::new, MobCategory.MONSTER).sized(1.15F, 1.05F).clientTrackingRange(10).updateInterval(2), h)
+         P.build(Builder.of(GlebaHeadcrab::new, MobCategory.MONSTER).sized(1.15F, 1.05F).clientTrackingRange(10).updateInterval(2), h)
       );
       FabricDefaultAttributeRegistry.register(
          HEADCRAB,
@@ -95,10 +95,10 @@ public final class GlebaMobs {
             .add(Attributes.FOLLOW_RANGE, 24.0)
       );
       ResourceKey<EntityType<?>> red = ResourceKey.create(Registries.ENTITY_TYPE, Spaceflight.id("gleba_red_brain"));
-      RED_BRAIN = (EntityType<GlebaHeadcrab>)P.build(Registry.register(
+      RED_BRAIN = (EntityType<GlebaHeadcrab>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          red,
-         Builder.of(GlebaHeadcrab::new, MobCategory.MONSTER).sized(1.15F, 1.05F).clientTrackingRange(10).updateInterval(2), red)
+         P.build(Builder.of(GlebaHeadcrab::new, MobCategory.MONSTER).sized(1.15F, 1.05F).clientTrackingRange(10).updateInterval(2), red)
       );
       FabricDefaultAttributeRegistry.register(
          RED_BRAIN,
@@ -187,10 +187,10 @@ public final class GlebaMobs {
 
    private static EntityType<GlebaParasite> parasite(String name, float w, float h, Profile stats, double speed) {
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Spaceflight.id(name));
-      EntityType<GlebaParasite> type = (EntityType<GlebaParasite>)P.build(Registry.register(
+      EntityType<GlebaParasite> type = (EntityType<GlebaParasite>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(GlebaParasite::new, MobCategory.MONSTER).sized(w, h).clientTrackingRange(8).updateInterval(2), key)
+         P.build(Builder.of(GlebaParasite::new, MobCategory.MONSTER).sized(w, h).clientTrackingRange(8).updateInterval(2), key)
       );
       FabricDefaultAttributeRegistry.register(
          type,
@@ -206,7 +206,7 @@ public final class GlebaMobs {
 
    private static void egg(String name, EntityType<?> type) {
       ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Spaceflight.id(name + "_spawn_egg"));
-      SpawnEggItem egg = (SpawnEggItem)Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Properties().spawnEgg(type)));
+      SpawnEggItem egg = (SpawnEggItem)Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(type, 0xFFFFFF, 0xFFFFFF, new Properties()));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register((ModifyEntries)out -> out.accept(egg));
    }
 

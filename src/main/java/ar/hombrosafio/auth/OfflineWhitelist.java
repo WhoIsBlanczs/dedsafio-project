@@ -99,13 +99,13 @@ public final class OfflineWhitelist {
          if (registered.isPresent()) {
             UUID id = (UUID)registered.get();
             ServerPlayer online = server.getPlayerList().getPlayer(id);
-            return Optional.of(P.name(new NameAndId(id, online != null ? online.getGameProfile()) : (String)saved.getOrDefault(id, name)));
+            return Optional.of(new NameAndId(id, online != null ? P.name(online.getGameProfile()) : (String)saved.getOrDefault(id, name)));
          } else {
-            List<ServerPlayer> online = server.getPlayerList().getPlayers().stream().filter(p -> p.getGameProfile()).equalsIgnoreCase(name)).toList();
+            List<ServerPlayer> online = server.getPlayerList().getPlayers().stream().filter(p -> P.name(p.getGameProfile()).equalsIgnoreCase(name)).toList();
             if (online.size() > 1) {
                throw new IllegalStateException("Hay identidades ambiguas para " + name);
             } else if (online.size() == 1) {
-               return P.nameAndId(Optional.of(((ServerPlayer)online.getFirst())));
+               return Optional.of(P.nameAndId(((ServerPlayer)online.getFirst())));
             } else {
                List<Entry<UUID, String>> matches = saved.entrySet().stream().filter(e -> ((String)e.getValue()).equalsIgnoreCase(name)).toList();
                if (matches.size() > 1) {
@@ -272,4 +272,4 @@ public final class OfflineWhitelist {
          return "Whitelist: " + changed + " entradas por corregir; " + unknown + " sin identidad confirmada (se conservan).";
       }
    }
-}P.name(
+}

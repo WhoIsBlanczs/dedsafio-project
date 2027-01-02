@@ -144,7 +144,7 @@ public final class NetheriteHammer {
                   recipient.containerMenu.broadcastChanges();
                }
 
-               ServerLevel level = user.level());
+               ServerLevel level = ((net.minecraft.server.level.ServerLevel)user.level());
                level.sendParticles(
                   ParticleTypes.HAPPY_VILLAGER, recipient.getX(), recipient.getY() + 1.0, recipient.getZ(), target == null ? 12 : 24, 0.4, 0.65, 0.4, 0.05
                );
@@ -233,4 +233,4 @@ public final class NetheriteHammer {
          tooltip.accept(Component.translatable("tooltip.hombrosafio.hammer.cost", new Object[]{20, 10}).withStyle(ChatFormatting.GREEN));
       }
    }
-}((net.minecraft.server.level.ServerLevel)
+}

@@ -426,7 +426,7 @@ public final class MapacheBoss {
 
    private static void transformTick(ServerPlayer player) {
       int t = transforming++;
-      ServerLevel level = player.level());
+      ServerLevel level = ((net.minecraft.server.level.ServerLevel)player.level());
       if (t == 8 && CPM) {
          MapacheCpm.play(player, "transformar");
       }
@@ -475,7 +475,7 @@ public final class MapacheBoss {
 
    private static void becomeBeast(ServerPlayer player) {
       transforming = -1;
-      ServerLevel level = player.level());
+      ServerLevel level = ((net.minecraft.server.level.ServerLevel)player.level());
       if (CPM) {
          MapacheCpm.wear(player, "mapache_malvado");
       }
@@ -503,7 +503,7 @@ public final class MapacheBoss {
    private static void updateBar(ServerPlayer player) {
       if (bar != null) {
          bar.setProgress(Math.clamp(player.getHealth() / player.getMaxHealth(), 0.0F, 1.0F));
-         ServerLevel level = player.level());
+         ServerLevel level = ((net.minecraft.server.level.ServerLevel)player.level());
 
          for (ServerPlayer p : List.copyOf(bar.getPlayers())) {
             if (p.level() != level || p.distanceToSqr(player) > 65536.0 || p.isRemoved()) {
@@ -520,7 +520,7 @@ public final class MapacheBoss {
    }
 
    private static void defeated(ServerPlayer player) {
-      ServerLevel level = player.level());
+      ServerLevel level = ((net.minecraft.server.level.ServerLevel)player.level());
       MinecraftServer server = level.getServer();
       level.playSound(null, player.blockPosition(), (SoundEvent)SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 4.0F, 0.9F);
       level.playSound(null, player.blockPosition(), SoundEvents.RAVAGER_DEATH, SoundSource.HOSTILE, 4.0F, 0.7F);
@@ -605,4 +605,4 @@ public final class MapacheBoss {
    private static void immediateRespawn(ServerPlayer player, boolean on) {
       player.connection.send(new ClientboundGameEventPacket(ClientboundGameEventPacket.IMMEDIATE_RESPAWN, on ? 1.0F : 0.0F));
    }
-}((net.minecraft.server.level.ServerLevel)((net.minecraft.server.level.ServerLevel)((net.minecraft.server.level.ServerLevel)((net.minecraft.server.level.ServerLevel)
+}

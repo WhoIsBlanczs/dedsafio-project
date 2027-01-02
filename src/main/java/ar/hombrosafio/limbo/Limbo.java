@@ -105,8 +105,8 @@ public final class Limbo {
       );
       Registry.register(BuiltInRegistries.CHUNK_GENERATOR, id("limbo"), LimboChunkGenerator.CODEC);
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id("limbo_reaper"));
-      REAPER = (EntityType<LimboReaper>)P.build(Registry.register(
-         BuiltInRegistries.ENTITY_TYPE, key, Builder.of(LimboReaper::new, MobCategory.MISC).sized(0.6F, 1.5F).clientTrackingRange(12), key)
+      REAPER = (EntityType<LimboReaper>)Registry.register(
+         BuiltInRegistries.ENTITY_TYPE, key, P.build(Builder.of(LimboReaper::new, MobCategory.MISC).sized(0.6F, 1.5F).clientTrackingRange(12), key)
       );
       FabricDefaultAttributeRegistry.register(
          REAPER,
@@ -244,7 +244,7 @@ public final class Limbo {
                                              ))
                                           .then(Commands.literal("parca").executes(c -> {
                                              ServerPlayer p = ((CommandSourceStack)c.getSource()).getPlayerOrException();
-                                             LimboReaper mob = (LimboReaper)REAPER.create(p.level(), EntitySpawnReason.COMMAND);
+                                             LimboReaper mob = (LimboReaper)ar.hombrosafio.compat.P.create(REAPER, p.level(), EntitySpawnReason.COMMAND);
                                              if (mob == null) {
                                                 return 0;
                                              }
@@ -407,7 +407,7 @@ public final class Limbo {
          return null;
       }
 
-      LimboReaper mob = (LimboReaper)REAPER.create(level, EntitySpawnReason.TRIGGERED);
+      LimboReaper mob = (LimboReaper)ar.hombrosafio.compat.P.create(REAPER, level, EntitySpawnReason.TRIGGERED);
       if (mob == null) {
          return null;
       }
@@ -528,7 +528,7 @@ public final class Limbo {
       boolean moved = p.level() == level && p.position().distanceToSqr(Vec3.atBottomCenterOf(pos)) < 4.0;
       if (moved) {
          p.setDeltaMovement(Vec3.ZERO);
-         p.fallDistance = 0.0;
+         p.fallDistance = (float)(0.0);
          if (!is(level)) {
             inside.remove(p.getUUID());
          }

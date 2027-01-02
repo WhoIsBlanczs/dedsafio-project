@@ -67,14 +67,14 @@ public final class GreenMerchants {
       ResourceKey<Item> crystalKey = ResourceKey.create(Registries.ITEM, id("cristal_verde"));
       CRYSTAL = (Item)Registry.register(BuiltInRegistries.ITEM, crystalKey, new Item(new Properties()));
       ResourceKey<Item> eggKey = ResourceKey.create(Registries.ITEM, id("comerciante_spawn_egg"));
-      SPAWN_EGG = (Item)Registry.register(BuiltInRegistries.ITEM, eggKey, new SpawnEggItem(new Properties().spawnEgg(TYPE)));
+      SPAWN_EGG = (Item)Registry.register(BuiltInRegistries.ITEM, eggKey, new SpawnEggItem(TYPE, 0xFFFFFF, 0xFFFFFF, new Properties()));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register((ModifyEntries)output -> output.accept(SPAWN_EGG));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register((ModifyEntries)output -> output.accept(CRYSTAL));
       ResourceKey<EntityType<?>> dormantKey = ResourceKey.create(Registries.ENTITY_TYPE, id("comerciante_apagado"));
-      DORMANT_TYPE = (EntityType<DormantMerchantEntity>)P.noLootTable(Registry.register(
+      DORMANT_TYPE = (EntityType<DormantMerchantEntity>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          dormantKey,
-         Builder.of(DormantMerchantEntity::new, MobCategory.MISC).sized(1.3F, 1.82F).clientTrackingRange(8).fireImmune()).build(dormantKey)
+         P.noLootTable(Builder.of(DormantMerchantEntity::new, MobCategory.MISC).sized(1.3F, 1.82F).clientTrackingRange(8).fireImmune()).build(dormantKey)
       );
       ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id("comerciante_apagado"));
       DORMANT_BLOCK = (DormantMerchantBlock)Registry.register(

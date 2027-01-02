@@ -287,13 +287,11 @@ public final class SergioEntity extends PathfinderMob implements GeoEntity, Inve
 
    public void registerControllers(ControllerRegistrar controllers) {
       controllers.add(
-         new AnimationController(
-            "movement", 5, state -> state.setAndContinue(RawAnimation.begin().thenLoop(state.isMoving() ? "animation.sergio.walk" : "animation.sergio.idle"))
+         new AnimationController(this, "movement", 5, state -> state.setAndContinue(RawAnimation.begin().thenLoop(state.isMoving() ? "animation.sergio.walk" : "animation.sergio.idle"))
          )
       );
       controllers.add(
-         new AnimationController(
-            "talk", 3, state -> this.isTalking() ? state.setAndContinue(RawAnimation.begin().thenLoop("animation.sergio.talk")) : PlayState.STOP
+         new AnimationController(this, "talk", 3, state -> this.isTalking() ? state.setAndContinue(RawAnimation.begin().thenLoop("animation.sergio.talk")) : PlayState.STOP
          )
       );
    }

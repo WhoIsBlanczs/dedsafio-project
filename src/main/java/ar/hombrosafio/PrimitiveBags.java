@@ -51,7 +51,7 @@ public final class PrimitiveBags {
    public static boolean open(ServerPlayer player, InteractionHand hand) {
       if (player.isAlive() && !player.isSpectator() && AuthManager.getInstance().isAuthenticated(player.getUUID())) {
          player.closeContainer();
-         final int slot = hand == InteractionHand.MAIN_HAND ? player.getInventory()) : 40;
+         final int slot = hand == InteractionHand.MAIN_HAND ? P.getSelectedSlot(player.getInventory()) : 40;
          final ItemStack stack = player.getInventory().getItem(slot);
          return stack.getItem() instanceof PrimitiveBagItem && stack.getCount() == 1 ? player.openMenu(new ExtendedScreenHandlerFactory<Integer>() {
             public Integer getScreenOpeningData(ServerPlayer viewer) {
@@ -74,4 +74,4 @@ public final class PrimitiveBags {
    static boolean canStore(ItemStack stack) {
       return stack.isEmpty() || stack.getItem().canFitInsideContainerItems();
    }
-}P.getSelectedSlot(
+}

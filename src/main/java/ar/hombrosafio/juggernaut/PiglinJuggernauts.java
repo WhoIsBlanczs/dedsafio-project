@@ -64,14 +64,14 @@ public final class PiglinJuggernauts implements ModInitializer {
    public void onInitialize() {
       PiglinJuggernautSounds.register();
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id("piglin_juggernaut"));
-      TYPE = (EntityType<PiglinJuggernaut>)P.build(Registry.register(
+      TYPE = (EntityType<PiglinJuggernaut>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(PiglinJuggernaut::new, MobCategory.MONSTER).sized(1.5F, 3.6F).eyeHeight(2.95F).fireImmune().clientTrackingRange(12), key)
+         P.build(Builder.of(PiglinJuggernaut::new, MobCategory.MONSTER).sized(1.5F, 3.6F).eyeHeight(2.95F).fireImmune().clientTrackingRange(12), key)
       );
       FabricDefaultAttributeRegistry.register(TYPE, PiglinJuggernaut.createAttributes());
       ResourceKey<Item> eggKey = ResourceKey.create(Registries.ITEM, id("piglin_juggernaut_spawn_egg"));
-      SPAWN_EGG = (Item)Registry.register(BuiltInRegistries.ITEM, eggKey, new SpawnEggItem(new Properties().spawnEgg(TYPE)));
+      SPAWN_EGG = (Item)Registry.register(BuiltInRegistries.ITEM, eggKey, new SpawnEggItem(TYPE, 0xFFFFFF, 0xFFFFFF, new Properties()));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register((ModifyEntries)output -> output.accept(SPAWN_EGG));
       ResourceKey<Item> beltKey = ResourceKey.create(Registries.ITEM, id("cinturon_dorado"));
       CINTURON_DORADO = (Item)Registry.register(BuiltInRegistries.ITEM, beltKey, new Item(new Properties().rarity(Rarity.EPIC).fireResistant()));
@@ -161,7 +161,7 @@ public final class PiglinJuggernauts implements ModInitializer {
          null, level.damageSources().explosion(null, null), SAFE_METEOR_EXPLOSION, cx + 0.5, surfaceY + 1.0, cz + 0.5, 4.5F, false, ExplosionInteraction.NONE
       );
       sculptMeteorCrater(level, cx, surfaceY, cz);
-      PiglinJuggernaut boss = (PiglinJuggernaut)TYPE.create(level, EntitySpawnReason.COMMAND);
+      PiglinJuggernaut boss = (PiglinJuggernaut)ar.hombrosafio.compat.P.create(TYPE, level, EntitySpawnReason.COMMAND);
       if (boss == null) {
          return null;
       }

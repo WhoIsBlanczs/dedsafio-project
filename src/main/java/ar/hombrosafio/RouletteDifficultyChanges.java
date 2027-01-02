@@ -546,11 +546,11 @@ public final class RouletteDifficultyChanges {
          if (level.hasChunkAt(new BlockPos(x, p.getBlockY(), z))) {
             for (int y = p.getBlockY() + 8; y >= p.getBlockY() - 8; y--) {
                BlockPos pos = new BlockPos(x, y, z);
-               if P.isSolidRender((level.getBlockState(pos).isAir()
+               if (level.getBlockState(pos).isAir()
                   && level.getBlockState(pos.above()).isAir()
-                  && level.getBlockState(pos.below()))
+                  && P.isSolidRender(level.getBlockState(pos.below()))
                   && level.getFluidState(pos.below()).isEmpty()) {
-                  LimboFlashbang mob = (LimboFlashbang)LimboFlashbang.TYPE.create(level, EntitySpawnReason.NATURAL);
+                  LimboFlashbang mob = (LimboFlashbang)ar.hombrosafio.compat.P.create(LimboFlashbang.TYPE, level, EntitySpawnReason.NATURAL);
                   if (mob == null) {
                      return false;
                   }

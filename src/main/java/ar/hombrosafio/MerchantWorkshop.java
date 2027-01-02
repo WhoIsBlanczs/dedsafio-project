@@ -38,7 +38,7 @@ public final class MerchantWorkshop {
       DILITIO_BLOCK_ITEM = (Item)Registry.register(
          BuiltInRegistries.ITEM,
          itemKey,
-         P.useBlockDescriptionPrefix(new BlockItem(DILITIO_BLOCK, new net.minecraft.world.item.Item.Properties()))
+         new BlockItem(DILITIO_BLOCK, P.useBlockDescriptionPrefix(new net.minecraft.world.item.Item.Properties()))
       );
       ((BlockItem)DILITIO_BLOCK_ITEM).registerBlocks(Item.BY_BLOCK, DILITIO_BLOCK_ITEM);
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register((ModifyEntries)output -> output.accept(DILITIO_BLOCK_ITEM));

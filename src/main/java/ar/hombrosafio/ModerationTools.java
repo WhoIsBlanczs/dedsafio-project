@@ -154,7 +154,7 @@ public final class ModerationTools implements ModInitializer {
 
    public static void inspectBlock(ServerPlayer admin, BlockPos requested) {
       require(admin);
-      ServerLevel level = admin.level());
+      ServerLevel level = ((net.minecraft.server.level.ServerLevel)admin.level());
       BlockPos pos = requested.immutable();
       if (!level.hasChunkAt(pos)) {
          throw new IllegalStateException("Ese bloque no está cargado.");
@@ -418,7 +418,7 @@ public final class ModerationTools implements ModInitializer {
                                     destination.getXRot(),
                                     true
                                  );
-                                 who.fallDistance = 0.0;
+                                 who.fallDistance = (float)(0.0);
                                  ModerationIsland.release(who);
                                  audit(p, (bring ? "traer " : "tp ") + target.getName().getString());
                               } else {
@@ -516,10 +516,10 @@ public final class ModerationTools implements ModInitializer {
 
    private static boolean mayEdit(ServerPlayer admin, ServerPlayer target) {
       return connected(target)
-         && P.permissions((
+         && (
             ModeratorAccess.admin(admin.createCommandSourceStack())
                || admin == target
-               || !ModeratorAccess.moderator(target) && !target.createCommandSourceStack()).hasPermission(Permissions.COMMANDS_GAMEMASTER)
+               || !ModeratorAccess.moderator(target) && !P.permissions(target.createCommandSourceStack()).hasPermission(Permissions.COMMANDS_GAMEMASTER)
          );
    }
 
@@ -540,7 +540,7 @@ public final class ModerationTools implements ModInitializer {
 
    public static void editBlock(ServerPlayer admin, BlockPos requested) {
       require(admin);
-      ServerLevel level = admin.level());
+      ServerLevel level = ((net.minecraft.server.level.ServerLevel)admin.level());
       BlockPos pos = requested.immutable();
       if (!level.hasChunkAt(pos)) {
          throw new IllegalStateException("Bloque no cargado.");
@@ -825,4 +825,4 @@ public final class ModerationTools implements ModInitializer {
          return ((PinChestEntity)this.pair.get(slot / 27)).getBlockPos();
       }
    }
-}((net.minecraft.server.level.ServerLevel)((net.minecraft.server.level.ServerLevel)
+}

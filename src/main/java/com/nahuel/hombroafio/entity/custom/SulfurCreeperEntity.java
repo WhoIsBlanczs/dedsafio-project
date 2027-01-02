@@ -27,8 +27,7 @@ public class SulfurCreeperEntity extends Creeper implements GeoEntity {
 
    public void registerControllers(ControllerRegistrar controllers) {
       controllers.add(
-         new AnimationController(
-            "controller",
+         new AnimationController(this, "controller",
             5,
             event -> {
                if (this.getSwelling(0.0F) > 0.0F) {

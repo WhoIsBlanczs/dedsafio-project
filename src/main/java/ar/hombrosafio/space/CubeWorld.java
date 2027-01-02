@@ -359,7 +359,7 @@ public final class CubeWorld {
          }
 
          if (d.center == Long.MIN_VALUE) {
-            BlockPos spawn = server.overworld()).pos();
+            BlockPos spawn = P.getRespawnData(server.overworld()).pos();
             d.center = new BlockPos(spawn.getX(), 1000, spawn.getZ() + 700).asLong();
          }
 
@@ -927,4 +927,4 @@ public final class CubeWorld {
          this.setDirty();
       }
    }
-}P.getRespawnData(
+}

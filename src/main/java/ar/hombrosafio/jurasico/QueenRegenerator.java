@@ -66,7 +66,7 @@ public final class QueenRegenerator extends PathfinderMob implements GeoEntity {
                double x = queen.getX() + Math.cos(angle) * radius;
                double z = queen.getZ() + Math.sin(angle) * radius;
                double y = QueenHazard.ground(level, x, queen.getY(), z) - 0.035;
-               QueenRegenerator bulb = (QueenRegenerator)JurassicEntities.QUEEN_BULB.create(level, EntitySpawnReason.EVENT);
+               QueenRegenerator bulb = (QueenRegenerator)ar.hombrosafio.compat.P.create(JurassicEntities.QUEEN_BULB, level, EntitySpawnReason.EVENT);
                if (bulb != null) {
                   bulb.bind(queen);
                   bulb.setPos(x, y, z);
@@ -147,7 +147,7 @@ public final class QueenRegenerator extends PathfinderMob implements GeoEntity {
          double angle = attempt * Math.PI / 4.0;
          double x = this.getX() + Math.cos(angle) * 2.2;
          double z = this.getZ() + Math.sin(angle) * 2.2;
-         QueenRegenerator sprout = (QueenRegenerator)JurassicEntities.QUEEN_HEALER.create(level, EntitySpawnReason.EVENT);
+         QueenRegenerator sprout = (QueenRegenerator)ar.hombrosafio.compat.P.create(JurassicEntities.QUEEN_HEALER, level, EntitySpawnReason.EVENT);
          if (sprout == null) {
             return;
          }
@@ -226,8 +226,7 @@ public final class QueenRegenerator extends PathfinderMob implements GeoEntity {
 
    public void registerControllers(ControllerRegistrar controllers) {
       controllers.add(
-         new AnimationController(
-            "movement",
+         new AnimationController(this, "movement",
             3,
             event -> event.setAndContinue(
                RawAnimation.begin()

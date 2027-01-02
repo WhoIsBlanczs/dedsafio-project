@@ -236,7 +236,7 @@ public final class PhoraBlaster extends Item {
       PhoraBlaster gun = weaponOf(stack);
       if (gun != null && !p.isSpectator() && !Gulag.blocksBlaster(p)) {
          PhoraBlaster.Spec s = gun.spec();
-         ServerLevel l = p.level());
+         ServerLevel l = ((net.minecraft.server.level.ServerLevel)p.level());
          long now = l.getGameTime();
          Long last = (Long)LAST_SHOT.get(p.getUUID());
          if (last != null && now - last < s.fireInterval() - 1 && now >= last) {
@@ -270,7 +270,7 @@ public final class PhoraBlaster extends Item {
          PhoraBlaster.Spec s = gun.spec();
          PhoraBlaster.Magazine m = magazine(stack);
          if (!m.reloading() && m.ammo() < s.magazine()) {
-            ServerLevel l = p.level());
+            ServerLevel l = ((net.minecraft.server.level.ServerLevel)p.level());
             stack.set(MAGAZINE_DATA, new PhoraBlaster.Magazine(m.ammo(), l.getGameTime() + s.reloadTicks()));
             l.playSound(null, p.blockPosition(), SOUND_RELOAD_START, SoundSource.PLAYERS, 0.65F, 1.0F);
          }
@@ -421,4 +421,4 @@ public final class PhoraBlaster extends Item {
       float adsTz
    ) {
    }
-}((net.minecraft.server.level.ServerLevel)((net.minecraft.server.level.ServerLevel)
+}

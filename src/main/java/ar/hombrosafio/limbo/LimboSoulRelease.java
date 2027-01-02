@@ -72,7 +72,7 @@ public final class LimboSoulRelease {
 
          String receipt = LimboContent.receipt(stack);
          pending.put(p.getUUID(), new LimboSoulRelease.Pending(collectorId(stack), receipt, 60));
-         ServerLevel l = p.level());
+         ServerLevel l = ((net.minecraft.server.level.ServerLevel)p.level());
          crack(p, 0.3F, 2.0F);
          l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.getX(), p.getY() + 1.0, p.getZ(), 12, 0.3, 0.3, 0.3, 0.01);
          P.sendOverlayMessage(p, Component.literal("El Recolector de Almas se está quebrando...").withStyle(ChatFormatting.AQUA));
@@ -89,13 +89,13 @@ public final class LimboSoulRelease {
    private static void crackAt(ServerPlayer p, int ticksLeft) {
       if (ticksLeft == 38) {
          crack(p, 0.45F, 1.85F);
-         p.level()
+         P.sendParticles(p.level()
             , 
                new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GLASS.defaultBlockState()), p.getX(), p.getY() + 1.0, p.getZ(), 4, 0.15, 0.15, 0.15, 0.02
             );
       } else if (ticksLeft == 16) {
          crack(p, 0.65F, 1.65F);
-         p.level()
+         P.sendParticles(p.level()
             , 
                new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GLASS.defaultBlockState()), p.getX(), p.getY() + 1.0, p.getZ(), 8, 0.2, 0.2, 0.2, 0.04
             );
@@ -104,7 +104,7 @@ public final class LimboSoulRelease {
 
    private static String collectorId(ItemStack stack) {
       CustomData data = (CustomData)stack.get(DataComponents.CUSTOM_DATA);
-      return data == null ? "" : data.copyTag(), "LimboCollectorId", "");
+      return data == null ? "" : P.getStringOr(data.copyTag(), "LimboCollectorId", "");
    }
 
    private static void shatter(ServerPlayer p, LimboSoulRelease.Pending waiting) {
@@ -127,7 +127,7 @@ public final class LimboSoulRelease {
             inv.setItem(slot, ItemStack.EMPTY);
             inv.setChanged();
             p.containerMenu.broadcastChanges();
-            ServerLevel l = p.level());
+            ServerLevel l = ((net.minecraft.server.level.ServerLevel)p.level());
             PlayerState state = Hombrosafio.instance().getPlayerState(p);
             if (state.limboSoulToken == null || state.limboSoulToken.isEmpty()) {
                state.limboSoulToken = UUID.randomUUID().toString();
@@ -143,7 +143,7 @@ public final class LimboSoulRelease {
                new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GLASS.defaultBlockState()), p.getX(), p.getY() + 1.2, p.getZ(), 24, 0.25, 0.25, 0.25, 0.12
             );
             l.sendParticles(ParticleTypes.SOUL, p.getX(), p.getY() + 2.0, p.getZ(), 30, 0.4, 0.6, 0.4, 0.04);
-            LimboGhost soul = (LimboGhost)LimboContent.SOUL.create(l, EntitySpawnReason.EVENT);
+            LimboGhost soul = (LimboGhost)ar.hombrosafio.compat.P.create(LimboContent.SOUL, l, EntitySpawnReason.EVENT);
             if (soul != null) {
                soul.owner(p, state.limboSoulToken);
                soul.release(waiting.receipt(), p.position().add(0.0, 2.3, 0.0));
@@ -160,4 +160,4 @@ public final class LimboSoulRelease {
 
    private record Pending(String collectorId, String receipt, int ticks) {
    }
-}((net.minecraft.server.level.ServerLevel)P.getStringOr(P.sendParticles(P.sendParticles(((net.minecraft.server.level.ServerLevel)
+}

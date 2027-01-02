@@ -631,7 +631,7 @@ public final class PiglinJuggernaut extends PathfinderMob implements GeoEntity {
    }
 
    public void registerControllers(ControllerRegistrar controllers) {
-      controllers.add(new AnimationController("movement", 4, state -> {
+      controllers.add(new AnimationController(this, "movement", 4, state -> {
          if (!this.isAlive()) {
             return PlayState.STOP;
          } else if (!(Boolean)state.getDataOrDefault(CHARGING_TICKET, false) && !this.isCharging()) {
@@ -643,7 +643,7 @@ public final class PiglinJuggernaut extends PathfinderMob implements GeoEntity {
             return state.setAndContinue(RawAnimation.begin().thenLoop("animation.piglin_juggernaut.charge"));
          }
       }));
-      AnimationController<PiglinJuggernaut> action = new AnimationController("action", 2, state -> PlayState.STOP);
+      AnimationController<PiglinJuggernaut> action = new AnimationController(this, "action", 2, state -> PlayState.STOP);
       action.triggerableAnim("attack_cleave", RawAnimation.begin().thenPlay("animation.piglin_juggernaut.attack_cleave"));
       action.triggerableAnim("attack_slam", RawAnimation.begin().thenPlay("animation.piglin_juggernaut.attack_slam"));
       action.triggerableAnim("charge", RawAnimation.begin().thenPlay("animation.piglin_juggernaut.charge"));

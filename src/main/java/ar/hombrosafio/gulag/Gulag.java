@@ -757,7 +757,7 @@ public final class Gulag {
       r.experienceLevel = p.experienceLevel;
       r.experienceProgress = p.experienceProgress;
       r.totalExperience = p.totalExperience;
-      r.selectedSlot = p.getInventory());
+      r.selectedSlot = P.getSelectedSlot(p.getInventory());
       RegistryOps<JsonElement> ops = p.registryAccess().createSerializationContext(JsonOps.INSTANCE);
 
       for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
@@ -812,7 +812,7 @@ public final class Gulag {
          p.setCamera(p);
          P.teleportTo(p, level, pos.x, pos.y, pos.z, Set.of(), p.getYRot(), p.getXRot(), true);
          p.setDeltaMovement(Vec3.ZERO);
-         p.fallDistance = 0.0;
+         p.fallDistance = (float)(0.0);
       } finally {
          transferring = false;
       }
@@ -887,7 +887,7 @@ public final class Gulag {
             p.getInventory().setItem(i, (ItemStack)items.get(i));
          }
 
-         p.getInventory(), r.selectedSlot);
+         P.setSelectedSlot(p.getInventory(), r.selectedSlot);
          p.experienceLevel = r.experienceLevel;
          p.experienceProgress = r.experienceProgress;
          p.totalExperience = r.totalExperience;
@@ -899,7 +899,7 @@ public final class Gulag {
          boolean dead = Hombrosafio.instance().getPlayerState(p).eliminated;
          p.setGameMode(dead ? GameType.SPECTATOR : GameType.byName(r.mode));
          if (data.pendingRevival.contains(uuid)) {
-            RespawnData spawn = server.overworld());
+            RespawnData spawn = P.getRespawnData(server.overworld());
             BlockPos safe = p.adjustSpawnLocation(server.overworld(), spawn.pos());
             teleport(p, server.overworld(), Vec3.atBottomCenterOf(safe));
             Hombrosafio.instance().reviveFromGulag(p);
@@ -1731,7 +1731,7 @@ public final class Gulag {
                for (int dz = -radius; dz <= radius; dz++) {
                   if (Math.max(Math.abs(dx), Math.abs(dz)) == radius) {
                      BlockPos pos = new BlockPos(cx + dx, cy + dy, cz + dz);
-                     if P.isSolidRender((world.getBlockState(pos.below())) && world.getBlockState(pos).isAir() && world.getBlockState(pos.above()).isAir()) {
+                     if (P.isSolidRender(world.getBlockState(pos.below())) && world.getBlockState(pos).isAir() && world.getBlockState(pos.above()).isAir()) {
                         return Vec3.atBottomCenterOf(pos);
                      }
                   }
@@ -2648,7 +2648,7 @@ public final class Gulag {
       p.getInventory().setItem(0, new ItemStack(Spaceflight.BLASTER));
       p.getInventory().setItem(1, new ItemStack(Spaceflight.SNIPER));
       p.getInventory().setItem(2, new ItemStack(Spaceflight.PISTOL));
-      p.getInventory(), 0);
+      P.setSelectedSlot(p.getInventory(), 0);
       floorStarts.put(p.getUUID(), spawn);
       if (isRespawn) {
          P.sendOverlayMessage(p, Component.literal("§b¡De vuelta en combate! Escudo 2,5 s"));
@@ -2788,7 +2788,7 @@ public final class Gulag {
                         p.setGameMode(GameType.SPECTATOR);
                      }
 
-                     p.fallDistance = 0.0;
+                     p.fallDistance = (float)(0.0);
                      if (deathmatch.readyToRespawn(id)) {
                         Vec3 spawn = farthestDeathmatchSpawn(id);
                         equipDeathmatchFighter(p, spawn, true);
@@ -2797,7 +2797,7 @@ public final class Gulag {
                   } else if (p.isSpectator()) {
                      eliminateFloor(p, "saliste del duelo");
                   } else {
-                     p.fallDistance = 0.0;
+                     p.fallDistance = (float)(0.0);
                      if (GulagDeathmatchArena.outside(p.position())) {
                         teleport(p, level, GulagDeathmatchArena.clampInside(p.position()));
                         p.setDeltaMovement(GulagDeathmatchArena.center().subtract(p.position()).normalize().scale(0.35));
@@ -3873,7 +3873,7 @@ public final class Gulag {
 
    private static boolean safeRoundSpawn(ServerLevel level, Vec3 pos) {
       BlockPos feet = BlockPos.containing(pos);
-      return level.getBlockState(feet.below())) && level.getBlockState(feet).isAir() && level.getBlockState(feet.above()).isAir();
+      return P.isSolidRender(level.getBlockState(feet.below())) && level.getBlockState(feet).isAir() && level.getBlockState(feet.above()).isAir();
    }
 
    private static void setTail(ServerPlayer p, boolean value) {
@@ -4478,7 +4478,7 @@ public final class Gulag {
                                  p.setGameMode(GameType.SPECTATOR);
                               }
 
-                              p.fallDistance = 0.0;
+                              p.fallDistance = (float)(0.0);
                               p.clearFire();
                            } else {
                               GameType desired = phase == Gulag.Phase.PILLARS ? GameType.SURVIVAL : GameType.ADVENTURE;
@@ -4525,9 +4525,9 @@ public final class Gulag {
                                     }
                                  }
                               } else if (phase == Gulag.Phase.RACE || phase == Gulag.Phase.LONG_RACE) {
-                                 p.fallDistance = 0.0;
+                                 p.fallDistance = (float)(0.0);
                               } else if (phase == Gulag.Phase.DEATHMATCH) {
-                                 p.fallDistance = 0.0;
+                                 p.fallDistance = (float)(0.0);
                               } else if (phase == Gulag.Phase.FLOORS) {
                                  if (floorCountdown > 0) {
                                     Vec3 start = (Vec3)floorStarts.get(p.getUUID());
@@ -4540,7 +4540,7 @@ public final class Gulag {
                                  double dz = p.getZ() - arena.z;
                                  if (phase == Gulag.Phase.TAILS
                                     ? GulagTailArena.contains(p.position())
-                                    : !(dx * dx + dz * dz > arena.radius * arena.radius) && !P.getMinY((p.getY() < s.getLevel(DIMENSION)) + 2)) {
+                                    : !(dx * dx + dz * dz > arena.radius * arena.radius) && !(p.getY() < P.getMinY(s.getLevel(DIMENSION)) + 2)) {
                                     if (p.onGround()) {
                                        lastSafe.put(p.getUUID(), p.position());
                                     }
@@ -5012,4 +5012,4 @@ public final class Gulag {
       LONG_RACE,
       DEATHMATCH;
    }
-}P.isSolidRender(P.setSelectedSlot(P.getRespawnData(P.setSelectedSlot(P.getSelectedSlot(
+}

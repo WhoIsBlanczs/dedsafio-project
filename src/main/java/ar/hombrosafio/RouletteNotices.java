@@ -177,7 +177,7 @@ public final class RouletteNotices {
 
    public static boolean open(ServerPlayer player) {
       if (allowed(player) && ServerPlayNetworking.canSend(player, RouletteNotices.Snapshot.TYPE)) {
-         P.name(LOG.info("{} abrió el menú de anuncios de ruleta", player.getGameProfile()));
+         LOG.info("{} abrió el menú de anuncios de ruleta", P.name(player.getGameProfile()));
          send(player, true, RouletteNotices.Result.ok(""));
          return true;
       } else {
@@ -187,7 +187,7 @@ public final class RouletteNotices {
 
    static void handle(ServerPlayer player, RouletteNotices.Action a) {
       if (!allowed(player)) {
-         P.name(LOG.info("{} pidió '{}' en el menú de anuncios sin permiso de admin", player.getGameProfile()), a.action());
+         LOG.info("{} pidió '{}' en el menú de anuncios sin permiso de admin", P.name(player.getGameProfile()), a.action());
       } else {
          long now = Util.getMillis();
          Long last = (Long)LAST_ACTION.put(player.getUUID(), now);
@@ -205,7 +205,7 @@ public final class RouletteNotices {
                default -> RouletteNotices.Result.fail("Acción desconocida.");
             };
             if (!result.message().isEmpty()) {
-               P.name(LOG.info("{}: {} → {}", new Object[]{player.getGameProfile()), a.action(), result.message()});
+               LOG.info("{}: {} → {}", new Object[]{P.name(player.getGameProfile()), a.action(), result.message()});
             }
 
             send(player, false, result);

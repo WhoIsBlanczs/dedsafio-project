@@ -39,7 +39,7 @@ public final class NonatoEgg extends Entity {
    }
 
    public static NonatoEgg spawn(ServerLevel l, NonatoBoss boss, Vec3 pos, Vec3 mouth) {
-      NonatoEgg e = (NonatoEgg)Nonato.EGG.create(l, EntitySpawnReason.EVENT);
+      NonatoEgg e = (NonatoEgg)ar.hombrosafio.compat.P.create(Nonato.EGG, l, EntitySpawnReason.EVENT);
       if (e == null) {
          return null;
       }

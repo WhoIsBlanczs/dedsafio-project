@@ -53,14 +53,14 @@ public final class EndAccess {
          player.setCamera(null);
          player.stopRiding();
          if (player.teleport(exit(player)) != null) {
-            player.fallDistance = 0.0;
+            player.fallDistance = (float)(0.0);
          }
       }
    }
 
    public static void register() {
-      P.getRespawnData(ServerLifecycleEvents.SERVER_STARTED.register((ServerStarted)server -> {
-         RespawnData spawn = server.overworld());
+      ServerLifecycleEvents.SERVER_STARTED.register((ServerStarted)server -> {
+         RespawnData spawn = P.getRespawnData(server.overworld());
          if (closed() && Level.END.equals(spawn.dimension())) {
             server.setRespawnData(RespawnData.of(Level.OVERWORLD, spawn.pos(), spawn.yaw(), spawn.pitch()));
          }

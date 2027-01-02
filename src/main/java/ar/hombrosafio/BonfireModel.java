@@ -70,7 +70,7 @@ public final class BonfireModel {
          float length = axis.length();
          Quaternionf rotation = new Quaternionf().rotationTo(new Vector3f(0.0F, 1.0F, 0.0F), new Vector3f(axis).normalize());
          Vector3f offset = rotation.transform(new Vector3f(-log.width / 2.0F, 0.0F, -log.width / 2.0F)).add(from);
-         BlockDisplay display = (BlockDisplay)EntityType.BLOCK_DISPLAY.create(level, EntitySpawnReason.COMMAND);
+         BlockDisplay display = (BlockDisplay)ar.hombrosafio.compat.P.create(EntityType.BLOCK_DISPLAY, level, EntitySpawnReason.COMMAND);
          if (display == null) {
             throw new IllegalStateException("Cannot create bonfire display");
          }
@@ -92,7 +92,7 @@ public final class BonfireModel {
          old.discard();
       }
 
-      TextDisplay display = (TextDisplay)EntityType.TEXT_DISPLAY.create(level, EntitySpawnReason.COMMAND);
+      TextDisplay display = (TextDisplay)ar.hombrosafio.compat.P.create(EntityType.TEXT_DISPLAY, level, EntitySpawnReason.COMMAND);
       if (display != null) {
          display.setPos(center.getX() + 0.5, center.getY() + 3.4, center.getZ() + 0.5);
          display.setText(Component.literal("§6§lTIENDA DE MICOSAFÍO\n§fClic derecho en el mostrador"));

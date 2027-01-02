@@ -214,7 +214,7 @@ public final class MountainPortal {
                               t.leave = true;
                               p.stopRiding();
                               P.teleportTo(p, level, dest.x(), dest.y(), dest.z(), Set.of(), dest.yaw(), dest.pitch(), true);
-                              p.fallDistance = 0.0;
+                              p.fallDistance = (float)(0.0);
                               level.playSound(null, dest.blockPos(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.55F, 1.15F);
                            } else {
                               t.charge = 0;

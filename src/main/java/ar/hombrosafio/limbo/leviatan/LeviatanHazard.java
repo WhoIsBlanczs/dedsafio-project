@@ -38,7 +38,7 @@ public final class LeviatanHazard extends Entity {
    }
 
    public static LeviatanHazard spawn(ServerLevel l, LeviatanBoss boss, int kind, Vec3 pos, int fuse, int life, float a, float b, float angle) {
-      LeviatanHazard e = (LeviatanHazard)Leviatan.HAZARD.create(l, EntitySpawnReason.EVENT);
+      LeviatanHazard e = (LeviatanHazard)ar.hombrosafio.compat.P.create(Leviatan.HAZARD, l, EntitySpawnReason.EVENT);
       if (e == null) {
          return null;
       }

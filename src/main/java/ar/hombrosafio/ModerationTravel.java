@@ -50,7 +50,7 @@ public final class ModerationTravel {
                   if (AuthManager.getInstance().isAuthenticated(p) && !ModerationTools.allowed(p)) {
                      p.setCamera(p);
                      p.setGameMode(GameType.SURVIVAL);
-                     p.fallDistance = 0.0;
+                     p.fallDistance = (float)(0.0);
                      state.moderatorSpectatorPrevious = null;
                      dirty = true;
                      audit(p, "espectador desactivado por pérdida de permisos");
@@ -133,7 +133,7 @@ public final class ModerationTravel {
          persist();
       }
 
-      p.fallDistance = 0.0;
+      p.fallDistance = (float)(0.0);
       audit(p, "espectador " + (enabled ? "activar" : "desactivar"));
       p.sendSystemMessage(
          Component.literal(enabled ? "Modo espectador activado." : "Modo espectador desactivado: " + p.gameMode.getGameModeForPlayer().getName() + ".")
@@ -205,7 +205,7 @@ public final class ModerationTravel {
       }
 
       Vec3 landing = actor.position();
-      ServerLevel destinationLevel = actor.level());
+      ServerLevel destinationLevel = ((net.minecraft.server.level.ServerLevel)actor.level());
       BlockPos feet = BlockPos.containing(landing);
       if (destinationLevel.getWorldBorder().isWithinBounds(feet)
          && destinationLevel.noCollision(target, target.getBoundingBox().move(landing.subtract(target.position())))) {
@@ -332,7 +332,7 @@ public final class ModerationTravel {
 
    public static boolean isStick(ItemStack stack) {
       CustomData data = (CustomData)stack.get(DataComponents.CUSTOM_DATA);
-      return stack.is(Items.STICK) && data != null && data.copyTag(), "HombrosafioModeratorReturn", false);
+      return stack.is(Items.STICK) && data != null && P.getBooleanOr(data.copyTag(), "HombrosafioModeratorReturn", false);
    }
 
    public static void giveStick(ServerPlayer p) {
@@ -464,7 +464,7 @@ public final class ModerationTravel {
 
       ModerationIsland.release(p);
       p.setDeltaMovement(Vec3.ZERO);
-      p.fallDistance = 0.0;
+      p.fallDistance = (float)(0.0);
    }
 
    public record ReturnPoint(String dimension, double x, double y, double z, float yaw, float pitch) {
@@ -476,4 +476,4 @@ public final class ModerationTravel {
          return Double.isFinite(this.x) && Double.isFinite(this.y) && Double.isFinite(this.z) && Float.isFinite(this.yaw) && Float.isFinite(this.pitch);
       }
    }
-}P.getBooleanOr(((net.minecraft.server.level.ServerLevel)
+}

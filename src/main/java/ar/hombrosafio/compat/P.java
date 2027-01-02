@@ -6,7 +6,9 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.*;
 import net.minecraft.nbt.*;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.*;
 import net.minecraft.world.*;
@@ -67,6 +69,11 @@ public final class P {
     public static <T extends Entity> T create(EntityType<T> t, Level l, EntitySpawnReason r) { return t.create(l); }
     public static <T extends Entity> EntityType<T> build(EntityType.Builder<T> b, ResourceKey<EntityType<?>> k) { return b.build(k.location().toString()); }
     public static <T extends Entity> EntityType.Builder<T> noLootTable(EntityType.Builder<T> b) { return b; }
+    public static ItemEntity drop(ServerPlayer p, ItemStack s, boolean b, Prediction x) { return p.drop(s, b); }
+    public static int getLastHurtByPlayerMemoryTime(LivingEntity e) { return e.getLastHurtByMobTimestamp(); }
+    public static TextColor textColor(ChatFormatting f) { return TextColor.fromLegacyFormat(f); }
+    public static String asString(Tag t) { return t.getAsString(); }
+    public static long getOverworldClockTime(Level l) { return l.getDayTime(); }
     // --- permisos
     public static Permisos permissions(CommandSourceStack s) { return q -> s.hasPermission(q.nivel()); }
     public static Permisos permissions(Player p) { return q -> p.hasPermissions(q.nivel()); }

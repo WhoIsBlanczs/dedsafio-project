@@ -505,13 +505,13 @@ public final class Dungeons {
       int total = wide * i.chunksDeep();
       if (clock % 20 == 0) {
          for (int n = 0; n < i.chunkCursor; n++) {
-            level.getChunkSource(), BUILD_TICKET, new ChunkPos((i.x >> 4) + n % wide, (i.z >> 4) + n / wide), 1);
+            P.addTicketWithRadius(level.getChunkSource(), BUILD_TICKET, new ChunkPos((i.x >> 4) + n % wide, (i.z >> 4) + n / wide), 1);
          }
       }
 
       if (i.chunkCursor < total) {
          ChunkPos pos = new ChunkPos((i.x >> 4) + i.chunkCursor % wide, (i.z >> 4) + i.chunkCursor / wide);
-         level.getChunkSource(), BUILD_TICKET, pos, 1);
+         P.addTicketWithRadius(level.getChunkSource(), BUILD_TICKET, pos, 1);
          level.getChunk(pos.x, pos.z);
          i.chunkCursor++;
          return false;
@@ -634,7 +634,7 @@ public final class Dungeons {
          int width = i.chunksWide();
 
          for (int n = 0; n < i.chunkCursor; n++) {
-            level.getChunkSource(), BUILD_TICKET, new ChunkPos((i.x >> 4) + n % width, (i.z >> 4) + n / width), 1);
+            P.removeTicketWithRadius(level.getChunkSource(), BUILD_TICKET, new ChunkPos((i.x >> 4) + n % width, (i.z >> 4) + n / width), 1);
          }
 
          i.chunkCursor = 0;
@@ -717,4 +717,4 @@ public final class Dungeons {
 
    private record MobRef(Instance instance, Spawn spawn) {
    }
-}P.removeTicketWithRadius(P.addTicketWithRadius(P.addTicketWithRadius(
+}

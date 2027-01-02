@@ -147,7 +147,7 @@ public final class LimboLoot extends ar.hombrosafio.compat.SavedData26 {
       if (l.hasChunkAt(p)) {
          String key = p.getX() + "," + p.getY() + "," + p.getZ();
          if (!this.refills.containsKey(key)) {
-            if P.isSolidRender((!l.getBlockState(p).isAir() || !l.getBlockState(p.below()))) {
+            if (!l.getBlockState(p).isAir() || !P.isSolidRender(l.getBlockState(p.below()))) {
                return;
             }
 
@@ -157,7 +157,7 @@ public final class LimboLoot extends ar.hombrosafio.compat.SavedData26 {
          }
 
          if (!(l.getBlockEntity(p) instanceof ChestBlockEntity)) {
-            if P.isSolidRender((!l.getBlockState(p).isAir() || !l.getBlockState(p.below()))) {
+            if (!l.getBlockState(p).isAir() || !P.isSolidRender(l.getBlockState(p.below()))) {
                return;
             }
 

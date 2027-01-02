@@ -320,7 +320,7 @@ public final class AuthManager {
                         this.restoring = null;
                      }
 
-                     player.fallDistance = 0.0;
+                     player.fallDistance = (float)(0.0);
                   }
                }
 

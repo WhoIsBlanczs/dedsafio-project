@@ -174,7 +174,7 @@ public final class NuclearCreeper extends Creeper implements GeoEntity {
    }
 
    public void registerControllers(ControllerRegistrar controllers) {
-      controllers.add(new AnimationController("movement", 5, state -> {
+      controllers.add(new AnimationController(this, "movement", 5, state -> {
          if (this.getSwellDir() <= 0 && !this.isIgnited()) {
             return this.getSwelling(0.0F) > 0.0F ? state.setAndContinue(DEFUSE) : state.setAndContinue(state.isMoving() ? WALK : IDLE);
          } else {

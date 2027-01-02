@@ -232,7 +232,7 @@ public final class AuctionHouse implements ModInitializer {
          }
 
          List<ItemStack> inventory = AuctionStore.inventory(p);
-         int slot = p.getInventory());
+         int slot = P.getSelectedSlot(p.getInventory());
          ItemStack item = (ItemStack)inventory.get(slot);
          if (item.isEmpty()) {
             throw new IllegalArgumentException("Tené en la mano el objeto que querés vender.");
@@ -344,4 +344,4 @@ public final class AuctionHouse implements ModInitializer {
       expire(p);
       p.openMenu(new SimpleMenuProvider((id, inv, player) -> new AuctionMenu(id, inv, view, page, selected), Component.literal("Mercado · " + view.label)));
    }
-}P.getSelectedSlot(
+}

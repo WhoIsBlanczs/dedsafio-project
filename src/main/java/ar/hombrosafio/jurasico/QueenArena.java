@@ -391,7 +391,7 @@ public final class QueenArena {
    private static void teleport(ServerPlayer p, ServerLevel level) {
       BlockPos c = center(level);
       P.teleportTo(p, level, c.getX() + 27.5, c.getY(), c.getZ() + 0.5, Set.of(), 90.0F, 0.0F, true);
-      p.fallDistance = 0.0;
+      p.fallDistance = (float)(0.0);
    }
 
    public static void cancel() {
@@ -412,7 +412,7 @@ public final class QueenArena {
 
    private static void release() {
       if (job != null && job.loaded) {
-         job.level.getChunkSource(), BUILD_TICKET, job.position(), 1);
+         P.removeTicketWithRadius(job.level.getChunkSource(), BUILD_TICKET, job.position(), 1);
       }
    }
 
@@ -444,7 +444,7 @@ public final class QueenArena {
       check(level, current.center);
       ChunkPos chunk = current.position();
       if (!current.loaded) {
-         level.getChunkSource(), BUILD_TICKET, chunk, 1);
+         P.addTicketWithRadius(level.getChunkSource(), BUILD_TICKET, chunk, 1);
          current.loaded = true;
          LevelChunk loaded = level.getChunk(chunk.x, chunk.z);
 
@@ -473,7 +473,7 @@ public final class QueenArena {
          }
       } else {
          if (current.ticks++ % 20 == 0) {
-            level.getChunkSource(), BUILD_TICKET, chunk, 1);
+            P.addTicketWithRadius(level.getChunkSource(), BUILD_TICKET, chunk, 1);
          }
 
          int scanned = 0;
@@ -682,4 +682,4 @@ public final class QueenArena {
       NATURAL,
       UNDO;
    }
-}P.addTicketWithRadius(P.addTicketWithRadius(P.removeTicketWithRadius(
+}

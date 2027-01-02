@@ -277,7 +277,7 @@ public final class ColiseoBuilder {
 
       BlockPos f = plan.floor;
       P.teleportTo(player, server == null ? player.level() : server.overworld(), f.getX() + 0.5, f.getY() + 1, f.getZ() + 30.5, Set.of(), 180.0F, 0.0F, true);
-      player.fallDistance = 0.0;
+      player.fallDistance = (float)(0.0);
       return "Coliseo.";
    }
 
@@ -421,7 +421,7 @@ public final class ColiseoBuilder {
       ServerLevel level = current.level;
       ChunkPos chunk = current.position();
       if (!current.loaded) {
-         level.getChunkSource(), TICKET, chunk, 1);
+         P.addTicketWithRadius(level.getChunkSource(), TICKET, chunk, 1);
          current.loaded = true;
          level.getChunk(chunk.x, chunk.z);
          ColiseoBuilder.Snapshot.capture(level, plan, backup, chunk);
@@ -551,7 +551,7 @@ public final class ColiseoBuilder {
 
    private static void release() {
       if (job != null && job.loaded) {
-         job.level.getChunkSource(), TICKET, job.position(), 1);
+         P.removeTicketWithRadius(job.level.getChunkSource(), TICKET, job.position(), 1);
       }
    }
 
@@ -817,4 +817,4 @@ public final class ColiseoBuilder {
          }
       }
    }
-}P.removeTicketWithRadius(P.addTicketWithRadius(
+}

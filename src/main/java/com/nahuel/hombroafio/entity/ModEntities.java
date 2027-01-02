@@ -33,22 +33,22 @@ public class ModEntities {
    public static final ResourceKey<EntityType<?>> VOID_STALKER_KEY = ResourceKey.create(
       Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("hombroafio", "void_stalker")
    );
-   public static final EntityType<VoidStalkerEntity> VOID_STALKER = (EntityType<VoidStalkerEntity>)P.build(Registry.register(
-      BuiltInRegistries.ENTITY_TYPE, VOID_STALKER_KEY, Builder.of(VoidStalkerEntity::new, MobCategory.MONSTER).sized(0.9F, 2.8F), VOID_STALKER_KEY)
+   public static final EntityType<VoidStalkerEntity> VOID_STALKER = (EntityType<VoidStalkerEntity>)Registry.register(
+      BuiltInRegistries.ENTITY_TYPE, VOID_STALKER_KEY, P.build(Builder.of(VoidStalkerEntity::new, MobCategory.MONSTER).sized(0.9F, 2.8F), VOID_STALKER_KEY)
    );
    public static final ResourceKey<EntityType<?>> SULFUR_CREEPER_KEY = ResourceKey.create(
       Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("hombroafio", "sulfur_creeper")
    );
-   public static final EntityType<SulfurCreeperEntity> SULFUR_CREEPER = (EntityType<SulfurCreeperEntity>)P.build(Registry.register(
-      BuiltInRegistries.ENTITY_TYPE, SULFUR_CREEPER_KEY, Builder.of(SulfurCreeperEntity::new, MobCategory.MONSTER).sized(0.7F, 1.8F), SULFUR_CREEPER_KEY)
+   public static final EntityType<SulfurCreeperEntity> SULFUR_CREEPER = (EntityType<SulfurCreeperEntity>)Registry.register(
+      BuiltInRegistries.ENTITY_TYPE, SULFUR_CREEPER_KEY, P.build(Builder.of(SulfurCreeperEntity::new, MobCategory.MONSTER).sized(0.7F, 1.8F), SULFUR_CREEPER_KEY)
    );
    public static final ResourceKey<EntityType<?>> CLOCKWORK_GOLEM_KEY = ResourceKey.create(
       Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("hombroafio", "clockwork_golem")
    );
-   public static final EntityType<ClockworkGolemEntity> CLOCKWORK_GOLEM = (EntityType<ClockworkGolemEntity>)P.build(Registry.register(
+   public static final EntityType<ClockworkGolemEntity> CLOCKWORK_GOLEM = (EntityType<ClockworkGolemEntity>)Registry.register(
       BuiltInRegistries.ENTITY_TYPE,
       CLOCKWORK_GOLEM_KEY,
-      Builder.of(ClockworkGolemEntity::new, MobCategory.MONSTER).sized(1.6F, 3.1F), CLOCKWORK_GOLEM_KEY)
+      P.build(Builder.of(ClockworkGolemEntity::new, MobCategory.MONSTER).sized(1.6F, 3.1F), CLOCKWORK_GOLEM_KEY)
    );
    public static final ResourceKey<EntityType<?>> SULFUR_ZOMBIE_KEY = ResourceKey.create(
       Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("hombroafio", "sulfur_zombie")
@@ -79,10 +79,10 @@ public class ModEntities {
    public static final ResourceKey<EntityType<?>> DAPPLED_CREEPER_KEY = ResourceKey.create(
       Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("hombroafio", "dappled_creeper")
    );
-   public static final EntityType<DappledCreeperEntity> DAPPLED_CREEPER = (EntityType<DappledCreeperEntity>)P.build(Registry.register(
+   public static final EntityType<DappledCreeperEntity> DAPPLED_CREEPER = (EntityType<DappledCreeperEntity>)Registry.register(
       BuiltInRegistries.ENTITY_TYPE,
       DAPPLED_CREEPER_KEY,
-      Builder.of(DappledCreeperEntity::new, MobCategory.MONSTER).sized(0.7F, 1.8F), DAPPLED_CREEPER_KEY)
+      P.build(Builder.of(DappledCreeperEntity::new, MobCategory.MONSTER).sized(0.7F, 1.8F), DAPPLED_CREEPER_KEY)
    );
    public static final ResourceKey<EntityType<?>> DAPPLED_ZOMBIE_KEY = ResourceKey.create(
       Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("hombroafio", "dappled_zombie")
@@ -107,8 +107,8 @@ public class ModEntities {
    public static final ResourceKey<EntityType<?>> DAPPLED_TREANT_KEY = ResourceKey.create(
       Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("hombroafio", "dappled_treant")
    );
-   public static final EntityType<DappledTreantEntity> DAPPLED_TREANT = (EntityType<DappledTreantEntity>)P.build(Registry.register(
-      BuiltInRegistries.ENTITY_TYPE, DAPPLED_TREANT_KEY, Builder.of(DappledTreantEntity::new, MobCategory.MONSTER).sized(1.6F, 3.2F), DAPPLED_TREANT_KEY)
+   public static final EntityType<DappledTreantEntity> DAPPLED_TREANT = (EntityType<DappledTreantEntity>)Registry.register(
+      BuiltInRegistries.ENTITY_TYPE, DAPPLED_TREANT_KEY, P.build(Builder.of(DappledTreantEntity::new, MobCategory.MONSTER).sized(1.6F, 3.2F), DAPPLED_TREANT_KEY)
    );
 
    public static void registerModEntities() {

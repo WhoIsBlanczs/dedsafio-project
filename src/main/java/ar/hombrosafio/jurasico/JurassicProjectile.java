@@ -83,7 +83,7 @@ public final class JurassicProjectile extends ThrowableItemProjectile implements
 
    public void registerControllers(ControllerRegistrar controllers) {
       controllers.add(
-         new AnimationController("flight", 0, test -> test.setAndContinue(RawAnimation.begin().thenLoop("animation." + P.name(this) + ".fly")))
+         new AnimationController(this, "flight", 0, test -> test.setAndContinue(RawAnimation.begin().thenLoop("animation." + P.name(this) + ".fly")))
       );
    }
 

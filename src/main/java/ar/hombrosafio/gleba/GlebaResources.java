@@ -178,7 +178,7 @@ public final class GlebaResources {
       GlebanoidBagRecipe.register();
       add("glebanoid_heart", p -> new GlebaResources.Heart(p.durability(100).rarity(Rarity.EPIC)));
       add("glebanoid_sword", p -> new Item(p.sword(ToolMaterial.DIAMOND, 7.0F, -2.4F)));
-      add("glebanoid_bow", p -> P.enchantable(new GlebaResources.OrganicBow(p.durability(1500), 22).rarity(Rarity.EPIC)));
+      add("glebanoid_bow", p -> new GlebaResources.OrganicBow(P.enchantable(p.durability(1500), 22).rarity(Rarity.EPIC)));
       ArmorMaterial material = new ArmorMaterial(
          110,
          Map.of(ArmorType.HELMET, 5, ArmorType.CHESTPLATE, 11, ArmorType.LEGGINGS, 9, ArmorType.BOOTS, 5),
@@ -302,7 +302,7 @@ public final class GlebaResources {
 
    public static void spawn(ServerLevel level, EntityType<? extends Mob> type, BlockPos pos) {
       if (type != null && !protectedByTorch(level, pos)) {
-         Mob mob = (Mob)type.create(level, EntitySpawnReason.TRIGGERED);
+         Mob mob = (Mob)ar.hombrosafio.compat.P.create(type, level, EntitySpawnReason.TRIGGERED);
          if (mob != null) {
             mob.setPos(pos.getX() + 0.5, pos.getY() + 0.2, pos.getZ() + 0.5);
             level.addFreshEntity(mob);
@@ -377,7 +377,7 @@ public final class GlebaResources {
                P.hurtServer(mob, server.level(), player.damageSources().playerAttack(player), 60.0F);
             }
 
-            server.level(), ParticleTypes.HEART, player.getX(), player.getY() + 1.0, player.getZ(), 32, 3.0, 1.0, 3.0, 0.1);
+            P.sendParticles(server.level(), ParticleTypes.HEART, player.getX(), player.getY() + 1.0, player.getZ(), 32, 3.0, 1.0, 3.0, 0.1);
             server.level().playSound(null, player.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 2.0F, 0.7F);
             player.getItemInHand(hand).hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             return InteractionResult.SUCCESS;
@@ -445,4 +445,4 @@ public final class GlebaResources {
          return InteractionResult.SUCCESS;
       }
    }
-}P.sendParticles(
+}

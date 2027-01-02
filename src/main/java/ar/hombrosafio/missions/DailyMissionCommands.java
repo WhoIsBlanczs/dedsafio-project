@@ -40,7 +40,7 @@ import net.minecraft.world.item.Item;
 
 public final class DailyMissionCommands {
    static void register() {
-      ((net.minecraft.server.level.ServerLevel)CommandRegistrationCallback.EVENT
+      CommandRegistrationCallback.EVENT
          .register(
             (CommandRegistrationCallback)(dispatcher, registry, environment) -> {
                LiteralArgumentBuilder<CommandSourceStack> create = (LiteralArgumentBuilder<CommandSourceStack>)Commands.literal("crear")
@@ -398,7 +398,7 @@ public final class DailyMissionCommands {
                         .executes(
                            c -> {
                               ServerPlayer player = ((CommandSourceStack)c.getSource()).getPlayerOrException();
-                              ServerLevel level = player.level());
+                              ServerLevel level = ((net.minecraft.server.level.ServerLevel)player.level());
                               BlockPos center = player.blockPosition();
                               BlockPos best = null;
                               double bestDist = Double.MAX_VALUE;

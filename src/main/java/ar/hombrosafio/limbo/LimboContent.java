@@ -98,7 +98,7 @@ public final class LimboContent {
 
    public static int charge(ItemStack stack) {
       CustomData data = (CustomData)stack.get(DataComponents.CUSTOM_DATA);
-      return data == null ? 0 : P.getIntOr(Math.clamp(data.copyTag(), "LimboSouls", 0), 0, soulsNeeded());
+      return data == null ? 0 : Math.clamp(P.getIntOr(data.copyTag(), "LimboSouls", 0), 0, soulsNeeded());
    }
 
    public static int soulsNeeded() {
@@ -152,8 +152,8 @@ public final class LimboContent {
       for (String color : List.of("red", "black", "yellow", "white")) {
          item("limbo_essence_" + color, Item::new);
          ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Limbo.id("limbo_ghost_" + color));
-         EntityType<LimboGhost> type = (EntityType<LimboGhost>)P.build(Registry.register(
-            BuiltInRegistries.ENTITY_TYPE, key, Builder.of(LimboGhost::new, MobCategory.MONSTER).sized(1.1F, 1.5F).clientTrackingRange(12), key)
+         EntityType<LimboGhost> type = (EntityType<LimboGhost>)Registry.register(
+            BuiltInRegistries.ENTITY_TYPE, key, P.build(Builder.of(LimboGhost::new, MobCategory.MONSTER).sized(1.1F, 1.5F).clientTrackingRange(12), key)
          );
          GHOSTS.add(type);
          FabricDefaultAttributeRegistry.register(
@@ -166,13 +166,13 @@ public final class LimboContent {
       }
 
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Limbo.id("limbo_soul"));
-      SOUL = (EntityType<LimboGhost>)P.build(Registry.register(
-         BuiltInRegistries.ENTITY_TYPE, key, Builder.of(LimboGhost::new, MobCategory.MISC).sized(0.7F, 1.9F).clientTrackingRange(12), key)
+      SOUL = (EntityType<LimboGhost>)Registry.register(
+         BuiltInRegistries.ENTITY_TYPE, key, P.build(Builder.of(LimboGhost::new, MobCategory.MISC).sized(0.7F, 1.9F).clientTrackingRange(12), key)
       );
       FabricDefaultAttributeRegistry.register(SOUL, Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20.0));
       ResourceKey<EntityType<?>> eyeKey = ResourceKey.create(Registries.ENTITY_TYPE, Limbo.id("limbo_eye"));
-      EYE = (EntityType<LimboGhost>)P.build(Registry.register(
-         BuiltInRegistries.ENTITY_TYPE, eyeKey, Builder.of(LimboGhost::new, MobCategory.MONSTER).sized(2.0F, 2.0F).clientTrackingRange(12), eyeKey)
+      EYE = (EntityType<LimboGhost>)Registry.register(
+         BuiltInRegistries.ENTITY_TYPE, eyeKey, P.build(Builder.of(LimboGhost::new, MobCategory.MONSTER).sized(2.0F, 2.0F).clientTrackingRange(12), eyeKey)
       );
       FabricDefaultAttributeRegistry.register(EYE, Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 60.0).add(Attributes.ATTACK_DAMAGE, 10.0));
       SWORD = item("limbo_sword", p -> new Item(FantasmasMico.descripcion(p.sword(ToolMaterial.NETHERITE, 8.0F, -2.4F).durability(1800))));
@@ -236,12 +236,12 @@ public final class LimboContent {
       item(
          "limbo_trident",
          p -> new TridentItem(
-            P.enchantable(TridentesLimbo.descripcion(
-               p.durability(650).attributes(TridentItem.createAttributes()).component(DataComponents.TOOL, TridentItem.createToolProperties()), 18)
+            TridentesLimbo.descripcion(
+               P.enchantable(p.durability(650).attributes(TridentItem.createAttributes()).component(DataComponents.TOOL, TridentItem.createToolProperties()), 18)
             )
          )
       );
-      P.sendParticles(P.addCooldown(item(
+      item(
          "limbo_lantern",
          p -> new Item(p.durability(400).stacksTo(1)) {public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(Level level, Player player, InteractionHand hand) {
       return ar.hombrosafio.compat.P.usar(this.use26(level, player, hand), player, hand);
@@ -250,11 +250,11 @@ public final class LimboContent {
    public InteractionResult use26(Level level, Player player, InteractionHand hand) {
                if (player instanceof ServerPlayer px && Limbo.eligible(px)) {
                   ItemStack stack = px.getItemInHand(hand);
-                  if P.isOnCooldown((px.getCooldowns(), stack)) {
+                  if (P.isOnCooldown(px.getCooldowns(), stack)) {
                      return InteractionResult.FAIL;
                   }
 
-                  px.getCooldowns(), stack, 15);
+                  P.addCooldown(px.getCooldowns(), stack, 15);
                   Vec3 direction = px.getLookAngle();
                   Optional<LimboGhost> eye = px.level()
                      .getEntitiesOfClass(
@@ -268,7 +268,7 @@ public final class LimboContent {
 
                   for (int n = 1; n < 26; n++) {
                      Vec3 at = px.getEyePosition().add(direction.scale(n));
-                     px.level(), ParticleTypes.END_ROD, at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
+                     P.sendParticles(px.level(), ParticleTypes.END_ROD, at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
                   }
 
                   stack.hurtAndBreak(1, px, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
@@ -384,7 +384,7 @@ public final class LimboContent {
 
    public static boolean trySpawn(ServerPlayer p) {
       if (Limbo.is(p.level()) && Limbo.eligible(p) && LimboAccess.allowed(p)) {
-         ServerLevel l = p.level());
+         ServerLevel l = ((net.minecraft.server.level.ServerLevel)p.level());
          boolean maze = LimboLayout.logicalX(p.blockPosition().getX()) <= 242;
          if (l.getRandom().nextInt(maze ? 3 : 2) != 0) {
             return false;
@@ -429,7 +429,7 @@ public final class LimboContent {
                   double oy = member == 0 ? 0.0 : l.getRandom().nextDouble();
                   BlockPos at = BlockPos.containing(x + 0.5 + ox, y + oy, z + 0.5 + oz);
                   if (l.hasChunkAt(at) && l.getFluidState(at).isEmpty()) {
-                     LimboGhost ghost = (LimboGhost)type.create(l, EntitySpawnReason.NATURAL);
+                     LimboGhost ghost = (LimboGhost)ar.hombrosafio.compat.P.create(type, l, EntitySpawnReason.NATURAL);
                      if (ghost != null) {
                         ghost.setPos(x + 0.5 + ox, y + oy, z + 0.5 + oz);
                         if (!l.noCollision(ghost)) {
@@ -467,4 +467,4 @@ public final class LimboContent {
 
       return n;
    }
-}((net.minecraft.server.level.ServerLevel)
+}

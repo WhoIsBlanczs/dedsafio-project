@@ -317,11 +317,10 @@ public final class CarnivorousQueen extends PathfinderMob implements GeoEntity {
 
    public void registerControllers(ControllerRegistrar c) {
       c.add(
-         new AnimationController(
-            "movement", 5, e -> e.setAndContinue(RawAnimation.begin().thenLoop("animation.carnivorous_queen." + (this.secondPhase() ? "idle_phase2" : "idle")))
+         new AnimationController(this, "movement", 5, e -> e.setAndContinue(RawAnimation.begin().thenLoop("animation.carnivorous_queen." + (this.secondPhase() ? "idle_phase2" : "idle")))
          )
       );
-      AnimationController<CarnivorousQueen> a = new AnimationController("action", 3, e -> PlayState.STOP);
+      AnimationController<CarnivorousQueen> a = new AnimationController(this, "action", 3, e -> PlayState.STOP);
 
       for (String action : List.of("bite", "tentacle_slam", "spit", "cast_roots", "summon", "enraged")) {
          a.triggerableAnim(action, RawAnimation.begin().thenPlay("animation.carnivorous_queen." + action));

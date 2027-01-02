@@ -113,7 +113,7 @@ public final class QueenHazard extends Entity {
 
    private static QueenHazard create(CarnivorousQueen q, int kind, Vec3 pos) {
       ServerLevel l = (ServerLevel)q.level();
-      QueenHazard e = (QueenHazard)JurassicEntities.QUEEN_HAZARD.create(l, EntitySpawnReason.EVENT);
+      QueenHazard e = (QueenHazard)ar.hombrosafio.compat.P.create(JurassicEntities.QUEEN_HAZARD, l, EntitySpawnReason.EVENT);
       if (e == null) {
          return null;
       }

@@ -505,8 +505,7 @@ public class JurassicDinosaur extends PathfinderMob implements GeoEntity, Ranged
 
    public void registerControllers(ControllerRegistrar c) {
       c.add(
-         new AnimationController(
-            "movement",
+         new AnimationController(this, "movement",
             3,
             e -> {
                if (JurassicDinosaurSounds.supports(this.species()) && !this.isAlive()) {
@@ -535,7 +534,7 @@ public class JurassicDinosaur extends PathfinderMob implements GeoEntity, Ranged
             }
          )
       );
-      AnimationController<JurassicDinosaur> a = new AnimationController("action", 2, e -> PlayState.STOP);
+      AnimationController<JurassicDinosaur> a = new AnimationController(this, "action", 2, e -> PlayState.STOP);
       List<String> actions = JurassicDinosaurSounds.supports(this.species())
          ? new ArrayList(List.of("attack", "roar", "hurt"))
          : new ArrayList(List.of("attack", "sting", "spit", "shoot", "eat", "poop"));

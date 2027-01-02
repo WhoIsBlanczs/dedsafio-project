@@ -172,7 +172,7 @@ public final class GulagPotatoArena {
       for (int var4 : new int[]{96, 102, 108}) {
          for (byte var5 = -32; var5 <= 32; var5 += 4) {
             for (byte var6 = -32; var6 <= 32; var6 += 4) {
-               if P.isSolidRender((blueprint(var5, var4, var6)) && blueprint(var5, var4 + 1, var6).isAir() && blueprint(var5, var4 + 2, var6).isAir()) {
+               if (P.isSolidRender(blueprint(var5, var4, var6)) && blueprint(var5, var4 + 1, var6).isAir() && blueprint(var5, var4 + 2, var6).isAir()) {
                   var0.add(new Vec3(9984 + var5 + 0.5, var4 + 1, 8192 + var6 + 0.5));
                }
             }

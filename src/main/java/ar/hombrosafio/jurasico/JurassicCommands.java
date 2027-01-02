@@ -174,7 +174,7 @@ public final class JurassicCommands {
                                                 return fail((CommandSourceStack)c.getSource(), "Ya hay una Reina activa en la arena.");
                                              }
 
-                                             CarnivorousQueen boss = (CarnivorousQueen)JurassicEntities.QUEEN.create(l, EntitySpawnReason.COMMAND);
+                                             CarnivorousQueen boss = (CarnivorousQueen)ar.hombrosafio.compat.P.create(JurassicEntities.QUEEN, l, EntitySpawnReason.COMMAND);
                                              if (boss == null) {
                                                 return 0;
                                              }

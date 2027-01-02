@@ -279,7 +279,7 @@ public final class CrystalEvent {
 
    private static <T extends Entity> EntityType<T> entity(String name, Builder<T> builder) {
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id(name));
-      return (EntityType<T>)P.build(Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.clientTrackingRange(10), key));
+      return (EntityType<T>)Registry.register(BuiltInRegistries.ENTITY_TYPE, key, P.build(builder.clientTrackingRange(10), key));
    }
 
    private static int say(CommandSourceStack source, String text) {
@@ -617,7 +617,7 @@ public final class CrystalEvent {
       if (level.hasChunkAt(g.center())) {
          Entity e = g.body == null ? null : level.getEntity(g.body);
          if (e == null || !e.isAlive()) {
-            CrystalGiant giant = (CrystalGiant)GIANT.create(level, EntitySpawnReason.EVENT);
+            CrystalGiant giant = (CrystalGiant)ar.hombrosafio.compat.P.create(GIANT, level, EntitySpawnReason.EVENT);
             if (giant != null) {
                giant.setup(g.id, color, g.seed, g.lean, g.yaw);
                P.snapTo(giant, g.x + 0.5, g.y, g.z + 0.5, g.yaw, 0.0F);
@@ -698,7 +698,7 @@ public final class CrystalEvent {
                if (level.getFluidState(new BlockPos(x, y - 1, z)).isEmpty() && Math.abs(y - g.y) <= 16) {
                   int roll = random.nextInt(100);
                   EntityType<? extends Mob> type = roll < 35 ? GOLEM : (roll < 60 ? WISP : (roll < 80 ? GEODE : NAUTILUS));
-                  Mob mob = (Mob)type.create(level, EntitySpawnReason.EVENT);
+                  Mob mob = (Mob)ar.hombrosafio.compat.P.create(type, level, EntitySpawnReason.EVENT);
                   if (mob == null) {
                      return;
                   }

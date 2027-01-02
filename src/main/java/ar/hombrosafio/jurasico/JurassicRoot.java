@@ -122,8 +122,7 @@ public final class JurassicRoot extends Entity implements GeoEntity {
 
    public void registerControllers(ControllerRegistrar c) {
       c.add(
-         new AnimationController(
-            "root", 0, e -> e.setAndContinue(RawAnimation.begin().thenPlay("animation.boss_root." + (this.age() > 58 ? "retract" : "emerge")))
+         new AnimationController(this, "root", 0, e -> e.setAndContinue(RawAnimation.begin().thenPlay("animation.boss_root." + (this.age() > 58 ? "retract" : "emerge")))
          )
       );
    }

@@ -40,14 +40,14 @@ public final class SergioContent implements ModInitializer {
 
    public void onInitialize() {
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id("sergio"));
-      TYPE = (EntityType<SergioEntity>)P.noLootTable(Registry.register(
+      TYPE = (EntityType<SergioEntity>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(SergioEntity::new, MobCategory.MISC).sized(0.35F, 0.8F).eyeHeight(0.68F).clientTrackingRange(10)).build(key)
+         P.noLootTable(Builder.of(SergioEntity::new, MobCategory.MISC).sized(0.35F, 0.8F).eyeHeight(0.68F).clientTrackingRange(10)).build(key)
       );
       FabricDefaultAttributeRegistry.register(TYPE, SergioEntity.createAttributes());
       ResourceKey<Item> eggKey = ResourceKey.create(Registries.ITEM, id("sergio_spawn_egg"));
-      SPAWN_EGG = (Item)Registry.register(BuiltInRegistries.ITEM, eggKey, new SpawnEggItem(new Properties().spawnEgg(TYPE)));
+      SPAWN_EGG = (Item)Registry.register(BuiltInRegistries.ITEM, eggKey, new SpawnEggItem(TYPE, 0xFFFFFF, 0xFFFFFF, new Properties()));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register((ModifyEntries)output -> output.accept(SPAWN_EGG));
       ServerLifecycleEvents.SERVER_STARTED.register((ServerStarted)server -> {
          String error = SergioConfig.reload();

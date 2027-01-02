@@ -196,7 +196,7 @@ public final class LimboGhost extends PathfinderMob {
       }
 
       this.setNoGravity(true);
-      this.fallDistance = 0.0;
+      this.fallDistance = (float)(0.0);
       if (this.level() instanceof ServerLevel l) {
          if (this.eye()) {
             this.discard();
@@ -555,11 +555,11 @@ public final class LimboGhost extends PathfinderMob {
    public static void disarm(ServerPlayer p) {
       p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
       if (p.getMainHandItem().is(Items.SHIELD)) {
-         p.getCooldowns(), p.getMainHandItem(), 100);
+         P.addCooldown(p.getCooldowns(), p.getMainHandItem(), 100);
       }
 
       if (p.getOffhandItem().is(Items.SHIELD)) {
-         p.getCooldowns(), p.getOffhandItem(), 100);
+         P.addCooldown(p.getCooldowns(), p.getOffhandItem(), 100);
       }
 
       p.stopUsingItem();
@@ -618,7 +618,7 @@ public final class LimboGhost extends PathfinderMob {
             return InteractionResult.SUCCESS;
          } else if (this.ownedBy(p, state.limboSoulToken) && state.soulSpent && Hombrosafio.instance().recoverLimboSoul(p, this.token, this.releaseReceipt)) {
             p.level().playSound(null, this.getX(), this.getY() + 1.0, this.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.4F, 1.2F);
-            p.level(), ParticleTypes.SOUL, this.getX(), this.getY() + 1.0, this.getZ(), 30, 0.3, 0.5, 0.3, 0.05);
+            P.sendParticles(p.level(), ParticleTypes.SOUL, this.getX(), this.getY() + 1.0, this.getZ(), 30, 0.3, 0.5, 0.3, 0.05);
             this.discard();
             SoulStatus.announceRecovery(p.level().getServer(), p.getName().getString());
             return InteractionResult.SUCCESS;
@@ -674,4 +674,4 @@ public final class LimboGhost extends PathfinderMob {
       LUNGE,
       RETREAT;
    }
-}P.sendParticles(P.addCooldown(P.addCooldown(
+}

@@ -72,7 +72,7 @@ final class MountainPortalCommands {
          return unavailable(source);
       }
 
-      ServerLevel level = player.level());
+      ServerLevel level = ((net.minecraft.server.level.ServerLevel)player.level());
       BlockPos pos = player.blockPosition();
       Direction facing = player.getDirection();
       BlockPos drop = pos.relative(facing, 2);
@@ -254,4 +254,4 @@ final class MountainPortalCommands {
 
    private MountainPortalCommands() {
    }
-}((net.minecraft.server.level.ServerLevel)
+}

@@ -1,5 +1,6 @@
 package ar.hombrosafio.sergio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.sergio.SergioActions.Action;
 import java.util.ArrayDeque;
@@ -638,7 +639,7 @@ public final class SergioBrain {
 
    private static String context(SergioEntity sergio, ServerPlayer player) {
       ServerLevel level = (ServerLevel)sergio.level();
-      long time = level.getOverworldClockTime() % 24000L;
+      long time = P.getOverworldClockTime(level) % 24000L;
       String moment = time < 1000L ? "amaneciendo" : (time < 12000L ? "de día" : (time < 13000L ? "atardeciendo" : "de noche"));
       List<String> near = new ArrayList();
 

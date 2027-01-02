@@ -585,8 +585,7 @@ public final class AmberColossus extends PathfinderMob implements GeoEntity {
 
    public void registerControllers(ControllerRegistrar controllers) {
       controllers.add(
-         new AnimationController(
-            "body",
+         new AnimationController(this, "body",
             3,
             state -> {
                int id = (Integer)state.getDataOrDefault(ACTION_TICKET, (Integer)this.entityData.get(ACTION));
@@ -606,7 +605,7 @@ public final class AmberColossus extends PathfinderMob implements GeoEntity {
          )
       );
       controllers.add(
-         new AnimationController("reaction", 1, state -> PlayState.STOP)
+         new AnimationController(this, "reaction", 1, state -> PlayState.STOP)
             .triggerableAnim("hurt", RawAnimation.begin().thenPlay("animation.amber_colossus.hurt"))
       );
    }

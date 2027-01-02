@@ -78,10 +78,10 @@ public final class AmberColossi implements ModInitializer {
       }
 
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id("amber_colossus"));
-      TYPE = (EntityType<AmberColossus>)P.build(Registry.register(
+      TYPE = (EntityType<AmberColossus>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(AmberColossus::new, MobCategory.MONSTER).sized(2.4F, 3.5F).eyeHeight(2.9F).clientTrackingRange(12), key)
+         P.build(Builder.of(AmberColossus::new, MobCategory.MONSTER).sized(2.4F, 3.5F).eyeHeight(2.9F).clientTrackingRange(12), key)
       );
       FabricDefaultAttributeRegistry.register(TYPE, AmberColossus.attributes());
       ResourceKey<EntityType<?>> shot = ResourceKey.create(Registries.ENTITY_TYPE, id("amber_shard"));
@@ -91,7 +91,7 @@ public final class AmberColossi implements ModInitializer {
          Builder.of(AmberShard::new, MobCategory.MISC).sized(0.35F, 0.35F).clientTrackingRange(10).updateInterval(2).build(shot)
       );
       ResourceKey<Item> egg = ResourceKey.create(Registries.ITEM, id("amber_colossus_spawn_egg"));
-      EGG = (Item)Registry.register(BuiltInRegistries.ITEM, egg, new SpawnEggItem(new Properties().spawnEgg(TYPE)));
+      EGG = (Item)Registry.register(BuiltInRegistries.ITEM, egg, new SpawnEggItem(TYPE, 0xFFFFFF, 0xFFFFFF, new Properties()));
       ResourceKey<Item> core = ResourceKey.create(Registries.ITEM, id("fossil_core"));
       CORE = (Item)Registry.register(BuiltInRegistries.ITEM, core, new Item(new Properties().rarity(Rarity.EPIC).fireResistant()));
       ResourceKey<Item> shield = ResourceKey.create(Registries.ITEM, id("colossus_shield"));
@@ -149,7 +149,7 @@ public final class AmberColossi implements ModInitializer {
          && level.getWorldBorder().isWithinBounds(base)
          && !level.isOutsideBuildHeight(base)
          && !level.isOutsideBuildHeight(base.above(4))) {
-         AmberColossus boss = (AmberColossus)TYPE.create(level, EntitySpawnReason.COMMAND);
+         AmberColossus boss = (AmberColossus)ar.hombrosafio.compat.P.create(TYPE, level, EntitySpawnReason.COMMAND);
          boss.setPos(pos);
          AABB box = boss.getBoundingBox();
 

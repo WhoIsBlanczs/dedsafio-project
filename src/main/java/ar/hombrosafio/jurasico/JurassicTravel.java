@@ -183,7 +183,7 @@ public final class JurassicTravel {
 
                   startDeepening(server.overworld(), link);
                   if (DEEPENINGS.containsKey(link)) {
-                     p.fallDistance = 0.0;
+                     p.fallDistance = (float)(0.0);
                      p.setDeltaMovement(Vec3.ZERO);
                   } else if (Math.abs(link.oy - pos.getY()) < 3) {
                      ServerLevel destination = server.getLevel(JurassicWorld.DIMENSION);
@@ -192,7 +192,7 @@ public final class JurassicTravel {
                      } else if (link.prepared) {
                         transfer(p, destination, link.jx + 0.5, 288.0, link.jz + 0.5);
                      } else {
-                        p.fallDistance = 0.0;
+                        p.fallDistance = (float)(0.0);
                         p.setDeltaMovement(Vec3.ZERO);
                         WAITING.put(p.getUUID(), link);
                         JOBS.computeIfAbsent(link, qx -> new JurassicTravel.Preparation(destination, qx));
@@ -215,10 +215,10 @@ public final class JurassicTravel {
          }
 
          COOLDOWN.put(p.getUUID(), server.getTickCount() + 100L);
-         p.fallDistance = 0.0;
+         p.fallDistance = (float)(0.0);
          p.setDeltaMovement(Vec3.ZERO);
          P.teleportTo(p, destination, x, y, z, Set.of(), p.getYRot(), p.getXRot(), true);
-         p.fallDistance = 0.0;
+         p.fallDistance = (float)(0.0);
       }
    }
 

@@ -51,8 +51,7 @@ public final class JurassicCreeper extends Creeper implements GeoEntity {
 
    public void registerControllers(ControllerRegistrar controllers) {
       controllers.add(
-         new AnimationController(
-            "movement",
+         new AnimationController(this, "movement",
             0,
             state -> !(this.getSwelling(0.0F) > 0.0F) && this.getSwellDir() <= 0 && !this.isIgnited()
                ? state.setAndContinue(state.isMoving() ? WALK : IDLE)

@@ -61,7 +61,7 @@ public final class MerchantWorkshopStructure extends Structure {
          }
       }
 
-      if P.getMaxY((highest - lowest <= 10 && highest + 26 - 1 <= context.heightAccessor())) {
+      if (highest - lowest <= 10 && highest + 26 - 1 <= P.getMaxY(context.heightAccessor())) {
          int floor = highest;
          int merchants = 2 + random.nextInt(4);
          long seed = random.nextLong();

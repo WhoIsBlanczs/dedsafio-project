@@ -219,7 +219,7 @@ public final class CasinoExchange {
       ExchangeMerchant(ServerPlayer player, BlockPos base) {
          super(GreenMerchants.TYPE, player.level());
          this.owner = player;
-         this.sourceLevel = player.level());
+         this.sourceLevel = ((net.minecraft.server.level.ServerLevel)player.level());
          this.base = base.immutable();
          this.setPos(base.getX() + 0.5, base.getY() + 1, base.getZ() + 0.5);
          this.setTradingPlayer(player);
@@ -262,4 +262,4 @@ public final class CasinoExchange {
          return player == this.owner && this.getTradingPlayer() == this.owner && CasinoExchange.atPedestal(this.owner, this.sourceLevel, this.base);
       }
    }
-}((net.minecraft.server.level.ServerLevel)
+}

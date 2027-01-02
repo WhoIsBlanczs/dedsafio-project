@@ -34,7 +34,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.level.levelgen.blending.Blender;
-import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 
 public final class ThalassaChunkGenerator extends ChunkGenerator {
    public static final MapCodec<ThalassaChunkGenerator> CODEC = BiomeSource.CODEC.fieldOf("biome_source").xmap(ThalassaChunkGenerator::new, g -> g.biomeSource);
@@ -291,7 +290,7 @@ public final class ThalassaChunkGenerator extends ChunkGenerator {
    public void spawnOriginalMobs(WorldGenRegion region) {
    }
 
-   public void addDebugScreenInfo(List<String> out, RandomState r, BlockPos p, SamplerContext c) {
+   public void addDebugScreenInfo(List<String> out, RandomState r, BlockPos p) {
       Column col = ThalassaTerrain.column(r.seed(), p.getX(), p.getZ());
       out.add("Thalassa: isla=" + col.island() + ", fondo=" + col.floor() + ", mar=96");
    }

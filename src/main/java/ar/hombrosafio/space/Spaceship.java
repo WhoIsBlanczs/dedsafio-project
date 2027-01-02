@@ -582,7 +582,7 @@ public final class Spaceship extends Entity {
    protected void positionRider(Entity passenger, MoveFunction move) {
       Vec3 p = this.getPassengerRidingPosition(passenger);
       move.accept(passenger, p.x, p.y, p.z);
-      passenger.fallDistance = 0.0;
+      passenger.fallDistance = (float)(0.0);
       if (passenger instanceof LivingEntity living) {
          living.setYBodyRot(this.getYRot() + 180.0F);
       }
@@ -680,7 +680,7 @@ public final class Spaceship extends Entity {
 
    public boolean clearLaunch() {
       if (LaunchPad.intact(this.level(), this.home) && !(this.getY() > 350.0) && this.level().dimension().equals(Level.OVERWORLD)) {
-         for P.getMaxY((int y = this.home.getY() + 1; y < this.level()); y++) {
+         for (int y = this.home.getY() + 1; y < P.getMaxY(this.level()); y++) {
             if (!this.level().noCollision(this, new AABB(this.getX() - 2.55, y, this.getZ() - 2.55, this.getX() + 2.55, y + 1, this.getZ() + 2.55))) {
                return false;
             }
@@ -696,7 +696,7 @@ public final class Spaceship extends Entity {
       this.tiltO = this.tilt();
       super.tick();
       this.setNoGravity(true);
-      this.fallDistance = 0.0;
+      this.fallDistance = (float)(0.0);
       this.tickedAt = this.level().getGameTime();
       if (this.level().isClientSide()) {
          this.getInterpolation().interpolate();
@@ -829,7 +829,7 @@ public final class Spaceship extends Entity {
                               this.sound(ShipSounds.LIFTOFF, 2.5F, 1.0F);
                               MutableComponent text = Component.literal("\ud83d\ude80 ")
                                  .withColor(15230309)
-                                 .append(P.name(Component.literal(pilot.getGameProfile())).withColor(16719904).withStyle(ChatFormatting.BOLD))
+                                 .append(Component.literal(P.name(pilot.getGameProfile())).withColor(16719904).withStyle(ChatFormatting.BOLD))
                                  .append(Component.literal(" despegó en una nave").withColor(15230309));
                               if (this.getPassengers().size() > 1) {
                                  text.append(Component.literal(" junto a ").withColor(15230309))
@@ -976,7 +976,7 @@ public final class Spaceship extends Entity {
                   }
 
                   for (Entity rider : this.getPassengers()) {
-                     rider.fallDistance = 0.0;
+                     rider.fallDistance = (float)(0.0);
                      if (rider instanceof LivingEntity living) {
                         OxygenTanks.refill(living, 80);
                      }
@@ -1050,7 +1050,7 @@ public final class Spaceship extends Entity {
          }
 
          double floor = this.inSpace() ? -1.0E9 : 640.0;
-         double ceiling = this.inSpace() ? 6000.0 : P.getMaxY(Math.min(this.level()) + 400, 960.0);
+         double ceiling = this.inSpace() ? 6000.0 : Math.min(P.getMaxY(this.level()) + 400, 960.0);
          if (this.getY() < floor) {
             v = new Vec3(v.x, Math.max(v.y, (floor - this.getY()) * 0.05), v.z);
          }

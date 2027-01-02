@@ -111,7 +111,7 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
 
    private ServerBossEvent bar() {
       if (this.bar == null) {
-         this.bar = new ServerBossEvent(this.getUUID(), Component.translatable("boss.hombrosafio.nonato"), BossBarColor.RED, BossBarOverlay.NOTCHED_10);
+         this.bar = new ServerBossEvent(Component.translatable("boss.hombrosafio.nonato"), BossBarColor.RED, BossBarOverlay.NOTCHED_10);
       }
 
       return this.bar;
@@ -199,7 +199,7 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
       if (this.invulnerableNow()) {
          return false;
       } else {
-         return source.getEntity() != null && source.getEntity()).contains(this.ownerTag()) ? false : super.hurt(source, amount);
+         return source.getEntity() != null && P.entityTags(source.getEntity()).contains(this.ownerTag()) ? false : super.hurt(source, amount);
       }
    }
 
@@ -464,7 +464,7 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
                double offset = this.getRandom().nextDouble() * Math.PI * 2.0;
 
                for (int n = 0; n < 2 + this.phase(); n++) {
-                  NonatoPlacenta placenta = (NonatoPlacenta)Nonato.PLACENTA.create(l, EntitySpawnReason.EVENT);
+                  NonatoPlacenta placenta = (NonatoPlacenta)ar.hombrosafio.compat.P.create(Nonato.PLACENTA, l, EntitySpawnReason.EVENT);
                   if (placenta != null) {
                      double angle = offset + n * Math.PI * 2.0 / (2 + this.phase());
                      placenta.bind(this);
@@ -824,11 +824,10 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
 
    public void registerControllers(ControllerRegistrar controllers) {
       controllers.add(
-         new AnimationController(
-            "body", 6, event -> event.setAndContinue(RawAnimation.begin().thenLoop("animation.nonato." + (this.phase() >= 2 ? "idle_awake" : "idle")))
+         new AnimationController(this, "body", 6, event -> event.setAndContinue(RawAnimation.begin().thenLoop("animation.nonato." + (this.phase() >= 2 ? "idle_awake" : "idle")))
          )
       );
-      AnimationController<NonatoBoss> action = new AnimationController("action", 3, event -> PlayState.STOP);
+      AnimationController<NonatoBoss> action = new AnimationController(this, "action", 3, event -> PlayState.STOP);
 
       for (String name : ACTIONS) {
          action.triggerableAnim(name, RawAnimation.begin().thenPlay("animation.nonato." + name));
@@ -939,4 +938,4 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
          this.fx = fx;
       }
    }
-}P.entityTags(
+}

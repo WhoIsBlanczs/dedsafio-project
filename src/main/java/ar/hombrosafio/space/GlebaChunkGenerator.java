@@ -27,7 +27,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.level.levelgen.blending.Blender;
-import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 
 public final class GlebaChunkGenerator extends ChunkGenerator {
    public static final MapCodec<GlebaChunkGenerator> CODEC = BiomeSource.CODEC.fieldOf("biome_source").xmap(GlebaChunkGenerator::new, g -> g.biomeSource);
@@ -350,7 +349,7 @@ public final class GlebaChunkGenerator extends ChunkGenerator {
    public void spawnOriginalMobs(WorldGenRegion region) {
    }
 
-   public void addDebugScreenInfo(List<String> out, RandomState r, BlockPos p, SamplerContext c) {
+   public void addDebugScreenInfo(List<String> out, RandomState r, BlockPos p) {
       out.add(
          "Gleba: meseta="
             + GlebaTerrain.column(r.seed(), p.getX(), p.getZ()).plateau()

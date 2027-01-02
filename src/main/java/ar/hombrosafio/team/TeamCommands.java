@@ -1,5 +1,6 @@
 package ar.hombrosafio.team;
 
+import ar.hombrosafio.compat.P;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -44,7 +45,7 @@ public final class TeamCommands {
                                                                            .withStyle(ChatFormatting.GREEN)
                                                                            .append(
                                                                               Component.literal("[" + t.getName() + "]")
-                                                                                 .withStyle(s -> s.withColor(t.getColor().textColor()).withBold(true))
+                                                                                 .withStyle(s -> s.withColor(P.textColor(t.getColor())).withBold(true))
                                                                            )
                                                                            .append(Component.literal(" creado exitosamente!").withStyle(ChatFormatting.GREEN)),
                                                                         false
@@ -84,7 +85,7 @@ public final class TeamCommands {
                                                                   .withStyle(ChatFormatting.GREEN)
                                                                   .append(
                                                                      Component.literal("[" + t.getName() + "]")
-                                                                        .withStyle(s -> s.withColor(t.getColor().textColor()).withBold(true))
+                                                                        .withStyle(s -> s.withColor(P.textColor(t.getColor())).withBold(true))
                                                                   ),
                                                                false
                                                             );
@@ -110,7 +111,7 @@ public final class TeamCommands {
                                                                      .withStyle(ChatFormatting.GREEN)
                                                                      .append(
                                                                         Component.literal("[" + t.getName() + "]")
-                                                                           .withStyle(s -> s.withColor(t.getColor().textColor()).withBold(true))
+                                                                           .withStyle(s -> s.withColor(P.textColor(t.getColor())).withBold(true))
                                                                      ),
                                                                   false
                                                                );
@@ -443,7 +444,7 @@ public final class TeamCommands {
 
                         for (Team t : all) {
                            msg.append(Component.literal(" • ").withStyle(ChatFormatting.GRAY))
-                              .append(Component.literal("[" + t.getName() + "]").withStyle(s -> s.withColor(t.getColor().textColor()).withBold(true)))
+                              .append(Component.literal("[" + t.getName() + "]").withStyle(s -> s.withColor(P.textColor(t.getColor())).withBold(true)))
                               .append(
                                  Component.literal(
                                        " - " + t.getMembers().size() + " miembros (Líder: " + TeamManager.getInstance().getPlayerName(t.getLeader()) + ")\n"
@@ -505,9 +506,9 @@ public final class TeamCommands {
          .withStyle(ChatFormatting.GOLD)
          .append(Component.literal("INFORMACIÓN DEL EQUIPO\n").withStyle(new ChatFormatting[]{ChatFormatting.YELLOW, ChatFormatting.BOLD}))
          .append(Component.literal("Nombre: ").withStyle(ChatFormatting.GRAY))
-         .append(Component.literal("[" + team.getName() + "]\n").withStyle(s -> s.withColor(team.getColor().textColor()).withBold(true)))
+         .append(Component.literal("[" + team.getName() + "]\n").withStyle(s -> s.withColor(P.textColor(team.getColor())).withBold(true)))
          .append(Component.literal("Color: ").withStyle(ChatFormatting.GRAY))
-         .append(Component.literal(team.getColor().name().toLowerCase() + "\n").withStyle(s -> s.withColor(team.getColor().textColor())))
+         .append(Component.literal(team.getColor().name().toLowerCase() + "\n").withStyle(s -> s.withColor(P.textColor(team.getColor()))))
          .append(Component.literal("Líder: ").withStyle(ChatFormatting.GRAY))
          .append(Component.literal(leaderName + "\n").withStyle(ChatFormatting.GOLD))
          .append(Component.literal("Miembros (" + team.getMembers().size() + "):\n").withStyle(ChatFormatting.GRAY));

@@ -78,7 +78,7 @@ public final class GlebaChest {
       );
       ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Spaceflight.id("gleba_chest"));
       ITEM = (Item)Registry.register(
-         BuiltInRegistries.ITEM, itemKey, P.useBlockDescriptionPrefix(new BlockItem(BLOCK, new net.minecraft.world.item.Item.Properties()))
+         BuiltInRegistries.ITEM, itemKey, new BlockItem(BLOCK, P.useBlockDescriptionPrefix(new net.minecraft.world.item.Item.Properties()))
       );
       TYPE = (BlockEntityType<GlebaChest.Entity>)Registry.register(
          BuiltInRegistries.BLOCK_ENTITY_TYPE, Spaceflight.id("gleba_chest"), new BlockEntityType(GlebaChest.Entity::new, Set.of(BLOCK))

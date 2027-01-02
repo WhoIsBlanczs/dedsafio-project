@@ -355,7 +355,7 @@ public final class NonatoWorld {
    }
 
    public static String prepare(ServerPlayer player, boolean force) {
-      ServerLevel level = player.level());
+      ServerLevel level = ((net.minecraft.server.level.ServerLevel)player.level());
       if (!RedPlanetWorld.is(level)) {
          return "Hay que estar en Gleba: la Herida se abre cerca tuyo.";
       }
@@ -428,7 +428,7 @@ public final class NonatoWorld {
       BlockPos pos = hit instanceof BlockHitResult block && hit.getType() == Type.BLOCK
          ? block.getBlockPos().relative(block.getDirection())
          : player.blockPosition();
-      ServerLevel world = player.level());
+      ServerLevel world = ((net.minecraft.server.level.ServerLevel)player.level());
       if (!world.getBlockState(pos).canBeReplaced()) {
          return "Ahí no hay lugar para el saco.";
       }
@@ -492,7 +492,7 @@ public final class NonatoWorld {
          }
       }
 
-      NonatoBoss boss = (NonatoBoss)Nonato.BOSS.create(level, EntitySpawnReason.COMMAND);
+      NonatoBoss boss = (NonatoBoss)ar.hombrosafio.compat.P.create(Nonato.BOSS, level, EntitySpawnReason.COMMAND);
       if (boss == null) {
          return "No se pudo crear el Nonato.";
       }
@@ -974,7 +974,7 @@ public final class NonatoWorld {
 
    private static Mob spawn(ServerLevel level, Room room, EntityType<? extends Mob> type, String elite, int eliteHealth) {
       RandomSource random = level.getRandom();
-      Mob mob = (Mob)type.create(level, EntitySpawnReason.EVENT);
+      Mob mob = (Mob)ar.hombrosafio.compat.P.create(type, level, EntitySpawnReason.EVENT);
       if (mob == null) {
          return null;
       }
@@ -1139,4 +1139,4 @@ public final class NonatoWorld {
       public Set<Integer> triggered = new HashSet();
       public List<long[]> chunks = new ArrayList();
    }
-}((net.minecraft.server.level.ServerLevel)((net.minecraft.server.level.ServerLevel)
+}

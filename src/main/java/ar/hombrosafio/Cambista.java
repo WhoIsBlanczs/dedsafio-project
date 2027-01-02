@@ -53,7 +53,7 @@ public final class Cambista {
    }
 
    public static boolean spawn(ServerLevel level, double x, double y, double z, float yaw) {
-      GreenMerchantEntity villager = (GreenMerchantEntity)GreenMerchants.TYPE.create(level, EntitySpawnReason.COMMAND);
+      GreenMerchantEntity villager = (GreenMerchantEntity)ar.hombrosafio.compat.P.create(GreenMerchants.TYPE, level, EntitySpawnReason.COMMAND);
       if (villager == null) {
          return false;
       }

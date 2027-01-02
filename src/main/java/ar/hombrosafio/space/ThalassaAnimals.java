@@ -63,7 +63,7 @@ public final class ThalassaAnimals {
          );
          TYPES.put(kind, type);
          ResourceKey<Item> eggKey = ResourceKey.create(Registries.ITEM, Spaceflight.id(kind.id + "_spawn_egg"));
-         SpawnEggItem egg = (SpawnEggItem)Registry.register(BuiltInRegistries.ITEM, eggKey, new SpawnEggItem(new Properties().spawnEgg(type)));
+         SpawnEggItem egg = (SpawnEggItem)Registry.register(BuiltInRegistries.ITEM, eggKey, new SpawnEggItem(type, 0xFFFFFF, 0xFFFFFF, new Properties()));
          ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register((ModifyEntries)out -> out.accept(egg));
       }
 

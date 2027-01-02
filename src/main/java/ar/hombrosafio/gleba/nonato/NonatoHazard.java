@@ -48,7 +48,7 @@ public final class NonatoHazard extends Entity {
    }
 
    public static NonatoHazard spawn(ServerLevel l, NonatoBoss boss, int kind, Vec3 pos, int fuse, int life, float a, float b) {
-      NonatoHazard e = (NonatoHazard)Nonato.HAZARD.create(l, EntitySpawnReason.EVENT);
+      NonatoHazard e = (NonatoHazard)ar.hombrosafio.compat.P.create(Nonato.HAZARD, l, EntitySpawnReason.EVENT);
       if (e == null) {
          return null;
       }

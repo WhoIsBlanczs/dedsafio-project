@@ -113,7 +113,7 @@ public final class MagicTemplate {
       LEGGINGS = armor(ArmorType.LEGGINGS);
       BOOTS = armor(ArmorType.BOOTS);
       SWORD = item("magic_sword", p -> new Item(p.rarity(Rarity.EPIC).fireResistant().sword(ToolMaterial.NETHERITE, 15.0F, -2.4F).durability(3600)));
-      BOW = item("magic_bow", p -> P.enchantable(new MagicTemplate.MagicBow(p.durability(1500), 22).rarity(Rarity.EPIC)));
+      BOW = item("magic_bow", p -> new MagicTemplate.MagicBow(P.enchantable(p.durability(1500), 22).rarity(Rarity.EPIC)));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register((ModifyEntries)out -> {
          out.accept(CRYSTAL);
          out.accept(BLUE_CRYSTAL);

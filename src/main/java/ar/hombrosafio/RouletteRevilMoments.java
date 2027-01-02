@@ -443,7 +443,7 @@ public final class RouletteRevilMoments {
             RouletteRevilMoments.Destination target = (RouletteRevilMoments.Destination)destinations.get(i);
             player.stopRiding();
             P.teleportTo(player, target.level(), target.x(), target.y(), target.z(), Set.of(), target.yaw(), target.pitch(), true);
-            player.fallDistance = 0.0;
+            player.fallDistance = (float)(0.0);
          }
       }
    }
@@ -464,11 +464,11 @@ public final class RouletteRevilMoments {
          double bz = second.getZ();
          float byaw = second.getYRot();
          float bpitch = second.getXRot();
-         ServerLevel level = first.level());
+         ServerLevel level = ((net.minecraft.server.level.ServerLevel)first.level());
          P.teleportTo(first, level, bx, by, bz, Set.of(), byaw, bpitch, true);
          P.teleportTo(second, level, ax, ay, az, Set.of(), ayaw, apitch, true);
-         first.fallDistance = 0.0;
-         second.fallDistance = 0.0;
+         first.fallDistance = (float)(0.0);
+         second.fallDistance = (float)(0.0);
       }
    }
 
@@ -494,7 +494,7 @@ public final class RouletteRevilMoments {
 
    static Creeper spawnChargedCreeperAt(ServerPlayer player) {
       if (player.level() instanceof ServerLevel level) {
-         Creeper creeper = (Creeper)EntityType.CREEPER.create(level, EntitySpawnReason.EVENT);
+         Creeper creeper = (Creeper)ar.hombrosafio.compat.P.create(EntityType.CREEPER, level, EntitySpawnReason.EVENT);
          if (creeper == null) {
             return null;
          } else {
@@ -503,7 +503,7 @@ public final class RouletteRevilMoments {
             if (!level.addFreshEntity(creeper)) {
                return null;
             } else {
-               LightningBolt lightning = (LightningBolt)EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.EVENT);
+               LightningBolt lightning = (LightningBolt)ar.hombrosafio.compat.P.create(EntityType.LIGHTNING_BOLT, level, EntitySpawnReason.EVENT);
                if (lightning == null) {
                   creeper.discard();
                   return null;
@@ -530,4 +530,4 @@ public final class RouletteRevilMoments {
       String[] active = new String[0];
       Map<String, Integer> gasWarmups = new LinkedHashMap();
    }
-}((net.minecraft.server.level.ServerLevel)
+}

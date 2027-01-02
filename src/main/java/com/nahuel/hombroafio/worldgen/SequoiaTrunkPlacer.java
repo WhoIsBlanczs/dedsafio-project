@@ -7,9 +7,7 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer.FoliageAttachment;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
@@ -28,13 +26,13 @@ public class SequoiaTrunkPlacer extends TrunkPlacer {
    }
 
    public List<FoliageAttachment> placeTrunk(
-      WorldGenLevel level, BiConsumer<BlockPos, BlockState> blockSetter, RandomSource random, int freeTreeHeight, BlockPos pos, TreeFeature treeFeature
+      net.minecraft.world.level.LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> blockSetter, RandomSource random, int freeTreeHeight, BlockPos pos, net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration treeFeature
    ) {
       List<FoliageAttachment> attachments = new ArrayList();
 
       for (int x = 0; x <= 1; x++) {
          for (int z = 0; z <= 1; z++) {
-            placeBelowTrunkBlock(level, blockSetter, random, pos.offset(x, -1, z), treeFeature);
+            setDirtAt(level, blockSetter, random, pos.offset(x, -1, z), treeFeature);
          }
       }
 
@@ -49,7 +47,7 @@ public class SequoiaTrunkPlacer extends TrunkPlacer {
 
       for (int[] offset : buttressOffsets) {
          this.placeLog(level, blockSetter, random, pos.offset(offset[0], 0, offset[1]), treeFeature);
-         placeBelowTrunkBlock(level, blockSetter, random, pos.offset(offset[0], -1, offset[1]), treeFeature);
+         setDirtAt(level, blockSetter, random, pos.offset(offset[0], -1, offset[1]), treeFeature);
          if (random.nextBoolean()) {
             this.placeLog(level, blockSetter, random, pos.offset(offset[0], 1, offset[1]), treeFeature);
          }
@@ -60,7 +58,7 @@ public class SequoiaTrunkPlacer extends TrunkPlacer {
       for (int[] offset : cornerOffsets) {
          if (random.nextInt(3) != 0) {
             this.placeLog(level, blockSetter, random, pos.offset(offset[0], 0, offset[1]), treeFeature);
-            placeBelowTrunkBlock(level, blockSetter, random, pos.offset(offset[0], -1, offset[1]), treeFeature);
+            setDirtAt(level, blockSetter, random, pos.offset(offset[0], -1, offset[1]), treeFeature);
          }
       }
 

@@ -198,7 +198,7 @@ public final class MapachePowers {
          return null;
       }
 
-      String name = data.copyTag(), "hs_mapache_power", "");
+      String name = P.getStringOr(data.copyTag(), "hs_mapache_power", "");
 
       for (MapachePowers.Power p : MapachePowers.Power.values()) {
          if (p.name().equals(name)) {
@@ -371,7 +371,7 @@ public final class MapachePowers {
 
    public static void slam(ServerPlayer boss) {
       leaping.remove(boss.getUUID());
-      ServerLevel level = boss.level());
+      ServerLevel level = ((net.minecraft.server.level.ServerLevel)boss.level());
       Vec3 center = boss.position();
       level.playSound(null, boss.blockPosition(), (SoundEvent)SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 4.0F, 0.5F);
       level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, center.x, center.y + 0.3, center.z, 1, 0.0, 0.0, 0.0, 0.0);
@@ -403,7 +403,7 @@ public final class MapachePowers {
    }
 
    public static void roar(ServerPlayer boss) {
-      ServerLevel level = boss.level());
+      ServerLevel level = ((net.minecraft.server.level.ServerLevel)boss.level());
       level.playSound(null, boss.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 5.0F, 0.5F);
       level.sendParticles(ParticleTypes.SONIC_BOOM, boss.getX(), boss.getEyeY(), boss.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
 
@@ -473,4 +473,4 @@ public final class MapachePowers {
 
    private record Wedge(ServerLevel level, RouletteColor color, int[] ticks) {
    }
-}((net.minecraft.server.level.ServerLevel)((net.minecraft.server.level.ServerLevel)P.getStringOr(
+}

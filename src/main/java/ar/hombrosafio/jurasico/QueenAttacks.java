@@ -130,7 +130,7 @@ public final class QueenAttacks {
             queen.perform(attack);
             p.sendSystemMessage(Component.literal("Reina: " + attack.label), true);
             LoggerFactory.getLogger("QueenControls")
-               .info("{} activó {} con Reina {} en {}", new Object[]{p.getGameProfile()), attack.id, queen.getUUID(), p.level().dimension().location()});
+               .info("{} activó {} con Reina {} en {}", new Object[]{P.name(p.getGameProfile()), attack.id, queen.getUUID(), p.level().dimension().location()});
             return true;
          }
       }
@@ -284,4 +284,4 @@ public final class QueenAttacks {
          this.until = queen.level().getGameTime() + Math.max(600L, this.required * 40L);
       }
    }
-}P.name(
+}

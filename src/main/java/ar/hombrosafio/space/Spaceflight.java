@@ -82,10 +82,10 @@ public final class Spaceflight {
       PAD_ITEM = (Item)Registry.register(BuiltInRegistries.ITEM, ik, new BlockItem(PAD, new net.minecraft.world.item.Item.Properties().stacksTo(1)));
       ((BlockItem)PAD_ITEM).registerBlocks(Item.BY_BLOCK, PAD_ITEM);
       ResourceKey<EntityType<?>> ek = ResourceKey.create(Registries.ENTITY_TYPE, id("spaceship"));
-      SHIP = (EntityType<Spaceship>)P.build(Registry.register(
+      SHIP = (EntityType<Spaceship>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          ek,
-         Builder.of(Spaceship::new, MobCategory.MISC).sized(4.9F, 5.5F).clientTrackingRange(16).updateInterval(1).fireImmune(), ek)
+         P.build(Builder.of(Spaceship::new, MobCategory.MISC).sized(4.9F, 5.5F).clientTrackingRange(16).updateInterval(1).fireImmune(), ek)
       );
       ResourceKey<Item> sk = ResourceKey.create(Registries.ITEM, id("spaceship"));
       SHIP_ITEM = (Item)Registry.register(
@@ -127,10 +127,10 @@ public final class Spaceflight {
          out.accept(CONTROL_PANEL);
       });
       ResourceKey<EntityType<?>> dk = ResourceKey.create(Registries.ENTITY_TYPE, id("cube_drone"));
-      CUBE_DRONE = (EntityType<CubeDrone>)P.build(Registry.register(
+      CUBE_DRONE = (EntityType<CubeDrone>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          dk,
-         Builder.of(CubeDrone::new, MobCategory.MONSTER).sized(2.0F, 0.8F).eyeHeight(0.4F).fireImmune().clientTrackingRange(10).updateInterval(2), dk)
+         P.build(Builder.of(CubeDrone::new, MobCategory.MONSTER).sized(2.0F, 0.8F).eyeHeight(0.4F).fireImmune().clientTrackingRange(10).updateInterval(2), dk)
       );
       FabricDefaultAttributeRegistry.register(
          CUBE_DRONE,
@@ -141,10 +141,10 @@ public final class Spaceflight {
             .add(Attributes.FLYING_SPEED, 0.3)
       );
       ResourceKey<EntityType<?>> gk = ResourceKey.create(Registries.ENTITY_TYPE, id("cube_gunship"));
-      CUBE_GUNSHIP = (EntityType<CubeGunship>)P.build(Registry.register(
+      CUBE_GUNSHIP = (EntityType<CubeGunship>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          gk,
-         Builder.of(CubeGunship::new, MobCategory.MONSTER).sized(3.6F, 1.2F).eyeHeight(0.6F).fireImmune().clientTrackingRange(12).updateInterval(2), gk)
+         P.build(Builder.of(CubeGunship::new, MobCategory.MONSTER).sized(3.6F, 1.2F).eyeHeight(0.6F).fireImmune().clientTrackingRange(12).updateInterval(2), gk)
       );
       FabricDefaultAttributeRegistry.register(
          CUBE_GUNSHIP,
@@ -156,10 +156,10 @@ public final class Spaceflight {
             .add(Attributes.FLYING_SPEED, 0.25)
       );
       ResourceKey<EntityType<?>> ck = ResourceKey.create(Registries.ENTITY_TYPE, id("cube_carrier"));
-      CUBE_CARRIER = (EntityType<CubeCarrier>)P.build(Registry.register(
+      CUBE_CARRIER = (EntityType<CubeCarrier>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          ck,
-         Builder.of(CubeCarrier::new, MobCategory.MONSTER).sized(5.5F, 2.6F).eyeHeight(1.3F).fireImmune().clientTrackingRange(14).updateInterval(2), ck)
+         P.build(Builder.of(CubeCarrier::new, MobCategory.MONSTER).sized(5.5F, 2.6F).eyeHeight(1.3F).fireImmune().clientTrackingRange(14).updateInterval(2), ck)
       );
       FabricDefaultAttributeRegistry.register(
          CUBE_CARRIER,
@@ -171,10 +171,10 @@ public final class Spaceflight {
             .add(Attributes.FLYING_SPEED, 0.2)
       );
       ResourceKey<EntityType<?>> rk = ResourceKey.create(Registries.ENTITY_TYPE, id("cube_reactor"));
-      CUBE_REACTOR = (EntityType<CubeReactor>)P.build(Registry.register(
+      CUBE_REACTOR = (EntityType<CubeReactor>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          rk,
-         Builder.of(CubeReactor::new, MobCategory.MISC).sized(6.0F, 6.0F).eyeHeight(3.0F).fireImmune().noSummon().clientTrackingRange(10), rk)
+         P.build(Builder.of(CubeReactor::new, MobCategory.MISC).sized(6.0F, 6.0F).eyeHeight(3.0F).fireImmune().noSummon().clientTrackingRange(10), rk)
       );
       FabricDefaultAttributeRegistry.register(
          CUBE_REACTOR, Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 400.0).add(Attributes.KNOCKBACK_RESISTANCE, 1.0).add(Attributes.ARMOR, 6.0)
@@ -204,7 +204,7 @@ public final class Spaceflight {
       return (Item)Registry.register(
          BuiltInRegistries.ITEM,
          key,
-         P.repairable(new PhoraBlaster(spec, new net.minecraft.world.item.Item.Properties().stacksTo(1).durability(spec.durability()), STEEL_PLATE))
+         new PhoraBlaster(spec, P.repairable(new net.minecraft.world.item.Item.Properties().stacksTo(1).durability(spec.durability()), STEEL_PLATE))
       );
    }
 

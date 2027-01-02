@@ -151,8 +151,8 @@ public final class ThalassaContent {
                   if (at != null) {
                      boolean guardian = at.getY() < 76 && level.getRandom().nextFloat() < 0.3F;
                      Mob mob = guardian
-                        ? (Mob)EntityType.GUARDIAN.create(level, EntitySpawnReason.EVENT)
-                        : (Mob)EntityType.DROWNED.create(level, EntitySpawnReason.EVENT);
+                        ? (Mob)ar.hombrosafio.compat.P.create(EntityType.GUARDIAN, level, EntitySpawnReason.EVENT)
+                        : (Mob)ar.hombrosafio.compat.P.create(EntityType.DROWNED, level, EntitySpawnReason.EVENT);
                      if (mob != null) {
                         P.snapTo(mob, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, level.getRandom().nextFloat() * 360.0F, 0.0F);
                         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(at), EntitySpawnReason.EVENT, null);

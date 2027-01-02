@@ -1120,9 +1120,9 @@ public final class Hombrosafio implements ModInitializer {
          return this.feedback(p.createCommandSourceStack(), "El santuario todavía no está listo. /micosafio admin santuario aqui");
       }
 
-      if P.permissions((!p.isSpectator()
+      if (!p.isSpectator()
          && (this.server == null || !this.server.isSingleplayer())
-         && !p.createCommandSourceStack()).hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
+         && !P.permissions(p.createCommandSourceStack()).hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
          return this.feedback(p.createCommandSourceStack(), "Solo los participantes eliminados en espectador o administradores pueden usar este comando.");
       }
 

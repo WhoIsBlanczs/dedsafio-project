@@ -35,7 +35,7 @@ public final class AuctionPriceMenu extends AbstractContainerMenu {
          && this.owner == player
          && this.owner.level() == this.level
          && this.owner.containerMenu == this
-         && this.owner.getInventory()) == this.slot
+         && P.getSelectedSlot(this.owner.getInventory()) == this.slot
          && ItemStack.matches(this.owner.getMainHandItem(), this.opening.item())
          && !(this.owner instanceof ServerPlayer p && !AuctionHouse.eligible(p));
    }
@@ -93,4 +93,4 @@ public final class AuctionPriceMenu extends AbstractContainerMenu {
          item = item.copy();
       }
    }
-}P.getSelectedSlot(
+}

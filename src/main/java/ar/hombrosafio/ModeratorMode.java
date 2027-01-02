@@ -58,7 +58,7 @@ public final class ModeratorMode {
          abilities.invulnerable = true;
          abilities.mayfly = true;
          abilities.flying = true;
-         p.fallDistance = 0.0;
+         p.fallDistance = (float)(0.0);
          p.onUpdateAbilities();
          ModerationAudit.action(p.createCommandSourceStack(), "modo moderador activado");
          p.sendSystemMessage(Component.literal("Modo moderador activado: vuelo e invulnerabilidad, sin inventario creativo."));
@@ -77,7 +77,7 @@ public final class ModeratorMode {
          }
 
          p.gameMode.getGameModeForPlayer().updatePlayerAbilities(p.getAbilities());
-         p.fallDistance = 0.0;
+         p.fallDistance = (float)(0.0);
          p.onUpdateAbilities();
          ModerationAudit.action(p.createCommandSourceStack(), "modo moderador desactivado: " + reason);
       }

@@ -39,7 +39,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.level.levelgen.blending.Blender;
-import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 
 public final class JurassicChunkGenerator extends ChunkGenerator {
    public static final MapCodec<JurassicChunkGenerator> CODEC = BiomeSource.CODEC.fieldOf("biome_source").xmap(JurassicChunkGenerator::new, g -> g.biomeSource);
@@ -495,7 +494,7 @@ public final class JurassicChunkGenerator extends ChunkGenerator {
    public void spawnOriginalMobs(WorldGenRegion r) {
    }
 
-   public void addDebugScreenInfo(List<String> out, RandomState r, BlockPos p, SamplerContext c) {
+   public void addDebugScreenInfo(List<String> out, RandomState r, BlockPos p) {
       Column column = JurassicTerrain.column(r.seed(), p.getX(), p.getZ());
       out.add(
          "Selva Ancestral: " + column.region() + ", floor=" + column.floor() + ", river=" + String.format(Locale.ROOT, "%.2f", new Object[]{column.river()})

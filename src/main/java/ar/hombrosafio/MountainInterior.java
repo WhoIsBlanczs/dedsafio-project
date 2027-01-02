@@ -176,7 +176,7 @@ public final class MountainInterior {
          old.discard();
       }
 
-      TextDisplay display = (TextDisplay)EntityType.TEXT_DISPLAY.create(l, EntitySpawnReason.COMMAND);
+      TextDisplay display = (TextDisplay)ar.hombrosafio.compat.P.create(EntityType.TEXT_DISPLAY, l, EntitySpawnReason.COMMAND);
       if (display != null) {
          display.setPos(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5);
          display.setText(Component.literal(text));

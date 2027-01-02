@@ -18,7 +18,7 @@ public final class SlotMachineItem extends BlockItem {
 
       for (int i = 1; i <= 2; i++) {
          BlockPos upper = base.above(i);
-         if P.getMaxY((upper.getY() >= context.getLevel()) || !context.getLevel().getBlockState(upper).canBeReplaced()) {
+         if (upper.getY() >= P.getMaxY(context.getLevel()) || !context.getLevel().getBlockState(upper).canBeReplaced()) {
             return InteractionResult.FAIL;
          }
       }

@@ -52,34 +52,34 @@ public final class Nonato {
 
    public static void register() {
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Spaceflight.id("nonato"));
-      BOSS = (EntityType<NonatoBoss>)P.build(Registry.register(
+      BOSS = (EntityType<NonatoBoss>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(NonatoBoss::new, MobCategory.MONSTER).sized(18.0F, 26.0F).clientTrackingRange(16).fireImmune(), key)
+         P.build(Builder.of(NonatoBoss::new, MobCategory.MONSTER).sized(18.0F, 26.0F).clientTrackingRange(16).fireImmune(), key)
       );
       FabricDefaultAttributeRegistry.register(
          BOSS, Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 40000.0).add(Attributes.MOVEMENT_SPEED, 0.0).add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
       );
       ResourceKey<EntityType<?>> placenta = ResourceKey.create(Registries.ENTITY_TYPE, Spaceflight.id("nonato_placenta"));
-      PLACENTA = (EntityType<NonatoPlacenta>)P.build(Registry.register(
+      PLACENTA = (EntityType<NonatoPlacenta>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          placenta,
-         Builder.of(NonatoPlacenta::new, MobCategory.MONSTER).sized(3.0F, 2.4F).clientTrackingRange(10), placenta)
+         P.build(Builder.of(NonatoPlacenta::new, MobCategory.MONSTER).sized(3.0F, 2.4F).clientTrackingRange(10), placenta)
       );
       FabricDefaultAttributeRegistry.register(
          PLACENTA, Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 300.0).add(Attributes.MOVEMENT_SPEED, 0.0).add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
       );
       ResourceKey<EntityType<?>> hazard = ResourceKey.create(Registries.ENTITY_TYPE, Spaceflight.id("nonato_hazard"));
-      HAZARD = (EntityType<NonatoHazard>)P.build(Registry.register(
+      HAZARD = (EntityType<NonatoHazard>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          hazard,
-         Builder.of(NonatoHazard::new, MobCategory.MISC).sized(0.1F, 0.1F).clientTrackingRange(16).updateInterval(20).noSave(), hazard)
+         P.build(Builder.of(NonatoHazard::new, MobCategory.MISC).sized(0.1F, 0.1F).clientTrackingRange(16).updateInterval(20).noSave(), hazard)
       );
       ResourceKey<EntityType<?>> egg = ResourceKey.create(Registries.ENTITY_TYPE, Spaceflight.id("nonato_egg"));
-      EGG = (EntityType<NonatoEgg>)P.build(Registry.register(
+      EGG = (EntityType<NonatoEgg>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          egg,
-         Builder.of(NonatoEgg::new, MobCategory.MISC).sized(3.4F, 3.6F).clientTrackingRange(12).updateInterval(20).noSave(), egg)
+         P.build(Builder.of(NonatoEgg::new, MobCategory.MISC).sized(3.4F, 3.6F).clientTrackingRange(12).updateInterval(20).noSave(), egg)
       );
       PayloadTypeRegistry.playS2C().register(NonatoCuePayload.TYPE, NonatoCuePayload.CODEC);
       NonatoBoss.registerBars();

@@ -20,7 +20,7 @@ def inicio(m,i):
                 if m[i]==c:n+=1
                 elif m[i]==a:
                     n-=1
-                    if n<0:break
+                    if n==0:break
                 i-=1
             # cast o llamada
             j=i
@@ -98,6 +98,31 @@ def main():
                         else:ed(r,r,f'P.{n}(',n);ed(p,q+1,'' if va else ', ',n)
                     elif m[p:p+len(n)]==n:ed(p,q+1,f'P.{n}(this'+('' if va else ', '),n)
                     imp['P']='ar.hombrosafio.compat.P';continue
+            if k=='prob.found.req' and 'possible.loss.of.precision: double, float' in t:
+                # el punto es el operador o el parentesis: se envuelve el argumento completo
+                n=0;b=p
+                if m[p]=='(':b=inicio(m,cierra(m,p)+1)
+                elif m[p]=='.':b=inicio(m,p)
+                i=b
+                while i>0:
+                    c=m[i-1]
+                    if c==')':n+=1
+                    elif c=='(':
+                        if n==0:break
+                        n-=1
+                    elif n==0 and(c in ',;{}=:?' or m[i-6:i]=='return'):break
+                    i-=1
+                while m[i].isspace():i+=1
+                e=p;n=0
+                while e<len(m):
+                    c=m[e]
+                    if c=='(':n+=1
+                    elif c==')':
+                        if n==0:break
+                        n-=1
+                    elif n==0 and c in ',;:?':break
+                    e+=1
+                ed(i,i,'(float)(','float');ed(e,e,')','float');continue
             if k=='prob.found.req' and re.search(r'inconvertible\.types: net\.minecraft\.world\.level\.Level, net\.minecraft\.server\.level\.ServerLevel',t) or k.startswith('cant.apply') and False:
                 if m[p]=='(':r=inicio(m,cierra(m,p)+1);e=cierra(m,p)+1
                 elif m[p]=='.':r=inicio(m,p);e=re.match(r'\.\s*\w+',m[p:]).end()+p

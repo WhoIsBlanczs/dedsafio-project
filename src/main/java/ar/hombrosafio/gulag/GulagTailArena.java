@@ -421,7 +421,7 @@ public final class GulagTailArena {
          for (int z = -48; z <= 48; z += 6) {
             for (int y = 16; y >= 1; y--) {
                BlockPos p = new BlockPos(8192 + x, 120 + y, 8192 + z);
-               if P.isSolidRender((level.getBlockState(p.below())) && level.getBlockState(p).isAir() && level.getBlockState(p.above()).isAir()) {
+               if (P.isSolidRender(level.getBlockState(p.below())) && level.getBlockState(p).isAir() && level.getBlockState(p.above()).isAir()) {
                   points.add(Vec3.atBottomCenterOf(p));
                   break;
                }

@@ -424,7 +424,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
          this.ownerName = placer.getName().getString();
       }
 
-      if P.getBooleanOr((this.isOwner(placer) && data != null && data.copyTag(), "HombrosafioMerchantRebootPending", false)) {
+      if (this.isOwner(placer) && data != null && P.getBooleanOr(data.copyTag(), "HombrosafioMerchantRebootPending", false)) {
          this.kind = this.kind.another(this.getRandom());
          this.merchantXp = 0;
          this.buyCatalog = MerchantTradeCatalog.roll(this.getRandom());
@@ -492,7 +492,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
    }
 
    public void registerControllers(ControllerRegistrar controllers) {
-      controllers.add(new AnimationController("movement", 6, state -> {
+      controllers.add(new AnimationController(this, "movement", 6, state -> {
          String animation = this.isPassenger() ? "animation.comerciante.sit" : (state.isMoving() ? "animation.comerciante.walk" : "animation.comerciante.idle");
          return state.setAndContinue(RawAnimation.begin().thenLoop(animation));
       }));

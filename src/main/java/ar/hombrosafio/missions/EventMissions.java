@@ -129,7 +129,7 @@ public final class EventMissions {
                Component.literal("§bMisión de evento otorgada: §f" + mission.title() + "§7. Entregá tu ficha en el pedestal para reclamar el premio.")
             );
             LoggerFactory.getLogger("EventMissions")
-               .info("{} otorgó misión {} a {}", new Object[]{source.getTextName(), mission.day(), p.getGameProfile())});
+               .info("{} otorgó misión {} a {}", new Object[]{source.getTextName(), mission.day(), P.name(p.getGameProfile())});
             return true;
          } else {
             return false;
@@ -143,4 +143,4 @@ public final class EventMissions {
       s.sendSuccess(() -> Component.literal(text), false);
       return 1;
    }
-}P.name(
+}

@@ -67,7 +67,7 @@ public final class MeteorShower {
 
          for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (eligible(player)) {
-               ServerLevel level = player.level());
+               ServerLevel level = ((net.minecraft.server.level.ServerLevel)player.level());
                if (!level.dimensionType().hasCeiling() && !Gulag.inMap(level) && !SpaceWorld.is(level)) {
                   UUID id = player.getUUID();
                   int remaining = (Integer)COOLDOWNS.getOrDefault(id, level.getRandom().nextIntBetweenInclusive(35, 75)) - 1;
@@ -126,7 +126,7 @@ public final class MeteorShower {
    }
 
    public static MeteorEntity spawnNear(ServerPlayer player) {
-      ServerLevel level = player.level());
+      ServerLevel level = ((net.minecraft.server.level.ServerLevel)player.level());
       RandomSource random = level.getRandom();
 
       for (int attempt = 0; attempt < 8; attempt++) {
@@ -172,4 +172,4 @@ public final class MeteorShower {
          }
       }
    }
-}((net.minecraft.server.level.ServerLevel)((net.minecraft.server.level.ServerLevel)
+}

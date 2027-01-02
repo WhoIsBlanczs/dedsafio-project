@@ -7,9 +7,7 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer.FoliageAttachment;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
@@ -28,9 +26,9 @@ public class AraucariaTrunkPlacer extends TrunkPlacer {
    }
 
    public List<FoliageAttachment> placeTrunk(
-      WorldGenLevel level, BiConsumer<BlockPos, BlockState> blockSetter, RandomSource random, int freeTreeHeight, BlockPos pos, TreeFeature treeFeature
+      net.minecraft.world.level.LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> blockSetter, RandomSource random, int freeTreeHeight, BlockPos pos, net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration treeFeature
    ) {
-      placeBelowTrunkBlock(level, blockSetter, random, pos.below(), treeFeature);
+      setDirtAt(level, blockSetter, random, pos.below(), treeFeature);
       List<FoliageAttachment> attachments = new ArrayList();
 
       for (int y = 0; y < freeTreeHeight; y++) {

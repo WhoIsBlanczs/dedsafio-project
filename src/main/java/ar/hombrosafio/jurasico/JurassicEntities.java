@@ -55,10 +55,10 @@ public final class JurassicEntities {
          String id = ids[i];
          Profile profile = DinosaurDimensions.profile(id);
          ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, JurassicContent.id(id));
-         EntityType<JurassicDinosaur> type = (EntityType<JurassicDinosaur>)P.build(Registry.register(
+         EntityType<JurassicDinosaur> type = (EntityType<JurassicDinosaur>)Registry.register(
             BuiltInRegistries.ENTITY_TYPE,
             key,
-            Builder.of(JurassicDinosaur::new, id.equals("titanodon") ? MobCategory.CREATURE : MobCategory.MONSTER)
+            P.build(Builder.of(JurassicDinosaur::new, id.equals("titanodon") ? MobCategory.CREATURE : MobCategory.MONSTER)
                .sized(profile == null ? 1.0F : profile.width(), profile == null ? 1.5F : profile.height())
                .clientTrackingRange(12)
                , key)
@@ -90,15 +90,15 @@ public final class JurassicEntities {
          if (!id.equals("plant_minion")) {
             ResourceKey<Item> ik = ResourceKey.create(Registries.ITEM, JurassicContent.id(id + "_spawn_egg"));
             JurassicContent.ITEMS
-               .put(id + "_spawn_egg", (Item)Registry.register(BuiltInRegistries.ITEM, ik, new SpawnEggItem(new Properties().spawnEgg(type))));
+               .put(id + "_spawn_egg", (Item)Registry.register(BuiltInRegistries.ITEM, ik, new SpawnEggItem(type, 0xFFFFFF, 0xFFFFFF, new Properties())));
          }
       }
 
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, JurassicContent.id("carnivorous_queen"));
-      QUEEN = (EntityType<CarnivorousQueen>)P.build(Registry.register(
+      QUEEN = (EntityType<CarnivorousQueen>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(CarnivorousQueen::new, MobCategory.MONSTER).sized(42.0F, 39.2F).clientTrackingRange(16).fireImmune(), key)
+         P.build(Builder.of(CarnivorousQueen::new, MobCategory.MONSTER).sized(42.0F, 39.2F).clientTrackingRange(16).fireImmune(), key)
       );
       FabricDefaultAttributeRegistry.register(
          QUEEN,
@@ -112,14 +112,14 @@ public final class JurassicEntities {
       QUEEN_BULB = regenerator("queen_bulb", 2.2F, 2.8F, 100.0, 0.0);
       QUEEN_HEALER = regenerator("queen_healer", 0.8F, 1.4F, 30.0, 0.3);
       ResourceKey<EntityType<?>> rk = ResourceKey.create(Registries.ENTITY_TYPE, JurassicContent.id("boss_root"));
-      ROOT = (EntityType<JurassicRoot>)P.build(Registry.register(
-         BuiltInRegistries.ENTITY_TYPE, rk, Builder.of(JurassicRoot::new, MobCategory.MISC).sized(1.6F, 3.0F).clientTrackingRange(12), rk)
+      ROOT = (EntityType<JurassicRoot>)Registry.register(
+         BuiltInRegistries.ENTITY_TYPE, rk, P.build(Builder.of(JurassicRoot::new, MobCategory.MISC).sized(1.6F, 3.0F).clientTrackingRange(12), rk)
       );
       ResourceKey<EntityType<?>> hk = ResourceKey.create(Registries.ENTITY_TYPE, JurassicContent.id("queen_hazard"));
-      QUEEN_HAZARD = (EntityType<QueenHazard>)P.build(Registry.register(
+      QUEEN_HAZARD = (EntityType<QueenHazard>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          hk,
-         Builder.of(QueenHazard::new, MobCategory.MISC).sized(0.1F, 0.1F).clientTrackingRange(10).updateInterval(1), hk)
+         P.build(Builder.of(QueenHazard::new, MobCategory.MISC).sized(0.1F, 0.1F).clientTrackingRange(10).updateInterval(1), hk)
       );
       GLOB = projectile("venom_glob");
       DART = projectile("spike_dart");
@@ -148,8 +148,8 @@ public final class JurassicEntities {
 
    private static EntityType<QueenRegenerator> regenerator(String id, float width, float height, double health, double speed) {
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, JurassicContent.id(id));
-      EntityType<QueenRegenerator> type = (EntityType<QueenRegenerator>)P.build(Registry.register(
-         BuiltInRegistries.ENTITY_TYPE, key, Builder.of(QueenRegenerator::new, MobCategory.MONSTER).sized(width, height).clientTrackingRange(12), key)
+      EntityType<QueenRegenerator> type = (EntityType<QueenRegenerator>)Registry.register(
+         BuiltInRegistries.ENTITY_TYPE, key, P.build(Builder.of(QueenRegenerator::new, MobCategory.MONSTER).sized(width, height).clientTrackingRange(12), key)
       );
       FabricDefaultAttributeRegistry.register(
          type,
