@@ -4,6 +4,8 @@
  "package": "ar.hombrosafio.mixin",
  "compatibilityLevel": "JAVA_21",
  "mixins": [
+  "AvisosChunkMixin",
+  "AvisosLevelMixin",
   "BotinMixin",
   "ChatTargetNameMixin",
   "ChatTypeMixin",

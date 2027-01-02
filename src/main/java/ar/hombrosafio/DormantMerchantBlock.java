@@ -137,6 +137,11 @@ public final class DormantMerchantBlock extends Block implements EntityBlock {
       super.onPlace(state, level, pos, oldState, moved);
       if (!level.isClientSide() && !oldState.is(this)) {
          BlockPos other = partner(pos, state);
+         // La 26.3 se saltaba este aviso al poner la otra mitad.
+         if (level.getBlockState(other).is(this) && level.getBlockState(other).getValue(HALF) != state.getValue(HALF)) {
+            return;
+         }
+
          if (level.isInWorldBounds(other) && level.getBlockState(other).canBeReplaced()) {
             DoubleBlockHalf half = state.getValue(HALF) == DoubleBlockHalf.LOWER ? DoubleBlockHalf.UPPER : DoubleBlockHalf.LOWER;
             level.setBlock(other, (BlockState)state.setValue(HALF, half), 515);
