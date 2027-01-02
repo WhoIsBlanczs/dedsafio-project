@@ -256,3 +256,26 @@ for k,m in ESP.items():
 w(R+'assets/hombrosafio/modos.json',MOD);print(json.dumps(MOD)[:1500])
 SU=sorted({f'{n}' for n in re.findall(r'(?:armed|model|weapon)\w*\(\w+, \w+, "([\w/]+)"',open('/home/claude/w/h121t/src/main/java/ar/hombrosafio/dungeon/CryptArmaments.java').read())})
 w(R+'assets/hombrosafio/sueltos.json',{'modelos':[f'hombrosafio:item/{x}' for x in SU if os.path.exists(R+f'assets/hombrosafio/models/item/{x}.json')]+['minecraft:item/air'] if 0 else [f'hombrosafio:item/{os.path.basename(f)[:-5]}' for f in glob.glob(R+'assets/hombrosafio/models/item/crypt_*.json')]})
+# ---- objetos que la 26 dibujaba con modelos especiales
+def _ped():
+    B=R+'assets/hombrosafio/models/block/daily_mission_pedestal_';lo=L(B+'lower.json');up=L(B+'upper.json');E=list(lo['elements'])
+    for e in up['elements']:
+        e=json.loads(json.dumps(e));e['from'][1]+=16;e['to'][1]+=16
+        if 'rotation' in e:e['rotation']['origin'][1]+=16
+        E.append(e)
+    d={k:{'rotation':r,'translation':t,'scale':[s]*3} for k,r,t,s in [('gui',[30,225,0],[0,-3.5,0],.42),('ground',[0,0,0],[0,2,0],.22),('fixed',[0,180,0],[0,-4,0],.45),('thirdperson_righthand',[75,45,0],[0,1.5,0],.28),('thirdperson_lefthand',[75,315,0],[0,1.5,0],.28),('firstperson_righthand',[0,45,0],[0,-1,0],.3),('firstperson_lefthand',[0,225,0],[0,-1,0],.3)]}
+    T=dict(lo['textures']);T.update(L(R+'assets/hombrosafio/models/block/chip_exchange_pedestal_lower.json').get('textures',{}))
+    w(R+'assets/hombrosafio/models/item/chip_exchange_pedestal.json',{'gui_light':'side','textures':T,'elements':E,'display':d})
+_ped()
+_f=R+'assets/hombrosafio/models/item/comerciante_apagado.json';_j=L(_f);_j['parent']='builtin/entity';_j['gui_light']='side';w(_f,_j)
+_j=L(R+'assets/hombrosafio/modos.json')
+for k in('hombrosafio:chip_exchange_pedestal','hombrosafio:comerciante_apagado'):_j.pop(k,None)
+w(R+'assets/hombrosafio/modos.json',_j)
+HU={}
+for f in glob.glob(R+'assets/*/models/item/*.json'):
+    p=str(L(f).get('parent',''))
+    if p.startswith('minecraft:item/') and p.endswith('_spawn_egg'):HU[f.split('/')[-4]+':'+os.path.basename(f)[:-5]]=p[15:]
+for k,p in HU.items():
+    a,b=k.split(':');w(R+f'assets/{a}/models/item/{b}.json',{'parent':'minecraft:item/template_spawn_egg'})
+w(R+'assets/hombrosafio/huevos.json',HU);print('huevos',len(HU))
+_i=Image.open(R+'assets/hombrosafio/textures/entity/limbo_ghost_nexo_white.png').convert('RGBA');_i.putdata([(int(r*.16),int(g*.14),int(b*.2),a) for r,g,b,a in _i.getdata()]);_i.save(R+'assets/hombrosafio/textures/entity/limbo_ghost_nexo_black.png')

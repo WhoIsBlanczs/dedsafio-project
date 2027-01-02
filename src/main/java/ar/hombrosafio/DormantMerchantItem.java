@@ -136,6 +136,21 @@ public final class DormantMerchantItem extends BlockItem implements GeoItem {
    }
 
 
+   public void createGeoRenderer(java.util.function.Consumer<software.bernie.geckolib.animatable.client.GeoRenderProvider> consumer) {
+      consumer.accept(new software.bernie.geckolib.animatable.client.GeoRenderProvider() {
+         private software.bernie.geckolib.renderer.GeoItemRenderer<DormantMerchantItem> renderer;
+
+         @Override
+         public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+            if (this.renderer == null) {
+               this.renderer = new software.bernie.geckolib.renderer.GeoItemRenderer<>(new DormantMerchantModel<DormantMerchantItem>());
+            }
+
+            return this.renderer;
+         }
+      });
+   }
+
    public void registerControllers(software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar controllers) {
    }
 

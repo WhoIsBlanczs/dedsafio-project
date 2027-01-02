@@ -5,7 +5,9 @@ import net.minecraft.resources.ResourceLocation;
 
 final class NegroModminds {
    private static final int NEGRO = -433379533;
-   private static final ResourceLocation TEXTURA = ResourceLocation.fromNamespaceAndPath("modminds", "textures/entities/fantasmanegro.png");
+   private static final ResourceLocation TEXTURA = net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("modminds")
+      ? ResourceLocation.fromNamespaceAndPath("modminds", "textures/entities/fantasmanegro.png")
+      : ResourceLocation.fromNamespaceAndPath("hombrosafio", "textures/entity/limbo_ghost_nexo_black.png");
 
    private NegroModminds() {
    }
