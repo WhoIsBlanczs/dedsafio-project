@@ -81,7 +81,7 @@ public final class Cambista {
    }
 
    private static List<GreenMerchantEntity> cambistas(ServerPlayer p) {
-      return p.level().getEntitiesOfClass(GreenMerchantEntity.class, p.getBoundingBox().inflate(8.0), v -> v.entityTags().contains("hs_cambista"));
+      return p.level().getEntitiesOfClass(GreenMerchantEntity.class, p.getBoundingBox().inflate(8.0), v -> P.entityTags(v).contains("hs_cambista"));
    }
 
    private static int say(ServerPlayer p, String message) {

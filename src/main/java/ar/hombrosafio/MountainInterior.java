@@ -248,7 +248,7 @@ public final class MountainInterior {
          old.discard();
       }
 
-      for (GreenMerchantEntity old : l.getEntitiesOfClass(GreenMerchantEntity.class, area, vx -> vx.entityTags().contains("hs_cambista"))) {
+      for (GreenMerchantEntity old : l.getEntitiesOfClass(GreenMerchantEntity.class, area, vx -> P.entityTags(vx).contains("hs_cambista"))) {
          old.discard();
       }
 

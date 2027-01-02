@@ -99,7 +99,7 @@ public final class ThalassaContent {
                   && ThalassaWorld.is(l)
                   && source.getEntity() instanceof ServerPlayer
                   && l.getRandom().nextFloat() < 0.3F) {
-                  d.spawnAtLocation(l, new ItemStack(PEARL));
+                  P.spawnAtLocation(d, l, new ItemStack(PEARL));
                }
             }
          );

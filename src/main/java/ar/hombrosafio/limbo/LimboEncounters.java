@@ -59,7 +59,7 @@ public final class LimboEncounters {
                         }
 
                         mob.setPos(x + 0.5, y, z + 0.5);
-                        mob.entityTags().add("hombrosafio_limbo_vindicator");
+                        P.entityTags(mob).add("hombrosafio_limbo_vindicator");
                         mob.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_AXE));
                         mob.getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(48.0);
                         mob.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(55.555553F);

@@ -54,7 +54,7 @@ public class ModEntities {
       Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("hombroafio", "sulfur_zombie")
    );
    public static final EntityType<SulfurZombieEntity> SULFUR_ZOMBIE = (EntityType<SulfurZombieEntity>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE, SULFUR_ZOMBIE_KEY, Builder.of(SulfurZombieEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).build(SULFUR_ZOMBIE_KEY)
+      BuiltInRegistries.ENTITY_TYPE, SULFUR_ZOMBIE_KEY, P.build(Builder.of(SulfurZombieEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F), SULFUR_ZOMBIE_KEY)
    );
    public static final ResourceKey<EntityType<?>> SULFUR_SKELETON_KEY = ResourceKey.create(
       Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("hombroafio", "sulfur_skeleton")
@@ -62,19 +62,19 @@ public class ModEntities {
    public static final EntityType<SulfurSkeletonEntity> SULFUR_SKELETON = (EntityType<SulfurSkeletonEntity>)Registry.register(
       BuiltInRegistries.ENTITY_TYPE,
       SULFUR_SKELETON_KEY,
-      Builder.of(SulfurSkeletonEntity::new, MobCategory.MONSTER).sized(0.6F, 1.99F).build(SULFUR_SKELETON_KEY)
+      P.build(Builder.of(SulfurSkeletonEntity::new, MobCategory.MONSTER).sized(0.6F, 1.99F), SULFUR_SKELETON_KEY)
    );
    public static final ResourceKey<EntityType<?>> SULFUR_SPIDER_KEY = ResourceKey.create(
       Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("hombroafio", "sulfur_spider")
    );
    public static final EntityType<SulfurSpiderEntity> SULFUR_SPIDER = (EntityType<SulfurSpiderEntity>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE, SULFUR_SPIDER_KEY, Builder.of(SulfurSpiderEntity::new, MobCategory.MONSTER).sized(1.4F, 0.9F).build(SULFUR_SPIDER_KEY)
+      BuiltInRegistries.ENTITY_TYPE, SULFUR_SPIDER_KEY, P.build(Builder.of(SulfurSpiderEntity::new, MobCategory.MONSTER).sized(1.4F, 0.9F), SULFUR_SPIDER_KEY)
    );
    public static final ResourceKey<EntityType<?>> SULFUR_GOLEM_KEY = ResourceKey.create(
       Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("hombroafio", "sulfur_golem")
    );
    public static final EntityType<SulfurGolemEntity> SULFUR_GOLEM = (EntityType<SulfurGolemEntity>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE, SULFUR_GOLEM_KEY, Builder.of(SulfurGolemEntity::new, MobCategory.MONSTER).sized(1.4F, 2.7F).build(SULFUR_GOLEM_KEY)
+      BuiltInRegistries.ENTITY_TYPE, SULFUR_GOLEM_KEY, P.build(Builder.of(SulfurGolemEntity::new, MobCategory.MONSTER).sized(1.4F, 2.7F), SULFUR_GOLEM_KEY)
    );
    public static final ResourceKey<EntityType<?>> DAPPLED_CREEPER_KEY = ResourceKey.create(
       Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("hombroafio", "dappled_creeper")
@@ -88,7 +88,7 @@ public class ModEntities {
       Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("hombroafio", "dappled_zombie")
    );
    public static final EntityType<DappledZombieEntity> DAPPLED_ZOMBIE = (EntityType<DappledZombieEntity>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE, DAPPLED_ZOMBIE_KEY, Builder.of(DappledZombieEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).build(DAPPLED_ZOMBIE_KEY)
+      BuiltInRegistries.ENTITY_TYPE, DAPPLED_ZOMBIE_KEY, P.build(Builder.of(DappledZombieEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F), DAPPLED_ZOMBIE_KEY)
    );
    public static final ResourceKey<EntityType<?>> DAPPLED_SKELETON_KEY = ResourceKey.create(
       Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("hombroafio", "dappled_skeleton")
@@ -96,13 +96,13 @@ public class ModEntities {
    public static final EntityType<DappledSkeletonEntity> DAPPLED_SKELETON = (EntityType<DappledSkeletonEntity>)Registry.register(
       BuiltInRegistries.ENTITY_TYPE,
       DAPPLED_SKELETON_KEY,
-      Builder.of(DappledSkeletonEntity::new, MobCategory.MONSTER).sized(0.6F, 1.99F).build(DAPPLED_SKELETON_KEY)
+      P.build(Builder.of(DappledSkeletonEntity::new, MobCategory.MONSTER).sized(0.6F, 1.99F), DAPPLED_SKELETON_KEY)
    );
    public static final ResourceKey<EntityType<?>> DAPPLED_SPIDER_KEY = ResourceKey.create(
       Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("hombroafio", "dappled_spider")
    );
    public static final EntityType<DappledSpiderEntity> DAPPLED_SPIDER = (EntityType<DappledSpiderEntity>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE, DAPPLED_SPIDER_KEY, Builder.of(DappledSpiderEntity::new, MobCategory.MONSTER).sized(1.4F, 0.9F).build(DAPPLED_SPIDER_KEY)
+      BuiltInRegistries.ENTITY_TYPE, DAPPLED_SPIDER_KEY, P.build(Builder.of(DappledSpiderEntity::new, MobCategory.MONSTER).sized(1.4F, 0.9F), DAPPLED_SPIDER_KEY)
    );
    public static final ResourceKey<EntityType<?>> DAPPLED_TREANT_KEY = ResourceKey.create(
       Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("hombroafio", "dappled_treant")

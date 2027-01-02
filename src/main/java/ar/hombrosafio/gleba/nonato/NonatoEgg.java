@@ -1,5 +1,6 @@
 package ar.hombrosafio.gleba.nonato;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.compat.ValueOutput;
 import ar.hombrosafio.compat.ValueInput;
 import ar.hombrosafio.compat.EntitySpawnReason;
@@ -89,7 +90,7 @@ public final class NonatoEgg extends Entity {
       List<EntityType<? extends Mob>> pool = List.of(GlebaMobs.WORM, GlebaMobs.TICK, GlebaMobs.HEADCRAB, GlebaMobs.FLYING_PARASITE);
 
       for (int n = 0; n < 2; n++) {
-         Mob mob = (Mob)((EntityType)pool.get(this.getRandom().nextInt(pool.size()))).create(l, EntitySpawnReason.EVENT);
+         Mob mob = (Mob)P.create(((EntityType)pool.get(this.getRandom().nextInt(pool.size()))), l, EntitySpawnReason.EVENT);
          if (mob != null) {
             mob.setPos(this.getX() + this.getRandom().nextDouble() * 2.0 - 1.0, this.getY() + 0.2, this.getZ() + this.getRandom().nextDouble() * 2.0 - 1.0);
             mob.addTag(this.boss.ownerTag());

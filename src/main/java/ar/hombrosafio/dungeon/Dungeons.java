@@ -137,7 +137,7 @@ public final class Dungeons {
             }
          }
 
-         if (entity instanceof AbstractArrow arrow && arrow.getOwner() != null && arrow.getOwner().entityTags().contains("hs_crypt_role_archer")) {
+         if (entity instanceof AbstractArrow arrow && arrow.getOwner() != null && P.entityTags(arrow.getOwner()).contains("hs_crypt_role_archer")) {
             arrow.setBaseDamage(DungeonMobs.beforeDifficulty(level, 22.0F) / Math.max(0.1, arrow.getDeltaMovement().length()));
             arrow.setCritArrow(false);
             arrow.pickup = Pickup.DISALLOWED;

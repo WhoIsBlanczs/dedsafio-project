@@ -54,7 +54,7 @@ public final class DungeonCreatures {
       ACID = (EntityType<CryptAcidProjectile>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          acidKey,
-         Builder.of(CryptAcidProjectile::new, MobCategory.MISC).sized(0.2F, 0.2F).clientTrackingRange(6).updateInterval(2).build(acidKey)
+         P.build(Builder.of(CryptAcidProjectile::new, MobCategory.MISC).sized(0.2F, 0.2F).clientTrackingRange(6).updateInterval(2), acidKey)
       );
    }
 

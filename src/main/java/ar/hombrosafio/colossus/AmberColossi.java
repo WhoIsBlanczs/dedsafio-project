@@ -88,7 +88,7 @@ public final class AmberColossi implements ModInitializer {
       SHARD = (EntityType<AmberShard>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          shot,
-         Builder.of(AmberShard::new, MobCategory.MISC).sized(0.35F, 0.35F).clientTrackingRange(10).updateInterval(2).build(shot)
+         P.build(Builder.of(AmberShard::new, MobCategory.MISC).sized(0.35F, 0.35F).clientTrackingRange(10).updateInterval(2), shot)
       );
       ResourceKey<Item> egg = ResourceKey.create(Registries.ITEM, id("amber_colossus_spawn_egg"));
       EGG = (Item)Registry.register(BuiltInRegistries.ITEM, egg, new SpawnEggItem(TYPE, 0xFFFFFF, 0xFFFFFF, new Properties()));

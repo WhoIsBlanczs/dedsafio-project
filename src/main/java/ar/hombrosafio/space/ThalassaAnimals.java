@@ -52,11 +52,11 @@ public final class ThalassaAnimals {
          EntityType<ThalassaAnimals.SeaBeast> type = (EntityType<ThalassaAnimals.SeaBeast>)Registry.register(
             BuiltInRegistries.ENTITY_TYPE,
             key,
-            Builder.of(ThalassaAnimals.SeaBeast::new, category)
+            P.build(Builder.of(ThalassaAnimals.SeaBeast::new, category)
                .sized(kind.width, kind.height)
                .clientTrackingRange(kind == ThalassaAnimals.Kind.WHALE ? 10 : 6)
                .updateInterval(2)
-               .build(key)
+               , key)
          );
          FabricDefaultAttributeRegistry.register(
             type, Mob.createMobAttributes().add(Attributes.MAX_HEALTH, kind.health).add(Attributes.MOVEMENT_SPEED, kind.speed)
@@ -113,7 +113,7 @@ public final class ThalassaAnimals {
                   int count = kind == ThalassaAnimals.Kind.LANTERNFISH ? 4 + r.nextInt(3) : (kind == ThalassaAnimals.Kind.JELLYFISH ? 1 + r.nextInt(3) : 1);
 
                   for (int i = 0; i < count && total < 120; i++) {
-                     ThalassaAnimals.SeaBeast beast = (ThalassaAnimals.SeaBeast)((EntityType)TYPES.get(kind)).create(level, EntitySpawnReason.NATURAL);
+                     ThalassaAnimals.SeaBeast beast = (ThalassaAnimals.SeaBeast)P.create(((EntityType)TYPES.get(kind)), level, EntitySpawnReason.NATURAL);
                      if (beast == null) {
                         break;
                      }

@@ -1027,7 +1027,7 @@ public final class Hombrosafio implements ModInitializer {
             default -> new ItemStack(Items.GOLDEN_APPLE, 1);
          };
          if (!inventory.add(item)) {
-            p.drop(item, false, Prediction.SERVER_ONLY);
+            P.drop(p, item, false, Prediction.SERVER_ONLY);
          }
 
          inventory.setChanged();
@@ -1263,7 +1263,7 @@ public final class Hombrosafio implements ModInitializer {
 
       ItemStack item = new ItemStack(Casino.chip((ChipTier)tier.get()), count);
       if (!p.getInventory().add(item)) {
-         p.drop(item, false, Prediction.SERVER_ONLY);
+         P.drop(p, item, false, Prediction.SERVER_ONLY);
       }
 
       return this.feedback(p.createCommandSourceStack(), "Recibiste " + ((ChipTier)tier.get()).describe(count) + ".");

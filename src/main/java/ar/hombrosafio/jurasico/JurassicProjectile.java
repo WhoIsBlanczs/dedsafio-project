@@ -33,7 +33,7 @@ public final class JurassicProjectile extends ThrowableItemProjectile implements
    protected void onHitEntity(EntityHitResult hit) {
       super.onHitEntity(hit);
       if (this.level() instanceof ServerLevel l && hit.getEntity() instanceof LivingEntity victim) {
-         victim.hurtServer(l, this.damageSources().thrown(this, this.getOwner()), this.isSpike() ? 24.0F : 22.0F);
+         P.hurtServer(victim, l, this.damageSources().thrown(this, this.getOwner()), this.isSpike() ? 24.0F : 22.0F);
          victim.addEffect(new MobEffectInstance(JurassicContent.POISON, 140));
       }
    }

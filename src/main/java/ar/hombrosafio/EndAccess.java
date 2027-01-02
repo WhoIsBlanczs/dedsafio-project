@@ -62,7 +62,7 @@ public final class EndAccess {
       ServerLifecycleEvents.SERVER_STARTED.register((ServerStarted)server -> {
          RespawnData spawn = P.getRespawnData(server.overworld());
          if (closed() && Level.END.equals(spawn.dimension())) {
-            server.setRespawnData(RespawnData.of(Level.OVERWORLD, spawn.pos(), spawn.yaw(), spawn.pitch()));
+            P.setRespawnData(server, RespawnData.of(Level.OVERWORLD, spawn.pos(), spawn.yaw(), spawn.pitch()));
          }
       });
       ServerPlayConnectionEvents.JOIN.register((Join)(handler, sender, server) -> evacuate(handler.player));

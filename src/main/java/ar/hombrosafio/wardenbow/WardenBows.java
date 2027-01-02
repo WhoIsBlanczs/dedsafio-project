@@ -49,7 +49,7 @@ public final class WardenBows implements ModInitializer {
       ECHO = (EntityType<WardenEcho>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          entityKey,
-         Builder.of(WardenEcho::new, MobCategory.MISC).sized(0.35F, 0.35F).clientTrackingRange(4).updateInterval(20).build(entityKey)
+         P.build(Builder.of(WardenEcho::new, MobCategory.MISC).sized(0.35F, 0.35F).clientTrackingRange(4).updateInterval(20), entityKey)
       );
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register((ModifyEntries)out -> out.accept(BOW));
    }

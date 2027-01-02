@@ -29,7 +29,7 @@ public final class CryptAcidProjectile extends Snowball {
          && this.getOwner() instanceof LivingEntity owner
          && owner.isAlive()
          && hit.getEntity() instanceof LivingEntity target
-         && target.hurtServer(server, server.damageSources().mobProjectile(this, owner), DungeonMobs.beforeDifficulty(server, 12.0F))) {
+         && P.hurtServer(target, server, server.damageSources().mobProjectile(this, owner), DungeonMobs.beforeDifficulty(server, 12.0F))) {
          target.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0), owner);
       }
    }

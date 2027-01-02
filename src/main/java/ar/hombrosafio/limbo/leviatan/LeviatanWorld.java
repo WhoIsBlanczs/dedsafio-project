@@ -291,8 +291,8 @@ public final class LeviatanWorld {
                                                    ServerPlayer p = ((CommandSourceStack)c.getSource()).getPlayerOrException();
 
                                                    for (Attack attack : Attack.values()) {
-                                                      p.getInventory()
-                                                         .placeItemBackInInventory(
+                                                      P.placeItemBackInInventory(p.getInventory()
+                                                         , 
                                                             new ItemStack((ItemLike)Leviatan.CONTROLS.get(attack)), Prediction.SERVER_ONLY
                                                          );
                                                    }

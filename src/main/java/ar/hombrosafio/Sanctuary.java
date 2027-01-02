@@ -345,7 +345,7 @@ public final class Sanctuary {
                   this.data.phase = "";
                   this.data.cursor = 0;
                   this.data.previous = null;
-                  server.setRespawnData(RespawnData.of(Level.OVERWORLD, this.arrival(), 180.0F, 0.0F));
+                  P.setRespawnData(server, RespawnData.of(Level.OVERWORLD, this.arrival(), 180.0F, 0.0F));
                   this.restoreBuilders(server);
                   this.announce.accept("Montaña importada. /micosafio spawn · La viga de acero está disponible en creativo.");
                   this.save.run();
@@ -410,7 +410,7 @@ public final class Sanctuary {
                   MountainInterior.begin(this.data);
                }
 
-               server.setRespawnData(RespawnData.of(Level.OVERWORLD, this.arrival(), 180.0F, 0.0F));
+               P.setRespawnData(server, RespawnData.of(Level.OVERWORLD, this.arrival(), 180.0F, 0.0F));
                this.restoreBuilders(server);
                this.announce.accept("Santuario terminado. /micosafio spawn · /micosafio admin probar_ritual");
                this.save.run();

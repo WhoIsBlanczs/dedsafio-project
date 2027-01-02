@@ -311,7 +311,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
 
    private void restockForNewDay() {
       if (this.level() instanceof ServerLevel && !P.entityTags(this).contains("hs_cambista")) {
-         long day = Math.floorDiv(this.level().getOverworldClockTime(), 24000L);
+         long day = Math.floorDiv(P.getOverworldClockTime(this.level()), 24000L);
          if (this.lastRestockDay == Long.MIN_VALUE) {
             this.lastRestockDay = day;
          } else if (day < this.lastRestockDay) {
@@ -450,7 +450,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
       player.closeContainer();
       this.discard();
       if (!player.getInventory().add(item)) {
-         player.drop(item, false, Prediction.SERVER_ONLY);
+         P.drop(player, item, false, Prediction.SERVER_ONLY);
       }
 
       this.level().playSound(null, this.getX(), this.getY(), this.getZ(), MerchantSounds.SHUTDOWN, SoundSource.BLOCKS, 0.8F, 0.8F);

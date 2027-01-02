@@ -167,7 +167,7 @@ public final class JurassicEntities {
       return (EntityType<JurassicProjectile>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          k,
-         Builder.of(JurassicProjectile::new, MobCategory.MISC).sized(0.35F, 0.35F).clientTrackingRange(8).updateInterval(2).build(k)
+         P.build(Builder.of(JurassicProjectile::new, MobCategory.MISC).sized(0.35F, 0.35F).clientTrackingRange(8).updateInterval(2), k)
       );
    }
 

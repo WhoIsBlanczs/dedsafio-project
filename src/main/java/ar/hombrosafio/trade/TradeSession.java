@@ -1,5 +1,6 @@
 package ar.hombrosafio.trade;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.compat.Prediction;
 import ar.hombrosafio.Hombrosafio;
 import ar.hombrosafio.SafeFunds;
@@ -175,7 +176,7 @@ public final class TradeSession {
                ItemStack carried = player.containerMenu.getCarried();
                if (!carried.isEmpty()) {
                   if (!player.getInventory().add(carried)) {
-                     player.drop(carried, false, Prediction.SERVER_ONLY);
+                     P.drop(player, carried, false, Prediction.SERVER_ONLY);
                   }
 
                   player.containerMenu.setCarried(ItemStack.EMPTY);
@@ -316,7 +317,7 @@ public final class TradeSession {
                   ItemStack copy = s1.copy();
                   this.offer1.setItem(i, ItemStack.EMPTY);
                   if (!this.player2.getInventory().add(copy)) {
-                     this.player2.drop(copy, false, Prediction.SERVER_ONLY);
+                     P.drop(this.player2, copy, false, Prediction.SERVER_ONLY);
                   }
                }
             }
@@ -327,7 +328,7 @@ public final class TradeSession {
                   ItemStack copy = s2.copy();
                   this.offer2.setItem(i, ItemStack.EMPTY);
                   if (!this.player1.getInventory().add(copy)) {
-                     this.player1.drop(copy, false, Prediction.SERVER_ONLY);
+                     P.drop(this.player1, copy, false, Prediction.SERVER_ONLY);
                   }
                }
             }
@@ -356,7 +357,7 @@ public final class TradeSession {
             ItemStack copy = stack.copy();
             offer.setItem(i, ItemStack.EMPTY);
             if (!player.getInventory().add(copy)) {
-               player.drop(copy, false, Prediction.SERVER_ONLY);
+               P.drop(player, copy, false, Prediction.SERVER_ONLY);
             }
          }
       }

@@ -43,7 +43,7 @@ public final class SergioContent implements ModInitializer {
       TYPE = (EntityType<SergioEntity>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         P.noLootTable(Builder.of(SergioEntity::new, MobCategory.MISC).sized(0.35F, 0.8F).eyeHeight(0.68F).clientTrackingRange(10)).build(key)
+         P.build(P.noLootTable(Builder.of(SergioEntity::new, MobCategory.MISC).sized(0.35F, 0.8F).eyeHeight(0.68F).clientTrackingRange(10)), key)
       );
       FabricDefaultAttributeRegistry.register(TYPE, SergioEntity.createAttributes());
       ResourceKey<Item> eggKey = ResourceKey.create(Registries.ITEM, id("sergio_spawn_egg"));

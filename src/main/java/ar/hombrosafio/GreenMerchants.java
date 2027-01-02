@@ -61,7 +61,7 @@ public final class GreenMerchants {
       TYPE = (EntityType<GreenMerchantEntity>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          entityKey,
-         Builder.of(GreenMerchantEntity::new, MobCategory.MISC).sized(0.75F, 2.125F).eyeHeight(1.75F).clientTrackingRange(8).noLootTable().build(entityKey)
+         P.noLootTable(Builder.of(GreenMerchantEntity::new, MobCategory.MISC).sized(0.75F, 2.125F).eyeHeight(1.75F).clientTrackingRange(8)).build(entityKey)
       );
       FabricDefaultAttributeRegistry.register(TYPE, GreenMerchantEntity.createAttributes());
       ResourceKey<Item> crystalKey = ResourceKey.create(Registries.ITEM, id("cristal_verde"));
@@ -74,7 +74,7 @@ public final class GreenMerchants {
       DORMANT_TYPE = (EntityType<DormantMerchantEntity>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          dormantKey,
-         P.noLootTable(Builder.of(DormantMerchantEntity::new, MobCategory.MISC).sized(1.3F, 1.82F).clientTrackingRange(8).fireImmune()).build(dormantKey)
+         P.build(P.noLootTable(Builder.of(DormantMerchantEntity::new, MobCategory.MISC).sized(1.3F, 1.82F).clientTrackingRange(8).fireImmune()), dormantKey)
       );
       ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id("comerciante_apagado"));
       DORMANT_BLOCK = (DormantMerchantBlock)Registry.register(

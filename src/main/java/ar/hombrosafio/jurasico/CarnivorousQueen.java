@@ -214,7 +214,7 @@ public final class CarnivorousQueen extends PathfinderMob implements GeoEntity {
          double x = this.getX() + Math.cos(angle) * 25.0;
          double z = this.getZ() + Math.sin(angle) * 25.0;
          BlockPos p = BlockPos.containing(x, this.getY(), z);
-         JurassicDinosaur mob = (JurassicDinosaur)((EntityType)JurassicEntities.DINOSAURS.get("plant_minion")).create(l, EntitySpawnReason.EVENT);
+         JurassicDinosaur mob = (JurassicDinosaur)P.create(((EntityType)JurassicEntities.DINOSAURS.get("plant_minion")), l, EntitySpawnReason.EVENT);
          if (mob != null) {
             mob.setPos(x, p.getY() + 0.1, z);
             mob.addTag(tag);

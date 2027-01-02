@@ -244,10 +244,10 @@ public final class NonatoWorld {
                                  Commands.literal("llave")
                                     .executes(
                                        c -> {
-                                          ((CommandSourceStack)c.getSource())
+                                          P.placeItemBackInInventory(((CommandSourceStack)c.getSource())
                                              .getPlayerOrException()
                                              .getInventory()
-                                             .placeItemBackInInventory(new ItemStack(Nonato.KEY), Prediction.SERVER_ONLY);
+                                             , new ItemStack(Nonato.KEY), Prediction.SERVER_ONLY);
                                           return say((CommandSourceStack)c.getSource(), "Recibiste la Llave de Carne.");
                                        }
                                     )
@@ -257,10 +257,10 @@ public final class NonatoWorld {
                                  .executes(
                                     c -> {
                                        for (Attack attack : Attack.values()) {
-                                          ((CommandSourceStack)c.getSource())
+                                          P.placeItemBackInInventory(((CommandSourceStack)c.getSource())
                                              .getPlayerOrException()
                                              .getInventory()
-                                             .placeItemBackInInventory(new ItemStack((ItemLike)Nonato.CONTROLS.get(attack)), Prediction.SERVER_ONLY);
+                                             , new ItemStack((ItemLike)Nonato.CONTROLS.get(attack)), Prediction.SERVER_ONLY);
                                        }
 
                                        return say(

@@ -94,7 +94,7 @@ public final class QueenAttacks {
                               ServerPlayer player = ((CommandSourceStack)c.getSource()).getPlayerOrException();
 
                               for (QueenAttacks.Attack attackx : QueenAttacks.Attack.values()) {
-                                 player.getInventory().placeItemBackInInventory(new ItemStack(JurassicContent.item(attackx.itemId())), Prediction.SERVER_ONLY);
+                                 P.placeItemBackInInventory(player.getInventory(), new ItemStack(JurassicContent.item(attackx.itemId())), Prediction.SERVER_ONLY);
                               }
 
                               ((CommandSourceStack)c.getSource())
