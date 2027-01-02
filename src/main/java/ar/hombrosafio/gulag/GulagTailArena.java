@@ -51,7 +51,7 @@ public final class GulagTailArena {
    }
 
    private static Block concrete(DyeColor color) {
-      return (Block)Blocks.CONCRETE.pick(color);
+      return (Block)ar.hombrosafio.compat.P.CONCRETE.pick(color);
    }
 
    private static Path marker(ServerLevel level) {

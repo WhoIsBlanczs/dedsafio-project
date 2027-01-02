@@ -57,7 +57,7 @@ public final class Distillation {
                .sound(SoundType.NETHERITE_BLOCK)
                .noOcclusion()
                .noLootTable()
-               .pushReaction(PushReaction.IMMOVEABLE)
+               .pushReaction(PushReaction.BLOCK)
          )
       );
       TYPE = (BlockEntityType<DistillationEntity>)Registry.register(

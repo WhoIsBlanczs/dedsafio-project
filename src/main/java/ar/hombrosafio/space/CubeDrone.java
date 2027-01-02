@@ -167,7 +167,7 @@ public class CubeDrone extends Monster {
          if (this.charging()) {
             for (double g : this.guns()) {
                Vec3 nose = this.muzzlePos(g);
-               this.level().addParticle(new DustParticleOptions(8126315, this.beamWidth() * 3.2F), nose.x, nose.y, nose.z, 0.0, 0.0, 0.0);
+               this.level().addParticle(ar.hombrosafio.compat.P.polvo(8126315, this.beamWidth() * 3.2F), nose.x, nose.y, nose.z, 0.0, 0.0, 0.0);
             }
          }
       } else if (this.level() instanceof ServerLevel l && this.isAlive() && !this.isNoAi()) {
@@ -337,8 +337,9 @@ public class CubeDrone extends Monster {
       this.fireSound();
    }
 
-   public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-      boolean hurt = super.hurtServer(level, source, amount);
+   public boolean hurt(DamageSource source, float amount) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel level)) return false;
+      boolean hurt = super.hurt(source, amount);
       if (hurt) {
          level.sendParticles(
             ParticleTypes.ELECTRIC_SPARK,

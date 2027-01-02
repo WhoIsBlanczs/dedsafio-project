@@ -556,7 +556,7 @@ public final class GlebaDevourer extends PathfinderMob {
                   && this.hit.add(victim.getUUID())
                   && this.hasLineOfSight(victim)
                   && this.strike(level, victim, 24.0F, 0.45, 0.15)) {
-                  victim.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 0));
+                  victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 0));
                }
             }
          }
@@ -594,7 +594,7 @@ public final class GlebaDevourer extends PathfinderMob {
    }
 
    private static void particles(ServerLevel level, Vec3 pos, int color, int count, double spread) {
-      level.sendParticles(new DustParticleOptions(color, 0.85F), pos.x, pos.y, pos.z, count, spread, 0.18, spread, 0.01);
+      level.sendParticles(ar.hombrosafio.compat.P.polvo(color, 0.85F), pos.x, pos.y, pos.z, count, spread, 0.18, spread, 0.01);
    }
 
    private static void ring(ServerLevel level, Vec3 pos, double radius, int color, int count) {
@@ -604,7 +604,8 @@ public final class GlebaDevourer extends PathfinderMob {
       }
    }
 
-   public boolean doHurtTarget(ServerLevel level, Entity entity) {
+   public boolean doHurtTarget(Entity entity) {
+      net.minecraft.server.level.ServerLevel level = ((net.minecraft.server.level.ServerLevel)this.level());
       return entity instanceof LivingEntity target && this.startAttack(GlebaDevourer.Action.SWIPE, target);
    }
 
@@ -612,8 +613,9 @@ public final class GlebaDevourer extends PathfinderMob {
       return 3.0F;
    }
 
-   public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-      return super.hurtServer(level, source, this.action() == GlebaDevourer.Action.STAGGER ? amount * 1.25F : amount);
+   public boolean hurt(DamageSource source, float amount) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel level)) return false;
+      return super.hurt(source, this.action() == GlebaDevourer.Action.STAGGER ? amount * 1.25F : amount);
    }
 
    protected SoundEvent getAmbientSound() {
@@ -658,15 +660,17 @@ public final class GlebaDevourer extends PathfinderMob {
       return false;
    }
 
-   protected void addAdditionalSaveData(ValueOutput out) {
-      super.addAdditionalSaveData(out);
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
+      ValueOutput out = new ValueOutput(out$, this.registryAccess());
+      super.addAdditionalSaveData(out$);
       out.putBoolean("GlebaFury", this.enraged());
       out.putInt("GlebaCycle", this.cycle);
       out.putBoolean("GlebaDying", this.dying);
    }
 
-   protected void readAdditionalSaveData(ValueInput in) {
-      super.readAdditionalSaveData(in);
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
+      ValueInput in = new ValueInput(in$, this.registryAccess());
+      super.readAdditionalSaveData(in$);
       this.entityData.set(FURY, in.getBooleanOr("GlebaFury", false));
       this.cycle = Math.max(0, in.getIntOr("GlebaCycle", 0));
       this.dying = in.getBooleanOr("GlebaDying", false);

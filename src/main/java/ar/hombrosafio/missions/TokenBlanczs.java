@@ -216,9 +216,11 @@ public final class TokenBlanczs extends Item {
 
    public Component getName(ItemStack var1) {
       return Component.literal("Token Blanczs").withStyle(var0 -> var0.withColor(16762161).withBold(true));
+   }public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(Level var1, Player var2, InteractionHand var3) {
+      return ar.hombrosafio.compat.P.usar(this.use26(var1, var2, var3), var2, var3);
    }
 
-   public InteractionResult use(Level var1, Player var2, InteractionHand var3) {
+   public InteractionResult use26(Level var1, Player var2, InteractionHand var3) {
       if (var2.isSpectator()) {
          return InteractionResult.PASS;
       }
@@ -264,7 +266,8 @@ public final class TokenBlanczs extends Item {
       }
    }
 
-   public void appendHoverText(ItemStack var1, TooltipContext var2, TooltipDisplay var3, Consumer<Component> var4, TooltipFlag var5) {
+   public void appendHoverText(ItemStack var1, TooltipContext var2, java.util.List<Component> var4$, TooltipFlag var5) {
+      Consumer<Component> var4 = var4$::add;
       var4.accept(Component.literal("§7Te da otra vez la ficha de tus misiones hechas"));
       var4.accept(Component.literal("§7y completa al instante las que te falten."));
       var4.accept(Component.literal("§6Un solo uso"));

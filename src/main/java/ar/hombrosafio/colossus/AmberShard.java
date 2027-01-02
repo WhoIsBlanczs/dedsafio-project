@@ -43,7 +43,7 @@ public final class AmberShard extends ThrowableItemProjectile {
          && result.getEntity() instanceof LivingEntity victim
          && owner.valid(victim)
          && AmberColossus.damage(level, victim, this.damageSources().thrown(this, owner), 26.0F)) {
-         victim.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0));
+         victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0));
       }
    }
 
@@ -54,7 +54,7 @@ public final class AmberShard extends ThrowableItemProjectile {
       if (result.getType() != Type.BLOCK) {
          super.onHit(result);
          if (this.level() instanceof ServerLevel level) {
-            level.sendParticles(new DustParticleOptions(15576105, 0.65F), this.getX(), this.getY(), this.getZ(), 7, 0.12, 0.12, 0.12, 0.02);
+            level.sendParticles(ar.hombrosafio.compat.P.polvo(15576105, 0.65F), this.getX(), this.getY(), this.getZ(), 7, 0.12, 0.12, 0.12, 0.02);
             this.playSound(AmberColossi.sound("impact"), 0.3F, 1.6F);
             this.discard();
          }
@@ -78,7 +78,7 @@ public final class AmberShard extends ThrowableItemProjectile {
             this.setPos(to);
             this.updateRotation();
             if (this.level().isClientSide() && this.tickCount % 2 == 0) {
-               this.level().addParticle(new DustParticleOptions(16098602, 0.5F), this.getX(), this.getY(), this.getZ(), 0.0, 0.0, 0.0);
+               this.level().addParticle(ar.hombrosafio.compat.P.polvo(16098602, 0.5F), this.getX(), this.getY(), this.getZ(), 0.0, 0.0, 0.0);
             }
 
             if (this.tickCount > 80 || this.getOwner() != null && !this.getOwner().isAlive()) {

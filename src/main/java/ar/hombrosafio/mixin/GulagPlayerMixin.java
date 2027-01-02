@@ -7,7 +7,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.portal.TeleportTransition;
+import net.minecraft.world.level.portal.DimensionTransition;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class GulagPlayerMixin {
    @Inject(method = "canHarmPlayer", at = @At("HEAD"), cancellable = true)
    private void hs$pillarCombat(Player target, CallbackInfoReturnable<Boolean> result) {
-      ServerPlayer self = (ServerPlayer)this;
+      ServerPlayer self = (ServerPlayer)(Object)this;
       if (target instanceof ServerPlayer victim
          && (Gulag.pillarInteractive(self) && Gulag.pillarInteractive(victim) || Gulag.deathmatchInteractive(self) && Gulag.deathmatchInteractive(victim))) {
          result.setReturnValue(true);
@@ -27,7 +27,7 @@ public abstract class GulagPlayerMixin {
 
    @Inject(method = "drop(Z)V", at = @At("HEAD"), cancellable = true)
    private void hs$keepEventKit(boolean entireStack, CallbackInfo ci) {
-      if (Gulag.temporaryInventory((ServerPlayer)this)) {
+      if (Gulag.temporaryInventory((ServerPlayer)(Object)this)) {
          ci.cancel();
       }
    }
@@ -38,25 +38,25 @@ public abstract class GulagPlayerMixin {
       cancellable = true
    )
    private void hs$keepEventStack(ItemStack stack, boolean around, Prediction prediction, CallbackInfoReturnable<ItemEntity> ci) {
-      if (Gulag.temporaryInventory((ServerPlayer)this)) {
+      if (Gulag.temporaryInventory((ServerPlayer)(Object)this)) {
          ci.setReturnValue(null);
       }
    }
 
    @Inject(
-      method = "teleport(Lnet/minecraft/world/level/portal/TeleportTransition;)Lnet/minecraft/server/level/ServerPlayer;",
+      method = "teleport(Lnet/minecraft/world/level/portal/DimensionTransition;)Lnet/minecraft/server/level/ServerPlayer;",
       at = @At("HEAD"),
       cancellable = true
    )
-   private void hs$eventTravel(TeleportTransition t, CallbackInfoReturnable<ServerPlayer> result) {
-      if (Gulag.preventsTravel((ServerPlayer)this, t.newLevel())) {
+   private void hs$eventTravel(DimensionTransition t, CallbackInfoReturnable<ServerPlayer> result) {
+      if (Gulag.preventsTravel((ServerPlayer)(Object)this, t.newLevel())) {
          result.setReturnValue(null);
       }
    }
 
    @Inject(method = "setCamera", at = @At("HEAD"), cancellable = true)
    private void hs$eventCamera(Entity target, CallbackInfo ci) {
-      ServerPlayer p = (ServerPlayer)this;
+      ServerPlayer p = (ServerPlayer)(Object)this;
       if (target != null && target != p && Gulag.buildPrivacy(p)) {
          ci.cancel();
       } else {

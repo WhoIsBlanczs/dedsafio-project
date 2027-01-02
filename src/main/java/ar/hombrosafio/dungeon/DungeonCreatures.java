@@ -130,8 +130,9 @@ public final class DungeonCreatures {
          return 260;
       }
 
-      public boolean doHurtTarget(ServerLevel level, Entity target) {
-         boolean hit = super.doHurtTarget(level, target);
+      public boolean doHurtTarget(Entity target) {
+      net.minecraft.server.level.ServerLevel level = ((net.minecraft.server.level.ServerLevel)this.level());
+         boolean hit = super.doHurtTarget(target);
          if (hit) {
             this.playSound(DungeonSounds.event(this.voice() + ".attack"), 0.45F, 1.0F);
          }
@@ -147,8 +148,9 @@ public final class DungeonCreatures {
          super(type, level);
       }
 
-      protected void readAdditionalSaveData(ValueInput input) {
-         super.readAdditionalSaveData(input);
+      protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+      ValueInput input = new ValueInput(input$, this.registryAccess());
+         super.readAdditionalSaveData(input$);
          this.refreshDimensions();
       }
 
@@ -176,8 +178,9 @@ public final class DungeonCreatures {
          return 300;
       }
 
-      public boolean doHurtTarget(ServerLevel level, Entity target) {
-         boolean hit = super.doHurtTarget(level, target);
+      public boolean doHurtTarget(Entity target) {
+      net.minecraft.server.level.ServerLevel level = ((net.minecraft.server.level.ServerLevel)this.level());
+         boolean hit = super.doHurtTarget(target);
          if (hit) {
             this.playSound(DungeonSounds.event("roach.attack"), 0.4F, 1.0F);
          }
@@ -185,8 +188,9 @@ public final class DungeonCreatures {
          return hit;
       }
 
-      protected void customServerAiStep(ServerLevel level) {
-         super.customServerAiStep(level);
+      protected void customServerAiStep() {
+      net.minecraft.server.level.ServerLevel level = ((net.minecraft.server.level.ServerLevel)this.level());
+         super.customServerAiStep();
          LivingEntity target = this.getTarget();
          if (target != null
             && target.isAlive()

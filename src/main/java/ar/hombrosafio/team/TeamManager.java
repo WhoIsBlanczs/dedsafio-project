@@ -36,7 +36,7 @@ import net.minecraft.world.scores.DisplaySlot;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.scores.ScoreAccess;
-import net.minecraft.world.scores.TeamColor;
+import net.minecraft.ChatFormatting;
 import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 import net.minecraft.world.scores.criteria.ObjectiveCriteria.RenderType;
 
@@ -44,17 +44,17 @@ public final class TeamManager {
    public static final String OBJECTIVE_NAME = "hombro_equipo";
    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
    private static final TeamManager INSTANCE = new TeamManager();
-   private static final List<TeamColor> COLOR_PALETTE = List.of(
-      TeamColor.AQUA,
-      TeamColor.GOLD,
-      TeamColor.GREEN,
-      TeamColor.LIGHT_PURPLE,
-      TeamColor.YELLOW,
-      TeamColor.BLUE,
-      TeamColor.RED,
-      TeamColor.DARK_AQUA,
-      TeamColor.DARK_GREEN,
-      TeamColor.DARK_PURPLE
+   private static final List<ChatFormatting> COLOR_PALETTE = List.of(
+      ChatFormatting.AQUA,
+      ChatFormatting.GOLD,
+      ChatFormatting.GREEN,
+      ChatFormatting.LIGHT_PURPLE,
+      ChatFormatting.YELLOW,
+      ChatFormatting.BLUE,
+      ChatFormatting.RED,
+      ChatFormatting.DARK_AQUA,
+      ChatFormatting.DARK_GREEN,
+      ChatFormatting.DARK_PURPLE
    );
    private MinecraftServer server;
    private Path savePath;
@@ -289,9 +289,9 @@ public final class TeamManager {
       return (String)this.lastKnownNames.getOrDefault(uuid, uuid.toString().substring(0, 8));
    }
 
-   private TeamColor nextAvailableColor() {
+   private ChatFormatting nextAvailableColor() {
       int idx = this.teams.size() % COLOR_PALETTE.size();
-      return (TeamColor)COLOR_PALETTE.get(idx);
+      return (ChatFormatting)COLOR_PALETTE.get(idx);
    }
 
    public synchronized Team createTeam(ServerPlayer creator, String name) {
@@ -313,7 +313,7 @@ public final class TeamManager {
       }
 
       String id = cleanName.toLowerCase().replace(' ', '_');
-      TeamColor color = this.nextAvailableColor();
+      ChatFormatting color = this.nextAvailableColor();
       Team team = new Team(id, cleanName, color, creator.getUUID());
       this.teams.put(id, team);
       this.playerTeams.put(creator.getUUID(), id);
@@ -636,7 +636,7 @@ public final class TeamManager {
       }
    }
 
-   public synchronized void setTeamColor(ServerPlayer leader, TeamColor newColor) {
+   public synchronized void setTeamColor(ServerPlayer leader, ChatFormatting newColor) {
       Team team = this.getTeamByPlayer(leader.getUUID());
       if (team == null) {
          throw new IllegalStateException("No pertenecés a ningún equipo.");

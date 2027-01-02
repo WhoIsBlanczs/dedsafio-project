@@ -31,7 +31,7 @@ import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -143,11 +143,11 @@ public final class CasinoExchange {
    public static final class ExchangeBlock extends TallPedestalBlock {
       ExchangeBlock(Properties properties) {
          super(properties);
-      }
+      }protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+      return ar.hombrosafio.compat.P.bloque(this.useItemOn26(held, state, level, pos, player, hand, hit));
+   }
 
-      protected InteractionResult useItemOn(
-         ItemStack held, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit
-      ) {
+   private InteractionResult useItemOn26(ItemStack held, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
          return this.useWithoutItem(state, level, pos, player, hit);
       }
 
@@ -180,7 +180,7 @@ public final class CasinoExchange {
          return this.active && player == this.owner && this.merchant.stillValid(player);
       }
 
-      public void clicked(int index, int button, ContainerInput input, Player player) {
+      public void clicked(int index, int button, ClickType input, Player player) {
          if (this.stillValid(player) && index < this.slots.size() && (index >= 0 || index == -999)) {
             super.clicked(index, button, input, player);
          }

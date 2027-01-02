@@ -220,7 +220,9 @@ public final class PhoraBlaster extends Item {
       ServerPlayConnectionEvents.DISCONNECT.register((Disconnect)(h, s) -> LAST_SHOT.remove(h.player.getUUID()));
    }
 
-   public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, EquipmentSlot slot) {
+   public void inventoryTick(ItemStack stack, net.minecraft.world.level.Level l$, Entity owner, int i$, boolean b$) {
+      if (!(l$ instanceof net.minecraft.server.level.ServerLevel level)) return;
+      EquipmentSlot slot = b$ ? EquipmentSlot.MAINHAND : owner instanceof net.minecraft.world.entity.LivingEntity v$ && v$.getOffhandItem() == stack ? EquipmentSlot.OFFHAND : null;
       PhoraBlaster.Magazine m = magazine(stack);
       if (m.reloading() && level.getGameTime() >= m.reloadEnd()) {
          stack.set(MAGAZINE_DATA, new PhoraBlaster.Magazine(this.spec.magazine(), 0L));
@@ -325,7 +327,7 @@ public final class PhoraBlaster extends Item {
       int sparkCount = s.scoped() ? 22 : (s.pistolGrip() ? 10 : 14);
       l.sendParticles(ParticleTypes.ELECTRIC_SPARK, muzzle.x, muzzle.y, muzzle.z, s.scoped() ? 6 : 3, 0.03, 0.03, 0.03, 0.05);
       l.sendParticles(ParticleTypes.ELECTRIC_SPARK, to.x, to.y, to.z, sparkCount, 0.1, 0.1, 0.1, 0.2);
-      l.sendParticles(new DustParticleOptions(6283338, s.scoped() ? 1.15F : 0.85F), to.x, to.y, to.z, s.scoped() ? 12 : 8, 0.14, 0.14, 0.14, 0.04);
+      l.sendParticles(ar.hombrosafio.compat.P.polvo(6283338, s.scoped() ? 1.15F : 0.85F), to.x, to.y, to.z, s.scoped() ? 12 : 8, 0.14, 0.14, 0.14, 0.04);
       l.addFreshEntity(new LaserBolt(l, muzzle, to, s.beamWidth(), s.beamLife()));
       float pitch = 0.95F + p.getRandom().nextFloat() * 0.1F;
       l.playSound(null, p.blockPosition(), fireSound(s), SoundSource.PLAYERS, s.scoped() ? 0.9F : 0.75F, pitch);

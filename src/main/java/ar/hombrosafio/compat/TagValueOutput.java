@@ -1,0 +1,2 @@
+package ar.hombrosafio.compat;
+import net.minecraft.core.HolderLookup; import net.minecraft.nbt.CompoundTag; public final class TagValueOutput extends ValueOutput { private TagValueOutput(HolderLookup.Provider r) { super(new CompoundTag(), r); } public static TagValueOutput createWithContext(Object problemas, HolderLookup.Provider r) { return new TagValueOutput(r); } public CompoundTag buildResult() { return tag(); } }

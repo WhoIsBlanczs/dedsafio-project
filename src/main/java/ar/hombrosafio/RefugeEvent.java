@@ -413,7 +413,7 @@ public final class RefugeEvent {
             "¡Entrá al refugio! · " + String.format(Locale.ROOT, "%02d:%02d", new Object[]{sec / 60, sec % 60}) + " · " + coordinates()
          );
          if (bar == null) {
-            bar = new ServerBossEvent(UUID.randomUUID(), title, BossBarColor.RED, BossBarOverlay.PROGRESS);
+            bar = new ServerBossEvent(title, BossBarColor.RED, BossBarOverlay.PROGRESS);
          }
 
          bar.setName(title);

@@ -1,11 +1,11 @@
 package ar.hombrosafio.nuclear;
 
-import com.geckolib.animatable.GeoEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import com.geckolib.util.GeckoLibUtil;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.List;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ExplosionParticleInfo;
@@ -77,7 +77,7 @@ public final class NuclearCreeper extends Creeper implements GeoEntity {
    public void tick() {
       super.tick();
       if (this.isAlive() && this.level() instanceof ServerLevel level && this.getSwelling(1.0F) > 0.0F && this.tickCount % 4 == 0) {
-         level.sendParticles(new DustParticleOptions(12910400, 1.1F), this.getX(), this.getY() + 1.1, this.getZ(), 4, 0.28, 0.4, 0.28, 0.015);
+         level.sendParticles(ar.hombrosafio.compat.P.polvo(12910400, 1.1F), this.getX(), this.getY() + 1.1, this.getZ(), 4, 0.28, 0.4, 0.28, 0.015);
       }
    }
 
@@ -131,7 +131,7 @@ public final class NuclearCreeper extends Creeper implements GeoEntity {
          );
          level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY() + 1.2, this.getZ(), 6, 2.0, 1.0, 2.0, 0.0);
          level.sendParticles(NuclearCreepers.CLOUD, this.getX(), this.getY() + 0.8, this.getZ(), 30, 3.2, 2.0, 3.2, 0.06);
-         level.sendParticles(new DustParticleOptions(12910400, 2.5F), this.getX(), this.getY() + 1.0, this.getZ(), 80, 4.0, 2.5, 4.0, 0.12);
+         level.sendParticles(ar.hombrosafio.compat.P.polvo(12910400, 2.5F), this.getX(), this.getY() + 1.0, this.getZ(), 80, 4.0, 2.5, 4.0, 0.12);
          level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 3.5F, 0.75F);
          AABB shockwaveBox = new AABB(this.getX() - 40.0, this.getY() - 25.0, this.getZ() - 40.0, this.getX() + 40.0, this.getY() + 35.0, this.getZ() + 40.0);
          List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, shockwaveBox);

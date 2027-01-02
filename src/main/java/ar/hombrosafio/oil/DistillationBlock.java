@@ -102,9 +102,11 @@ public final class DistillationBlock extends BaseEntityBlock {
       }
 
       return InteractionResult.SUCCESS;
+   }protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack item, BlockState s, Level l, BlockPos p, Player who, InteractionHand hand, BlockHitResult hit) {
+      return ar.hombrosafio.compat.P.bloque(this.useItemOn26(item, s, l, p, who, hand, hit));
    }
 
-   protected InteractionResult useItemOn(ItemStack item, BlockState s, Level l, BlockPos p, Player who, InteractionHand hand, BlockHitResult hit) {
+   private InteractionResult useItemOn26(ItemStack item, BlockState s, Level l, BlockPos p, Player who, InteractionHand hand, BlockHitResult hit) {
       if (who instanceof ServerPlayer sp) {
          if (item.is(Distillation.CANISTER)) {
             Distillation.fillCanister(sp, Distillation.core(l, p, s), hand);

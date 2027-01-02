@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class RouletteZombieMixin {
    @Inject(method = "tick", at = @At("TAIL"))
    private void hs$pressOn(CallbackInfo ci) {
-      Zombie self = (Zombie)this;
+      Zombie self = (Zombie)(Object)this;
       if (!self.level().isClientSide() && !self.isNoAi() && RouletteDifficultyChanges.zombiesClimb() && RouletteDifficultyChanges.isRouletteZombie(self)) {
          ClimbingNavigation.pressOn(self);
       }
@@ -21,7 +21,7 @@ public abstract class RouletteZombieMixin {
 
    @Inject(method = "isSunSensitive", at = @At("HEAD"), cancellable = true)
    private void hs$noSunburn(CallbackInfoReturnable<Boolean> result) {
-      if (RouletteDifficultyChanges.zombiesClimb() && RouletteDifficultyChanges.isRouletteZombie((Zombie)this)) {
+      if (RouletteDifficultyChanges.zombiesClimb() && RouletteDifficultyChanges.isRouletteZombie((Zombie)(Object)this)) {
          result.setReturnValue(false);
       }
    }

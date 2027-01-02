@@ -293,7 +293,7 @@ public final class MapachePowers {
       RouletteColor color = w.color;
       RandomSource random = level.getRandom();
       boolean warning = t < 60;
-      DustParticleOptions dust = new DustParticleOptions(color.argb & 16777215, 2.2F);
+      DustParticleOptions dust = ar.hombrosafio.compat.P.polvo(color.argb & 16777215, 2.2F);
 
       for (int i = 0; i < (warning ? 6 : 4); i++) {
          double a = (color.ordinal() + random.nextDouble()) * Math.PI / 4.0;
@@ -415,7 +415,7 @@ public final class MapachePowers {
 
       for (ServerPlayer p : level.players()) {
          if (p != boss && !p.isSpectator() && p.isAlive() && !(p.distanceTo(boss) > 14.0)) {
-            p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 120, 1), boss);
+            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 1), boss);
             p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 0), boss);
          }
       }

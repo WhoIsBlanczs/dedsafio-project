@@ -348,8 +348,8 @@ public final class MapacheBoss {
          MapacheCpm.wear(player, "mapache_jefe");
       }
 
-      player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 9, false, false, false));
-      player.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 80, 128, false, false, false));
+      player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 9, false, false, false));
+      player.addEffect(new MobEffectInstance(MobEffects.JUMP, 80, 128, false, false, false));
       MapacheCutscene.start(player);
       MapacheAttacks.newFight();
       source.sendSuccess(() -> Component.literal("El mapache se está transformando..."), true);
@@ -366,9 +366,9 @@ public final class MapacheBoss {
                MapacheCpm.reset(p);
             }
 
-            p.removeEffect(MobEffects.SLOWNESS);
-            p.removeEffect(MobEffects.JUMP_BOOST);
-            p.removeEffect(MobEffects.RESISTANCE);
+            p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+            p.removeEffect(MobEffects.JUMP);
+            p.removeEffect(MobEffects.DAMAGE_RESISTANCE);
          }
 
          source.sendSuccess(() -> Component.literal("El mapache despertó y volvió a ser quien era."), true);
@@ -486,12 +486,12 @@ public final class MapacheBoss {
       player.getAttribute(Attributes.KNOCKBACK_RESISTANCE).addOrReplacePermanentModifier(new AttributeModifier(KNOCKBACK, 1.0, Operation.ADD_VALUE));
       player.getAttribute(Attributes.ENTITY_INTERACTION_RANGE).addOrReplacePermanentModifier(new AttributeModifier(REACH, 2.5, Operation.ADD_VALUE));
       player.setHealth(player.getMaxHealth());
-      player.removeEffect(MobEffects.SLOWNESS);
-      player.removeEffect(MobEffects.JUMP_BOOST);
+      player.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+      player.removeEffect(MobEffects.JUMP);
       immediateRespawn(player, true);
       MapachePowers.give(player);
       fly(player, true);
-      bar = new ServerBossEvent(UUID.randomUUID(), Component.translatable("boss.hombrosafio.mapache"), BossBarColor.YELLOW, BossBarOverlay.NOTCHED_10);
+      bar = new ServerBossEvent(Component.translatable("boss.hombrosafio.mapache"), BossBarColor.YELLOW, BossBarOverlay.NOTCHED_10);
       updateBar(player);
       level.playSound(null, player.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 4.0F, 0.55F);
       level.sendParticles(ParticleTypes.EXPLOSION, player.getX(), player.getY() + 2.0, player.getZ(), 6, 1.4, 1.4, 1.4, 0.0);
@@ -531,9 +531,9 @@ public final class MapacheBoss {
       fxTicks = 120;
       finish(server, player, true, true);
       player.setHealth(player.getMaxHealth());
-      player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 200, 9, false, false, false));
-      player.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 200, 128, false, false, false));
-      player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 200, 4, false, false, false));
+      player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 9, false, false, false));
+      player.addEffect(new MobEffectInstance(MobEffects.JUMP, 200, 128, false, false, false));
+      player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 200, 4, false, false, false));
       sleeper = player.getUUID();
       sleepAt = server.getTickCount() + 10;
       server.getPlayerList()
@@ -560,8 +560,8 @@ public final class MapacheBoss {
          player.getAttribute(Attributes.KNOCKBACK_RESISTANCE).removeModifier(KNOCKBACK);
          player.getAttribute(Attributes.ENTITY_INTERACTION_RANGE).removeModifier(REACH);
          player.setHealth(Math.min(player.getHealth(), player.getMaxHealth()));
-         player.removeEffect(MobEffects.SLOWNESS);
-         player.removeEffect(MobEffects.JUMP_BOOST);
+         player.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+         player.removeEffect(MobEffects.JUMP);
          if (CPM) {
             if (asleep) {
                MapacheCpm.wear(player, "mapache_jefe");

@@ -1,13 +1,13 @@
 package ar.hombrosafio.juggernaut;
 
-import com.geckolib.animatable.GeoEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import com.geckolib.animation.object.PlayState;
-import com.geckolib.constant.dataticket.DataTicket;
-import com.geckolib.util.GeckoLibUtil;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.object.PlayState;
+import software.bernie.geckolib.constant.dataticket.DataTicket;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -458,7 +458,7 @@ public final class PiglinJuggernaut extends PathfinderMob implements GeoEntity {
                this.dealCalibratedDamage(level, victim, this.isEnraged() ? 49.0F : 47.0F);
                Vec3 launch = dir.scale(0.85).add(0.0, 0.58, 0.0);
                victim.push(launch.x, launch.y, launch.z);
-               victim.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1));
+               victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
             }
          }
       }
@@ -494,12 +494,13 @@ public final class PiglinJuggernaut extends PathfinderMob implements GeoEntity {
       return target.hurtServer(level, source, amount);
    }
 
-   public boolean doHurtTarget(ServerLevel level, Entity target) {
+   public boolean doHurtTarget(Entity target) {
+      net.minecraft.server.level.ServerLevel level = ((net.minecraft.server.level.ServerLevel)this.level());
       if (target instanceof LivingEntity living) {
          this.startCleave(living);
          return true;
       } else {
-         return super.doHurtTarget(level, target);
+         return super.doHurtTarget(target);
       }
    }
 
@@ -569,16 +570,17 @@ public final class PiglinJuggernaut extends PathfinderMob implements GeoEntity {
          : source.is(DamageTypes.ARROW) || source.getDirectEntity() instanceof AbstractArrow || source.getEntity() instanceof AbstractArrow;
    }
 
-   public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {
-      return isArrowDamage(source) ? true : super.isInvulnerableTo(level, source);
+   public boolean isInvulnerableTo(DamageSource source) {
+      return isArrowDamage(source) ? true : super.isInvulnerableTo(source);
    }
 
-   public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+   public boolean hurt(DamageSource source, float amount) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel level)) return false;
       if (isArrowDamage(source)) {
          return false;
       }
 
-      boolean hurt = super.hurtServer(level, source, amount);
+      boolean hurt = super.hurt(source, amount);
       if (hurt && this.isAlive() && this.activeAttack == PiglinJuggernaut.AttackType.NONE && this.roarTicks == 0) {
          this.triggerAnim("action", "hurt");
       }
@@ -613,14 +615,16 @@ public final class PiglinJuggernaut extends PathfinderMob implements GeoEntity {
       return false;
    }
 
-   protected void addAdditionalSaveData(ValueOutput output) {
-      super.addAdditionalSaveData(output);
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+      ValueOutput output = new ValueOutput(output$, this.registryAccess());
+      super.addAdditionalSaveData(output$);
       output.putBoolean("Enraged", this.isEnraged());
       output.putInt("AttackCycle", this.attackCycle);
    }
 
-   protected void readAdditionalSaveData(ValueInput input) {
-      super.readAdditionalSaveData(input);
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+      ValueInput input = new ValueInput(input$, this.registryAccess());
+      super.readAdditionalSaveData(input$);
       this.entityData.set(ENRAGED, input.getBooleanOr("Enraged", false));
       this.attackCycle = input.getIntOr("AttackCycle", 0);
    }

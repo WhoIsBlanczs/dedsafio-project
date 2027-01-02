@@ -10,7 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -71,7 +71,7 @@ public final class MissionSelectionMenu extends AbstractContainerMenu {
       return ItemStack.EMPTY;
    }
 
-   public void clicked(int slot, int button, ContainerInput input, Player player) {
+   public void clicked(int slot, int button, ClickType input, Player player) {
    }
 
    public void removed(Player player) {

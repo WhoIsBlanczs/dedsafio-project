@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class RadioactiveSphereItemEntityMixin {
    @Inject(method = "hurtServer", at = @At("HEAD"), cancellable = true)
    private void hs$preventExplosionAndFireDamage(ServerLevel level, DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
-      ItemEntity entity = (ItemEntity)this;
+      ItemEntity entity = (ItemEntity)(Object)this;
       if (entity.getItem().is(NuclearCreepers.ESFERA_RADIACTIVA) && (source.is(DamageTypeTags.IS_EXPLOSION) || source.is(DamageTypeTags.IS_FIRE))) {
          cir.setReturnValue(false);
       }
@@ -23,7 +23,7 @@ public abstract class RadioactiveSphereItemEntityMixin {
 
    @Inject(method = "ignoreExplosion", at = @At("HEAD"), cancellable = true)
    private void hs$ignoreExplosions(Explosion explosion, CallbackInfoReturnable<Boolean> cir) {
-      ItemEntity entity = (ItemEntity)this;
+      ItemEntity entity = (ItemEntity)(Object)this;
       if (entity.getItem().is(NuclearCreepers.ESFERA_RADIACTIVA)) {
          cir.setReturnValue(true);
       }

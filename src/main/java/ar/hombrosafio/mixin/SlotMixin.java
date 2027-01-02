@@ -21,7 +21,7 @@ public abstract class SlotMixin {
 
    @Inject(method = "mayPickup", at = @At("HEAD"), cancellable = true)
    private void hs$blockNetheriteArmorFromContainers(Player player, CallbackInfoReturnable<Boolean> cir) {
-      Slot slot = (Slot)this;
+      Slot slot = (Slot)(Object)this;
       if (!(slot.container instanceof Inventory) && DisabledNetheriteArmor.isBlocked(slot.getItem())) {
          cir.setReturnValue(false);
       }

@@ -67,16 +67,18 @@ public final class SlotMachineEntity extends BlockEntity {
       }
    }
 
-   protected void saveAdditional(ValueOutput out) {
-      super.saveAdditional(out);
+   protected void saveAdditional(net.minecraft.nbt.CompoundTag out$, net.minecraft.core.HolderLookup.Provider r$) {
+      ValueOutput out = new ValueOutput(out$, r$);
+      super.saveAdditional(out$, r$);
 
       for (int i = 0; i < 3; i++) {
          out.putInt("Symbol" + i, this.symbols[i]);
       }
    }
 
-   protected void loadAdditional(ValueInput in) {
-      super.loadAdditional(in);
+   protected void loadAdditional(net.minecraft.nbt.CompoundTag in$, net.minecraft.core.HolderLookup.Provider r$) {
+      ValueInput in = new ValueInput(in$, r$);
+      super.loadAdditional(in$, r$);
 
       for (int i = 0; i < 3; i++) {
          this.symbols[i] = Casino.normalizeSymbol(in.getIntOr("Symbol" + i, i * 3));

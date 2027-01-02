@@ -1,11 +1,11 @@
 package ar.hombrosafio.jurasico;
 
-import com.geckolib.animatable.GeoEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import com.geckolib.util.GeckoLibUtil;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -45,7 +45,7 @@ public final class JurassicProjectile extends ThrowableItemProjectile implements
       super.onHit(hit);
       if (this.level() instanceof ServerLevel l) {
          l.sendParticles(
-            new DustParticleOptions(this.isSpike() ? 14592860 : 11487706, 0.65F),
+            ar.hombrosafio.compat.P.polvo(this.isSpike() ? 14592860 : 11487706, 0.65F),
             this.getX(),
             this.getY(),
             this.getZ(),
@@ -65,7 +65,7 @@ public final class JurassicProjectile extends ThrowableItemProjectile implements
          Vec3 v = this.getDeltaMovement();
          this.level()
             .addParticle(
-               new DustParticleOptions(this.isSpike() ? 14592860 : 12143586, 0.4F),
+               ar.hombrosafio.compat.P.polvo(this.isSpike() ? 14592860 : 12143586, 0.4F),
                this.getX() - v.x * 0.4,
                this.getY() - v.y * 0.4,
                this.getZ() - v.z * 0.4,

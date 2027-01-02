@@ -301,7 +301,7 @@ public final class CryptLayout {
                   }
 
                   if (dx == 8 && dz == 8 && dy > 14) {
-                     return Blocks.IRON_CHAIN.defaultBlockState();
+                     return Blocks.CHAIN.defaultBlockState();
                   }
 
                   if (!room.stairs && !room.entrance) {

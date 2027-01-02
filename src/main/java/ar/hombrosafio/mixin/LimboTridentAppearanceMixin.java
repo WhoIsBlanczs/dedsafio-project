@@ -26,7 +26,7 @@ public abstract class LimboTridentAppearanceMixin implements LimboTridentAppeara
 
    @Inject(method = "tick", at = @At("HEAD"))
    private void hs$appearance(CallbackInfo ci) {
-      ThrownTrident trident = (ThrownTrident)this;
+      ThrownTrident trident = (ThrownTrident)(Object)this;
       if (!trident.level().isClientSide()) {
          boolean limbo = trident.getPickupItemStackOrigin().is((Item)LimboContent.ITEMS.get("limbo_trident"));
          if ((Boolean)trident.getEntityData().get(HS_LIMBO_TRIDENT) != limbo) {
@@ -36,6 +36,6 @@ public abstract class LimboTridentAppearanceMixin implements LimboTridentAppeara
    }
 
    public boolean hs$limboTrident() {
-      return (Boolean)((ThrownTrident)this).getEntityData().get(HS_LIMBO_TRIDENT);
+      return (Boolean)((ThrownTrident)(Object)this).getEntityData().get(HS_LIMBO_TRIDENT);
    }
 }

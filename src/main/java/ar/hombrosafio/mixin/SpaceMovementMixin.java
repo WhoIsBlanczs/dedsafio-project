@@ -28,7 +28,7 @@ public abstract class SpaceMovementMixin {
 
    @Inject(method = "checkFallDamage", at = @At("HEAD"), cancellable = true)
    private void space$noFall(double ya, boolean onGround, BlockState state, BlockPos pos, CallbackInfo ci) {
-      LivingEntity self = (LivingEntity)this;
+      LivingEntity self = (LivingEntity)(Object)this;
       if (SpaceWorld.zeroGravity(self)) {
          self.resetFallDistance();
          ci.cancel();

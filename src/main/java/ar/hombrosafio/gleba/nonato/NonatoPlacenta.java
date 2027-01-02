@@ -1,11 +1,11 @@
 package ar.hombrosafio.gleba.nonato;
 
-import com.geckolib.animatable.GeoEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import com.geckolib.util.GeckoLibUtil;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -63,15 +63,17 @@ public final class NonatoPlacenta extends PathfinderMob implements GeoEntity {
       return false;
    }
 
-   protected void addAdditionalSaveData(ValueOutput output) {
-      super.addAdditionalSaveData(output);
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+      ValueOutput output = new ValueOutput(output$, this.registryAccess());
+      super.addAdditionalSaveData(output$);
       if (this.owner != null) {
          output.putString("NonatoOwner", this.owner.toString());
       }
    }
 
-   protected void readAdditionalSaveData(ValueInput input) {
-      super.readAdditionalSaveData(input);
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+      ValueInput input = new ValueInput(input$, this.registryAccess());
+      super.readAdditionalSaveData(input$);
       String id = input.getStringOr("NonatoOwner", "");
       if (!id.isEmpty()) {
          this.owner = UUID.fromString(id);

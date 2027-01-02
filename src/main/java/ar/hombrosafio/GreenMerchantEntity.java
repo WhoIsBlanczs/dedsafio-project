@@ -4,12 +4,12 @@ import ar.hombrosafio.MerchantTradeCatalog.Buy;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.config.Feature;
 import ar.hombrosafio.config.SeasonGates;
-import com.geckolib.animatable.GeoEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import com.geckolib.util.GeckoLibUtil;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import com.mojang.serialization.Codec;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.OptionalInt;
 import java.util.UUID;
-import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -140,8 +140,9 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
       return this.buyCatalog;
    }
 
-   protected void addAdditionalSaveData(ValueOutput output) {
-      super.addAdditionalSaveData(output);
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+      ValueOutput output = new ValueOutput(output$, this.registryAccess());
+      super.addAdditionalSaveData(output$);
       this.writeMerchantState(output);
    }
 
@@ -159,8 +160,9 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
       output.store("HombrosafioMerchantCustomers", CUSTOMER_CODEC, this.customerTrades);
    }
 
-   protected void readAdditionalSaveData(ValueInput input) {
-      super.readAdditionalSaveData(input);
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+      ValueInput input = new ValueInput(input$, this.registryAccess());
+      super.readAdditionalSaveData(input$);
       this.readMerchantState(input);
       this.setNoAi(true);
       this.setAge(0);
@@ -375,7 +377,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
       player.closeContainer();
       this.setTradingPlayer(player);
       final MutableComponent title = Component.translatable("gui.hombrosafio.merchant.owner", new Object[]{this.ownerName});
-      OptionalInt opened = player.openMenu(new ExtendedMenuProvider<Integer>() {
+      OptionalInt opened = player.openMenu(new ExtendedScreenHandlerFactory<Integer>() {
          public Integer getScreenOpeningData(ServerPlayer viewer) {
             return GreenMerchantEntity.this.kind.ordinal() | (GreenMerchantEntity.this.isOwner(viewer) ? 256 : 0);
          }

@@ -149,7 +149,7 @@ public final class RedDisasters {
                .setId(ResourceKey.create(Registries.BLOCK, id("event_nuclear_bomb")))
                .strength(-1.0F, 3600000.0F)
                .noLootTable()
-               .pushReaction(PushReaction.IMMOVEABLE)
+               .pushReaction(PushReaction.BLOCK)
                .lightLevel(s -> s.getValue(DisasterBombBlock.STATUS) == 0 ? 8 : 2)
                .sound(SoundType.METAL)
          )
@@ -713,7 +713,7 @@ public final class RedDisasters {
          int seconds = (remaining + 19) / 20;
          MutableComponent name = Component.literal(label + " · " + String.format(Locale.ROOT, "%02d:%02d", new Object[]{seconds / 60, seconds % 60}));
          if (bar == null) {
-            bar = new ServerBossEvent(UUID.randomUUID(), name, BossBarColor.RED, BossBarOverlay.PROGRESS);
+            bar = new ServerBossEvent(name, BossBarColor.RED, BossBarOverlay.PROGRESS);
          }
 
          bar.setName(name);

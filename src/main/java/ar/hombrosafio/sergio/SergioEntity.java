@@ -1,13 +1,13 @@
 package ar.hombrosafio.sergio;
 
 import ar.hombrosafio.auth.AuthManager;
-import com.geckolib.animatable.GeoEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import com.geckolib.animation.object.PlayState;
-import com.geckolib.util.GeckoLibUtil;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.EnumSet;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -216,13 +216,15 @@ public final class SergioEntity extends PathfinderMob implements GeoEntity, Inve
       }
    }
 
-   protected void addAdditionalSaveData(ValueOutput output) {
-      super.addAdditionalSaveData(output);
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+      ValueOutput output = new ValueOutput(output$, this.registryAccess());
+      super.addAdditionalSaveData(output$);
       this.writeInventoryToTag(output);
    }
 
-   protected void readAdditionalSaveData(ValueInput input) {
-      super.readAdditionalSaveData(input);
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+      ValueInput input = new ValueInput(input$, this.registryAccess());
+      super.readAdditionalSaveData(input$);
       this.readInventoryFromTag(input);
       this.setPersistenceRequired();
    }
@@ -253,14 +255,15 @@ public final class SergioEntity extends PathfinderMob implements GeoEntity, Inve
       }
    }
 
-   public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+   public boolean hurt(DamageSource source, float amount) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel level)) return false;
       if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-         return super.hurtServer(level, source, amount);
+         return super.hurt(source, amount);
       }
 
       if (source.getEntity() instanceof ServerPlayer player) {
          if (player.isCreative() && player.isShiftKeyDown()) {
-            return super.hurtServer(level, source, amount);
+            return super.hurt(source, amount);
          }
 
          SergioBrain.onHit(this, player);

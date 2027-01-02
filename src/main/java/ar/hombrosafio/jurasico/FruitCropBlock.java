@@ -50,8 +50,9 @@ public final class FruitCropBlock extends Block {
       return s.getValue(FACING) == Direction.UP && support.is(JurassicContent.block(leaves));
    }
 
-   protected BlockState updateShape(BlockState s, LevelReader l, ScheduledTickAccess t, BlockPos p, Direction d, BlockPos q, BlockState n, RandomSource r) {
-      return this.canSurvive(s, l, p) ? super.updateShape(s, l, t, p, d, q, n, r) : Blocks.AIR.defaultBlockState();
+   protected BlockState updateShape(BlockState s, Direction d, BlockState n, net.minecraft.world.level.LevelAccessor l, BlockPos p, BlockPos q) {
+      net.minecraft.world.level.LevelAccessor t = l;
+      return this.canSurvive(s, l, p) ? super.updateShape(s, d, n, l, p, q) : Blocks.AIR.defaultBlockState();
    }
 
    protected void randomTick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
@@ -66,9 +67,11 @@ public final class FruitCropBlock extends Block {
 
    protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos p, Player player, BlockHitResult hit) {
       return this.harvest(s, l, p);
+   }protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState s, Level l, BlockPos p, Player player, InteractionHand hand, BlockHitResult hit) {
+      return ar.hombrosafio.compat.P.bloque(this.useItemOn26(stack, s, l, p, player, hand, hit));
    }
 
-   protected InteractionResult useItemOn(ItemStack stack, BlockState s, Level l, BlockPos p, Player player, InteractionHand hand, BlockHitResult hit) {
+   private InteractionResult useItemOn26(ItemStack stack, BlockState s, Level l, BlockPos p, Player player, InteractionHand hand, BlockHitResult hit) {
       if (stack.is(JurassicContent.item("primitive_fertilizer"))) {
          return InteractionResult.PASS;
       } else {

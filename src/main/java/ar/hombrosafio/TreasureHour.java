@@ -60,7 +60,7 @@ public final class TreasureHour {
                (LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal(
                                  "horadeltesoro"
                               )
-                              .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)))
+                              .requires(ar.hombrosafio.compat.P.hasPermission(Commands.LEVEL_GAMEMASTERS)))
                            .executes(var0x -> start((CommandSourceStack)var0x.getSource(), 60)))
                         .then(
                            Commands.argument("minutos", IntegerArgumentType.integer(1, 10080))

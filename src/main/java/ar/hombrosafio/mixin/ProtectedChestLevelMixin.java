@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ProtectedChestLevelMixin {
    @Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z", at = @At("HEAD"), cancellable = true)
    private void hs$protect(BlockPos pos, BlockState replacement, int flags, int limit, CallbackInfoReturnable<Boolean> result) {
-      Level level = (Level)this;
+      Level level = (Level)(Object)this;
       if (!level.isClientSide()
          && ProtectedChests.BLOCK != null
          && !ProtectedChests.internalEdit()

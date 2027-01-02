@@ -12,7 +12,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.portal.TeleportTransition;
+import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.level.storage.LevelData.RespawnData;
 import net.minecraft.world.phys.Vec3;
 
@@ -40,11 +40,11 @@ public final class EndAccess {
       }
    }
 
-   public static TeleportTransition exit(ServerPlayer player) {
+   public static DimensionTransition exit(ServerPlayer player) {
       ServerLevel overworld = player.level().getServer().overworld();
       RespawnData spawn = overworld.getRespawnData();
       BlockPos safe = player.adjustSpawnLocation(overworld, spawn.pos());
-      return new TeleportTransition(overworld, Vec3.atBottomCenterOf(safe), Vec3.ZERO, spawn.yaw(), spawn.pitch(), TeleportTransition.DO_NOTHING);
+      return new DimensionTransition(overworld, Vec3.atBottomCenterOf(safe), Vec3.ZERO, spawn.yaw(), spawn.pitch(), DimensionTransition.DO_NOTHING);
    }
 
    public static void evacuate(ServerPlayer player) {

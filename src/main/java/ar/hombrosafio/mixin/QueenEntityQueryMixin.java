@@ -20,7 +20,7 @@ public abstract class QueenEntityQueryMixin {
       at = @At("RETURN")
    )
    private void hs$largeQueen(Entity except, AABB box, Predicate<? super Entity> predicate, CallbackInfoReturnable<List<Entity>> cir) {
-      QueenHitboxes.append((Level)this, except, box, predicate, (List)cir.getReturnValue());
+      QueenHitboxes.append((Level)(Object)this, except, box, predicate, (List)cir.getReturnValue());
    }
 
    @Inject(
@@ -30,6 +30,6 @@ public abstract class QueenEntityQueryMixin {
    private <T extends Entity> void hs$typedLargeQueen(
       EntityTypeTest<Entity, T> type, AABB box, Predicate<? super T> predicate, List<? super T> output, int limit, CallbackInfo ci
    ) {
-      QueenHitboxes.append((Level)this, type, box, predicate, output, limit);
+      QueenHitboxes.append((Level)(Object)this, type, box, predicate, output, limit);
    }
 }

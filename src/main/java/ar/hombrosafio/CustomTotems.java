@@ -92,8 +92,9 @@ public final class CustomTotems {
          BuiltInRegistries.ITEM,
          key,
          new Item(properties) {
-            public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-               super.appendHoverText(stack, context, display, tooltip, flag);
+            public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip$, TooltipFlag flag) {
+      Consumer<Component> tooltip = tooltip$::add;
+               super.appendHoverText(stack, context, tooltip$, flag);
                String ability = stack.is(CustomTotems.LIMBO)
                   ? "limbo"
                   : (stack.is(CustomTotems.EON) ? "eon" : (stack.is(CustomTotems.HIERON_GOLLEM) ? "golem" : (stack.is(CustomTotems.YUNQUE) ? "yunque" : null)));

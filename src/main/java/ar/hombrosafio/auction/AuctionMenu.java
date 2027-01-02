@@ -14,7 +14,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -186,8 +186,8 @@ public final class AuctionMenu extends ChestMenu {
       return false;
    }
 
-   public void clicked(int slot, int button, ContainerInput input, Player player) {
-      if (this.stillValid(player) && input == ContainerInput.PICKUP && button == 0 && this.getCarried().isEmpty()) {
+   public void clicked(int slot, int button, ClickType input, Player player) {
+      if (this.stillValid(player) && input == ClickType.PICKUP && button == 0 && this.getCarried().isEmpty()) {
          Runnable action = (Runnable)this.actions.get(slot);
          if (action != null) {
             try {

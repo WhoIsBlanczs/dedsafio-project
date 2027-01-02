@@ -208,7 +208,7 @@ public final class JurassicExcavation {
       }
 
       for (int dy = 4; dy <= 6; dy++) {
-         this.put(sign * 14, y + dy, 0, Blocks.IRON_CHAIN);
+         this.put(sign * 14, y + dy, 0, Blocks.CHAIN);
       }
 
       for (int z = -2; z <= 2; z++) {
@@ -417,7 +417,7 @@ public final class JurassicExcavation {
 
    private void chainLamp(int x, int y, int z, int length) {
       for (int n = 0; n < length; n++) {
-         this.put(x, y - n, z, Blocks.IRON_CHAIN);
+         this.put(x, y - n, z, Blocks.CHAIN);
       }
 
       this.put(x, y - length, z, (BlockState)Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));

@@ -113,7 +113,7 @@ public final class LimboGhost extends PathfinderMob {
    }
 
    public boolean lightHit(ServerPlayer p) {
-      return this.eye() && LimboAccess.allowed(p) && super.hurtServer(p.level(), p.damageSources().playerAttack(p), 12.0F);
+      return this.eye() && LimboAccess.allowed(p) && super.hurt(p.damageSources().playerAttack(p), 12.0F);
    }
 
    public String color() {
@@ -552,7 +552,7 @@ public final class LimboGhost extends PathfinderMob {
    }
 
    public static void disarm(ServerPlayer p) {
-      p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 1));
+      p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
       if (p.getMainHandItem().is(Items.SHIELD)) {
          p.getCooldowns().addCooldown(p.getMainHandItem(), 100);
       }
@@ -564,16 +564,17 @@ public final class LimboGhost extends PathfinderMob {
       p.stopUsingItem();
    }
 
-   public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+   public boolean hurt(DamageSource source, float amount) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel level)) return false;
       if (source.is(DamageTypes.GENERIC_KILL)) {
-         return super.hurtServer(level, source, amount);
+         return super.hurt(source, amount);
       }
 
       if (!this.soul() && !this.eye()) {
          if (source.getEntity() instanceof ServerPlayer p && !LimboAccess.allowed(p)) {
             return false;
          } else {
-            boolean hurt = super.hurtServer(level, source, amount);
+            boolean hurt = super.hurt(source, amount);
             if (hurt) {
                this.recoilTicks = 10;
                this.delay = Math.max(this.delay, 10);
@@ -628,8 +629,9 @@ public final class LimboGhost extends PathfinderMob {
       }
    }
 
-   protected void addAdditionalSaveData(ValueOutput out) {
-      super.addAdditionalSaveData(out);
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
+      ValueOutput out = new ValueOutput(out$, this.registryAccess());
+      super.addAdditionalSaveData(out$);
       out.putInt("LimboPhase", this.phaseTicks);
       if (this.owner != null) {
          out.putString("LimboOwner", this.owner.toString());
@@ -646,8 +648,9 @@ public final class LimboGhost extends PathfinderMob {
       out.putInt("LimboFlight", this.flightTicks);
    }
 
-   protected void readAdditionalSaveData(ValueInput in) {
-      super.readAdditionalSaveData(in);
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
+      ValueInput in = new ValueInput(in$, this.registryAccess());
+      super.readAdditionalSaveData(in$);
       this.phaseTicks = in.getIntOr("LimboPhase", 0);
 
       try {

@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
-import net.minecraft.world.level.portal.TeleportTransition;
+import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -64,7 +64,7 @@ public class JurassicPortalBlock extends Block implements Portal {
       return entity instanceof Player player && player.getAbilities().instabuild ? 1 : 20;
    }
 
-   public TeleportTransition getPortalDestination(ServerLevel level, Entity entity, BlockPos pos) {
+   public DimensionTransition getPortalDestination(ServerLevel level, Entity entity, BlockPos pos) {
       ResourceKey<Level> targetDim = level.dimension().identifier().getPath().equals("jurassic")
          ? Level.OVERWORLD
          : ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("hombroafio", "jurassic"));
@@ -162,11 +162,11 @@ public class JurassicPortalBlock extends Block implements Portal {
          }
 
          Vec3 destPos = new Vec3(spawnX + 1.5, surfaceY + 2.0, spawnZ + 1.5);
-         return new TeleportTransition(targetLevel, destPos, Vec3.ZERO, entity.getYRot(), entity.getXRot(), TeleportTransition.DO_NOTHING);
+         return new DimensionTransition(targetLevel, destPos, Vec3.ZERO, entity.getYRot(), entity.getXRot(), DimensionTransition.DO_NOTHING);
       }
    }
 
-   protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean flag) {
+   protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
       if (!level.isClientSide()) {
          if (entity.isOnPortalCooldown()) {
             entity.setPortalCooldown();
@@ -175,7 +175,7 @@ public class JurassicPortalBlock extends Block implements Portal {
 
          if (entity instanceof ServerPlayer player) {
             ServerLevel serverLevel = (ServerLevel)level;
-            TeleportTransition transition = this.getPortalDestination(serverLevel, entity, pos);
+            DimensionTransition transition = this.getPortalDestination(serverLevel, entity, pos);
             if (transition != null) {
                player.teleportTo(
                   transition.newLevel(),

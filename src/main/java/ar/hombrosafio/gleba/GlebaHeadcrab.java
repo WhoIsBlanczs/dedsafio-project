@@ -34,7 +34,7 @@ import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.portal.TeleportTransition;
+import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
@@ -120,12 +120,14 @@ public final class GlebaHeadcrab extends Monster {
       }
    }
 
-   public boolean doHurtTarget(ServerLevel l, Entity victim) {
+   public boolean doHurtTarget(Entity victim) {
+      net.minecraft.server.level.ServerLevel l = ((net.minecraft.server.level.ServerLevel)this.level());
       return victim instanceof ServerPlayer player && this.attach(player);
    }
 
-   public boolean hurtServer(ServerLevel l, DamageSource source, float amount) {
-      return this.host != null && source.getEntity() != null && this.host.equals(source.getEntity().getUUID()) ? false : super.hurtServer(l, source, amount);
+   public boolean hurt(DamageSource source, float amount) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel l)) return false;
+      return this.host != null && source.getEntity() != null && this.host.equals(source.getEntity().getUUID()) ? false : super.hurt(source, amount);
    }
 
    public void tick() {
@@ -145,8 +147,8 @@ public final class GlebaHeadcrab extends Monster {
                } else if (player.isAlive() && !player.isSpectator()) {
                   if (player.level() != this.level()) {
                      this.teleport(
-                        new TeleportTransition(
-                           player.level(), player.getEyePosition().add(0.0, -0.18, 0.0), Vec3.ZERO, player.getYRot(), 0.0F, TeleportTransition.DO_NOTHING
+                        new DimensionTransition(
+                           player.level(), player.getEyePosition().add(0.0, -0.18, 0.0), Vec3.ZERO, player.getYRot(), 0.0F, DimensionTransition.DO_NOTHING
                         )
                      );
                   } else {
@@ -249,8 +251,9 @@ public final class GlebaHeadcrab extends Monster {
       this.setPersistenceRequired();
    }
 
-   protected void addAdditionalSaveData(ValueOutput out) {
-      super.addAdditionalSaveData(out);
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
+      ValueOutput out = new ValueOutput(out$, this.registryAccess());
+      super.addAdditionalSaveData(out$);
       if (this.host != null) {
          out.putString("GlebaHost", this.host.toString());
       }
@@ -258,8 +261,9 @@ public final class GlebaHeadcrab extends Monster {
       out.putInt("BiteDelay", this.biteDelay);
    }
 
-   protected void readAdditionalSaveData(ValueInput in) {
-      super.readAdditionalSaveData(in);
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
+      ValueInput in = new ValueInput(in$, this.registryAccess());
+      super.readAdditionalSaveData(in$);
 
       try {
          this.host = UUID.fromString(in.getStringOr("GlebaHost", ""));

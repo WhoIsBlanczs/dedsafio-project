@@ -133,8 +133,9 @@ public final class HeartItems {
          return result;
       }
 
-      public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-         super.appendHoverText(stack, context, display, tooltip, flag);
+      public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip$, TooltipFlag flag) {
+      Consumer<Component> tooltip = tooltip$::add;
+         super.appendHoverText(stack, context, tooltip$, flag);
          tooltip.accept(Component.translatable("tooltip.hombrosafio.heart." + this.kind.name().toLowerCase(Locale.ROOT)).withStyle(ChatFormatting.GRAY));
       }
    }

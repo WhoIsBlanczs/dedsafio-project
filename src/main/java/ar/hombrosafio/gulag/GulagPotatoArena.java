@@ -71,19 +71,19 @@ public final class GulagPotatoArena {
          String var5 = var0.substring(0, var1);
          String var6 = var0.substring(var1 + 1);
          if (var5.equals("concrete")) {
-            return color(Blocks.CONCRETE, var6);
+            return color(ar.hombrosafio.compat.P.CONCRETE, var6);
          }
 
          if (var5.equals("glass")) {
-            return color(Blocks.STAINED_GLASS, var6);
+            return color(ar.hombrosafio.compat.P.STAINED_GLASS, var6);
          }
 
          if (var5.equals("wool")) {
-            return color(Blocks.WOOL, var6);
+            return color(ar.hombrosafio.compat.P.WOOL, var6);
          }
 
          if (var5.equals("terracotta")) {
-            return color(Blocks.DYED_TERRACOTTA, var6);
+            return color(ar.hombrosafio.compat.P.DYED_TERRACOTTA, var6);
          }
 
          Direction var7 = var6.equals("north")

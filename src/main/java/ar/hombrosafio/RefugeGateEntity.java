@@ -51,16 +51,18 @@ public final class RefugeGateEntity extends BlockEntity {
       this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
    }
 
-   protected void saveAdditional(ValueOutput out) {
-      super.saveAdditional(out);
+   protected void saveAdditional(net.minecraft.nbt.CompoundTag out$, net.minecraft.core.HolderLookup.Provider r$) {
+      ValueOutput out = new ValueOutput(out$, r$);
+      super.saveAdditional(out$, r$);
       out.putFloat("Yaw", this.yaw);
       out.putBoolean("Closed", this.closed);
       out.putFloat("From", this.from);
       out.putLong("Started", this.started);
    }
 
-   protected void loadAdditional(ValueInput in) {
-      super.loadAdditional(in);
+   protected void loadAdditional(net.minecraft.nbt.CompoundTag in$, net.minecraft.core.HolderLookup.Provider r$) {
+      ValueInput in = new ValueInput(in$, r$);
+      super.loadAdditional(in$, r$);
       this.yaw = in.getFloatOr("Yaw", 0.0F);
       this.closed = in.getBooleanOr("Closed", false);
       this.from = in.getFloatOr("From", this.closed ? 1.0F : 0.0F);

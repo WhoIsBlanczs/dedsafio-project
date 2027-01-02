@@ -245,7 +245,7 @@ public final class CrystalEvent {
 
    public static void golemBlast(ServerLevel level, Entity golem) {
       level.sendParticles(
-         new DustParticleOptions(CrystalColor.byOrdinal(((CrystalMob)golem).color()).rgb, 2.0F),
+         ar.hombrosafio.compat.P.polvo(CrystalColor.byOrdinal(((CrystalMob)golem).color()).rgb, 2.0F),
          golem.getX(),
          golem.getY() + 1.0,
          golem.getZ(),
@@ -516,7 +516,7 @@ public final class CrystalEvent {
                solidify(level, g);
                syncAll(level.getServer());
                level.playSound(null, g.center(), SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.AMBIENT, 6.0F, 0.5F);
-               level.sendParticles(new DustParticleOptions(color.rgb, 2.5F), x + 0.5, y + 8, z + 0.5, 160, 4.0, 8.0, 4.0, 0.0);
+               level.sendParticles(ar.hombrosafio.compat.P.polvo(color.rgb, 2.5F), x + 0.5, y + 8, z + 0.5, 160, 4.0, 8.0, 4.0, 0.0);
                broadcast(
                   level.getServer(),
                   Component.literal("✦ Un Cristal de Magia " + color.label + " gigante emergió en " + x + ", " + y + ", " + z + ".")
@@ -714,7 +714,7 @@ public final class CrystalEvent {
 
                      if (level.addFreshEntity(mob)) {
                         g.guards.add(mob.getUUID());
-                        level.sendParticles(new DustParticleOptions(color.rgb, 1.5F), mob.getX(), mob.getY() + 1.0, mob.getZ(), 18, 0.4, 0.8, 0.4, 0.0);
+                        level.sendParticles(ar.hombrosafio.compat.P.polvo(color.rgb, 1.5F), mob.getX(), mob.getY() + 1.0, mob.getZ(), 18, 0.4, 0.8, 0.4, 0.0);
                      }
 
                      return;
@@ -749,7 +749,7 @@ public final class CrystalEvent {
 
    private static void bar(ServerLevel level, CrystalEvent.Giant g) {
       if (g.bar == null) {
-         g.bar = new ServerBossEvent(UUID.randomUUID(), barName(g), color.bar, BossBarOverlay.PROGRESS);
+         g.bar = new ServerBossEvent(barName(g), color.bar, BossBarOverlay.PROGRESS);
       }
 
       g.bar.setName(barName(g));
@@ -805,7 +805,7 @@ public final class CrystalEvent {
       double cy = g.y + 6;
       double cz = g.z + 0.5;
       level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, cx, cy, cz, 3, 2.0, 4.0, 2.0, 0.0);
-      level.sendParticles(new DustParticleOptions(c.rgb, 3.0F), cx, cy, cz, 300, 5.0, 8.0, 5.0, 0.0);
+      level.sendParticles(ar.hombrosafio.compat.P.polvo(c.rgb, 3.0F), cx, cy, cz, 300, 5.0, 8.0, 5.0, 0.0);
       level.sendParticles(ParticleTypes.END_ROD, cx, cy, cz, 120, 3.0, 6.0, 3.0, 0.25);
       level.playSound(null, g.center(), (SoundEvent)SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 6.0F, 0.7F);
       level.playSound(null, g.center(), SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.HOSTILE, 6.0F, 0.5F);

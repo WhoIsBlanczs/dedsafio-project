@@ -217,12 +217,12 @@ public final class RouletteDifficultyChanges {
    private static void undo(Mob mob, RouletteDifficultyChange change) {
       if (mob instanceof Spider spider) {
          if (change == RouletteDifficultyChange.SPIDERS_SPEED_1) {
-            removeEndless(spider, MobEffects.SPEED, 0);
+            removeEndless(spider, MobEffects.MOVEMENT_SPEED, 0);
          }
       } else {
          Zombie zombie = (Zombie)mob;
          if (change == RouletteDifficultyChange.ZOMBIES_FAST) {
-            removeEndless(zombie, MobEffects.SPEED, 1);
+            removeEndless(zombie, MobEffects.MOVEMENT_SPEED, 1);
          }
 
          if (change == RouletteDifficultyChange.ZOMBIES_CLIMBERS) {
@@ -437,9 +437,9 @@ public final class RouletteDifficultyChanges {
 
    private static void applyZombieSpeed(Zombie zombie) {
       if (zombiesFast()) {
-         MobEffectInstance speed = zombie.getEffect(MobEffects.SPEED);
+         MobEffectInstance speed = zombie.getEffect(MobEffects.MOVEMENT_SPEED);
          if (speed == null || speed.getAmplifier() < 1) {
-            zombie.addEffect(new MobEffectInstance(MobEffects.SPEED, Integer.MAX_VALUE, 1, true, false));
+            zombie.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, Integer.MAX_VALUE, 1, true, false));
          }
       }
    }
@@ -635,16 +635,16 @@ public final class RouletteDifficultyChanges {
       boolean strength4 = ACTIVE.contains(RouletteDifficultyChange.SPIDERS_STRENGTH_4);
       if (strength3 || strength4) {
          int amplifier = strength4 ? 3 : 2;
-         MobEffectInstance current = spider.getEffect(MobEffects.STRENGTH);
+         MobEffectInstance current = spider.getEffect(MobEffects.DAMAGE_BOOST);
          if (current == null || current.getAmplifier() < amplifier || current.getDuration() < 40) {
-            spider.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 60, amplifier, true, false));
+            spider.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, amplifier, true, false));
          }
       }
 
       if (ACTIVE.contains(RouletteDifficultyChange.SPIDERS_SPEED_1)) {
-         MobEffectInstance speed = spider.getEffect(MobEffects.SPEED);
+         MobEffectInstance speed = spider.getEffect(MobEffects.MOVEMENT_SPEED);
          if (speed == null || speed.getAmplifier() < 0 || speed.getDuration() < 40) {
-            spider.addEffect(new MobEffectInstance(MobEffects.SPEED, Integer.MAX_VALUE, 0, true, false));
+            spider.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, Integer.MAX_VALUE, 0, true, false));
          }
       }
    }

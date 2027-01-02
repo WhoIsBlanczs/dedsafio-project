@@ -6,12 +6,12 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import net.minecraft.world.scores.TeamColor;
+import net.minecraft.ChatFormatting;
 
 public class Team {
    private String id;
    private String name;
-   private TeamColor color = TeamColor.GOLD;
+   private ChatFormatting color = ChatFormatting.GOLD;
    private UUID leader;
    private Set<UUID> members = new LinkedHashSet();
    private Map<UUID, TeamRank> ranks = new LinkedHashMap();
@@ -22,10 +22,10 @@ public class Team {
       this.createdAt = System.currentTimeMillis();
    }
 
-   public Team(String id, String name, TeamColor color, UUID leader) {
+   public Team(String id, String name, ChatFormatting color, UUID leader) {
       this.id = id;
       this.name = name;
-      this.color = color != null ? color : TeamColor.GOLD;
+      this.color = color != null ? color : ChatFormatting.GOLD;
       this.leader = leader;
       this.members = new LinkedHashSet();
       if (leader != null) {
@@ -51,12 +51,12 @@ public class Team {
       this.name = name;
    }
 
-   public TeamColor getColor() {
-      return this.color != null ? this.color : TeamColor.GOLD;
+   public ChatFormatting getColor() {
+      return this.color != null ? this.color : ChatFormatting.GOLD;
    }
 
-   public void setColor(TeamColor color) {
-      this.color = color != null ? color : TeamColor.GOLD;
+   public void setColor(ChatFormatting color) {
+      this.color = color != null ? color : ChatFormatting.GOLD;
    }
 
    public UUID getLeader() {

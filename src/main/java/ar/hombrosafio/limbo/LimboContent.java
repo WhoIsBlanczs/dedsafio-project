@@ -186,8 +186,9 @@ public final class LimboContent {
       item("alma_perdida", p -> new Item(p.rarity(Rarity.EPIC)));
       item("lingote_espectral", p -> new Item(p.rarity(Rarity.RARE)));
       COLLECTOR = item("limbo_soul_collector", p -> new Item(p.stacksTo(1)) {
-         public void appendHoverText(ItemStack s, TooltipContext c, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
-            super.appendHoverText(s, c, display, out, flag);
+         public void appendHoverText(ItemStack s, TooltipContext c, java.util.List<Component> out$, TooltipFlag flag) {
+      Consumer<Component> out = out$::add;
+            super.appendHoverText(s, c, out$, flag);
             out.accept(Component.literal("Almas: " + LimboContent.charge(s) + "/" + LimboContent.soulsNeeded() + " · equipar en mano secundaria"));
          }
       });
@@ -200,7 +201,7 @@ public final class LimboContent {
                   Consumable.builder()
                      .animation(ItemUseAnimation.DRINK)
                      .hasConsumeParticles(false)
-                     .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 1800, 2)))
+                     .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1800, 2)))
                      .build()
                )
          )
@@ -224,7 +225,7 @@ public final class LimboContent {
                   Consumable.builder()
                      .animation(ItemUseAnimation.DRINK)
                      .hasConsumeParticles(false)
-                     .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.STRENGTH, 1200, 2)))
+                     .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1200, 2)))
                      .build()
                )
          )
@@ -241,8 +242,11 @@ public final class LimboContent {
       );
       item(
          "limbo_lantern",
-         p -> new Item(p.durability(400).stacksTo(1)) {
-            public InteractionResult use(Level level, Player player, InteractionHand hand) {
+         p -> new Item(p.durability(400).stacksTo(1)) {public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(Level level, Player player, InteractionHand hand) {
+      return ar.hombrosafio.compat.P.usar(this.use26(level, player, hand), player, hand);
+   }
+
+   public InteractionResult use26(Level level, Player player, InteractionHand hand) {
                if (player instanceof ServerPlayer px && Limbo.eligible(px)) {
                   ItemStack stack = px.getItemInHand(hand);
                   if (px.getCooldowns().isOnCooldown(stack)) {

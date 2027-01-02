@@ -1,13 +1,13 @@
 package ar.hombrosafio.jurasico;
 
 import ar.hombrosafio.jurasico.QueenAttacks.Attack;
-import com.geckolib.animatable.GeoEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import com.geckolib.animation.object.PlayState;
-import com.geckolib.util.GeckoLibUtil;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -42,8 +42,7 @@ public final class CarnivorousQueen extends PathfinderMob implements GeoEntity {
    public static final int PARTICIPANT_RADIUS = 90;
    private static final EntityDataAccessor<Boolean> PHASE2 = SynchedEntityData.defineId(CarnivorousQueen.class, EntityDataSerializers.BOOLEAN);
    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-   private final ServerBossEvent bar = new ServerBossEvent(
-      UUID.randomUUID(), Component.translatable("boss.hombrosafio.carnivorous_queen"), BossBarColor.PURPLE, BossBarOverlay.PROGRESS
+   private final ServerBossEvent bar = new ServerBossEvent(Component.translatable("boss.hombrosafio.carnivorous_queen"), BossBarColor.PURPLE, BossBarOverlay.PROGRESS
    );
    private Vec3 anchor;
    private int emptyTicks;
@@ -79,9 +78,10 @@ public final class CarnivorousQueen extends PathfinderMob implements GeoEntity {
          : super.getAttributeValue(attribute);
    }
 
-   public boolean hurtServer(ServerLevel l, DamageSource source, float amount) {
+   public boolean hurt(DamageSource source, float amount) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel l)) return false;
       return !(source.getEntity() instanceof JurassicDinosaur) && !(source.getDirectEntity() instanceof JurassicDinosaur)
-         ? super.hurtServer(l, source, amount)
+         ? super.hurt(source, amount)
          : false;
    }
 
@@ -295,8 +295,9 @@ public final class CarnivorousQueen extends PathfinderMob implements GeoEntity {
       return false;
    }
 
-   protected void addAdditionalSaveData(ValueOutput o) {
-      super.addAdditionalSaveData(o);
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag o$) {
+      ValueOutput o = new ValueOutput(o$, this.registryAccess());
+      super.addAdditionalSaveData(o$);
       Vec3 p = this.anchor == null ? this.position() : this.anchor;
       o.putDouble("AnchorX", p.x);
       o.putDouble("AnchorY", p.y);
@@ -305,8 +306,9 @@ public final class CarnivorousQueen extends PathfinderMob implements GeoEntity {
       o.putBoolean("FixedQueenHealth", true);
    }
 
-   protected void readAdditionalSaveData(ValueInput i) {
-      super.readAdditionalSaveData(i);
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag i$) {
+      ValueInput i = new ValueInput(i$, this.registryAccess());
+      super.readAdditionalSaveData(i$);
       this.anchor = new Vec3(i.getDoubleOr("AnchorX", this.getX()), i.getDoubleOr("AnchorY", this.getY()), i.getDoubleOr("AnchorZ", this.getZ()));
       this.entityData.set(PHASE2, i.getBooleanOr("Phase2", false));
       this.applyFixedHealth(!i.getBooleanOr("FixedQueenHealth", false));

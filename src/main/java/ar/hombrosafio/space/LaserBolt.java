@@ -79,14 +79,17 @@ public final class LaserBolt extends Entity {
       return false;
    }
 
-   public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+   public boolean hurt(DamageSource source, float amount) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel level)) return false;
       return false;
    }
 
-   protected void readAdditionalSaveData(ValueInput in) {
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
+      ValueInput in = new ValueInput(in$, this.registryAccess());
    }
 
-   protected void addAdditionalSaveData(ValueOutput out) {
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
+      ValueOutput out = new ValueOutput(out$, this.registryAccess());
    }
 
    public boolean shouldBeSaved() {

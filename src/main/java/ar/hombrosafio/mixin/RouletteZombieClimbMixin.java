@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class RouletteZombieClimbMixin {
    @Inject(method = "onClimbable", at = @At("HEAD"), cancellable = true)
    private void hs$zombieClimbs(CallbackInfoReturnable<Boolean> result) {
-      LivingEntity self = (LivingEntity)this;
+      LivingEntity self = (LivingEntity)(Object)this;
       boolean wall = self.horizontalCollision || self instanceof Mob mob && mob.getNavigation() instanceof ClimbingNavigation nav && nav.gripping();
       if (wall && RouletteDifficultyChanges.zombiesClimb() && RouletteDifficultyChanges.isRouletteZombie(self)) {
          result.setReturnValue(true);

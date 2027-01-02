@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class LaunchPadRemovalMixin {
    @Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z", at = @At("HEAD"), cancellable = true)
    private void space$remove(BlockPos p, BlockState replacement, int flags, int limit, CallbackInfoReturnable<Boolean> cir) {
-      Level l = (Level)this;
+      Level l = (Level)(Object)this;
       if (!l.isClientSide() && Spaceflight.PAD != null && !LaunchPad.internal()) {
          BlockState old = l.getBlockState(p);
          if (old.is(Spaceflight.PAD) && (!replacement.is(Spaceflight.PAD) || old.getValue(LaunchPad.PART) != replacement.getValue(LaunchPad.PART))) {

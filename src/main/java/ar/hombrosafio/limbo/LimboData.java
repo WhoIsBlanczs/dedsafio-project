@@ -9,7 +9,7 @@ import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
-public final class LimboData extends SavedData {
+public final class LimboData extends ar.hombrosafio.compat.SavedData26 {
    public static final Codec<LimboData> CODEC = RecordCodecBuilder.create(
       i -> i.group(
             Codec.BOOL.optionalFieldOf("doors_open", false).forGetter(d -> d.open),
@@ -31,7 +31,7 @@ public final class LimboData extends SavedData {
    }
 
    public static LimboData get(ServerLevel level) {
-      return (LimboData)level.getDataStorage().computeIfAbsent(TYPE);
+      return (LimboData)ar.hombrosafio.compat.P.dato(level.getDataStorage(), TYPE);
    }
 
    public boolean open() {

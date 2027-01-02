@@ -63,9 +63,11 @@ public final class PersonalSafeBlock extends Block {
       }
 
       return InteractionResult.SUCCESS;
+   }protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+      return ar.hombrosafio.compat.P.bloque(this.useItemOn26(stack, state, level, pos, player, hand, hit));
    }
 
-   protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+   private InteractionResult useItemOn26(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
       return this.useWithoutItem(state, level, pos, player, hit);
    }
 

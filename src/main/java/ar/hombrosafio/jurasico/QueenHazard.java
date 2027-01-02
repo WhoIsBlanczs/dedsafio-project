@@ -146,7 +146,8 @@ public final class QueenHazard extends Entity {
       );
    }
 
-   public boolean hurtServer(ServerLevel l, DamageSource d, float f) {
+   public boolean hurt(DamageSource d, float f) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel l)) return false;
       return false;
    }
 
@@ -236,7 +237,8 @@ public final class QueenHazard extends Entity {
       l.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY() + 0.5, this.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
    }
 
-   protected void addAdditionalSaveData(ValueOutput o) {
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag o$) {
+      ValueOutput o = new ValueOutput(o$, this.registryAccess());
       if (this.target != null) {
          o.putString("Target", this.target.toString());
       }
@@ -253,7 +255,8 @@ public final class QueenHazard extends Entity {
       o.putDouble("OZ", v.z);
    }
 
-   protected void readAdditionalSaveData(ValueInput i) {
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag i$) {
+      ValueInput i = new ValueInput(i$, this.registryAccess());
       try {
          this.target = UUID.fromString(i.getStringOr("Target", ""));
       } catch (IllegalArgumentException var4) {

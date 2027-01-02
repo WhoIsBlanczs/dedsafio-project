@@ -346,12 +346,15 @@ public final class GlebaResources {
          super(p);
       }
 
-      public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-         super.appendHoverText(stack, context, display, tooltip, flag);
+      public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip$, TooltipFlag flag) {
+      Consumer<Component> tooltip = tooltip$::add;
+         super.appendHoverText(stack, context, tooltip$, flag);
          tooltip.accept(Component.translatable("tooltip.hombrosafio.glebanoid_heart").withStyle(ChatFormatting.GRAY));
-      }
+      }public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(Level world, Player player, InteractionHand hand) {
+      return ar.hombrosafio.compat.P.usar(this.use26(world, player, hand), player, hand);
+   }
 
-      public InteractionResult use(Level world, Player player, InteractionHand hand) {
+   public InteractionResult use26(Level world, Player player, InteractionHand hand) {
          if (player.isSpectator()) {
             return InteractionResult.FAIL;
          } else if (!(player instanceof ServerPlayer server)) {
@@ -400,8 +403,9 @@ public final class GlebaResources {
          }
       }
 
-      public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-         super.appendHoverText(stack, context, display, tooltip, flag);
+      public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip$, TooltipFlag flag) {
+      Consumer<Component> tooltip = tooltip$::add;
+         super.appendHoverText(stack, context, tooltip$, flag);
          tooltip.accept(Component.translatable("tooltip.hombrosafio.glebanoid_bow").withStyle(ChatFormatting.GRAY));
       }
 

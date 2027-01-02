@@ -562,7 +562,7 @@ public final class CubeWorld {
       }
 
       if (bar == null) {
-         bar = new ServerBossEvent(UUID.randomUUID(), Component.literal("Cubo Phora".toUpperCase()), BossBarColor.GREEN, BossBarOverlay.NOTCHED_6);
+         bar = new ServerBossEvent(Component.literal("Cubo Phora".toUpperCase()), BossBarColor.GREEN, BossBarOverlay.NOTCHED_6);
       }
 
       if (d.generators != 15) {
@@ -691,7 +691,7 @@ public final class CubeWorld {
 
       List<ServerPlayer> near = inside(server, level, 80.0);
       if (alarm == null) {
-         alarm = new ServerBossEvent(UUID.randomUUID(), Component.literal("AUTODESTRUCCIÓN"), BossBarColor.RED, BossBarOverlay.PROGRESS);
+         alarm = new ServerBossEvent(Component.literal("AUTODESTRUCCIÓN"), BossBarColor.RED, BossBarOverlay.PROGRESS);
       }
 
       alarm.setProgress(Math.max(0.0F, left / 2400.0F));
@@ -884,7 +884,7 @@ public final class CubeWorld {
    private CubeWorld() {
    }
 
-   public static final class Data extends SavedData {
+   public static final class Data extends ar.hombrosafio.compat.SavedData26 {
       public static final Codec<CubeWorld.Data> CODEC = RecordCodecBuilder.create(
          i -> i.group(
                Codec.INT.optionalFieldOf("state", 0).forGetter(d -> d.state),
@@ -918,7 +918,7 @@ public final class CubeWorld {
       }
 
       public static CubeWorld.Data get(MinecraftServer server) {
-         return (CubeWorld.Data)server.overworld().getDataStorage().computeIfAbsent(TYPE);
+         return (CubeWorld.Data)ar.hombrosafio.compat.P.dato(server.overworld().getDataStorage(), TYPE);
       }
 
       void set(int state) {

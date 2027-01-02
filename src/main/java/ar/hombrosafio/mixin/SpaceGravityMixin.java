@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class SpaceGravityMixin {
    @Inject(method = "getGravity", at = @At("HEAD"), cancellable = true)
    private void space$noGravity(CallbackInfoReturnable<Double> cir) {
-      if (SpaceWorld.zeroGravity((Entity)this)) {
+      if (SpaceWorld.zeroGravity((Entity)(Object)this)) {
          cir.setReturnValue(0.0);
       }
    }

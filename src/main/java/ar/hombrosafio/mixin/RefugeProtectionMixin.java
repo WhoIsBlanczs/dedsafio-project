@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class RefugeProtectionMixin {
    @Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z", at = @At("HEAD"), cancellable = true)
    private void hs$refuge(BlockPos pos, BlockState replacement, int flags, int limit, CallbackInfoReturnable<Boolean> cir) {
-      Level level = (Level)this;
+      Level level = (Level)(Object)this;
       if (!level.isClientSide()
          && !RefugeBlocks.internalEdit()
          && !DungeonEdits.active(level, pos)

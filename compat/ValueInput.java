@@ -1,0 +1,11 @@
+package ar.hombrosafio.compat;
+import com.mojang.serialization.Codec; import java.util.*; import net.minecraft.core.HolderLookup; import net.minecraft.nbt.*;
+public class ValueInput { final CompoundTag t; final HolderLookup.Provider r;
+    public ValueInput(CompoundTag t, HolderLookup.Provider r) { this.t = t; this.r = r; } public CompoundTag tag() { return t; } public HolderLookup.Provider lookup() { return r; }
+    public int getIntOr(String k, int d) { return P.getIntOr(t, k, d); } public long getLongOr(String k, long d) { return P.getLongOr(t, k, d); } public float getFloatOr(String k, float d) { return P.getFloatOr(t, k, d); } public double getDoubleOr(String k, double d) { return P.getDoubleOr(t, k, d); } public boolean getBooleanOr(String k, boolean d) { return P.getBooleanOr(t, k, d); } public String getStringOr(String k, String d) { return P.getStringOr(t, k, d); }
+    public short getShortOr(String k, short d) { return t.contains(k, 99) ? t.getShort(k) : d; } public byte getByteOr(String k, byte d) { return t.contains(k, 99) ? t.getByte(k) : d; }
+    public Optional<Integer> getInt(String k) { return t.contains(k, 99) ? Optional.of(t.getInt(k)) : Optional.empty(); } public Optional<Long> getLong(String k) { return t.contains(k, 99) ? Optional.of(t.getLong(k)) : Optional.empty(); } public Optional<String> getString(String k) { return t.contains(k, 8) ? Optional.of(t.getString(k)) : Optional.empty(); } public Optional<int[]> getIntArray(String k) { return t.contains(k, 11) ? Optional.of(t.getIntArray(k)) : Optional.empty(); }
+    public <T> Optional<T> read(String k, Codec<T> c) { return t.contains(k) ? c.parse(r.createSerializationContext(NbtOps.INSTANCE), t.get(k)).result() : Optional.empty(); }
+    public Optional<ValueInput> child(String k) { return t.contains(k, 10) ? Optional.of(new ValueInput(t.getCompound(k), r)) : Optional.empty(); } public ValueInput childOrEmpty(String k) { return new ValueInput(t.getCompound(k), r); }
+    public List<ValueInput> childrenListOrEmpty(String k) { List<ValueInput> l = new ArrayList<>(); for (Tag x : P.getListOrEmpty(t, k)) if (x instanceof CompoundTag c) l.add(new ValueInput(c, r)); return l; }
+    public <T> List<T> listOrEmpty(String k, Codec<T> c) { return read(k, c.listOf()).orElse(List.of()); } }

@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.OptionalInt;
 import java.util.function.BiFunction;
 import java.util.stream.Stream;
-import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -89,7 +89,7 @@ public final class MissionRewards {
 
    private static boolean openSelection(ServerPlayer player, final BlockPos pos, final Opening opening) {
       player.closeContainer();
-      return player.openMenu(new ExtendedMenuProvider<Opening>() {
+      return player.openMenu(new ExtendedScreenHandlerFactory<Opening>() {
          public Opening getScreenOpeningData(ServerPlayer viewer) {
             return opening;
          }
@@ -173,10 +173,10 @@ public final class MissionRewards {
       }
    }
 
-   private static ExtendedMenuProvider<Boolean> rewardMenu(
+   private static ExtendedScreenHandlerFactory<Boolean> rewardMenu(
       final boolean editor, final Component title, final BiFunction<Integer, Inventory, MissionRewardMenu> menu
    ) {
-      return new ExtendedMenuProvider<Boolean>() {
+      return new ExtendedScreenHandlerFactory<Boolean>() {
          public Boolean getScreenOpeningData(ServerPlayer viewer) {
             return editor;
          }

@@ -19,7 +19,8 @@ public class JurassicDecorationBlock extends Block {
       return l.getBlockState(p.below()).isFaceSturdy(l, p.below(), Direction.UP);
    }
 
-   protected BlockState updateShape(BlockState s, LevelReader l, ScheduledTickAccess ticks, BlockPos p, Direction d, BlockPos q, BlockState n, RandomSource r) {
-      return this.canSurvive(s, l, p) ? super.updateShape(s, l, ticks, p, d, q, n, r) : Blocks.AIR.defaultBlockState();
+   protected BlockState updateShape(BlockState s, Direction d, BlockState n, net.minecraft.world.level.LevelAccessor l, BlockPos p, BlockPos q) {
+      net.minecraft.world.level.LevelAccessor ticks = l;
+      return this.canSurvive(s, l, p) ? super.updateShape(s, d, n, l, p, q) : Blocks.AIR.defaultBlockState();
    }
 }

@@ -23,15 +23,17 @@ public final class DormantMerchantBlockEntity extends BlockEntity {
       return this.figure.isEmpty() ? new ItemStack(GreenMerchants.DORMANT_ITEM) : this.figure.copyWithCount(1);
    }
 
-   protected void saveAdditional(ValueOutput output) {
-      super.saveAdditional(output);
+   protected void saveAdditional(net.minecraft.nbt.CompoundTag output$, net.minecraft.core.HolderLookup.Provider r$) {
+      ValueOutput output = new ValueOutput(output$, r$);
+      super.saveAdditional(output$, r$);
       if (!this.figure.isEmpty()) {
          output.store("MerchantFigure", ItemStack.CODEC, this.figure);
       }
    }
 
-   protected void loadAdditional(ValueInput input) {
-      super.loadAdditional(input);
+   protected void loadAdditional(net.minecraft.nbt.CompoundTag input$, net.minecraft.core.HolderLookup.Provider r$) {
+      ValueInput input = new ValueInput(input$, r$);
+      super.loadAdditional(input$, r$);
       this.figure = (ItemStack)input.read("MerchantFigure", ItemStack.CODEC)
          .filter(stack -> stack.is(GreenMerchants.DORMANT_ITEM))
          .map(stack -> stack.copyWithCount(1))

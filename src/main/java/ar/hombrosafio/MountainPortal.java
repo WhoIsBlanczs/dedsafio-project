@@ -240,7 +240,7 @@ public final class MountainPortal {
                         .getPlayers()
                         .stream()
                         .noneMatch(px -> px.level() == level && px.distanceToSqr(pos.getX(), pos.getY(), pos.getZ()) < 1024.0)) {
-                     level.sendParticles(new DustParticleOptions(6684485, 0.8F), pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5, 5, 1.2, 1.2, 0.3, 0.0);
+                     level.sendParticles(ar.hombrosafio.compat.P.polvo(6684485, 0.8F), pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5, 5, 1.2, 1.2, 0.3, 0.0);
                   }
                }
             }

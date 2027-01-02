@@ -72,8 +72,8 @@ public class CubeReactor extends Monster {
       return (SoundEvent)SoundEvents.GENERIC_EXPLODE.value();
    }
 
-   public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {
-      return CubeWorld.sealed(level.getServer()) && !source.is(DamageTypes.GENERIC_KILL) || super.isInvulnerableTo(level, source);
+   public boolean isInvulnerableTo(DamageSource source) {
+      return CubeWorld.sealed(level.getServer()) && !source.is(DamageTypes.GENERIC_KILL) || super.isInvulnerableTo(source);
    }
 
    public void tick() {
@@ -97,7 +97,7 @@ public class CubeReactor extends Monster {
                this.pulse++;
                Vec3 c = this.getBoundingBox().getCenter();
                if (this.pulse >= 116 && this.pulse % 3 == 0) {
-                  l.sendParticles(new DustParticleOptions(8126315, 2.0F), c.x, c.y, c.z, 12, 3.0, 3.0, 3.0, 0.0);
+                  l.sendParticles(ar.hombrosafio.compat.P.polvo(8126315, 2.0F), c.x, c.y, c.z, 12, 3.0, 3.0, 3.0, 0.0);
                }
 
                if (this.pulse == 116) {
@@ -147,13 +147,14 @@ public class CubeReactor extends Monster {
       }
    }
 
-   public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+   public boolean hurt(DamageSource source, float amount) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel level)) return false;
       if (CubeWorld.sealed(level.getServer()) && source.getEntity() instanceof Player p) {
          p.sendOverlayMessage(Component.literal("El núcleo está sellado: hacen falta los cuatro generadores.").withColor(16763238));
          return false;
       }
 
-      boolean hurt = super.hurtServer(level, source, amount);
+      boolean hurt = super.hurt(source, amount);
       if (hurt) {
          Vec3 c = this.getBoundingBox().getCenter();
          level.sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x, c.y, c.z, 20, 2.0, 2.0, 2.0, 0.3);

@@ -39,7 +39,7 @@ public final class RiftEvent {
       );
       dispatcher.register(
          (LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal("dedsafio")
-                     .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)))
+                     .requires(ar.hombrosafio.compat.P.hasPermission(Commands.LEVEL_GAMEMASTERS)))
                   .then(Commands.literal("start").executes(ctx -> start((CommandSourceStack)ctx.getSource(), false))))
                .then(Commands.literal("reset").executes(ctx -> start((CommandSourceStack)ctx.getSource(), true))))
             .then(Commands.literal("stop").executes(ctx -> stop((CommandSourceStack)ctx.getSource())))

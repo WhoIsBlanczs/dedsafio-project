@@ -15,7 +15,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.scores.TeamColor;
+import net.minecraft.ChatFormatting;
 
 public final class TeamCommands {
    private TeamCommands() {
@@ -345,7 +345,7 @@ public final class TeamCommands {
                         .then(
                            Commands.argument("color", StringArgumentType.word())
                               .suggests((c, b) -> {
-                                 for (TeamColor tc : TeamColor.values()) {
+                                 for (ChatFormatting tc : ChatFormatting.values()) {
                                     b.suggest(tc.name().toLowerCase());
                                  }
 
@@ -355,9 +355,9 @@ public final class TeamCommands {
                                  c -> {
                                     ServerPlayer p = ((CommandSourceStack)c.getSource()).getPlayerOrException();
                                     String colorName = StringArgumentType.getString(c, "color");
-                                    TeamColor color = null;
+                                    ChatFormatting color = null;
 
-                                    for (TeamColor tc : TeamColor.values()) {
+                                    for (ChatFormatting tc : ChatFormatting.values()) {
                                        if (tc.name().equalsIgnoreCase(colorName)) {
                                           color = tc;
                                           break;

@@ -32,7 +32,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 
-public final class LimboLoot extends SavedData {
+public final class LimboLoot extends ar.hombrosafio.compat.SavedData26 {
    private static final Codec<Map<String, Long>> TIMERS = Codec.unboundedMap(Codec.STRING, Codec.LONG);
    private static final Codec<LimboLoot> CURRENT = RecordCodecBuilder.create(
       i -> i.group(
@@ -64,14 +64,14 @@ public final class LimboLoot extends SavedData {
                l instanceof ServerLevel sl
                   && Limbo.is(sl)
                   && !p.isCreative()
-                  && ((LimboLoot)sl.getDataStorage().computeIfAbsent(TYPE)).refills.containsKey(pos.getX() + "," + pos.getY() + "," + pos.getZ())
+                  && ((LimboLoot)ar.hombrosafio.compat.P.dato(sl.getDataStorage(), TYPE)).refills.containsKey(pos.getX() + "," + pos.getY() + "," + pos.getZ())
             )
          );
       ServerTickEvents.END_SERVER_TICK.register((EndTick)s -> {
          if (s.getTickCount() % 100 == 0) {
             ServerLevel l = s.getLevel(Limbo.DIMENSION);
             if (l != null && !l.players().isEmpty()) {
-               LimboLoot data = (LimboLoot)l.getDataStorage().computeIfAbsent(TYPE);
+               LimboLoot data = (LimboLoot)ar.hombrosafio.compat.P.dato(l.getDataStorage(), TYPE);
 
                for (String key : List.copyOf(data.refills.keySet())) {
                   String[] xyz = key.split(",");
@@ -96,7 +96,7 @@ public final class LimboLoot extends SavedData {
       });
       UseBlockCallback.EVENT.register((UseBlockCallback)(p, l, hand, hit) -> {
          if (l instanceof ServerLevel sl && Limbo.is(sl) && sl.getBlockState(hit.getBlockPos()).getBlock() instanceof ChestBlock) {
-            ((LimboLoot)sl.getDataStorage().computeIfAbsent(TYPE)).opened(sl, hit.getBlockPos());
+            ((LimboLoot)ar.hombrosafio.compat.P.dato(sl.getDataStorage(), TYPE)).opened(sl, hit.getBlockPos());
          }
 
          return InteractionResult.PASS;

@@ -19,8 +19,8 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.ServerStarted;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.ServerStopped;
-import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
-import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.commands.CommandSourceStack;
@@ -54,7 +54,7 @@ public final class AuctionHouse implements ModInitializer {
 
    public void onInitialize() {
       ResourceLocation priceId = ResourceLocation.fromNamespaceAndPath("hombrosafio", "auction_price");
-      PRICE_MENU = (MenuType<AuctionPriceMenu>)Registry.register(BuiltInRegistries.MENU, priceId, new ExtendedMenuType(AuctionPriceMenu::new, Opening.CODEC));
+      PRICE_MENU = (MenuType<AuctionPriceMenu>)Registry.register(BuiltInRegistries.MENU, priceId, new ExtendedScreenHandlerType(AuctionPriceMenu::new, Opening.CODEC));
       PayloadTypeRegistry.serverboundPlay().register(AuctionPricePayload.TYPE, AuctionPricePayload.CODEC);
       ServerPlayNetworking.registerGlobalReceiver(AuctionPricePayload.TYPE, (payload, context) -> context.server().execute(() -> {
          ServerPlayer p = context.player();
@@ -182,7 +182,7 @@ public final class AuctionHouse implements ModInitializer {
       }
 
       final Opening opening = new Opening(stack, price);
-      p.openMenu(new ExtendedMenuProvider<Opening>() {
+      p.openMenu(new ExtendedScreenHandlerFactory<Opening>() {
          public Opening getScreenOpeningData(ServerPlayer viewer) {
             return opening;
          }

@@ -203,7 +203,7 @@ public final class GulagDeathmatchArena {
 
       BlockState planetAccent = switch (below) {
          case EARTH -> vent;
-         case GLEBA -> ((Block)Blocks.DYED_TERRACOTTA.pick(DyeColor.RED)).defaultBlockState();
+         case GLEBA -> ((Block)ar.hombrosafio.compat.P.DYED_TERRACOTTA.pick(DyeColor.RED)).defaultBlockState();
          case THALASSA -> Blocks.DARK_PRISMARINE.defaultBlockState();
          default -> throw new MatchException(null, null);
       };

@@ -220,8 +220,9 @@ public final class PinChestEntity extends BlockEntity {
       this.setChanged();
    }
 
-   protected void saveAdditional(ValueOutput out) {
-      super.saveAdditional(out);
+   protected void saveAdditional(net.minecraft.nbt.CompoundTag out$, net.minecraft.core.HolderLookup.Provider r$) {
+      ValueOutput out = new ValueOutput(out$, r$);
+      super.saveAdditional(out$, r$);
       ContainerHelper.saveAllItems(out, this.items);
       if (this.owner != null) {
          out.putString("Owner", this.owner.toString());
@@ -244,8 +245,9 @@ public final class PinChestEntity extends BlockEntity {
       out.putLong("LockedUntil", this.lockedUntil);
    }
 
-   protected void loadAdditional(ValueInput in) {
-      super.loadAdditional(in);
+   protected void loadAdditional(net.minecraft.nbt.CompoundTag in$, net.minecraft.core.HolderLookup.Provider r$) {
+      ValueInput in = new ValueInput(in$, r$);
+      super.loadAdditional(in$, r$);
       this.items.clear();
       ContainerHelper.loadAllItems(in, this.items);
       this.owner = uuid(in.getStringOr("Owner", ""));

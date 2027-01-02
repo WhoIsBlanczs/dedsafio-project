@@ -149,8 +149,8 @@ public final class MagicTemplate {
 
             for (ServerPlayer p : server.getPlayerList().getPlayers()) {
                if (p.isAlive() && fullSet(p)) {
-                  p.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 60, 0, true, false, true));
-                  p.addEffect(new MobEffectInstance(MobEffects.SPEED, 60, 0, true, false, true));
+                  p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0, true, false, true));
+                  p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0, true, false, true));
                }
             }
          }
@@ -238,8 +238,10 @@ public final class MagicTemplate {
          }
       }
 
-      public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, EquipmentSlot slot) {
-         super.inventoryTick(stack, level, entity, slot);
+      public void inventoryTick(ItemStack stack, net.minecraft.world.level.Level l$, Entity entity, int i$, boolean b$) {
+      if (!(l$ instanceof net.minecraft.server.level.ServerLevel level)) return;
+      EquipmentSlot slot = b$ ? EquipmentSlot.MAINHAND : entity instanceof net.minecraft.world.entity.LivingEntity v$ && v$.getOffhandItem() == stack ? EquipmentSlot.OFFHAND : null;
+         super.inventoryTick(stack, level, entity, i$, b$);
          ensurePower(stack, level.registryAccess());
       }
 

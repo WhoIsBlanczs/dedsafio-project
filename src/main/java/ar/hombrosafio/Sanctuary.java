@@ -586,7 +586,7 @@ public final class Sanctuary {
                put(level, c.offset(x, 0, z), Blocks.SPRUCE_PLANKS);
             }
 
-            put(level, c.offset(x, 4 + (Math.abs(x) < 2 ? 1 : 0), z), Math.floorMod(x, 2) == 0 ? (Block)Blocks.WOOL.purple() : (Block)Blocks.WOOL.yellow());
+            put(level, c.offset(x, 4 + (Math.abs(x) < 2 ? 1 : 0), z), Math.floorMod(x, 2) == 0 ? (Block)ar.hombrosafio.compat.P.WOOL.purple() : (Block)ar.hombrosafio.compat.P.WOOL.yellow());
          }
       }
 
@@ -614,10 +614,10 @@ public final class Sanctuary {
       for (int x = -2; x <= 2; x++) {
          for (int z = -2; z <= 2; z++) {
             int y = 3 - Math.abs(x);
-            put(level, c.offset(x, y, z), blue ? (Block)Blocks.WOOL.cyan() : (Block)Blocks.WOOL.orange());
+            put(level, c.offset(x, y, z), blue ? (Block)ar.hombrosafio.compat.P.WOOL.cyan() : (Block)ar.hombrosafio.compat.P.WOOL.orange());
             if (z == -2) {
                for (int j = 0; j < y; j++) {
-                  put(level, c.offset(x, j, z), (Block)Blocks.WOOL.brown());
+                  put(level, c.offset(x, j, z), (Block)ar.hombrosafio.compat.P.WOOL.brown());
                }
             }
          }

@@ -69,9 +69,11 @@ public final class SlotMachineBlock extends Block implements EntityBlock {
             Casino.ensureVisuals(server, pos, (Direction)state.getValue(FACING));
          }
       }
+   }protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+      return ar.hombrosafio.compat.P.bloque(this.useItemOn26(held, state, level, pos, player, hand, hit));
    }
 
-   protected InteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+   private InteractionResult useItemOn26(ItemStack held, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
       if (!Feature.TRAGAMONEDAS.on()) {
          SeasonGates.tellClosed(player, Feature.TRAGAMONEDAS);
          return InteractionResult.SUCCESS;
@@ -85,7 +87,7 @@ public final class SlotMachineBlock extends Block implements EntityBlock {
 
             return InteractionResult.SUCCESS;
          } else {
-            return InteractionResult.TRY_WITH_EMPTY_HAND;
+            return ar.hombrosafio.compat.P.MANO_VACIA;
          }
       } else {
          if (level instanceof ServerLevel server) {

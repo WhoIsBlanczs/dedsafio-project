@@ -1,14 +1,14 @@
 package ar.hombrosafio.colossus;
 
 import ar.hombrosafio.dungeon.Dungeons;
-import com.geckolib.animatable.GeoEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import com.geckolib.animation.object.PlayState;
-import com.geckolib.constant.dataticket.DataTicket;
-import com.geckolib.util.GeckoLibUtil;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.object.PlayState;
+import software.bernie.geckolib.constant.dataticket.DataTicket;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -473,7 +473,8 @@ public final class AmberColossus extends PathfinderMob implements GeoEntity {
       return victim.hurtServer(level, source, raw);
    }
 
-   public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+   public boolean hurt(DamageSource source, float amount) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel level)) return false;
       if (this.exposed()) {
          amount *= 1.35F;
       } else if (source.getDirectEntity() instanceof AbstractArrow && source.getEntity() != null) {
@@ -487,7 +488,7 @@ public final class AmberColossus extends PathfinderMob implements GeoEntity {
          }
       }
 
-      boolean hurt = super.hurtServer(level, source, amount);
+      boolean hurt = super.hurt(source, amount);
       if (hurt && this.isAlive() && !this.busy()) {
          this.triggerAnim("reaction", "hurt");
       }
@@ -495,7 +496,8 @@ public final class AmberColossus extends PathfinderMob implements GeoEntity {
       return hurt;
    }
 
-   public boolean doHurtTarget(ServerLevel level, Entity entity) {
+   public boolean doHurtTarget(Entity entity) {
+      net.minecraft.server.level.ServerLevel level = ((net.minecraft.server.level.ServerLevel)this.level());
       return entity instanceof LivingEntity living && this.startAttack(AmberColossus.Action.SWEEP, living);
    }
 
@@ -508,14 +510,14 @@ public final class AmberColossus extends PathfinderMob implements GeoEntity {
    }
 
    private void dust(ServerLevel level, Vec3 pos, int count, double spread) {
-      level.sendParticles(new DustParticleOptions(this.enraged() ? 16741671 : 15511090, 0.85F), pos.x, pos.y, pos.z, count, spread, 0.2, spread, 0.02);
+      level.sendParticles(ar.hombrosafio.compat.P.polvo(this.enraged() ? 16741671 : 15511090, 0.85F), pos.x, pos.y, pos.z, count, spread, 0.2, spread, 0.02);
    }
 
    private void ring(ServerLevel level, double radius, int color, int count) {
       for (int i = 0; i < count; i++) {
          double angle = i * Math.PI * 2.0 / count;
          level.sendParticles(
-            new DustParticleOptions(color, 0.7F),
+            ar.hombrosafio.compat.P.polvo(color, 0.7F),
             this.getX() + Math.cos(angle) * radius,
             this.getY() + 0.15,
             this.getZ() + Math.sin(angle) * radius,
@@ -562,15 +564,17 @@ public final class AmberColossus extends PathfinderMob implements GeoEntity {
       return false;
    }
 
-   protected void addAdditionalSaveData(ValueOutput out) {
-      super.addAdditionalSaveData(out);
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
+      ValueOutput out = new ValueOutput(out$, this.registryAccess());
+      super.addAdditionalSaveData(out$);
       out.putBoolean("AmberFury", this.enraged());
       out.putInt("AmberCycle", this.cycle);
       out.putBoolean("AmberDeath", this.deathStarted);
    }
 
-   protected void readAdditionalSaveData(ValueInput in) {
-      super.readAdditionalSaveData(in);
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
+      ValueInput in = new ValueInput(in$, this.registryAccess());
+      super.readAdditionalSaveData(in$);
       this.entityData.set(FURY, in.getBooleanOr("AmberFury", false));
       this.cycle = Math.max(0, in.getIntOr("AmberCycle", 0));
       this.deathStarted = in.getBooleanOr("AmberDeath", false);

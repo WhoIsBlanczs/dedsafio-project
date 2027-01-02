@@ -57,9 +57,11 @@ public final class EnderBagItem extends Item {
       } else {
          return false;
       }
+   }public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(Level level, Player player, InteractionHand hand) {
+      return ar.hombrosafio.compat.P.usar(this.use26(level, player, hand), player, hand);
    }
 
-   public InteractionResult use(Level level, Player player, InteractionHand hand) {
+   public InteractionResult use26(Level level, Player player, InteractionHand hand) {
       if (player.isSpectator()) {
          return InteractionResult.PASS;
       } else if (player instanceof ServerPlayer server) {
@@ -73,8 +75,9 @@ public final class EnderBagItem extends Item {
       return (InteractionResult)(context.getPlayer() == null ? InteractionResult.PASS : this.use(context.getLevel(), context.getPlayer(), context.getHand()));
    }
 
-   public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-      super.appendHoverText(stack, context, display, tooltip, flag);
+   public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip$, TooltipFlag flag) {
+      Consumer<Component> tooltip = tooltip$::add;
+      super.appendHoverText(stack, context, tooltip$, flag);
       tooltip.accept(Component.translatable("tooltip.hombrosafio.ender_bag.shared").withStyle(ChatFormatting.GRAY));
       tooltip.accept(Component.translatable("tooltip.hombrosafio.primitive_bag.open").withStyle(ChatFormatting.GRAY));
    }

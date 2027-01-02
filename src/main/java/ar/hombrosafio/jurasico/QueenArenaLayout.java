@@ -265,8 +265,8 @@ public final class QueenArenaLayout {
             double cx = Math.cos(a) * radius;
             double cz = Math.sin(a) * radius;
             int cy = 82 + h;
-            BlockState base = ((Block)Blocks.CONCRETE.pick(colors[n % colors.length])).defaultBlockState();
-            BlockState tip = ((Block)Blocks.CONCRETE
+            BlockState base = ((Block)ar.hombrosafio.compat.P.CONCRETE.pick(colors[n % colors.length])).defaultBlockState();
+            BlockState tip = ((Block)ar.hombrosafio.compat.P.CONCRETE
                   .pick(n % colors.length == 2 ? DyeColor.ORANGE : (n % colors.length == 1 ? DyeColor.CYAN : DyeColor.PURPLE)))
                .defaultBlockState();
 

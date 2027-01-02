@@ -91,7 +91,7 @@ public final class Nonato {
                
                .strength(-1.0F, 3600000.0F)
                .noLootTable()
-               .pushReaction(PushReaction.IMMOVEABLE)
+               .pushReaction(PushReaction.BLOCK)
                .sound(SoundType.SLIME_BLOCK)
                .isValidSpawn(Blocks::never)
                .lightLevel(s -> 6)
@@ -114,9 +114,11 @@ public final class Nonato {
       ControlItem(Properties properties, Attack attack) {
          super(properties);
          this.attack = attack;
-      }
+      }public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(Level level, Player player, InteractionHand hand) {
+      return ar.hombrosafio.compat.P.usar(this.use26(level, player, hand), player, hand);
+   }
 
-      public InteractionResult use(Level level, Player player, InteractionHand hand) {
+   public InteractionResult use26(Level level, Player player, InteractionHand hand) {
          if (player instanceof ServerPlayer p) {
             if (!ModeratorAccess.isAdmin(p)) {
                p.sendOverlayMessage(Component.literal("Solo un administrador puede controlar al Nonato."));

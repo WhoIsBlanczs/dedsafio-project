@@ -329,7 +329,7 @@ public final class RouletteRevilMoments {
             "Gas tóxico " + zone + " · " + String.format(Locale.ROOT, "%02d:%02d", new Object[]{seconds / 60, seconds % 60})
          );
          ServerBossEvent bar = (ServerBossEvent)GAS_COUNTDOWNS.computeIfAbsent(
-            moment, key -> new ServerBossEvent(UUID.randomUUID(), title, BossBarColor.PURPLE, BossBarOverlay.PROGRESS)
+            moment, key -> new ServerBossEvent(title, BossBarColor.PURPLE, BossBarOverlay.PROGRESS)
          );
          bar.setName(title);
          bar.setProgress(remaining / 3600.0F);

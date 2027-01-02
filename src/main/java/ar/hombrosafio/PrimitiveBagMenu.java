@@ -7,7 +7,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
@@ -105,8 +105,8 @@ public final class PrimitiveBagMenu extends AbstractContainerMenu {
          && ((Slot)this.slots.get(slot)).getContainerSlot() == this.bagSlot;
    }
 
-   public void clicked(int slot, int button, ContainerInput input, Player player) {
-      if (this.stillValid(player) && !this.locked(slot) && (input != ContainerInput.SWAP || button != this.bagSlot)) {
+   public void clicked(int slot, int button, ClickType input, Player player) {
+      if (this.stillValid(player) && !this.locked(slot) && (input != ClickType.SWAP || button != this.bagSlot)) {
          super.clicked(slot, button, input, player);
          this.storage.setChanged();
       }

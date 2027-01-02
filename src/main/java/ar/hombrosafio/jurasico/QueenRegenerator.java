@@ -1,11 +1,11 @@
 package ar.hombrosafio.jurasico;
 
-import com.geckolib.animatable.GeoEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import com.geckolib.util.GeckoLibUtil;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.UUID;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -170,7 +170,7 @@ public final class QueenRegenerator extends PathfinderMob implements GeoEntity {
 
    private void green(ServerLevel level, int count) {
       level.sendParticles(
-         new DustParticleOptions(6743669, 1.3F), this.getX(), this.getY() + this.getBbHeight() * 0.65, this.getZ(), count, 0.5, 0.6, 0.5, 0.025
+         ar.hombrosafio.compat.P.polvo(6743669, 1.3F), this.getX(), this.getY() + this.getBbHeight() * 0.65, this.getZ(), count, 0.5, 0.6, 0.5, 0.025
       );
    }
 
@@ -198,8 +198,9 @@ public final class QueenRegenerator extends PathfinderMob implements GeoEntity {
       return false;
    }
 
-   protected void addAdditionalSaveData(ValueOutput output) {
-      super.addAdditionalSaveData(output);
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+      ValueOutput output = new ValueOutput(output$, this.registryAccess());
+      super.addAdditionalSaveData(output$);
       if (this.owner != null) {
          output.putString("QueenOwner", this.owner.toString());
       }
@@ -209,8 +210,9 @@ public final class QueenRegenerator extends PathfinderMob implements GeoEntity {
       output.putInt("HealChannel", this.channel);
    }
 
-   protected void readAdditionalSaveData(ValueInput input) {
-      super.readAdditionalSaveData(input);
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+      ValueInput input = new ValueInput(input$, this.registryAccess());
+      super.readAdditionalSaveData(input$);
 
       try {
          this.owner = UUID.fromString(input.getStringOr("QueenOwner", ""));

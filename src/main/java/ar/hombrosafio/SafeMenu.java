@@ -8,7 +8,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -92,7 +92,7 @@ public final class SafeMenu extends AbstractContainerMenu {
       return this.session == null || this.session.canView(player);
    }
 
-   public void clicked(int slot, int button, ContainerInput type, Player player) {
+   public void clicked(int slot, int button, ClickType type, Player player) {
       if (this.canEdit() && this.stillValid(player)) {
          super.clicked(slot, button, type, player);
       }

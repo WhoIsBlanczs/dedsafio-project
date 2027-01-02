@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class QueenArenaProtectionMixin {
    @Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z", at = @At("HEAD"), cancellable = true)
    private void hs$immutableArena(BlockPos pos, BlockState replacement, int flags, int limit, CallbackInfoReturnable<Boolean> cir) {
-      Level level = (Level)this;
+      Level level = (Level)(Object)this;
       if (!level.isClientSide() && !QueenArena.internalEdit() && QueenArena.protectedAt(level, pos) && !replacement.equals(level.getBlockState(pos))) {
          cir.setReturnValue(false);
       }

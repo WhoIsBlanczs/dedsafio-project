@@ -224,8 +224,9 @@ public final class NetheriteHammer {
          super(properties);
       }
 
-      public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-         super.appendHoverText(stack, context, display, tooltip, flag);
+      public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip$, TooltipFlag flag) {
+      Consumer<Component> tooltip = tooltip$::add;
+         super.appendHoverText(stack, context, tooltip$, flag);
          tooltip.accept(Component.translatable("tooltip.hombrosafio.hammer.held").withStyle(ChatFormatting.GRAY));
          tooltip.accept(Component.translatable("tooltip.hombrosafio.hammer.player").withStyle(ChatFormatting.GRAY));
          tooltip.accept(Component.translatable("tooltip.hombrosafio.hammer.cost", new Object[]{20, 10}).withStyle(ChatFormatting.GREEN));

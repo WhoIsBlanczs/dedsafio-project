@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.creativetab.v1.FabricItemGroup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -22,7 +22,7 @@ public final class GulagBuildPalette {
       Registry.register(
          BuiltInRegistries.CREATIVE_MODE_TAB,
          ResourceLocation.fromNamespaceAndPath("hombrosafio", "build_battle"),
-         FabricCreativeModeTab.builder()
+         FabricItemGroup.builder()
             .title(Component.literal("Build Battle · Materiales"))
             .icon(() -> new ItemStack(Items.BRICKS))
             .displayItems((parameters, output) -> items().forEach(output::accept))

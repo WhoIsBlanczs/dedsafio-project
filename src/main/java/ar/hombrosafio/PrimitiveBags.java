@@ -3,8 +3,8 @@ package ar.hombrosafio;
 import ar.hombrosafio.auth.AuthManager;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.ModifyEntries;
-import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
-import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -42,7 +42,7 @@ public final class PrimitiveBags {
       MENU_TYPE = (MenuType<PrimitiveBagMenu>)Registry.register(
          BuiltInRegistries.MENU,
          ResourceLocation.fromNamespaceAndPath("hombrosafio", "primitive_bag"),
-         new ExtendedMenuType(PrimitiveBagMenu::new, ByteBufCodecs.VAR_INT)
+         new ExtendedScreenHandlerType(PrimitiveBagMenu::new, ByteBufCodecs.VAR_INT)
       );
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register((ModifyEntries)output -> output.accept(ITEM));
    }
@@ -52,7 +52,7 @@ public final class PrimitiveBags {
          player.closeContainer();
          final int slot = hand == InteractionHand.MAIN_HAND ? player.getInventory().getSelectedSlot() : 40;
          final ItemStack stack = player.getInventory().getItem(slot);
-         return stack.getItem() instanceof PrimitiveBagItem && stack.getCount() == 1 ? player.openMenu(new ExtendedMenuProvider<Integer>() {
+         return stack.getItem() instanceof PrimitiveBagItem && stack.getCount() == 1 ? player.openMenu(new ExtendedScreenHandlerFactory<Integer>() {
             public Integer getScreenOpeningData(ServerPlayer viewer) {
                return slot | (((PrimitiveBagItem)stack.getItem()).capacity == 54 ? 128 : 0);
             }

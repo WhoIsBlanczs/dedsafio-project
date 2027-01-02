@@ -88,7 +88,7 @@ public final class ProtectedChests {
                   .sound(SoundType.METAL)
                   .noOcclusion()
                   .noLootTable()
-                  .pushReaction(PushReaction.IMMOVEABLE)
+                  .pushReaction(PushReaction.BLOCK)
             )
          );
          ENTITY_TYPE = (BlockEntityType<PinChestEntity>)Registry.register(

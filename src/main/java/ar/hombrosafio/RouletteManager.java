@@ -59,7 +59,7 @@ public final class RouletteManager {
          .register(
             (CommandRegistrationCallback)(dispatcher, access, environment) -> {
                LiteralArgumentBuilder<CommandSourceStack> root = (LiteralArgumentBuilder<CommandSourceStack>)Commands.literal("ruleta")
-                  .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+                  .requires(ar.hombrosafio.compat.P.hasPermission(Commands.LEVEL_GAMEMASTERS));
 
                for (RouletteColor color : RouletteColor.values()) {
                   LiteralArgumentBuilder<CommandSourceStack> branch = Commands.literal(color.command);

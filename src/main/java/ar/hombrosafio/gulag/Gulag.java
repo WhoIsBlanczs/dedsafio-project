@@ -2955,12 +2955,12 @@ public final class Gulag {
          ItemStack token = new ItemStack(Items.TNT);
          token.set(DataComponents.CUSTOM_NAME, Component.literal("Papa caliente · ¡Pasala!"));
          p.setItemSlot(EquipmentSlot.HEAD, token);
-         p.addEffect(new MobEffectInstance(MobEffects.SPEED, -1, 1, false, false));
+         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, -1, 1, false, false));
          p.addEffect(new MobEffectInstance(MobEffects.GLOWING, -1, 0, false, false));
          p.sendOverlayMessage(Component.literal("§c¡Tenés la papa! Pegale a alguien."));
       } else {
          p.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
-         p.removeEffect(MobEffects.SPEED);
+         p.removeEffect(MobEffects.MOVEMENT_SPEED);
          p.removeEffect(MobEffects.GLOWING);
       }
    }

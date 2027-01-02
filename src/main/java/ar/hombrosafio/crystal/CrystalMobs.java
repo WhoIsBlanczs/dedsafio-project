@@ -184,8 +184,9 @@ public final class CrystalMobs {
          return CrystalSounds.GOLEM_STEP;
       }
 
-      public boolean doHurtTarget(ServerLevel level, Entity target) {
-         boolean hit = super.doHurtTarget(level, target);
+      public boolean doHurtTarget(Entity target) {
+      net.minecraft.server.level.ServerLevel level = ((net.minecraft.server.level.ServerLevel)this.level());
+         boolean hit = super.doHurtTarget(target);
          if (hit) {
             this.playSound(CrystalSounds.GOLEM_ATTACK, 1.0F, 0.9F + this.getRandom().nextFloat() * 0.2F);
          }

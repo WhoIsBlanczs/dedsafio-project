@@ -81,7 +81,7 @@ public final class SimonDice {
                (LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal(
                                                 "simondice"
                                              )
-                                             .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)))
+                                             .requires(ar.hombrosafio.compat.P.hasPermission(Commands.LEVEL_GAMEMASTERS)))
                                           .then(
                                              ((LiteralArgumentBuilder)Commands.literal("iniciar").executes(c -> start((CommandSourceStack)c.getSource(), -1)))
                                                 .then(

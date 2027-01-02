@@ -43,7 +43,7 @@ public final class OfflineWhitelist {
    }
 
    public static boolean adminAllowed(CommandSourceStack source) {
-      return Commands.hasPermission(Commands.LEVEL_ADMINS).test(source)
+      return ar.hombrosafio.compat.P.hasPermission(Commands.LEVEL_ADMINS).test(source)
          && !(source.getEntity() instanceof ServerPlayer p && !AuthManager.getInstance().isAuthenticated(p));
    }
 

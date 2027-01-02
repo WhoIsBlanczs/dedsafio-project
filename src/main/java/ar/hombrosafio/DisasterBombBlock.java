@@ -33,9 +33,11 @@ public final class DisasterBombBlock extends Block {
       }
 
       return InteractionResult.SUCCESS;
+   }protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack item, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+      return ar.hombrosafio.compat.P.bloque(this.useItemOn26(item, state, level, pos, player, hand, hit));
    }
 
-   protected InteractionResult useItemOn(ItemStack item, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+   private InteractionResult useItemOn26(ItemStack item, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
       return this.useWithoutItem(state, level, pos, player, hit);
    }
 }

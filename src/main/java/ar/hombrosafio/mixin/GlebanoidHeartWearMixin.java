@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GlebanoidHeartWearMixin {
    @Inject(method = "setDamageValue", at = @At("HEAD"), cancellable = true)
    private void hs$heartCannotRegainUses(int damage, CallbackInfo ci) {
-      ItemStack stack = (ItemStack)this;
+      ItemStack stack = (ItemStack)(Object)this;
       if (stack.getItem() instanceof Heart && damage < stack.getDamageValue()) {
          ci.cancel();
       }

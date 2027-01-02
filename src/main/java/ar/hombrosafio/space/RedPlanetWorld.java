@@ -112,7 +112,7 @@ public final class RedPlanetWorld {
                   if (gleba) {
                      while (y > 43) {
                         BlockState s = level.getBlockState(new BlockPos(x + dx, y - 1, z + dz));
-                        if (s.is((Block)Blocks.DYED_TERRACOTTA.red())) {
+                        if (s.is((Block)ar.hombrosafio.compat.P.DYED_TERRACOTTA.red())) {
                            return null;
                         }
 
@@ -173,7 +173,7 @@ public final class RedPlanetWorld {
                            }
                         }
 
-                        Block ground = gleba ? GlebaContent.CHALK : (Block)Blocks.DYED_TERRACOTTA.red();
+                        Block ground = gleba ? GlebaContent.CHALK : (Block)ar.hombrosafio.compat.P.DYED_TERRACOTTA.red();
 
                         for (int d = 1; d <= depth; d++) {
                            level.setBlock(new BlockPos(x + dx, height - d, z + dz), ground.defaultBlockState(), 3);
@@ -195,7 +195,7 @@ public final class RedPlanetWorld {
          || (
             gleba
                ? state.is(GlebaContent.CHALK) || state.is(GlebaContent.SKIN_PATCH) || state.is(GlebaContent.STONE)
-               : state.is((Block)Blocks.DYED_TERRACOTTA.red())
+               : state.is((Block)ar.hombrosafio.compat.P.DYED_TERRACOTTA.red())
          );
    }
 

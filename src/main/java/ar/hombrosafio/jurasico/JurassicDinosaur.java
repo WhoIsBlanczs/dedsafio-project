@@ -2,14 +2,14 @@ package ar.hombrosafio.jurasico;
 
 import ar.hombrosafio.dungeon.DungeonMobs;
 import ar.hombrosafio.jurasico.DinosaurDimensions.Profile;
-import com.geckolib.animatable.GeoEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import com.geckolib.animation.object.PlayState;
-import com.geckolib.constant.dataticket.DataTicket;
-import com.geckolib.util.GeckoLibUtil;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.object.PlayState;
+import software.bernie.geckolib.constant.dataticket.DataTicket;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
@@ -285,7 +285,8 @@ public class JurassicDinosaur extends PathfinderMob implements GeoEntity, Ranged
       }
    }
 
-   public boolean doHurtTarget(ServerLevel l, Entity target) {
+   public boolean doHurtTarget(Entity target) {
+      net.minecraft.server.level.ServerLevel l = ((net.minecraft.server.level.ServerLevel)this.level());
       this.triggerAnim("action", this.species().equals("ancient_mosquito") ? "sting" : "attack");
       return this.strike(l, target);
    }
@@ -310,7 +311,7 @@ public class JurassicDinosaur extends PathfinderMob implements GeoEntity, Ranged
             this.setLastHurtMob(player);
          }
       } else {
-         hit = super.doHurtTarget(l, target);
+         hit = super.doHurtTarget(target);
       }
 
       if (hit) {
@@ -410,8 +411,9 @@ public class JurassicDinosaur extends PathfinderMob implements GeoEntity, Ranged
       }
    }
 
-   public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-      boolean hurt = super.hurtServer(level, source, amount);
+   public boolean hurt(DamageSource source, float amount) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel level)) return false;
+      boolean hurt = super.hurt(source, amount);
       if (hurt && this.species().equals("titanodon") && source.getEntity() instanceof LivingEntity attacker && this.canAttack(attacker)) {
          for (JurassicDinosaur ally : level.getEntitiesOfClass(
             JurassicDinosaur.class,
@@ -452,14 +454,16 @@ public class JurassicDinosaur extends PathfinderMob implements GeoEntity, Ranged
       return this.species().equals("titanodon") ? 5 : super.getMaxSpawnClusterSize();
    }
 
-   protected void addAdditionalSaveData(ValueOutput o) {
-      super.addAdditionalSaveData(o);
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag o$) {
+      ValueOutput o = new ValueOutput(o$, this.registryAccess());
+      super.addAdditionalSaveData(o$);
       o.putInt("PoopTimer", this.poopTimer);
       o.putInt("QueuedDung", this.queuedDung);
    }
 
-   protected void readAdditionalSaveData(ValueInput i) {
-      super.readAdditionalSaveData(i);
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag i$) {
+      ValueInput i = new ValueInput(i$, this.registryAccess());
+      super.readAdditionalSaveData(i$);
       this.poopTimer = Math.max(0, i.getIntOr("PoopTimer", 0));
       this.queuedDung = Math.max(0, i.getIntOr("QueuedDung", this.poopTimer > 0 ? 1 : 0));
       this.setYBodyRot(this.getYRot());

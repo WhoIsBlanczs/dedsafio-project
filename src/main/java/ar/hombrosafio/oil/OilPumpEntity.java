@@ -101,8 +101,9 @@ public final class OilPumpEntity extends BlockEntity {
       }
    }
 
-   protected void saveAdditional(ValueOutput out) {
-      super.saveAdditional(out);
+   protected void saveAdditional(net.minecraft.nbt.CompoundTag out$, net.minecraft.core.HolderLookup.Provider r$) {
+      ValueOutput out = new ValueOutput(out$, r$);
+      super.saveAdditional(out$, r$);
       ContainerHelper.saveAllItems(out, this.items);
       out.putInt("Oil", this.oil);
       out.putInt("FuelLeft", this.fuelLeft);
@@ -110,8 +111,9 @@ public final class OilPumpEntity extends BlockEntity {
       out.putInt("FillWork", this.fillWork);
    }
 
-   protected void loadAdditional(ValueInput in) {
-      super.loadAdditional(in);
+   protected void loadAdditional(net.minecraft.nbt.CompoundTag in$, net.minecraft.core.HolderLookup.Provider r$) {
+      ValueInput in = new ValueInput(in$, r$);
+      super.loadAdditional(in$, r$);
       this.items.clear();
       ContainerHelper.loadAllItems(in, this.items);
       this.oil = Math.clamp(in.getIntOr("Oil", 0), 0, 8000);

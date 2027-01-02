@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.creativetab.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.Join;
 import net.minecraft.core.Holder;
@@ -211,7 +211,7 @@ public final class JurassicContent implements ModInitializer {
       Registry.register(
          BuiltInRegistries.CREATIVE_MODE_TAB,
          id("jurassic"),
-         FabricCreativeModeTab.builder()
+         FabricItemGroup.builder()
             .title(Component.translatable("itemGroup.hombrosafio.jurassic"))
             .icon(() -> new ItemStack(item("ancient_melon")))
             .displayItems((parameters, out) -> ITEMS.forEach((name, item) -> {

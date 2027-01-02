@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class SpacePoseMixin {
    @Inject(method = "updatePlayerPose", at = @At("HEAD"), cancellable = true)
    private void space$upright(CallbackInfo ci) {
-      Player self = (Player)this;
+      Player self = (Player)(Object)this;
       if (SpaceSuit.floating(self) && !self.isSleeping()) {
          self.setPose(Pose.STANDING);
          ci.cancel();

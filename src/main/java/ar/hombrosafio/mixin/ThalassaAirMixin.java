@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ThalassaAirMixin {
    @Inject(method = "decreaseAirSupply", at = @At("HEAD"), cancellable = true)
    private void hs$oxygen(int air, CallbackInfoReturnable<Integer> cir) {
-      LivingEntity self = (LivingEntity)this;
+      LivingEntity self = (LivingEntity)(Object)this;
       if (OxygenTanks.breathe(self)) {
          cir.setReturnValue(air);
       } else if (OxygenTanks.harsh(self)) {
@@ -34,7 +34,7 @@ public abstract class ThalassaAirMixin {
 
    @ModifyConstant(method = "baseTick", constant = @Constant(floatValue = 2.0F))
    private float hs$drownHard(float damage) {
-      return OxygenTanks.harsh((LivingEntity)this) ? damage * 2.0F : damage;
+      return OxygenTanks.harsh((LivingEntity)(Object)this) ? damage * 2.0F : damage;
    }
 
    @WrapOperation(

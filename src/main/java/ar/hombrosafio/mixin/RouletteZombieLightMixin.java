@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class RouletteZombieLightMixin {
    @Inject(method = "checkSpawnRules", at = @At("HEAD"), cancellable = true)
    private void hs$anyLight(LevelAccessor level, EntitySpawnReason reason, CallbackInfoReturnable<Boolean> result) {
-      PathfinderMob self = (PathfinderMob)this;
+      PathfinderMob self = (PathfinderMob)(Object)this;
       if (RouletteDifficultyChanges.zombiesAnyLight() && RouletteDifficultyChanges.isRouletteZombie(self)) {
          result.setReturnValue(true);
       } else if (RouletteDifficultyChanges.creepersAnyLight() && self instanceof Creeper) {

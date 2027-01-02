@@ -246,9 +246,11 @@ public final class QueenAttacks {
       ControlItem(Properties p, QueenAttacks.Attack attack) {
          super(p);
          this.attack = attack;
-      }
+      }public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(Level l, Player p, InteractionHand hand) {
+      return ar.hombrosafio.compat.P.usar(this.use26(l, p, hand), p, hand);
+   }
 
-      public InteractionResult use(Level l, Player p, InteractionHand hand) {
+   public InteractionResult use26(Level l, Player p, InteractionHand hand) {
          if (p instanceof ServerPlayer serverPlayer) {
             QueenAttacks.activate(serverPlayer, this.attack);
          }

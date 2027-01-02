@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -198,7 +198,7 @@ public final class CompressorMenu extends AbstractContainerMenu {
          && (this.entity == null || p instanceof ServerPlayer sp && this.entity.revision == this.revision && Compressor.eligible(sp, this.entity));
    }
 
-   public void clicked(int slot, int button, ContainerInput input, Player p) {
+   public void clicked(int slot, int button, ClickType input, Player p) {
       if (slot != 3 && this.stillValid(p)) {
          super.clicked(slot, button, input, p);
       }

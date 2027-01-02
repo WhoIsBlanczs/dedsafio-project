@@ -19,7 +19,7 @@ public abstract class GlebanoidHeartAnvilMixin {
 
    @Inject(method = "createResult", at = @At("HEAD"), cancellable = true)
    private void hs$noHeartRepair(CallbackInfo ci) {
-      AnvilMenu menu = (AnvilMenu)this;
+      AnvilMenu menu = (AnvilMenu)(Object)this;
       if (menu.getSlot(0).getItem().getItem() instanceof Heart && !menu.getSlot(1).getItem().isEmpty()) {
          menu.getSlot(2).set(ItemStack.EMPTY);
          this.cost.set(0);

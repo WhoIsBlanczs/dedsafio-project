@@ -12,11 +12,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class PreservationServerPlayerMixin {
    @Inject(method = "die", at = @At("HEAD"))
    private void hs$consumeProtection(DamageSource damage, CallbackInfo ci) {
-      PreservationFruit.beginDeath((ServerPlayer)this);
+      PreservationFruit.beginDeath((ServerPlayer)(Object)this);
    }
 
    @Inject(method = "restoreFrom", at = @At("TAIL"))
    private void hs$restoreProtectedInventory(ServerPlayer previous, boolean restoreAll, CallbackInfo ci) {
-      PreservationFruit.restore((ServerPlayer)this, previous, restoreAll);
+      PreservationFruit.restore((ServerPlayer)(Object)this, previous, restoreAll);
    }
 }

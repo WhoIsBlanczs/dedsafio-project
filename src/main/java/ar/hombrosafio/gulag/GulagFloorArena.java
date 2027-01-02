@@ -82,7 +82,7 @@ public final class GulagFloorArena {
                int floor = (y - 80) / 10;
                return Math.floorMod(x, 8) == 0 && Math.floorMod(z, 8) == 0
                   ? Blocks.SEA_LANTERN.defaultBlockState()
-                  : ((Block)Blocks.CONCRETE.pick(Math.floorMod(Math.floorDiv(x, 3) + Math.floorDiv(z, 3), 2) == 0 ? COLORS[floor] : DyeColor.WHITE))
+                  : ((Block)ar.hombrosafio.compat.P.CONCRETE.pick(Math.floorMod(Math.floorDiv(x, 3) + Math.floorDiv(z, 3), 2) == 0 ? COLORS[floor] : DyeColor.WHITE))
                      .defaultBlockState();
             } else {
                return y == 74 ? (Blocks.BLACK_CONCRETE).defaultBlockState() : Blocks.AIR.defaultBlockState();
@@ -93,7 +93,7 @@ public final class GulagFloorArena {
                return Blocks.POLISHED_DEEPSLATE.defaultBlockState();
             } else {
                return Math.floorMod(y - 80, 10) == 0
-                  ? ((Block)Blocks.CONCRETE.pick(COLORS[Math.min(4, Math.max(0, (y - 80) / 10))])).defaultBlockState()
+                  ? ((Block)ar.hombrosafio.compat.P.CONCRETE.pick(COLORS[Math.min(4, Math.max(0, (y - 80) / 10))])).defaultBlockState()
                   : (Blocks.GRAY_STAINED_GLASS).defaultBlockState();
             }
          }

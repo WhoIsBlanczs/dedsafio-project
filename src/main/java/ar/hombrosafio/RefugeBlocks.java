@@ -61,7 +61,7 @@ public final class RefugeBlocks {
          .setId(ResourceKey.create(Registries.BLOCK, id(name)))
          .strength(-1.0F, 3600000.0F)
          .noLootTable()
-         .pushReaction(PushReaction.IMMOVEABLE)
+         .pushReaction(PushReaction.BLOCK)
          .sound(SoundType.STONE);
    }
 

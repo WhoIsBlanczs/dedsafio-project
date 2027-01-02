@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class ServerPlayerAuthMixin {
    @Inject(method = "permissions", at = @At("RETURN"), cancellable = true)
    private void hs$noOperatorPermissionsBeforeLogin(CallbackInfoReturnable<PermissionSet> cir) {
-      ServerPlayer player = (ServerPlayer)this;
+      ServerPlayer player = (ServerPlayer)(Object)this;
       if (!AuthManager.getInstance().isAuthenticated(player)) {
          cir.setReturnValue(PermissionSet.NO_PERMISSIONS);
       }
@@ -24,7 +24,7 @@ public class ServerPlayerAuthMixin {
 
    @Inject(method = "tick", at = @At("TAIL"))
    private void hs$breatheWhileLoggingIn(CallbackInfo ci) {
-      ServerPlayer player = (ServerPlayer)this;
+      ServerPlayer player = (ServerPlayer)(Object)this;
       if (!AuthManager.getInstance().isAuthenticated(player) && player.getAirSupply() < player.getMaxAirSupply()) {
          player.setAirSupply(player.getMaxAirSupply());
       }
@@ -32,7 +32,7 @@ public class ServerPlayerAuthMixin {
 
    @Inject(method = "drop(Z)V", at = @At("HEAD"), cancellable = true)
    private void hs$onDrop(boolean entireStack, CallbackInfo ci) {
-      ServerPlayer player = (ServerPlayer)this;
+      ServerPlayer player = (ServerPlayer)(Object)this;
       if (!player.level().isClientSide() && !AuthManager.getInstance().isAuthenticated(player.getUUID())) {
          ci.cancel();
       }
@@ -44,7 +44,7 @@ public class ServerPlayerAuthMixin {
       cancellable = true
    )
    private void hs$onDropStack(ItemStack stack, boolean dropAround, Prediction prediction, CallbackInfoReturnable<ItemEntity> cir) {
-      ServerPlayer player = (ServerPlayer)this;
+      ServerPlayer player = (ServerPlayer)(Object)this;
       if (!player.level().isClientSide() && !AuthManager.getInstance().isAuthenticated(player.getUUID())) {
          cir.setReturnValue(null);
       }

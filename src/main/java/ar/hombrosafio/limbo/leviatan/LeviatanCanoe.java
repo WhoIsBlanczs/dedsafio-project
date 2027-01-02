@@ -31,7 +31,8 @@ public final class LeviatanCanoe extends Boat {
       return new Vec3(0.0, this.rideHeight(dimensions), SEAT[index]).yRot(-this.getYRot() * (float) (Math.PI / 180.0));
    }
 
-   public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-      return source.getEntity() instanceof Player p && p.isCreative() && super.hurtServer(level, source, amount);
+   public boolean hurt(DamageSource source, float amount) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel level)) return false;
+      return source.getEntity() instanceof Player p && p.isCreative() && super.hurt(source, amount);
    }
 }

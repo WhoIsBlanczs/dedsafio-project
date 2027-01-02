@@ -70,7 +70,7 @@ public final class OilMachine {
                .sound(SoundType.NETHERITE_BLOCK)
                .noOcclusion()
                .noLootTable()
-               .pushReaction(PushReaction.IMMOVEABLE)
+               .pushReaction(PushReaction.BLOCK)
          )
       );
       TYPE = (BlockEntityType<OilPumpEntity>)Registry.register(

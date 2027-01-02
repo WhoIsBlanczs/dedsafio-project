@@ -313,7 +313,8 @@ public final class GlebaParasite extends Monster {
       return closest;
    }
 
-   public boolean doHurtTarget(ServerLevel level, Entity victim) {
+   public boolean doHurtTarget(Entity victim) {
+      net.minecraft.server.level.ServerLevel level = ((net.minecraft.server.level.ServerLevel)this.level());
       if (this.strike <= 0
          && victim.isAlive()
          && this.getSensing().hasLineOfSight(victim)
@@ -325,7 +326,7 @@ public final class GlebaParasite extends Monster {
                return false;
             }
 
-            boolean hit = super.doHurtTarget(level, victim);
+            boolean hit = super.doHurtTarget(victim);
             if (hit && victim instanceof LivingEntity living) {
                this.strike = this.aquatic() ? 30 : 20;
                this.entityData.set(BITE, 12);
@@ -393,13 +394,15 @@ public final class GlebaParasite extends Monster {
       return this.flying() ? 160 : 200;
    }
 
-   protected void addAdditionalSaveData(ValueOutput out) {
-      super.addAdditionalSaveData(out);
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
+      ValueOutput out = new ValueOutput(out$, this.registryAccess());
+      super.addAdditionalSaveData(out$);
       out.putInt("GlebaDryTicks", this.dryTicks);
    }
 
-   protected void readAdditionalSaveData(ValueInput in) {
-      super.readAdditionalSaveData(in);
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
+      ValueInput in = new ValueInput(in$, this.registryAccess());
+      super.readAdditionalSaveData(in$);
       this.dryTicks = Math.clamp(in.getIntOr("GlebaDryTicks", 0), 0, 10000);
    }
 }

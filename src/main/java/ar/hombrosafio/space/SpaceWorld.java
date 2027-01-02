@@ -16,7 +16,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.border.WorldBorder;
-import net.minecraft.world.level.portal.TeleportTransition;
+import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
 
 public final class SpaceWorld {
@@ -96,13 +96,13 @@ public final class SpaceWorld {
       ServerLevel space = level(player.level().getServer(), Planet.of(player.level()));
       if (space != null) {
          player.teleport(
-            new TeleportTransition(
+            new DimensionTransition(
                space,
                new Vec3(player.getX(), player.getY(), player.getZ()),
                player.getDeltaMovement(),
                player.getYRot(),
                player.getXRot(),
-               TeleportTransition.DO_NOTHING
+               DimensionTransition.DO_NOTHING
             )
          );
       }
@@ -116,8 +116,8 @@ public final class SpaceWorld {
          double x = Math.clamp(player.getX(), border.getMinX() + 16.0, border.getMaxX() - 16.0);
          double z = Math.clamp(player.getZ(), border.getMinZ() + 16.0, border.getMaxZ() - 16.0);
          if (player.teleport(
-            new TeleportTransition(
-               target, new Vec3(x, player.getY(), z), player.getDeltaMovement(), player.getYRot(), player.getXRot(), TeleportTransition.DO_NOTHING
+            new DimensionTransition(
+               target, new Vec3(x, player.getY(), z), player.getDeltaMovement(), player.getYRot(), player.getXRot(), DimensionTransition.DO_NOTHING
             )
          ) instanceof ServerPlayer p) {
             p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 1800, 0, false, false, true));

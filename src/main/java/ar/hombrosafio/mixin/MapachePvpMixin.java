@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class MapachePvpMixin {
    @Inject(method = "canHarmPlayer", at = @At("HEAD"), cancellable = true)
    private void hs$mapacheFight(Player other, CallbackInfoReturnable<Boolean> result) {
-      if (MapacheBoss.fightAllowed((ServerPlayer)this, other)) {
+      if (MapacheBoss.fightAllowed((ServerPlayer)(Object)this, other)) {
          result.setReturnValue(true);
       }
    }

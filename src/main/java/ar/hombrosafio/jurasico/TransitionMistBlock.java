@@ -14,7 +14,7 @@ public final class TransitionMistBlock extends Block {
       super(p);
    }
 
-   protected void entityInside(BlockState s, Level l, BlockPos pos, Entity e, InsideBlockEffectApplier applier, boolean precise) {
+   protected void entityInside(BlockState s, Level l, BlockPos pos, Entity e) {
       if (e instanceof ServerPlayer p) {
          JurassicTravel.touch(p, pos);
       }

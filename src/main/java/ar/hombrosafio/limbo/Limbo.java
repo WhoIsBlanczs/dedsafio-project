@@ -315,7 +315,7 @@ public final class Limbo {
          || b == Blocks.CHISELED_POLISHED_BLACKSTONE
          || b == Blocks.POLISHED_BLACKSTONE_WALL
          || b == Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS
-         || b == Blocks.CONCRETE.pick(DyeColor.BLACK)
+         || b == ar.hombrosafio.compat.P.CONCRETE.pick(DyeColor.BLACK)
          || b == Blocks.SOUL_LANTERN
          || b == Blocks.CANDLE;
    }

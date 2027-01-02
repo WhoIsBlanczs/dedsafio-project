@@ -1,10 +1,10 @@
 package ar.hombrosafio;
 
 import ar.hombrosafio.auth.AuthManager;
-import com.geckolib.animatable.GeoEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
-import com.geckolib.util.GeckoLibUtil;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -39,10 +39,12 @@ public final class DormantMerchantEntity extends Entity implements GeoEntity {
    protected void defineSynchedData(Builder builder) {
    }
 
-   protected void addAdditionalSaveData(ValueOutput output) {
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+      ValueOutput output = new ValueOutput(output$, this.registryAccess());
    }
 
-   protected void readAdditionalSaveData(ValueInput input) {
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+      ValueInput input = new ValueInput(input$, this.registryAccess());
       this.setNoGravity(true);
    }
 
@@ -101,7 +103,7 @@ public final class DormantMerchantEntity extends Entity implements GeoEntity {
    }
 
    public PushReaction getPistonPushReaction() {
-      return PushReaction.IGNORE_ENTITY;
+      return PushReaction.IGNORE;
    }
 
    public ItemStack getPickResult() {
@@ -112,7 +114,8 @@ public final class DormantMerchantEntity extends Entity implements GeoEntity {
       return InteractionResult.PASS;
    }
 
-   public boolean hurtServer(ServerLevel level, DamageSource damage, float amount) {
+   public boolean hurt(DamageSource damage, float amount) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel level)) return false;
       if (damage.is(DamageTypes.GENERIC_KILL)) {
          if (this.isRemoved()) {
             return false;

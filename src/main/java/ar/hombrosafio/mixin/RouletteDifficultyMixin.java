@@ -37,7 +37,7 @@ public abstract class RouletteDifficultyMixin {
 
    @Inject(method = "baseTick()V", at = @At("TAIL"))
    private void hs$doorsDoNotGiveAir(CallbackInfo ci) {
-      LivingEntity entity = (LivingEntity)this;
+      LivingEntity entity = (LivingEntity)(Object)this;
       if (RouletteDifficultyChanges.shouldBlockDoorAir(entity)) {
          entity.setAirSupply(RouletteDifficultyChanges.airAfterVanilla(entity.getAirSupply() - 1));
       }

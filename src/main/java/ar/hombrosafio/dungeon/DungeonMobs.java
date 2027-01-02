@@ -254,7 +254,7 @@ public final class DungeonMobs {
                   for (ServerPlayer p : level.players()) {
                      if (!p.isCreative() && !p.isSpectator() && p.distanceToSqr(mob) < 144.0 && mob.hasLineOfSight(p)) {
                         p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
-                        p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0));
+                        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0));
                      }
                   }
 

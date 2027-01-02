@@ -1,11 +1,11 @@
 package com.nahuel.hombroafio.entity.custom;
 
-import com.geckolib.animatable.GeoEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import com.geckolib.util.GeckoLibUtil;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -87,10 +87,11 @@ public class DappledTreantEntity extends PathfinderMob implements GeoEntity {
       }
    }
 
-   public boolean doHurtTarget(ServerLevel level, Entity target) {
+   public boolean doHurtTarget(Entity target) {
+      net.minecraft.server.level.ServerLevel level = ((net.minecraft.server.level.ServerLevel)this.level());
       this.attackAnimationTick = 20;
       level.broadcastEntityEvent(this, (byte)4);
-      boolean success = super.doHurtTarget(level, target);
+      boolean success = super.doHurtTarget(target);
       if (success && target instanceof LivingEntity living) {
          living.knockback(1.6, this.getX() - living.getX(), this.getZ() - living.getZ(), this.damageSources().mobAttack(this), 1.0F);
          this.playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.2F, 0.7F);

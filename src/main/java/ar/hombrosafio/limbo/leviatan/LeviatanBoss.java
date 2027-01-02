@@ -272,13 +272,14 @@ public final class LeviatanBoss extends PathfinderMob {
       }
    }
 
-   public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+   public boolean hurt(DamageSource source, float amount) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel level)) return false;
       if (this.invulnerableNow()) {
          return false;
       } else {
          return source.getEntity() != null && source.getEntity().entityTags().contains(this.ownerTag())
             ? false
-            : this.landed(super.hurtServer(level, source, amount));
+            : this.landed(super.hurt(source, amount));
       }
    }
 
@@ -293,7 +294,7 @@ public final class LeviatanBoss extends PathfinderMob {
       } else {
          return source.getEntity() != null && source.getEntity().entityTags().contains(this.ownerTag())
             ? false
-            : this.landed(super.hurtServer(level, source, amount));
+            : this.landed(super.hurt(source, amount));
       }
    }
 
@@ -1072,8 +1073,9 @@ public final class LeviatanBoss extends PathfinderMob {
       return distance < 67600.0;
    }
 
-   protected void addAdditionalSaveData(ValueOutput output) {
-      super.addAdditionalSaveData(output);
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+      ValueOutput output = new ValueOutput(output$, this.registryAccess());
+      super.addAdditionalSaveData(output$);
       Vec3 c = this.center();
       output.putDouble("CenterX", c.x);
       output.putDouble("CenterY", c.y);
@@ -1081,8 +1083,9 @@ public final class LeviatanBoss extends PathfinderMob {
       output.putInt("LeviatanPhase", this.phase());
    }
 
-   protected void readAdditionalSaveData(ValueInput input) {
-      super.readAdditionalSaveData(input);
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+      ValueInput input = new ValueInput(input$, this.registryAccess());
+      super.readAdditionalSaveData(input$);
       this.center = new Vec3(input.getDoubleOr("CenterX", this.getX()), input.getDoubleOr("CenterY", this.getY()), input.getDoubleOr("CenterZ", this.getZ()));
       this.entityData.set(PHASE, input.getIntOr("LeviatanPhase", 1));
    }

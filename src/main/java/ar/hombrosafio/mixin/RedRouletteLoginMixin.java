@@ -15,7 +15,7 @@ public abstract class RedRouletteLoginMixin {
    @Inject(method = "canPlayerLogin", at = @At("RETURN"), cancellable = true)
    private void hs$redEntry(SocketAddress address, NameAndId profile, CallbackInfoReturnable<Component> cir) {
       if (cir.getReturnValue() == null) {
-         Component denied = RedRouletteAccess.entryDenied(((PlayerList)this).getServer(), profile);
+         Component denied = RedRouletteAccess.entryDenied(((PlayerList)(Object)this).getServer(), profile);
          if (denied != null) {
             cir.setReturnValue(denied);
          }

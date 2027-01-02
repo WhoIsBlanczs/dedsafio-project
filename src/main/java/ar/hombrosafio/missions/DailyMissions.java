@@ -29,7 +29,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.Load;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.ServerStopped;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.ServerStopping;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.EndTick;
-import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -87,10 +87,10 @@ public final class DailyMissions implements ModInitializer {
    public void onInitialize() {
       PayloadTypeRegistry.clientboundPlay().register(MissionPedestalAnimPayload.TYPE, MissionPedestalAnimPayload.CODEC);
       SELECTION_MENU = (MenuType<MissionSelectionMenu>)Registry.register(
-         BuiltInRegistries.MENU, id("mission_selection"), new ExtendedMenuType(MissionSelectionMenu::new, Opening.CODEC)
+         BuiltInRegistries.MENU, id("mission_selection"), new ExtendedScreenHandlerType(MissionSelectionMenu::new, Opening.CODEC)
       );
       REWARD_MENU = (MenuType<MissionRewardMenu>)Registry.register(
-         BuiltInRegistries.MENU, id("mission_rewards"), new ExtendedMenuType(MissionRewardMenu::new, ByteBufCodecs.BOOL)
+         BuiltInRegistries.MENU, id("mission_rewards"), new ExtendedScreenHandlerType(MissionRewardMenu::new, ByteBufCodecs.BOOL)
       );
       ResourceKey<Item> tokenKey = ResourceKey.create(Registries.ITEM, id("daily_mission_token"));
       TOKEN = (Item)Registry.register(BuiltInRegistries.ITEM, tokenKey, new Item(new Properties().stacksTo(1)));

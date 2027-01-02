@@ -97,7 +97,7 @@ public final class ColiseoLayout {
          double offset = angle - spoke * step;
          double across = r * Math.sin(offset);
          return (spoke % 2L == 0L ? !(Math.abs(across) < 0.55) : !(across > -0.8) || !(across < 0.1))
-            ? ((Block)Blocks.CONCRETE.pick(WEDGES[wedge(x, z).ordinal()])).defaultBlockState()
+            ? ((Block)ar.hombrosafio.compat.P.CONCRETE.pick(WEDGES[wedge(x, z).ordinal()])).defaultBlockState()
             : SPOKE;
       } else {
          return TRIM;

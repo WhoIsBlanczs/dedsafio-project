@@ -38,7 +38,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -661,8 +661,8 @@ public final class ModerationTools implements ModInitializer {
             && (!(this.storage instanceof ModerationTools.PinEditorStorage) || this.storage.stillValid(this.viewer));
       }
 
-      public void clicked(int slot, int button, ContainerInput input, Player p) {
-         if (this.stillValid(p) && input != ContainerInput.CLONE) {
+      public void clicked(int slot, int button, ClickType input, Player p) {
+         if (this.stillValid(p) && input != ClickType.CLONE) {
             String before = this.snapshot();
             super.clicked(slot, button, input, p);
             this.storage.setChanged();
@@ -746,7 +746,7 @@ public final class ModerationTools implements ModInitializer {
          super.broadcastChanges();
       }
 
-      public void clicked(int slot, int button, ContainerInput input, Player p) {
+      public void clicked(int slot, int button, ClickType input, Player p) {
       }
 
       public ItemStack quickMoveStack(Player p, int slot) {

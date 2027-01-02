@@ -23,7 +23,7 @@ public final class ForcedMusic {
          .register(
             (CommandRegistrationCallback)(dispatcher, registries, selection) -> {
                LiteralArgumentBuilder<CommandSourceStack> root = (LiteralArgumentBuilder<CommandSourceStack>)((LiteralArgumentBuilder)Commands.literal("musica")
-                     .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)))
+                     .requires(ar.hombrosafio.compat.P.hasPermission(Commands.LEVEL_GAMEMASTERS)))
                   .then(Commands.literal("parar").executes(c -> stop((CommandSourceStack)c.getSource())));
 
                for (String song : SONGS.keySet()) {

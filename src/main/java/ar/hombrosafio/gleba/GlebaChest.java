@@ -245,15 +245,17 @@ public final class GlebaChest {
          super(GlebaChest.TYPE, pos, state);
       }
 
-      protected void saveAdditional(ValueOutput output) {
-         super.saveAdditional(output);
+      protected void saveAdditional(net.minecraft.nbt.CompoundTag output$, net.minecraft.core.HolderLookup.Provider r$) {
+      ValueOutput output = new ValueOutput(output$, r$);
+         super.saveAdditional(output$, r$);
          if (!this.trySaveLootTable(output)) {
             ContainerHelper.saveAllItems(output, this.items);
          }
       }
 
-      protected void loadAdditional(ValueInput input) {
-         super.loadAdditional(input);
+      protected void loadAdditional(net.minecraft.nbt.CompoundTag input$, net.minecraft.core.HolderLookup.Provider r$) {
+      ValueInput input = new ValueInput(input$, r$);
+         super.loadAdditional(input$, r$);
          this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
          if (!this.tryLoadLootTable(input)) {
             ContainerHelper.loadAllItems(input, this.items);

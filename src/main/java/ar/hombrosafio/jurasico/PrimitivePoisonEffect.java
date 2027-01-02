@@ -21,7 +21,7 @@ public final class PrimitivePoisonEffect extends MobEffect {
       }
 
       level.sendParticles(
-         new DustParticleOptions(11292637, 0.65F),
+         ar.hombrosafio.compat.P.polvo(11292637, 0.65F),
          entity.getX(),
          entity.getY() + entity.getBbHeight() * 0.55,
          entity.getZ(),

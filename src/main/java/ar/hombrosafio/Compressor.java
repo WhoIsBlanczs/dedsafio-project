@@ -92,7 +92,7 @@ public final class Compressor {
                .strength(4.0F, 3600000.0F)
                .sound(SoundType.NETHERITE_BLOCK)
                .noLootTable()
-               .pushReaction(PushReaction.IMMOVEABLE)
+               .pushReaction(PushReaction.BLOCK)
                .lightLevel(s -> s.getValue(CompressorBlock.RUNNING) ? 5 : 0)
          )
       );

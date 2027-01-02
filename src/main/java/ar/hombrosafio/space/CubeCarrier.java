@@ -25,7 +25,7 @@ public class CubeCarrier extends CubeDrone {
    public static final float HEALTH = 220.0F;
    public static final int LAUNCH_EVERY = 260;
    public static final int MAX_ESCORT = 6;
-   private final ServerBossEvent bar = new ServerBossEvent(UUID.randomUUID(), Component.literal("Nave nodriza"), BossBarColor.GREEN, BossBarOverlay.NOTCHED_10);
+   private final ServerBossEvent bar = new ServerBossEvent(Component.literal("Nave nodriza"), BossBarColor.GREEN, BossBarOverlay.NOTCHED_10);
    private int launch;
 
    public CubeCarrier(EntityType<? extends CubeCarrier> type, Level level) {

@@ -10,7 +10,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
@@ -114,9 +114,9 @@ public final class MissionRewardMenu extends AbstractContainerMenu {
       }
    }
 
-   public void clicked(int slot, int button, ContainerInput input, Player player) {
-      if (this.stillValid(player) && (slot >= 0 || slot == -999) && slot < this.slots.size() && (this.editor || input != ContainerInput.CLONE)) {
-         if (slot >= 0 || input == ContainerInput.PICKUP || input == ContainerInput.QUICK_CRAFT) {
+   public void clicked(int slot, int button, ClickType input, Player player) {
+      if (this.stillValid(player) && (slot >= 0 || slot == -999) && slot < this.slots.size() && (this.editor || input != ClickType.CLONE)) {
+         if (slot >= 0 || input == ClickType.PICKUP || input == ClickType.QUICK_CRAFT) {
             super.clicked(slot, button, input, player);
             this.storage.setChanged();
          }

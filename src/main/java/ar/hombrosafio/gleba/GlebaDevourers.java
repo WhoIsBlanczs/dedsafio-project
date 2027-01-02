@@ -63,8 +63,9 @@ public final class GlebaDevourers {
       FabricDefaultAttributeRegistry.register(TYPE, GlebaDevourer.attributes());
       ResourceKey<Item> core = ResourceKey.create(Registries.ITEM, Spaceflight.id("gleba_heart"));
       HEART = (Item)Registry.register(BuiltInRegistries.ITEM, core, new Item(new Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant()) {
-         public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-            super.appendHoverText(stack, context, display, tooltip, flag);
+         public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip$, TooltipFlag flag) {
+      Consumer<Component> tooltip = tooltip$::add;
+            super.appendHoverText(stack, context, tooltip$, flag);
             tooltip.accept(Component.translatable("tooltip.hombrosafio.gleba_heart").withStyle(ChatFormatting.GRAY));
          }
       });

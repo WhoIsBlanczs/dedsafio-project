@@ -101,15 +101,17 @@ public final class MissionPedestalEntity extends BlockEntity {
       }
    }
 
-   protected void saveAdditional(ValueOutput out) {
-      super.saveAdditional(out);
+   protected void saveAdditional(net.minecraft.nbt.CompoundTag out$, net.minecraft.core.HolderLookup.Provider r$) {
+      ValueOutput out = new ValueOutput(out$, r$);
+      super.saveAdditional(out$, r$);
       if (this.label != null) {
          out.putString("Label", this.label.toString());
       }
    }
 
-   protected void loadAdditional(ValueInput in) {
-      super.loadAdditional(in);
+   protected void loadAdditional(net.minecraft.nbt.CompoundTag in$, net.minecraft.core.HolderLookup.Provider r$) {
+      ValueInput in = new ValueInput(in$, r$);
+      super.loadAdditional(in$, r$);
 
       try {
          this.label = UUID.fromString(in.getStringOr("Label", ""));

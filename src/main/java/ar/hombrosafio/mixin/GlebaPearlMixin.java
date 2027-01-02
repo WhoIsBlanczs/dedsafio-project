@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GlebaPearlMixin {
    @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
    private void hs$destroyGlebaPearl(CallbackInfo ci) {
-      ThrownEnderpearl pearl = (ThrownEnderpearl)this;
+      ThrownEnderpearl pearl = (ThrownEnderpearl)(Object)this;
       Entity owner = pearl.getOwner();
       if (!pearl.level().isClientSide() && (RedPlanetWorld.is(pearl.level()) || owner != null && RedPlanetWorld.is(owner.level()))) {
          pearl.discard();

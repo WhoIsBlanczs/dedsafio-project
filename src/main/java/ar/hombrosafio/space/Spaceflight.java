@@ -74,7 +74,7 @@ public final class Spaceflight {
                .noOcclusion()
                .noLootTable()
                .sound(SoundType.NETHERITE_BLOCK)
-               .pushReaction(PushReaction.IMMOVEABLE)
+               .pushReaction(PushReaction.BLOCK)
          )
       );
       ResourceKey<Item> ik = ResourceKey.create(Registries.ITEM, id("launch_pad"));

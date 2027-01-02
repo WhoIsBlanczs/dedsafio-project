@@ -178,7 +178,7 @@ public final class GulagFoundryArena {
          } else {
             return y != 84 && y != 100 && y != 111
                ? (Blocks.GRAY_STAINED_GLASS).defaultBlockState()
-               : ((Block)Blocks.CONCRETE.pick(Math.floorMod(x + z, 6) < 3 ? DyeColor.YELLOW : DyeColor.BLACK)).defaultBlockState();
+               : ((Block)ar.hombrosafio.compat.P.CONCRETE.pick(Math.floorMod(x + z, 6) < 3 ? DyeColor.YELLOW : DyeColor.BLACK)).defaultBlockState();
          }
       } else {
          if (y == 111 && r2 >= 1225) {
@@ -197,7 +197,7 @@ public final class GulagFoundryArena {
             }
 
             if (x == CENTERS[p][0] && z == CENTERS[p][1] && y >= 114) {
-               return y == 114 ? Blocks.SEA_LANTERN.defaultBlockState() : Blocks.IRON_CHAIN.defaultBlockState();
+               return y == 114 ? Blocks.SEA_LANTERN.defaultBlockState() : Blocks.CHAIN.defaultBlockState();
             }
          }
 
@@ -216,7 +216,7 @@ public final class GulagFoundryArena {
             for (int p = 0; p < 8; p++) {
                if (y >= 84 && (y - 84) % 8 == 0 && pad(x, z, p, 3)) {
                   if (!pad(x, z, p, 2)) {
-                     return ((Block)Blocks.CONCRETE.pick(Math.floorMod(x + z, 2) == 0 ? DyeColor.YELLOW : DyeColor.BLACK)).defaultBlockState();
+                     return ((Block)ar.hombrosafio.compat.P.CONCRETE.pick(Math.floorMod(x + z, 2) == 0 ? DyeColor.YELLOW : DyeColor.BLACK)).defaultBlockState();
                   }
 
                   return x == CENTERS[p][0] && z == CENTERS[p][1] ? Blocks.SEA_LANTERN.defaultBlockState() : Blocks.SMOOTH_STONE.defaultBlockState();
@@ -339,7 +339,7 @@ public final class GulagFoundryArena {
          } else if (warning && s.state.is(Blocks.SMOOTH_STONE_SLAB)) {
             target = s.state;
          } else if (warning) {
-            target = ((Block)Blocks.CONCRETE.pick(Math.floorMod(s.pos.getX() + s.pos.getZ(), 2) == 0 ? DyeColor.ORANGE : DyeColor.YELLOW)).defaultBlockState();
+            target = ((Block)ar.hombrosafio.compat.P.CONCRETE.pick(Math.floorMod(s.pos.getX() + s.pos.getZ(), 2) == 0 ? DyeColor.ORANGE : DyeColor.YELLOW)).defaultBlockState();
          } else {
             target = blueprint(s.pos.getX() - 8960, s.pos.getY(), s.pos.getZ() - 8192);
          }

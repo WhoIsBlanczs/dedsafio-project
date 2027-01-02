@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ItemStackMixin {
    @Inject(method = "isItemEnabled", at = @At("HEAD"), cancellable = true)
    private void hs$disableNetheriteArmor(FeatureFlagSet flags, CallbackInfoReturnable<Boolean> cir) {
-      if (DisabledNetheriteArmor.isBlocked((ItemStack)this)) {
+      if (DisabledNetheriteArmor.isBlocked((ItemStack)(Object)this)) {
          cir.setReturnValue(false);
       }
    }

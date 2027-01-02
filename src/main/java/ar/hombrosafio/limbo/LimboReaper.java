@@ -18,7 +18,7 @@ import net.minecraft.world.entity.ai.goal.Goal.Flag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public final class LimboReaper extends PathfinderMob {
    private int lifetime;
@@ -73,7 +73,8 @@ public final class LimboReaper extends PathfinderMob {
       }
    }
 
-   public boolean doHurtTarget(ServerLevel level, Entity target) {
+   public boolean doHurtTarget(Entity target) {
+      net.minecraft.server.level.ServerLevel level = ((net.minecraft.server.level.ServerLevel)this.level());
       if (this.isRemoved()
          || !this.isAlive()
          || !(this.isQuarry(target) && target instanceof ServerPlayer p)
@@ -101,13 +102,15 @@ public final class LimboReaper extends PathfinderMob {
       return LimboSounds.of("death");
    }
 
-   protected void addAdditionalSaveData(ValueOutput out) {
-      super.addAdditionalSaveData(out);
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
+      ValueOutput out = new ValueOutput(out$, this.registryAccess());
+      super.addAdditionalSaveData(out$);
       out.putInt("LimboLifetime", this.lifetime);
    }
 
-   protected void readAdditionalSaveData(ValueInput in) {
-      super.readAdditionalSaveData(in);
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
+      ValueInput in = new ValueInput(in$, this.registryAccess());
+      super.readAdditionalSaveData(in$);
       this.lifetime = Math.clamp(in.getIntOr("LimboLifetime", 0), 0, 2400);
    }
 

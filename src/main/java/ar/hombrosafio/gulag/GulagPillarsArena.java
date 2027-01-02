@@ -102,8 +102,8 @@ public final class GulagPillarsArena {
             && (Math.abs(x) < 38 || Math.abs(z) < 38);
          if (selected == GulagPillarsArena.Layout.SUELO || island) {
             return (Math.floorMod(Math.floorDiv(x, 4) + Math.floorDiv(z, 4), 2) == 0
-                  ? (Block)Blocks.DYED_TERRACOTTA.pick(DyeColor.WHITE)
-                  : (Block)Blocks.DYED_TERRACOTTA.pick(DyeColor.ORANGE))
+                  ? (Block)ar.hombrosafio.compat.P.DYED_TERRACOTTA.pick(DyeColor.WHITE)
+                  : (Block)ar.hombrosafio.compat.P.DYED_TERRACOTTA.pick(DyeColor.ORANGE))
                .defaultBlockState();
          }
       }

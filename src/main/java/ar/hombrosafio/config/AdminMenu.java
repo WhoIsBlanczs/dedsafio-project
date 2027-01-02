@@ -10,8 +10,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
-import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
@@ -49,7 +49,7 @@ public final class AdminMenu {
       MENU = (MenuType<AdminConfigMenu>)Registry.register(
          BuiltInRegistries.MENU,
          ResourceLocation.fromNamespaceAndPath("hombrosafio", "admin_config"),
-         new ExtendedMenuType(AdminConfigMenu::new, AdminMenu.Snapshot.CODEC)
+         new ExtendedScreenHandlerType(AdminConfigMenu::new, AdminMenu.Snapshot.CODEC)
       );
       PayloadTypeRegistry.clientboundPlay().register(AdminMenu.SyncPayload.TYPE, AdminMenu.SyncPayload.CODEC);
       PayloadTypeRegistry.serverboundPlay().register(AdminMenu.ActionPayload.TYPE, AdminMenu.ActionPayload.CODEC);
@@ -103,7 +103,7 @@ public final class AdminMenu {
 
       player.closeContainer();
       final AdminMenu.Snapshot opening = snapshot();
-      return player.openMenu(new ExtendedMenuProvider<AdminMenu.Snapshot>() {
+      return player.openMenu(new ExtendedScreenHandlerFactory<AdminMenu.Snapshot>() {
          public AdminMenu.Snapshot getScreenOpeningData(ServerPlayer viewer) {
             return opening;
          }

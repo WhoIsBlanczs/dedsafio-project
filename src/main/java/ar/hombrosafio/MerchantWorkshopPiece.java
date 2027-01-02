@@ -115,7 +115,7 @@ public final class MerchantWorkshopPiece extends StructurePiece {
       BlockState cyanGlass = (Blocks.CYAN_STAINED_GLASS).defaultBlockState();
       BlockState limePane = (Blocks.LIME_STAINED_GLASS_PANE).defaultBlockState();
       BlockState bars = Blocks.IRON_BARS.defaultBlockState();
-      BlockState chain = Blocks.IRON_CHAIN.defaultBlockState();
+      BlockState chain = Blocks.CHAIN.defaultBlockState();
       BlockState lodestone = Blocks.LODESTONE.defaultBlockState();
       BlockState dilitio = MerchantWorkshop.DILITIO_BLOCK.defaultBlockState();
       BlockState rodUp = (BlockState)Blocks.END_ROD.defaultBlockState().setValue(DirectionalBlock.FACING, Direction.UP);

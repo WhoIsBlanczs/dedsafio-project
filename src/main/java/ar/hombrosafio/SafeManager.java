@@ -104,7 +104,7 @@ public final class SafeManager {
             BuiltInRegistries.BLOCK,
             atmBlock,
             new PersonalSafeBlock(
-               Properties.of().strength(4.0F, 1200.0F).sound(SoundType.METAL).noOcclusion().noLootTable().pushReaction(PushReaction.IMMOVEABLE)
+               Properties.of().strength(4.0F, 1200.0F).sound(SoundType.METAL).noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK)
             )
          );
          PERSONAL_SAFE_ITEM = (Item)Registry.register(

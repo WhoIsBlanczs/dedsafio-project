@@ -1,11 +1,11 @@
 package ar.hombrosafio.jurasico;
 
-import com.geckolib.animatable.GeoEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import com.geckolib.util.GeckoLibUtil;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -46,7 +46,8 @@ public final class JurassicRoot extends Entity implements GeoEntity {
       b.define(AGE, 0);
    }
 
-   public boolean hurtServer(ServerLevel l, DamageSource d, float amount) {
+   public boolean hurt(DamageSource d, float amount) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel l)) return false;
       return false;
    }
 
@@ -55,7 +56,7 @@ public final class JurassicRoot extends Entity implements GeoEntity {
       if (this.level() instanceof ServerLevel l) {
          this.entityData.set(AGE, ++this.elapsed);
          if (this.elapsed <= 40 && this.elapsed % 4 == 0) {
-            DustParticleOptions dust = new DustParticleOptions(this.poison ? 11488460 : 10782289, 1.0F);
+            DustParticleOptions dust = ar.hombrosafio.compat.P.polvo(this.poison ? 11488460 : 10782289, 1.0F);
 
             for (int i = 0; i < 16; i++) {
                double a = i * Math.PI / 8.0;
@@ -69,7 +70,7 @@ public final class JurassicRoot extends Entity implements GeoEntity {
             for (int i = 0; i < 12; i++) {
                double a = i * Math.PI / 6.0;
                l.sendParticles(
-                  new DustParticleOptions(10306245, 0.8F),
+                  ar.hombrosafio.compat.P.polvo(10306245, 0.8F),
                   this.getX() + Math.cos(a) * 1.5,
                   this.getY() + 0.08,
                   this.getZ() + Math.sin(a) * 1.5,
@@ -96,7 +97,7 @@ public final class JurassicRoot extends Entity implements GeoEntity {
                }
             }
 
-            l.sendParticles(new DustParticleOptions(10572237, 1.3F), this.getX(), this.getY() + 0.2, this.getZ(), 12, 0.8, 0.3, 0.8, 0.0);
+            l.sendParticles(ar.hombrosafio.compat.P.polvo(10572237, 1.3F), this.getX(), this.getY() + 0.2, this.getZ(), 12, 0.8, 0.3, 0.8, 0.0);
          }
 
          if (this.elapsed > (this.poison ? 145 : 65)) {
@@ -105,12 +106,14 @@ public final class JurassicRoot extends Entity implements GeoEntity {
       }
    }
 
-   protected void addAdditionalSaveData(ValueOutput o) {
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag o$) {
+      ValueOutput o = new ValueOutput(o$, this.registryAccess());
       o.putInt("Elapsed", this.elapsed);
       o.putBoolean("Poison", this.poison);
    }
 
-   protected void readAdditionalSaveData(ValueInput i) {
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag i$) {
+      ValueInput i = new ValueInput(i$, this.registryAccess());
       this.elapsed = i.getIntOr("Elapsed", 0);
       this.poison = i.getBooleanOr("Poison", false);
       this.entityData.set(AGE, this.elapsed);

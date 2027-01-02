@@ -4,13 +4,13 @@ import ar.hombrosafio.gleba.GlebaCombat;
 import ar.hombrosafio.gleba.nonato.NonatoLayout.Rib;
 import ar.hombrosafio.jurasico.QueenAttacks;
 import ar.hombrosafio.jurasico.QueenHitboxes;
-import com.geckolib.animatable.GeoEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import com.geckolib.animation.object.PlayState;
-import com.geckolib.util.GeckoLibUtil;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -193,11 +193,12 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
       return GlebaCombat.rawForAncestral(finalDamage) * (1.0F + (Math.max(1, this.phase()) - 1) * 0.15F);
    }
 
-   public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+   public boolean hurt(DamageSource source, float amount) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel level)) return false;
       if (this.invulnerableNow()) {
          return false;
       } else {
-         return source.getEntity() != null && source.getEntity().entityTags().contains(this.ownerTag()) ? false : super.hurtServer(level, source, amount);
+         return source.getEntity() != null && source.getEntity().entityTags().contains(this.ownerTag()) ? false : super.hurt(source, amount);
       }
    }
 
@@ -568,7 +569,7 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
          if (!this.sheltered(p)) {
             this.hit(l, p, 6.0F);
             p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 70));
-            p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 1));
+            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
             cue(p, "", 14214399, 2.2F, 1.0F);
          }
       }
@@ -803,8 +804,9 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
       return false;
    }
 
-   protected void addAdditionalSaveData(ValueOutput output) {
-      super.addAdditionalSaveData(output);
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+      ValueOutput output = new ValueOutput(output$, this.registryAccess());
+      super.addAdditionalSaveData(output$);
       Vec3 p = this.anchor == null ? this.position() : this.anchor;
       output.putDouble("AnchorX", p.x);
       output.putDouble("AnchorY", p.y);
@@ -812,8 +814,9 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
       output.putInt("NonatoPhase", this.phase());
    }
 
-   protected void readAdditionalSaveData(ValueInput input) {
-      super.readAdditionalSaveData(input);
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+      ValueInput input = new ValueInput(input$, this.registryAccess());
+      super.readAdditionalSaveData(input$);
       this.anchor = new Vec3(input.getDoubleOr("AnchorX", this.getX()), input.getDoubleOr("AnchorY", this.getY()), input.getDoubleOr("AnchorZ", this.getZ()));
       this.setPhase(input.getIntOr("NonatoPhase", 0));
    }

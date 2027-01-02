@@ -119,8 +119,9 @@ public class BloodNautilus extends Monster {
       }
    }
 
-   public boolean doHurtTarget(ServerLevel l, Entity target) {
-      boolean hit = super.doHurtTarget(l, target);
+   public boolean doHurtTarget(Entity target) {
+      net.minecraft.server.level.ServerLevel l = ((net.minecraft.server.level.ServerLevel)this.level());
+      boolean hit = super.doHurtTarget(target);
       if (hit && target instanceof LivingEntity living) {
          living.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 180, 1));
       }

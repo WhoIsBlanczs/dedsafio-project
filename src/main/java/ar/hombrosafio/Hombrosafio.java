@@ -945,7 +945,7 @@ public final class Hombrosafio implements ModInitializer {
       HeartItems.clearRedHeartBonus(target);
       target.setHealth(target.getMaxHealth());
       target.getFoodData().setFoodLevel(20);
-      target.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, Settings.REVIVIR_RESISTENCIA.getInt() * 20, 4));
+      target.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, Settings.REVIVIR_RESISTENCIA.getInt() * 20, 4));
    }
 
    public void reviveFromGulag(ServerPlayer target) {
@@ -957,7 +957,7 @@ public final class Hombrosafio implements ModInitializer {
       HeartItems.clearRedHeartBonus(target);
       target.setHealth(target.getMaxHealth());
       target.getFoodData().setFoodLevel(20);
-      target.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, Settings.REVIVIR_RESISTENCIA.getInt() * 20, 4));
+      target.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, Settings.REVIVIR_RESISTENCIA.getInt() * 20, 4));
       this.save();
    }
 

@@ -39,7 +39,8 @@ public final class LeviatanPart extends Entity {
       return true;
    }
 
-   public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+   public boolean hurt(DamageSource source, float amount) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel level)) return false;
       return this.boss != null && this.boss.isAlive() && this.boss.hurtFromPart(level, source, amount * 1.0F);
    }
 
@@ -50,9 +51,11 @@ public final class LeviatanPart extends Entity {
    protected void defineSynchedData(Builder builder) {
    }
 
-   protected void addAdditionalSaveData(ValueOutput output) {
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+      ValueOutput output = new ValueOutput(output$, this.registryAccess());
    }
 
-   protected void readAdditionalSaveData(ValueInput input) {
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+      ValueInput input = new ValueInput(input$, this.registryAccess());
    }
 }

@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -144,7 +144,7 @@ public final class OilPumpMenu extends AbstractContainerMenu {
       return p == this.viewer && (this.entity == null || p instanceof ServerPlayer sp && OilMachine.eligible(sp, this.entity));
    }
 
-   public void clicked(int slot, int button, ContainerInput type, Player p) {
+   public void clicked(int slot, int button, ClickType type, Player p) {
       if (this.stillValid(p)) {
          super.clicked(slot, button, type, p);
       }

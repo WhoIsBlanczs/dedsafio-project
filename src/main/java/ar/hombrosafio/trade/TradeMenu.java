@@ -6,7 +6,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
@@ -90,7 +90,7 @@ public final class TradeMenu extends AbstractContainerMenu {
       return this.session == null ? true : this.session.isValid();
    }
 
-   public void clicked(int slotId, int button, ContainerInput type, Player player) {
+   public void clicked(int slotId, int button, ClickType type, Player player) {
       if (slotId >= 6 && slotId < 12) {
          this.sendAllDataToRemote();
       } else if (this.session == null || !this.session.isConfirmed(player) || (slotId < 0 || slotId >= 6) && slotId != -999) {

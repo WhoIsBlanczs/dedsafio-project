@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Set;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.ModifyEntries;
-import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -54,7 +54,7 @@ public final class GreenMerchants {
    public static void register() {
       MerchantSounds.register();
       MENU_TYPE = (MenuType<ManagedMerchantMenu>)Registry.register(
-         BuiltInRegistries.MENU, id("comerciante"), new ExtendedMenuType(ManagedMerchantMenu::new, ByteBufCodecs.VAR_INT)
+         BuiltInRegistries.MENU, id("comerciante"), new ExtendedScreenHandlerType(ManagedMerchantMenu::new, ByteBufCodecs.VAR_INT)
       );
       ResourceKey<EntityType<?>> entityKey = ResourceKey.create(Registries.ENTITY_TYPE, id("comerciante"));
       TYPE = (EntityType<GreenMerchantEntity>)Registry.register(
@@ -85,7 +85,7 @@ public final class GreenMerchants {
                .strength(2.0F, 6.0F)
                .noOcclusion()
                .sound(SoundType.METAL)
-               .pushReaction(PushReaction.IMMOVEABLE)
+               .pushReaction(PushReaction.BLOCK)
          )
       );
       DORMANT_BLOCK_ENTITY_TYPE = (BlockEntityType<DormantMerchantBlockEntity>)Registry.register(

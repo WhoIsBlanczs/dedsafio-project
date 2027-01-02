@@ -58,7 +58,7 @@ public final class ModerationIsland {
    }
 
    public static ModerationIsland.Data data(MinecraftServer s) {
-      return (ModerationIsland.Data)s.overworld().getDataStorage().computeIfAbsent(TYPE);
+      return (ModerationIsland.Data)ar.hombrosafio.compat.P.dato(s.overworld().getDataStorage(), TYPE);
    }
 
    public static boolean mayBuild(Player p, Level level, BlockPos pos) {
@@ -397,7 +397,7 @@ public final class ModerationIsland {
       }
    }
 
-   public static final class Data extends SavedData {
+   public static final class Data extends ar.hombrosafio.compat.SavedData26 {
       public int x;
       public int z;
       public int radius;

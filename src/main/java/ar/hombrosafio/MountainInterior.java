@@ -197,7 +197,7 @@ public final class MountainInterior {
       int roof = ceiling(x, z);
 
       for (int y = roof - 1; y > 6; y--) {
-         put(l, c.offset(x, y, z), Blocks.IRON_CHAIN);
+         put(l, c.offset(x, y, z), Blocks.CHAIN);
       }
 
       l.setBlock(c.offset(x, 6, z), (BlockState)Blocks.LANTERN.defaultBlockState().setValue(BlockStateProperties.HANGING, true), 2);
@@ -276,7 +276,7 @@ public final class MountainInterior {
       for (int x = -12; x <= 12; x++) {
          for (int z = -13; z <= 9; z++) {
             if (x * x + (z + 2) * (z + 2) <= 170) {
-               put(l, c.offset(x, 0, z), x * x + (z + 2) * (z + 2) > 130 ? (Block)Blocks.CARPET.yellow() : (Block)Blocks.CARPET.green());
+               put(l, c.offset(x, 0, z), x * x + (z + 2) * (z + 2) > 130 ? (Block)ar.hombrosafio.compat.P.CARPET.yellow() : (Block)ar.hombrosafio.compat.P.CARPET.green());
             }
          }
       }
@@ -330,7 +330,7 @@ public final class MountainInterior {
          for (int z = -81; z <= -37; z++) {
             if (oval(x, z, 0, -59, 27.0, 23.0) <= 1.0) {
                double edge = oval(x, z, 0, -59, 27.0, 23.0);
-               put(l, c.offset(x, 0, z), edge > 0.84 ? (Block)Blocks.CARPET.yellow() : (Block)Blocks.CARPET.red());
+               put(l, c.offset(x, 0, z), edge > 0.84 ? (Block)ar.hombrosafio.compat.P.CARPET.yellow() : (Block)ar.hombrosafio.compat.P.CARPET.red());
             }
          }
       }
@@ -406,7 +406,7 @@ public final class MountainInterior {
 
       for (int z = -75; z <= -39; z++) {
          if (oval(0, z, 0, -59, 27.0, 23.0) < 0.8) {
-            put(l, c.offset(0, 0, z), (Block)Blocks.CARPET.yellow());
+            put(l, c.offset(0, 0, z), (Block)ar.hombrosafio.compat.P.CARPET.yellow());
          }
       }
 

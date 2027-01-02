@@ -24,7 +24,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-public final class GlebaLandingPlatform extends SavedData {
+public final class GlebaLandingPlatform extends ar.hombrosafio.compat.SavedData26 {
    public static final int HALF = 40;
    public static final int CAPACITY = 64;
    public static final Codec<GlebaLandingPlatform> CODEC = RecordCodecBuilder.create(
@@ -53,7 +53,7 @@ public final class GlebaLandingPlatform extends SavedData {
    }
 
    public static GlebaLandingPlatform get(ServerLevel level) {
-      return (GlebaLandingPlatform)level.getDataStorage().computeIfAbsent(TYPE);
+      return (GlebaLandingPlatform)ar.hombrosafio.compat.P.dato(level.getDataStorage(), TYPE);
    }
 
    public BlockPos center() {

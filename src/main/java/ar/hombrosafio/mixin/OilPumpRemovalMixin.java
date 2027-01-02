@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class OilPumpRemovalMixin {
    @Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z", at = @At("HEAD"), cancellable = true)
    private void oil$remove(BlockPos pos, BlockState replacement, int flags, int limit, CallbackInfoReturnable<Boolean> cir) {
-      Level level = (Level)this;
+      Level level = (Level)(Object)this;
       if (!level.isClientSide() && OilMachine.BLOCK != null && !OilMachine.internalEdit()) {
          BlockState old = level.getBlockState(pos);
          if (old.is(OilMachine.BLOCK)

@@ -78,7 +78,8 @@ public final class CorazonLimbo extends Item {
       return var4;
    }
 
-   public void appendHoverText(ItemStack var1, TooltipContext var2, TooltipDisplay var3, Consumer<Component> var4, TooltipFlag var5) {
+   public void appendHoverText(ItemStack var1, TooltipContext var2, java.util.List<Component> var4$, TooltipFlag var5) {
+      Consumer<Component> var4 = var4$::add;
       var4.accept(texto());
    }
 }

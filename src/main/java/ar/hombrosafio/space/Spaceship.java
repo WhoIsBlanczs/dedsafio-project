@@ -53,7 +53,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ClipContext.Block;
 import net.minecraft.world.level.ClipContext.Fluid;
-import net.minecraft.world.level.portal.TeleportTransition;
+import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
@@ -903,13 +903,13 @@ public final class Spaceship extends Entity {
                            this.setTilt(0.0F);
                            BlockPos safe = this.away() ? this.redSite : this.home;
                            this.teleport(
-                              new TeleportTransition(
+                              new DimensionTransition(
                                  (ServerLevel)this.level(),
                                  new Vec3(safe.getX() + 0.5, this.getY(), safe.getZ() + 0.5),
                                  Vec3.ZERO,
                                  this.getYRot(),
                                  0.0F,
-                                 TeleportTransition.DO_NOTHING
+                                 DimensionTransition.DO_NOTHING
                               )
                            );
                            this.state(this.away() ? 12 : 5, 0);
@@ -1181,7 +1181,7 @@ public final class Spaceship extends Entity {
       }
 
       if (!(
-         this.teleport(new TeleportTransition(target, pos, velocity, this.getYRot(), this.getXRot(), TeleportTransition.DO_NOTHING)) instanceof Spaceship ship
+         this.teleport(new DimensionTransition(target, pos, velocity, this.getYRot(), this.getXRot(), DimensionTransition.DO_NOTHING)) instanceof Spaceship ship
       )) {
          return null;
       } else {
@@ -1415,7 +1415,8 @@ public final class Spaceship extends Entity {
       super.remove(reason);
    }
 
-   public boolean hurtServer(ServerLevel l, DamageSource source, float damage) {
+   public boolean hurt(DamageSource source, float damage) {
+      if (!(this.level() instanceof net.minecraft.server.level.ServerLevel l)) return false;
       if (source.is(DamageTypes.GENERIC_KILL)) {
          this.ejectPassengers();
          this.discard();
@@ -1500,7 +1501,8 @@ public final class Spaceship extends Entity {
       }
    }
 
-   protected void addAdditionalSaveData(ValueOutput out) {
+   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
+      ValueOutput out = new ValueOutput(out$, this.registryAccess());
       out.putInt("Color", this.color());
       out.putInt("Phase", this.phase());
       out.putInt("Progress", this.progress());
@@ -1523,7 +1525,8 @@ public final class Spaceship extends Entity {
       }
    }
 
-   protected void readAdditionalSaveData(ValueInput in) {
+   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
+      ValueInput in = new ValueInput(in$, this.registryAccess());
       this.color(in.getIntOr("Color", 15330793));
       this.fuel(savedFuel(in.getIntOr("Fuel", in.getBooleanOr("Fueled", false) ? 1 : 0), in.getIntOr("FuelVersion", 0)));
       this.home(BlockPos.of(in.getLongOr("Home", BlockPos.containing(this.getX(), this.getY() - 0.125, this.getZ()).asLong())));

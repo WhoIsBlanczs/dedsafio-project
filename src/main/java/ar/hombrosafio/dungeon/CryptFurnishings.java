@@ -140,7 +140,7 @@ final class CryptFurnishings {
       if (in(x, -10, -4) && in(z, -12, -6)) {
          int top = 1 + Math.floorMod(x * 17L + z * 7L + variation, 3);
          if (y <= top) {
-            return b((x + z + y) % 4 == 0 ? (Block)Blocks.DYED_TERRACOTTA.pick(DyeColor.ORANGE) : Blocks.TUFF);
+            return b((x + z + y) % 4 == 0 ? (Block)ar.hombrosafio.compat.P.DYED_TERRACOTTA.pick(DyeColor.ORANGE) : Blocks.TUFF);
          }
       }
 

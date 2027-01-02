@@ -51,7 +51,7 @@ public final class RouletteNotices {
    }
 
    public static RouletteNotices.Data data(MinecraftServer server) {
-      return (RouletteNotices.Data)server.overworld().getDataStorage().computeIfAbsent(RouletteNotices.Data.TYPE);
+      return (RouletteNotices.Data)ar.hombrosafio.compat.P.dato(server.overworld().getDataStorage(), RouletteNotices.Data.TYPE);
    }
 
    private static String problem(String color, String title, String description) {
@@ -233,7 +233,7 @@ public final class RouletteNotices {
       }
    }
 
-   public static final class Data extends SavedData {
+   public static final class Data extends ar.hombrosafio.compat.SavedData26 {
       public static final Codec<RouletteNotices.Data> CODEC = RecordCodecBuilder.create(
          i -> i.group(RouletteNotices.Notice.CODEC.listOf().optionalFieldOf("notices", List.of()).forGetter(d -> List.copyOf(d.notices)))
             .apply(i, RouletteNotices.Data::new)

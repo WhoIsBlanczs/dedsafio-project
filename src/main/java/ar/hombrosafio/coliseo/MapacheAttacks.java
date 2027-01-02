@@ -154,7 +154,7 @@ public final class MapacheAttacks {
    private static void waveTick(MapacheAttacks.Wave w) {
       int t = ++w.t;
       double r = Math.min(40.0, t);
-      DustParticleOptions dust = new DustParticleOptions(13207354, 2.5F);
+      DustParticleOptions dust = ar.hombrosafio.compat.P.polvo(13207354, 2.5F);
 
       for (int i = 0; i < 40; i++) {
          double a = (i + t % 2 * 0.5) * 2.0 * Math.PI / 40.0;
@@ -242,7 +242,7 @@ public final class MapacheAttacks {
       }
 
       if (t % 2 == 0) {
-         DustParticleOptions dust = new DustParticleOptions(t > 20 ? 14217818 : 7323450, 1.6F);
+         DustParticleOptions dust = ar.hombrosafio.compat.P.polvo(t > 20 ? 14217818 : 7323450, 1.6F);
 
          for (int i = 0; i < 12; i++) {
             double a = (i + t * 0.1) * 2.0 * Math.PI / 12.0;
@@ -264,7 +264,7 @@ public final class MapacheAttacks {
                && !(Math.abs(p.getY() - s.pos.y) > 3.0)) {
                p.hurtServer(level, boss == null ? level.damageSources().generic() : level.damageSources().mobAttack(boss), 135.0F);
                p.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 1));
-               p.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0));
+               p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 0));
             }
          }
       }

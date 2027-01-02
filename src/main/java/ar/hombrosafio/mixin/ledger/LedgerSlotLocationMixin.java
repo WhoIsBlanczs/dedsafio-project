@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class LedgerSlotLocationMixin {
    @Inject(method = "getInventoryLocation", at = @At("HEAD"), cancellable = true, remap = false)
    private void hs$pinChestLocation(CallbackInfoReturnable<BlockPos> cir) {
-      Slot slot = (Slot)this;
+      Slot slot = (Slot)(Object)this;
       if (slot.container instanceof LedgerChestInventory storage) {
          cir.setReturnValue(storage.ledgerLocation(slot.getContainerSlot()));
       }

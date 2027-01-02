@@ -95,7 +95,7 @@ public final class GlebaContent {
       }
 
       if (name.startsWith("gleba_landing_")) {
-         props.strength(-1.0F, 3600000.0F).noLootTable().pushReaction(PushReaction.IMMOVEABLE).isValidSpawn(Blocks::never);
+         props.strength(-1.0F, 3600000.0F).noLootTable().pushReaction(PushReaction.BLOCK).isValidSpawn(Blocks::never);
       }
 
       if (name.equals("gleba_landing_deck")) {

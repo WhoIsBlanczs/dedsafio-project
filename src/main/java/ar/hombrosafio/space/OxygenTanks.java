@@ -123,13 +123,13 @@ public final class OxygenTanks {
    public static final class Station extends Block {
       public Station(Properties p) {
          super(p);
-      }
+      }protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+      return ar.hombrosafio.compat.P.bloque(this.useItemOn26(stack, state, level, pos, player, hand, hit));
+   }
 
-      protected InteractionResult useItemOn(
-         ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit
-      ) {
+   private InteractionResult useItemOn26(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
          if (!(stack.getItem() instanceof OxygenTanks.Tank)) {
-            return InteractionResult.TRY_WITH_EMPTY_HAND;
+            return ar.hombrosafio.compat.P.MANO_VACIA;
          }
 
          if (!level.isClientSide()) {
@@ -175,8 +175,9 @@ public final class OxygenTanks {
          return true;
       }
 
-      public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-         super.appendHoverText(stack, context, display, tooltip, flag);
+      public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip$, TooltipFlag flag) {
+      Consumer<Component> tooltip = tooltip$::add;
+         super.appendHoverText(stack, context, tooltip$, flag);
          tooltip.accept(
             Component.literal("Oxígeno: " + OxygenTanks.seconds(OxygenTanks.oxygen(stack)) + " s de " + OxygenTanks.seconds(stack.getMaxDamage()) + " s")
                .withStyle(ChatFormatting.AQUA)

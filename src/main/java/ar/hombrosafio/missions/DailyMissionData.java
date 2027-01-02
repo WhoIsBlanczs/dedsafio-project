@@ -18,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
-public final class DailyMissionData extends SavedData {
+public final class DailyMissionData extends ar.hombrosafio.compat.SavedData26 {
    public static final Codec<DailyMissionData> CODEC = RecordCodecBuilder.create(
       i -> i.group(
             Codec.unboundedMap(Codec.STRING, DailyMissionData.Mission.CODEC).optionalFieldOf("missions", Map.of()).forGetter(d -> d.missions),
@@ -212,7 +212,7 @@ public final class DailyMissionData extends SavedData {
    }
 
    public static DailyMissionData get(MinecraftServer server) {
-      return (DailyMissionData)server.overworld().getDataStorage().computeIfAbsent(TYPE);
+      return (DailyMissionData)ar.hombrosafio.compat.P.dato(server.overworld().getDataStorage(), TYPE);
    }
 
    public static String key(String date, String player) {

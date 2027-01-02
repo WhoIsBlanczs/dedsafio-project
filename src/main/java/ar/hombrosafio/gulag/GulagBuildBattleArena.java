@@ -123,7 +123,7 @@ public final class GulagBuildBattleArena {
             ? Blocks.POLISHED_DEEPSLATE.defaultBlockState()
             : (px % 6 == 0 && pz % 6 == 0 ? Blocks.SEA_LANTERN : Blocks.SMOOTH_QUARTZ).defaultBlockState();
       } else if (edge) {
-         return y == 97 ? ((Block)Blocks.CONCRETE.pick(DyeColor.values()[slot % 16])).defaultBlockState() : Blocks.SMOOTH_QUARTZ.defaultBlockState();
+         return y == 97 ? ((Block)ar.hombrosafio.compat.P.CONCRETE.pick(DyeColor.values()[slot % 16])).defaultBlockState() : Blocks.SMOOTH_QUARTZ.defaultBlockState();
       } else {
          return Blocks.AIR.defaultBlockState();
       }

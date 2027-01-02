@@ -30,7 +30,7 @@ public final class FadeOut {
          .register(
             (CommandRegistrationCallback)(dispatcher, registries, selection) -> dispatcher.register(
                (LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal("oscuridad")
-                           .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)))
+                           .requires(ar.hombrosafio.compat.P.hasPermission(Commands.LEVEL_GAMEMASTERS)))
                         .executes(c -> start((CommandSourceStack)c.getSource(), 60)))
                      .then(
                         Commands.argument("segundos", IntegerArgumentType.integer(1, 3600))

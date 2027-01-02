@@ -71,9 +71,11 @@ public final class PinChestBlock extends BaseEntityBlock implements SimpleWaterl
       } else {
          return box(1.0, 0.0, 1.0, 15.0, 14.0, 15.0);
       }
+   }protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+      return ar.hombrosafio.compat.P.bloque(this.useItemOn26(stack, state, level, pos, player, hand, hit));
    }
 
-   protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+   private InteractionResult useItemOn26(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
       return this.useWithoutItem(state, level, pos, player, hit);
    }
 

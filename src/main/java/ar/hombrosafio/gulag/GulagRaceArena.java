@@ -228,11 +228,11 @@ public final class GulagRaceArena {
             for (double ring = 6.0; ring <= 7.0; ring += 0.5) {
                Vec3 p = c.add(u.scale(Math.cos(rad) * ring)).add(v.scale(Math.sin(rad) * ring));
                BlockState s = start
-                  ? ((Block)Blocks.CONCRETE.pick(a / 15 % 2 == 0 ? DyeColor.BLACK : DyeColor.WHITE)).defaultBlockState()
+                  ? ((Block)ar.hombrosafio.compat.P.CONCRETE.pick(a / 15 % 2 == 0 ? DyeColor.BLACK : DyeColor.WHITE)).defaultBlockState()
                   : (
                      boost
                         ? (a % 30 == 0 ? glow : (Blocks.LIME_CONCRETE).defaultBlockState())
-                        : (a % 45 == 0 ? lantern : ((Block)Blocks.CONCRETE.pick(i % 2 == 0 ? DyeColor.CYAN : DyeColor.LIGHT_BLUE)).defaultBlockState())
+                        : (a % 45 == 0 ? lantern : ((Block)ar.hombrosafio.compat.P.CONCRETE.pick(i % 2 == 0 ? DyeColor.CYAN : DyeColor.LIGHT_BLUE)).defaultBlockState())
                   );
                map.put(BlockPos.containing(p), s);
             }
@@ -246,7 +246,7 @@ public final class GulagRaceArena {
             for (int dz = -1; dz <= 1; dz++) {
                map.put(
                   BlockPos.containing(s.x + dx, s.y - 1.5, s.z + dz),
-                  ((Block)Blocks.STAINED_GLASS.pick(i % 2 == 0 ? DyeColor.WHITE : DyeColor.LIGHT_GRAY)).defaultBlockState()
+                  ((Block)ar.hombrosafio.compat.P.STAINED_GLASS.pick(i % 2 == 0 ? DyeColor.WHITE : DyeColor.LIGHT_GRAY)).defaultBlockState()
                );
             }
          }

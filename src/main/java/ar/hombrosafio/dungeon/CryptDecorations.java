@@ -37,7 +37,7 @@ final class CryptDecorations {
       if (room.boss()) {
          int ring = Math.max(ax, az);
          if (ring == 10 || ring == 14) {
-            return state((x + z) % 3 == 0 ? (Block)Blocks.DYED_TERRACOTTA.pick(DyeColor.ORANGE) : Blocks.CHISELED_POLISHED_BLACKSTONE);
+            return state((x + z) % 3 == 0 ? (Block)ar.hombrosafio.compat.P.DYED_TERRACOTTA.pick(DyeColor.ORANGE) : Blocks.CHISELED_POLISHED_BLACKSTONE);
          } else {
             return ax > 3 && az > 3 ? state((x + z) % 4 == 0 ? Blocks.CRACKED_DEEPSLATE_TILES : Blocks.DEEPSLATE_TILES) : state(Blocks.POLISHED_BLACKSTONE);
          }
@@ -46,7 +46,7 @@ final class CryptDecorations {
             switch (room.style()) {
                case 0 -> (ax == 7 || az == 7) && ax < 15 && az < 15 ? Blocks.BONE_BLOCK : ((x + z) % 4 == 0 ? Blocks.TUFF_BRICKS : Blocks.POLISHED_DEEPSLATE);
                case 1 -> ax == az && ax <= 14
-                  ? (Block)Blocks.DYED_TERRACOTTA.pick(DyeColor.ORANGE)
+                  ? (Block)ar.hombrosafio.compat.P.DYED_TERRACOTTA.pick(DyeColor.ORANGE)
                   : (ax > 3 && az > 3 ? Blocks.DEEPSLATE_TILES : Blocks.POLISHED_BLACKSTONE);
                case 2 -> ax > 6 && az > 6 ? ((x * 13 + z * 7) % 5 == 0 ? Blocks.COARSE_DIRT : Blocks.PACKED_MUD) : Blocks.POLISHED_DEEPSLATE;
                case 3 -> ax > 5 && az > 5 ? Blocks.DARK_OAK_PLANKS : ((x + z) % 3 == 0 ? Blocks.CHISELED_STONE_BRICKS : Blocks.STONE_BRICKS);
@@ -93,7 +93,7 @@ final class CryptDecorations {
                break;
             case 2:
                if (between(a, 6, 15) && between(y, 4, 12)) {
-                  return state((a * 3 + y * 7) % 11 < 3 ? (Block)Blocks.DYED_TERRACOTTA.pick(DyeColor.ORANGE) : Blocks.TUFF);
+                  return state((a * 3 + y * 7) % 11 < 3 ? (Block)ar.hombrosafio.compat.P.DYED_TERRACOTTA.pick(DyeColor.ORANGE) : Blocks.TUFF);
                }
                break;
             case 3:
@@ -269,7 +269,7 @@ final class CryptDecorations {
                }
 
                if (ax == 7 && az == 13 && between(y, 10, 17)) {
-                  return y == 10 ? (BlockState)state(Blocks.LANTERN).setValue(LanternBlock.HANGING, true) : state(Blocks.IRON_CHAIN);
+                  return y == 10 ? (BlockState)state(Blocks.LANTERN).setValue(LanternBlock.HANGING, true) : state(Blocks.CHAIN);
                }
          }
 
@@ -307,7 +307,7 @@ final class CryptDecorations {
          } else {
             return (az + y) % 5 == 0
                ? state(Blocks.ORANGE_STAINED_GLASS)
-               : state((az + y) % 3 == 0 ? (Block)Blocks.DYED_TERRACOTTA.pick(DyeColor.ORANGE) : Blocks.TUFF);
+               : state((az + y) % 3 == 0 ? (Block)ar.hombrosafio.compat.P.DYED_TERRACOTTA.pick(DyeColor.ORANGE) : Blocks.TUFF);
          }
       } else {
          return state(Blocks.DARK_OAK_LOG);

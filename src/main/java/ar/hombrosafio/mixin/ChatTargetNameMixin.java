@@ -15,14 +15,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ChatTargetNameMixin {
    @ModifyVariable(method = "withTargetName", at = @At("HEAD"), argsOnly = true)
    private Component hs$greenWhisperRecipient(Component target) {
-      return (Component)(((Bound)this).chatType().is(ChatType.MSG_COMMAND_OUTGOING)
+      return (Component)(((Bound)(Object)this).chatType().is(ChatType.MSG_COMMAND_OUTGOING)
          ? ChatPresentation.recolor(target, ChatPresentation.PLAYER_NAME_COLOR)
          : target);
    }
 
    @Inject(method = "decorate", at = @At("HEAD"), cancellable = true)
    private void hs$formatChatMessage(Component content, CallbackInfoReturnable<Component> cir) {
-      Bound bound = (Bound)this;
+      Bound bound = (Bound)(Object)this;
       if (bound.chatType().is(ChatType.CHAT)) {
          Component formattedName = bound.name();
          if (!ChatPresentation.hasAdminPrefix(formattedName)
@@ -36,7 +36,7 @@ public abstract class ChatTargetNameMixin {
 
    @Inject(method = "decorateNarration", at = @At("HEAD"), cancellable = true)
    private void hs$formatChatNarration(Component content, CallbackInfoReturnable<Component> cir) {
-      Bound bound = (Bound)this;
+      Bound bound = (Bound)(Object)this;
       if (bound.chatType().is(ChatType.CHAT)) {
          cir.setReturnValue(Component.literal(bound.name().getString() + " dice " + content.getString()));
       }

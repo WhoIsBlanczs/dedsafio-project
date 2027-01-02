@@ -186,7 +186,7 @@ public final class NuclearCreepers implements ModInitializer {
       level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, spawnX, surfaceY + 0.8, spawnZ, 4, 1.5, 0.6, 1.5, 0.0);
       level.sendParticles(CLOUD, spawnX, surfaceY + 1.0, spawnZ, 35, 2.8, 1.2, 2.8, 0.05);
       level.sendParticles(BLAST, spawnX, surfaceY + 0.5, spawnZ, 25, 2.2, 1.0, 2.2, 0.08);
-      level.sendParticles(new DustParticleOptions(12910400, 2.2F), spawnX, surfaceY + 0.6, spawnZ, 60, 2.8, 1.2, 2.8, 0.1);
+      level.sendParticles(ar.hombrosafio.compat.P.polvo(12910400, 2.2F), spawnX, surfaceY + 0.6, spawnZ, 60, 2.8, 1.2, 2.8, 0.1);
       level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, spawnX, surfaceY + 0.5, spawnZ, 40, 2.4, 1.0, 2.4, 0.06);
       level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, spawnX, surfaceY + 0.6, spawnZ, 40, 2.6, 1.0, 2.6, 0.04);
       level.playSound(null, spawnX, surfaceY + 0.5, spawnZ, (SoundEvent)SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 3.0F, 0.65F);

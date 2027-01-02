@@ -684,7 +684,7 @@ public final class Dungeons {
       Spawn spawn = (Spawn)i.layout().spawns.stream().filter(s -> s.role().equals("guardian")).findFirst().orElseThrow();
       Entity entity = level.getEntity(i.mobId(spawn));
       ServerBossEvent bar = (ServerBossEvent)bars.computeIfAbsent(
-         i.id, key -> new ServerBossEvent(UUID.randomUUID(), Component.literal("Custodio del Coloso"), BossBarColor.YELLOW, BossBarOverlay.PROGRESS)
+         i.id, key -> new ServerBossEvent(Component.literal("Custodio del Coloso"), BossBarColor.YELLOW, BossBarOverlay.PROGRESS)
       );
       if (entity instanceof Mob mob && mob.isAlive() && !i.dead.contains(mob.getUUID().toString())) {
          List<ServerPlayer> viewers = level.players()

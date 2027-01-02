@@ -306,12 +306,12 @@ public final class GulagLongRaceArena {
             Blocks.ANDESITE.defaultBlockState()
          };
          case GLEBA -> new BlockState[]{
-            ((Block)Blocks.DYED_TERRACOTTA.pick(DyeColor.RED)).defaultBlockState(),
+            ((Block)ar.hombrosafio.compat.P.DYED_TERRACOTTA.pick(DyeColor.RED)).defaultBlockState(),
             Blocks.RED_SANDSTONE.defaultBlockState(),
             Blocks.MAGMA_BLOCK.defaultBlockState(),
             Blocks.TERRACOTTA.defaultBlockState(),
             Blocks.BLACKSTONE.defaultBlockState(),
-            ((Block)Blocks.DYED_TERRACOTTA.pick(DyeColor.ORANGE)).defaultBlockState(),
+            ((Block)ar.hombrosafio.compat.P.DYED_TERRACOTTA.pick(DyeColor.ORANGE)).defaultBlockState(),
             Blocks.TUFF.defaultBlockState()
          };
          case THALASSA -> new BlockState[]{
@@ -334,7 +334,7 @@ public final class GulagLongRaceArena {
          34,
          r,
          new BlockState[]{
-            ((Block)Blocks.DYED_TERRACOTTA.pick(DyeColor.RED)).defaultBlockState(),
+            ((Block)ar.hombrosafio.compat.P.DYED_TERRACOTTA.pick(DyeColor.RED)).defaultBlockState(),
             Blocks.TERRACOTTA.defaultBlockState(),
             Blocks.MAGMA_BLOCK.defaultBlockState(),
             Blocks.RED_SANDSTONE.defaultBlockState()
@@ -493,11 +493,11 @@ public final class GulagLongRaceArena {
             for (double ring = 14.0; ring <= 15.0; ring += 0.5) {
                Vec3 p = c.add(u.scale(Math.cos(rad) * ring)).add(v.scale(Math.sin(rad) * ring));
                BlockState s = start
-                  ? ((Block)Blocks.CONCRETE.pick(a / 12 % 2 == 0 ? DyeColor.BLACK : DyeColor.WHITE)).defaultBlockState()
+                  ? ((Block)ar.hombrosafio.compat.P.CONCRETE.pick(a / 12 % 2 == 0 ? DyeColor.BLACK : DyeColor.WHITE)).defaultBlockState()
                   : (
                      recharge
                         ? (a % 24 == 0 ? glow : (Blocks.ORANGE_CONCRETE).defaultBlockState())
-                        : (a % 30 == 0 ? lantern : ((Block)Blocks.CONCRETE.pick(sector)).defaultBlockState())
+                        : (a % 30 == 0 ? lantern : ((Block)ar.hombrosafio.compat.P.CONCRETE.pick(sector)).defaultBlockState())
                   );
                map.put(BlockPos.containing(p), s);
             }
@@ -513,7 +513,7 @@ public final class GulagLongRaceArena {
                for (int dz = -1; dz <= 1; dz++) {
                   Vec3 p = c0.add(side0.scale(sign * 18)).add(dx, y, dz);
                   map.put(
-                     BlockPos.containing(p), ((Block)Blocks.CONCRETE.pick(((y >> 1) + dx + dz & 1) == 0 ? DyeColor.BLACK : DyeColor.WHITE)).defaultBlockState()
+                     BlockPos.containing(p), ((Block)ar.hombrosafio.compat.P.CONCRETE.pick(((y >> 1) + dx + dz & 1) == 0 ? DyeColor.BLACK : DyeColor.WHITE)).defaultBlockState()
                   );
                }
             }
@@ -527,7 +527,7 @@ public final class GulagLongRaceArena {
             for (int dz = -2; dz <= 2; dz++) {
                map.put(
                   BlockPos.containing(s.x + dx, s.y - 1.5, s.z + dz),
-                  ((Block)Blocks.STAINED_GLASS.pick(i % 2 == 0 ? DyeColor.WHITE : DyeColor.LIGHT_GRAY)).defaultBlockState()
+                  ((Block)ar.hombrosafio.compat.P.STAINED_GLASS.pick(i % 2 == 0 ? DyeColor.WHITE : DyeColor.LIGHT_GRAY)).defaultBlockState()
                );
             }
          }

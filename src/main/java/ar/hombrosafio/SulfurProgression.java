@@ -49,7 +49,7 @@ public final class SulfurProgression {
    public static final double BLAZE_CHANCE = 0.2;
    public static final double WITHER_CHANCE = 0.15;
    private static final Map<UUID, LivingEntity> TRACKED = new HashMap();
-   private static final DustParticleOptions DUST = new DustParticleOptions(15062346, 0.7F);
+   private static final DustParticleOptions DUST = ar.hombrosafio.compat.P.polvo(15062346, 0.7F);
    public static Block ORE;
    public static Item ORE_ITEM;
    public static Item FRAGMENT;

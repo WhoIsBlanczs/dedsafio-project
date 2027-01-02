@@ -21,7 +21,7 @@ public abstract class LimboVindicatorDamageMixin {
       )
    )
    private boolean hs$balancedLimboVindicator(Entity target, ServerLevel level, DamageSource source, float amount, Operation<Boolean> original) {
-      Mob mob = (Mob)this;
+      Mob mob = (Mob)(Object)this;
       return Limbo.is(level) && LimboEncounters.vindicator(mob)
          ? (Boolean)original.call(new Object[]{target, level, mob.damageSources().source(LimboEncounters.VINDICATOR_DAMAGE, mob, mob), 55.555553F})
          : (Boolean)original.call(new Object[]{target, level, source, amount});

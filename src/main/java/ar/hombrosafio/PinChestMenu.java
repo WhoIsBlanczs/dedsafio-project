@@ -6,7 +6,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.item.ItemStack;
 
@@ -35,7 +35,7 @@ public final class PinChestMenu extends ChestMenu {
       return button == 0 && player instanceof ServerPlayer server && this.stillValid(player) && ProtectedChests.unprotect(server, this.getContainer());
    }
 
-   public void clicked(int slot, int button, ContainerInput input, Player player) {
+   public void clicked(int slot, int button, ClickType input, Player player) {
       if (this.stillValid(player)) {
          super.clicked(slot, button, input, player);
       }
