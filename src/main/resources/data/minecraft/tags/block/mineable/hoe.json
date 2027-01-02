@@ -1,0 +1,14 @@
+{
+ "replace": false,
+ "values": [
+  "hombrosafio:resin_leaves",
+  "hombrosafio:pod_leaves",
+  "hombrosafio:cycad_leaves",
+  "hombrosafio:gleba_canopy",
+  "hombrosafio:gleba_grass",
+  "hombrosafio:gleba_dark_wart",
+  "hombrosafio:gleba_light_wart",
+  "hombrosafio:gleba_lung",
+  "hombrosafio:gleba_lung_membrane"
+ ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "hombrosafio:block/cycad_log",
+    "end": "hombrosafio:block/cycad_log_top"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "hombroafio:block/ancestral_araucaria_log",
+    "side": "hombroafio:block/ancestral_araucaria_log"
+  }
+}

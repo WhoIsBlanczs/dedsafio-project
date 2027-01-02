@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "hombrosafio:block/ancestral_flower",
+        "y": 0
+      },
+      {
+        "model": "hombrosafio:block/ancestral_flower",
+        "y": 90
+      },
+      {
+        "model": "hombrosafio:block/ancestral_flower",
+        "y": 180
+      },
+      {
+        "model": "hombrosafio:block/ancestral_flower",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "hombroafio:block/primitive_sequoia_log",
+    "side": "hombroafio:block/primitive_sequoia_log"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "hombrosafio:block/gleba_skin_patch",
+    "particle": "hombrosafio:block/gleba_skin_patch"
+  }
+}

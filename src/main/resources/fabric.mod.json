@@ -1,0 +1,3 @@
+{"schemaVersion":1,"id":"hombrosafio","version":"0.1.0+1.21.1","name":"Hombrosafío (1.21.1)","description":"Dimensiones de Hombrosafío para Minecraft 1.21.1. Port no oficial, etapa 1.","authors":["Hombrosafío","nahuel","Port: WhoIsBlanczs"],"license":"LGPL-3.0","environment":"*",
+"entrypoints":{"main":["ar.hombrosafio.Dimensiones"],"client":["ar.hombrosafio.cliente.Cliente"]},"mixins":[{"config":"hombrosafio.cliente.mixins.json","environment":"client"}],"accessWidener":"hombrosafio.accesswidener",
+"depends":{"fabricloader":">=0.16.0","minecraft":"1.21.1","java":">=21","fabric-api":"*"}}

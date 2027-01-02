@@ -1,0 +1,10 @@
+{
+  "type": "hombrosafio:thalassa",
+  "generator": {
+    "type": "hombrosafio:thalassa",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "hombrosafio:thalassa"
+    }
+  }
+}

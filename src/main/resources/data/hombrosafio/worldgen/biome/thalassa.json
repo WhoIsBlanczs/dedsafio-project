@@ -1,0 +1,32 @@
+{
+ "has_precipitation": true,
+ "temperature": 0.9,
+ "downfall": 0.8,
+ "effects": {
+  "water_color": 794460,
+  "fog_color": 992368,
+  "sky_color": 1916856,
+  "water_fog_color": 133662
+ },
+ "spawners": {},
+ "spawn_costs": {},
+ "carvers": {},
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "minecraft:warm_ocean_vegetation",
+   "minecraft:seagrass_deep_warm",
+   "minecraft:kelp_warm",
+   "minecraft:sea_pickle"
+  ],
+  []
+ ]
+}

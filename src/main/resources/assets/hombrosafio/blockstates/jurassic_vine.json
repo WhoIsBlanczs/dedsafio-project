@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "hombrosafio:block/jurassic_vine",
+        "y": 0
+      },
+      {
+        "model": "hombrosafio:block/jurassic_vine",
+        "y": 90
+      },
+      {
+        "model": "hombrosafio:block/jurassic_vine",
+        "y": 180
+      },
+      {
+        "model": "hombrosafio:block/jurassic_vine",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "hombrosafio:block/gleba_grass",
+    "particle": "hombrosafio:block/gleba_grass"
+  }
+}

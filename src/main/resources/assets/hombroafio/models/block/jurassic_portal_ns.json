@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/nether_portal_ns",
+  "textures": {
+    "portal": "hombroafio:block/jurassic_portal",
+    "particle": "hombroafio:block/jurassic_portal"
+  }
+}

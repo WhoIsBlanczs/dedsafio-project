@@ -1,0 +1,31 @@
+name: hombrosafio-1.21.1
+on:
+  push:
+    branches: [hombrosafio-1.21.1]
+permissions:
+  contents: write
+jobs:
+  compila:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v5
+        with: { gradle-version: '8.12' }
+      - run: |
+          mkdir -p sal; export FAPI=$(curl -s https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml | grep -oE '[0-9.]+\+1\.21\.1<' | tr -d '<' | sort -V | tail -1); echo "FAPI=$FAPI" | tee -a $GITHUB_ENV > sal/version.txt
+          gradle build --no-daemon > sal/compila.txt 2>&1 && cp build/libs/*.jar sal/ || echo FALLO > sal/fallo.txt
+          tail -60 sal/compila.txt
+      - if: hashFiles('sal/fallo.txt') == ''
+        run: |
+          timeout 600 gradle runServer --no-daemon > sal/servidor.txt 2>&1 || true; grep PRUEBA sal/servidor.txt || tail -60 sal/servidor.txt
+          sudo apt-get update -q >/dev/null; sudo apt-get install -yq xvfb libgl1-mesa-dri >/dev/null
+          timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClient --no-daemon > sal/cliente.txt 2>&1 || true; grep FOTO sal/cliente.txt || tail -60 sal/cliente.txt
+          cp runc/screenshots/*.png sal/ || true
+      - if: always()
+        run: |
+          cd sal; git init -q -b hombrosafio-1.21.1-salida .; git add -A
+          git -c user.name=github-actions -c user.email=noreply@github.com commit -qm "salida ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" hombrosafio-1.21.1-salida

@@ -1,0 +1,86 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "hombrosafio:block/ancestral_soil",
+        "y": 0,
+        "weight": 1
+      },
+      {
+        "model": "hombrosafio:block/ancestral_soil",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "hombrosafio:block/ancestral_soil",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "hombrosafio:block/ancestral_soil",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "hombrosafio:block/ancestral_soil_1",
+        "y": 0,
+        "weight": 1
+      },
+      {
+        "model": "hombrosafio:block/ancestral_soil_1",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "hombrosafio:block/ancestral_soil_1",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "hombrosafio:block/ancestral_soil_1",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "hombrosafio:block/ancestral_soil_2",
+        "y": 0,
+        "weight": 1
+      },
+      {
+        "model": "hombrosafio:block/ancestral_soil_2",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "hombrosafio:block/ancestral_soil_2",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "hombrosafio:block/ancestral_soil_2",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "hombrosafio:block/ancestral_soil_3",
+        "y": 0,
+        "weight": 1
+      },
+      {
+        "model": "hombrosafio:block/ancestral_soil_3",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "hombrosafio:block/ancestral_soil_3",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "hombrosafio:block/ancestral_soil_3",
+        "y": 270,
+        "weight": 1
+      }
+    ]
+  }
+}

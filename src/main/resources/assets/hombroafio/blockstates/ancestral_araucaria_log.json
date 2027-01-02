@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "hombroafio:block/ancestral_araucaria_log"
+    },
+    "axis=z": {
+      "model": "hombroafio:block/ancestral_araucaria_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "hombroafio:block/ancestral_araucaria_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

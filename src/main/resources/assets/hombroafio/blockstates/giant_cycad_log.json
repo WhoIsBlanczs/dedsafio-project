@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "hombroafio:block/giant_cycad_log"
+    },
+    "axis=z": {
+      "model": "hombroafio:block/giant_cycad_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "hombroafio:block/giant_cycad_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "hombrosafio:selva_ancestral",
+  "generator": {
+    "type": "hombrosafio:jurassic",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "hombrosafio:selva_ancestral"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "hombrosafio:block/resin_log"
+    },
+    "axis=x": {
+      "model": "hombrosafio:block/resin_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "hombrosafio:block/resin_log",
+      "x": 90
+    }
+  }
+}

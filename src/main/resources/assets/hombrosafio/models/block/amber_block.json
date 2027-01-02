@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "hombrosafio:block/amber_block",
+    "particle": "#all"
+  }
+}

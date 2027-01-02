@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "hombrosafio:resin_log",
+  "hombrosafio:pod_log",
+  "hombrosafio:cycad_log",
+  "hombrosafio:giant_root",
+  "hombrosafio:rope_anchor",
+  "hombrosafio:gleba_stem"
+ ]
+}

@@ -1,0 +1,1 @@
+{"required":true,"package":"ar.hombrosafio.cliente.mixin","compatibilityLevel":"JAVA_21","client":["NieblaMixin"],"injectors":{"defaultRequire":1}}

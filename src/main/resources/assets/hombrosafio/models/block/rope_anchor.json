@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "hombrosafio:block/rope_anchor",
+    "end": "hombrosafio:block/rope_anchor_top"
+  }
+}

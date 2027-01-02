@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "hombrosafio:block/resin_leaves_2",
+    "particle": "hombrosafio:block/resin_leaves_2"
+  }
+}

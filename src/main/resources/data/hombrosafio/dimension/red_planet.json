@@ -1,0 +1,10 @@
+{
+  "type": "hombrosafio:red_planet",
+  "generator": {
+    "type": "hombrosafio:gleba",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "hombrosafio:red_planet"
+    }
+  }
+}

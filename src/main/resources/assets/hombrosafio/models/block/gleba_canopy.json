@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "hombrosafio:block/gleba_canopy",
+    "particle": "hombrosafio:block/gleba_canopy"
+  }
+}

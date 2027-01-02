@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "hombrosafio:block/dilithium_torch"
+  }
+}

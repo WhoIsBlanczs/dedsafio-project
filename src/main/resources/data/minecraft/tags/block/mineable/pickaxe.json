@@ -1,0 +1,20 @@
+{
+ "replace": false,
+ "values": [
+  "hombrosafio:ancestral_rock",
+  "hombrosafio:mossy_ancestral_rock",
+  "hombrosafio:fossil_rock",
+  "hombrosafio:pale_crystal_ore",
+  "hombrosafio:amber_ore",
+  "hombrosafio:pale_crystal_block",
+  "hombrosafio:amber_block",
+  "hombrosafio:pale_crystal_cluster",
+  "hombrosafio:gleba_stone",
+  "hombrosafio:gleba_dark_wart",
+  "hombrosafio:gleba_light_wart",
+  "hombrosafio:gleba_lung_membrane",
+  "hombrosafio:gleba_lung",
+  "hombrosafio:dilithium_ore",
+  "hombrosafio:aquamarine_ore"
+ ]
+}

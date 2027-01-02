@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "hombroafio:block/jurassic_palm_leaves"
+  }
+}

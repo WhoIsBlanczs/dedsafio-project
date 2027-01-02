@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "hombroafio:block/ancestral_araucaria_leaves"
+  }
+}

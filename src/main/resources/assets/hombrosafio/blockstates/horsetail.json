@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "hombrosafio:block/horsetail",
+        "y": 0
+      },
+      {
+        "model": "hombrosafio:block/horsetail",
+        "y": 90
+      },
+      {
+        "model": "hombrosafio:block/horsetail",
+        "y": 180
+      },
+      {
+        "model": "hombrosafio:block/horsetail",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+ "has_precipitation": true,
+ "temperature": 0.8,
+ "downfall": 0.9,
+ "effects": {
+  "water_color": 4159204,
+  "grass_color": 2842154,
+  "foliage_color": 2842154,
+  "fog_color": 8431712,
+  "sky_color": 6328384,
+  "water_fog_color": 329011
+ },
+ "spawners": {},
+ "spawn_costs": {},
+ "carvers": {
+  "air": [
+   "minecraft:cave",
+   "minecraft:cave_extra_underground",
+   "minecraft:canyon"
+  ]
+ },
+ "features": [
+  [],
+  [
+   "minecraft:lake_lava_underground",
+   "minecraft:lake_lava_surface"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "hombroafio:arbol_de_ambar",
+   "hombroafio:cicadea_gigante"
+  ],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ]
+}
