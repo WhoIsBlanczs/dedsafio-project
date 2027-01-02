@@ -80,7 +80,7 @@ for ns in('hombrosafio','hombroafio'):
         if f.endswith(('es_es.json','es_mx.json','en_us.json','es_ar.json')):w(R+f'assets/{ns}/lang/'+os.path.basename(f),json.dumps(j,ensure_ascii=False,indent=1))
 # ---------- dimensiones
 def col(h):return int(h.lstrip('#')[-6:],16)
-tiempo={'thalassa':13050,'space':18000,'red_planet':6000,'limbo':6000,'selva_ancestral':6000}
+tiempo={'thalassa':13500,'space':18000,'red_planet':6000,'limbo':6000,'selva_ancestral':6000}
 for f in glob.glob(O+'data/hombro*/dimension_type/*.json'):
     ns=f.split('/')[-3];n=os.path.basename(f)[:-5];j=json.load(open(f))
     q={'ultrawarm':False,'natural':False,'coordinate_scale':1.0,'has_skylight':j['has_skylight'],'has_ceiling':j['has_ceiling'],'ambient_light':0.9 if n=='space' else j['ambient_light'],'piglin_safe':False,'bed_works':False,'respawn_anchor_works':False,'has_raids':False,'logical_height':j['logical_height'],'min_y':j['min_y'],'height':j['height'],'infiniburn':j['infiniburn'],'effects':f'{ns}:{n}','monster_spawn_light_level':j['monster_spawn_light_level'],'monster_spawn_block_light_limit':j['monster_spawn_block_light_limit']}

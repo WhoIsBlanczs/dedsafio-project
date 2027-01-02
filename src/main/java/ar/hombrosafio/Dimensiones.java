@@ -90,7 +90,9 @@ public final class Dimensiones implements ModInitializer {
             }
         }
         for (int r = 0; r < 60; r++) for (int a = 0; a < 8; a++) {
-            int x = (int) Math.round(Math.cos(a * Math.PI / 4) * r * 24), z = (int) Math.round(Math.sin(a * Math.PI / 4) * r * 24); l.getChunk(x >> 4, z >> 4);
+            int x = (int) Math.round(Math.cos(a * Math.PI / 4) * r * 24), z = (int) Math.round(Math.sin(a * Math.PI / 4) * r * 24); var g = l.getChunkSource().getGenerator();
+            if (g.getBaseHeight(x, z, net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, l, l.getChunkSource().randomState()) <= g.getSeaLevel() + 1) continue; // agua: ni lo genera
+            l.getChunk(x >> 4, z >> 4);
             int techo = l.getMaxBuildHeight() - 4;
             for (int y = techo; y > l.getMinBuildHeight() + 3; y--) {
                 BlockPos p = new BlockPos(x, y, z); BlockState s = l.getBlockState(p);
