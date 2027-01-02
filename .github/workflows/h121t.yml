@@ -21,6 +21,7 @@ jobs:
           sed -i "s#$PWD/src/main/java/##g" sal/compila.txt
           J=$(find . ~/.gradle -name 'minecraft-merged*1.21.1*.jar' ! -name '*sources*' | head -5); echo "$J" > sal/jars.txt
           if [ -s preguntas.txt ]; then for c in $(cat preguntas.txt); do echo "== $c"; javap -protected -cp $(echo $J | tr ' ' ':'):$(find ~/.gradle .gradle -name '*geckolib*.jar' -o -name 'fabric-*.jar' | tr '\n' ':') "$c" 2>&1; done > sal/firmas.txt; fi
+          for j in $J $(find ~/.gradle .gradle -name 'geckolib-fabric*.jar' -o -name 'fabric-*.jar' | grep -v sources); do unzip -Z1 $j | grep '\.class$' | sed 's/.class$//' ; done | sort -u | gzip > sal/clases.gz
           cd sal; gzip -f compila.txt; git init -q -b hombrosafio-1.21.1-todo-salida .; git add -A
           git -c user.name=github-actions -c user.email=noreply@github.com commit -qm "salida ${GITHUB_SHA}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" hombrosafio-1.21.1-todo-salida
