@@ -15,7 +15,7 @@ loom {
     mixin { useLegacyMixinAp = false }
     runs {
         server { vmArg '-Dhombro.prueba=true'; vmArg "-Dhombro.sal=${rootDir}/sal"; runDir 'run' }
-        client { vmArg '-Dhombro.prueba=true'; vmArg "-Dhombro.sal=${rootDir}/sal"; runDir 'runc' }
+        client { vmArg "-Dhombro.sal=${rootDir}/sal"; runDir 'runc' }
     }
 }
 tasks.withType(JavaCompile).configureEach { options.release = 21; options.encoding = 'UTF-8'; options.compilerArgs += ['-Xmaxerrs', '60000', '-nowarn', '-proc:none', '-XDshould-stop.ifError=FLOW', '-XDrawDiagnostics'] }

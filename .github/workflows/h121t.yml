@@ -27,7 +27,7 @@ jobs:
           timeout 600 gradle runServer --no-daemon > sal/servidor.txt 2>&1 || true; cp run/crash-reports/* sal/ 2>/dev/null || true
           rm src/main/java/ar/hombrosafio/PruebaTodo.java; cp util/FotosTodo.java src/main/java/ar/hombrosafio/; sed -i 's/"ar.hombrosafio.PruebaTodo",//;s/"ar.hombrosafio.compat.cliente.ClienteArranque",/"ar.hombrosafio.compat.cliente.ClienteArranque","ar.hombrosafio.FotosTodo",/' src/main/resources/fabric.mod.json
           sudo apt-get update -q >/dev/null; sudo apt-get install -yq xvfb libgl1-mesa-dri >/dev/null
-          timeout 1200 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClient --no-daemon > sal/cliente.txt 2>&1 || true; mkdir -p sal/fotos; find . -path ./sal -prune -o -name '*.png' -path '*screenshots*' -exec cp {} sal/fotos/ \; ; find . -path ./sal -prune -o -name 'crash-*client*.txt' -exec cp {} sal/ \; ; fi
+          sudo iptables -A OUTPUT -d 149.202.84.78 -j REJECT; timeout 1200 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClient --no-daemon > sal/cliente.txt 2>&1 || true; mkdir -p sal/fotos; find . -path ./sal -prune -o -name '*.png' -path '*screenshots*' -exec cp {} sal/fotos/ \; ; find . -path ./sal -prune -o -name 'crash-*client*.txt' -exec cp {} sal/ \; ; fi
           cd sal; gzip -f compila.txt; git init -q -b hombrosafio-1.21.1-todo-salida .; git add -A
           git -c user.name=github-actions -c user.email=noreply@github.com commit -qm "salida ${GITHUB_SHA}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" hombrosafio-1.21.1-todo-salida

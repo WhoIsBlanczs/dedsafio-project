@@ -267,6 +267,7 @@ def _ped():
     T=dict(lo['textures']);T.update(L(R+'assets/hombrosafio/models/block/chip_exchange_pedestal_lower.json').get('textures',{}))
     w(R+'assets/hombrosafio/models/item/chip_exchange_pedestal.json',{'gui_light':'side','textures':T,'elements':E,'display':d})
 _ped()
+w(R+'assets/hombrosafio/models/item/liquid_fat.json',{'parent':'minecraft:item/honey_bottle'})
 w(R+'assets/hombrosafio/models/item/leviatan_canoe.json',{'parent':'minecraft:item/dark_oak_boat'})
 _f=R+'assets/hombrosafio/models/item/comerciante_apagado.json';_j=L(_f);_j['parent']='builtin/entity';_j['gui_light']='side';w(_f,_j)
 _j=L(R+'assets/hombrosafio/modos.json')

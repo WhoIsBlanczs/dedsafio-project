@@ -25,7 +25,25 @@ import net.minecraft.world.level.Level;
 public final class WardenBowItem extends BowItem {
    public WardenBowItem(Properties properties) {
       super(properties);
-   }public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(Level level, Player player, InteractionHand hand) {
+   }
+
+   /** De fabrica lleva Poder VI e Infinidad; se ponen una sola vez. */
+   @Override
+   public void inventoryTick(ItemStack stack, Level level, net.minecraft.world.entity.Entity who, int slot, boolean selected) {
+      var data = stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY);
+      if (level instanceof ServerLevel && !data.contains("hs_de_fabrica")) {
+         var tag = data.copyTag();
+         tag.putBoolean("hs_de_fabrica", true);
+         stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(tag));
+         if (!stack.isEnchanted()) {
+            var all = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
+            stack.enchant(all.getHolderOrThrow(Enchantments.POWER), 6);
+            stack.enchant(all.getHolderOrThrow(Enchantments.INFINITY), 1);
+         }
+      }
+   }
+
+   public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(Level level, Player player, InteractionHand hand) {
       return ar.hombrosafio.compat.P.usar(this.use26(level, player, hand), player, hand);
    }
 
