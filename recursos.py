@@ -262,11 +262,12 @@ def _ped():
     for e in up['elements']:
         e=json.loads(json.dumps(e));e['from'][1]+=16;e['to'][1]+=16
         if 'rotation' in e:e['rotation']['origin'][1]+=16
-        E.append(e)
+        e['to'][1]=min(32,e['to'][1]);e['from'][1]=min(31.99,e['from'][1]);E.append(e)
     d={k:{'rotation':r,'translation':t,'scale':[s]*3} for k,r,t,s in [('gui',[30,225,0],[0,-3.5,0],.42),('ground',[0,0,0],[0,2,0],.22),('fixed',[0,180,0],[0,-4,0],.45),('thirdperson_righthand',[75,45,0],[0,1.5,0],.28),('thirdperson_lefthand',[75,315,0],[0,1.5,0],.28),('firstperson_righthand',[0,45,0],[0,-1,0],.3),('firstperson_lefthand',[0,225,0],[0,-1,0],.3)]}
     T=dict(lo['textures']);T.update(L(R+'assets/hombrosafio/models/block/chip_exchange_pedestal_lower.json').get('textures',{}))
     w(R+'assets/hombrosafio/models/item/chip_exchange_pedestal.json',{'gui_light':'side','textures':T,'elements':E,'display':d})
 _ped()
+w(R+'assets/hombrosafio/models/item/leviatan_canoe.json',{'parent':'minecraft:item/dark_oak_boat'})
 _f=R+'assets/hombrosafio/models/item/comerciante_apagado.json';_j=L(_f);_j['parent']='builtin/entity';_j['gui_light']='side';w(_f,_j)
 _j=L(R+'assets/hombrosafio/modos.json')
 for k in('hombrosafio:chip_exchange_pedestal','hombrosafio:comerciante_apagado'):_j.pop(k,None)

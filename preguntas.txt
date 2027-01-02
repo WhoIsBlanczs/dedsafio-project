@@ -1,16 +1,2 @@
-software.bernie.geckolib.renderer.GeoEntityRenderer
-software.bernie.geckolib.renderer.GeoArmorRenderer
-software.bernie.geckolib.renderer.GeoRenderer
-software.bernie.geckolib.renderer.GeoItemRenderer
-software.bernie.geckolib.renderer.layer.GeoRenderLayer
-software.bernie.geckolib.renderer.layer.BlockAndItemGeoLayer
 software.bernie.geckolib.model.GeoModel
-software.bernie.geckolib.animatable.client.GeoRenderProvider
-net.minecraft.client.renderer.LightTexture
-net.minecraft.client.renderer.FogRenderer
-net.minecraft.client.renderer.LevelRenderer
-net.minecraft.client.renderer.RenderType
-net.minecraft.client.renderer.RenderStateShard
-net.minecraft.client.renderer.ItemInHandRenderer
-net.minecraft.client.gui.Gui
-net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext
+software.bernie.geckolib.animation.AnimationState
