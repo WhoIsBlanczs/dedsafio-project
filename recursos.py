@@ -58,6 +58,7 @@ for f in glob.glob(O+'assets/*/items/*.json'):
 w(R+'assets/hombrosafio/tintes.json',TIN);w(R+'assets/hombrosafio/especiales.json',ESP)
 # ---- datos
 def ing(x):
+    if x=='minecraft:netherite_spear':x='minecraft:netherite_sword'
     if isinstance(x,list):return [ing(y) for y in x]
     return {'tag':x[1:]} if x.startswith('#') else {'item':x}
 def receta(j):
@@ -125,7 +126,11 @@ def dato(f,base):
         if j:w(D+r,j)
     elif t=='loot_table':
         j=nodo(j);j.setdefault('random_sequence',p[1]+':'+'/'.join(p[3:])[:-5]);w(D+r,j)
-    elif t=='advancement':w(D+r,arbol(j))
+    elif t=='advancement':
+        for c in j.get('criteria',{}).values():
+            x=c.get('conditions',{})
+            if 'recipes' in x:v=x.pop('recipes');x['recipe']=v if isinstance(v,str) else v[0]
+        w(D+r,arbol(j))
     elif t=='tags':
         k='/'.join(p[3:])[:-5]
         if k=='enchantment/tooltip_order':return
@@ -166,9 +171,10 @@ for q in sorted(glob.glob(O+'resourcepacks/*/')):
         if os.path.isfile(f):dato(f,q)
     w(D+'pack.mcmeta',{'pack':{'pack_format':48,'description':'Micosafio '+n}})
 D=R
-IDA=[]
+IDA=['hombrosafio:cube_drone','hombrosafio:cube_gunship','hombrosafio:cube_carrier','hombrosafio:cube_reactor']
 def eti(k,v):ETI[(R,'minecraft',k)]+=[{'id':x,'required':False} for x in v]
 eti('entity_type/can_breathe_under_water',['hombrosafio:leviatan','hombrosafio:leviatan_boss',*IDA])
+eti('item/netherite_tool_materials',['minecraft:netherite_ingot'])
 for k,v in ETI.items():
     if len(k)==4:continue
     w(k[0]+f'data/{k[1]}/tags/{k[2]}.json',{'replace':bool(ETI.get(k+('r',))),'values':v})

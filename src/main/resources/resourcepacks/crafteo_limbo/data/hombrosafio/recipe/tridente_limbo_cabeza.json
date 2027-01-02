@@ -1,1 +1,1 @@
-{"type":"minecraft:crafting_shaped","pattern":["LMT","NNN"," N "],"key":{"L":{"item":"minecraft:netherite_spear"},"M":{"item":"minecraft:mace"},"T":{"item":"minecraft:trident"},"N":{"item":"minecraft:netherite_ingot"}},"result":{"id":"hombrosafio:limbo_trident_head","count":1}}
+{"type":"minecraft:crafting_shaped","pattern":["LMT","NNN"," N "],"key":{"L":{"item":"minecraft:netherite_sword"},"M":{"item":"minecraft:mace"},"T":{"item":"minecraft:trident"},"N":{"item":"minecraft:netherite_ingot"}},"result":{"id":"hombrosafio:limbo_trident_head","count":1}}
