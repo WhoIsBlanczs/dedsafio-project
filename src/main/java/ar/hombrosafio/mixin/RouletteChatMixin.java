@@ -1,17 +1,12 @@
 package ar.hombrosafio.mixin;
 
 import ar.hombrosafio.RouletteChatGlint;
-import com.mojang.blaze3d.vertex.*;
-import java.util.*;
-import java.util.function.*;
-import net.minecraft.client.gui.*;
-import net.minecraft.client.renderer.*;
-import net.minecraft.util.*;
+import ar.hombrosafio.compat.cliente.*;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.phys.*;
-import org.joml.*;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 //CLIENTE
 @Mixin(net.minecraft.client.gui.components.ChatComponent.class)
