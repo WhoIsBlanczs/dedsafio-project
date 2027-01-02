@@ -72,7 +72,7 @@ public final class EnderBagItem extends Item {
    }
 
    public InteractionResult useOn(UseOnContext context) {
-      return (InteractionResult)(context.getPlayer() == null ? InteractionResult.PASS : this.use(context.getLevel(), context.getPlayer(), context.getHand()));
+      return (InteractionResult)(context.getPlayer() == null ? InteractionResult.PASS : this.use26(context.getLevel(), context.getPlayer(), context.getHand()));
    }
 
    public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip$, TooltipFlag flag) {

@@ -14,7 +14,7 @@ public class HombroafioMod implements ModInitializer {
    public static final Logger LOGGER = LoggerFactory.getLogger("hombroafio");
 
    public void onInitialize() {
-      LOGGER.info("Inicializando Micosafío Mod para Minecraft 26.3 con GeckoLib!");
+      LOGGER.info("Inicializando Micosafío Mod para Minecraft 1.21.1 con GeckoLib!");
       ModEntities.registerModEntities();
       ModBlocks.registerModBlocks();
       ModItems.registerModItems();

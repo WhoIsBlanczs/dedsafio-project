@@ -206,7 +206,7 @@ public final class HombrosafioTitleScreen extends ar.hombrosafio.compat.cliente.
 
       super.extractRenderState(g, mouseX, mouseY, partial);
       g.text(this.font, "Micosafío 4 · v" + HombrosafioClientConfig.getModVersion(), 12, this.height - 14, -1713188944);
-      String mcVer = "Minecraft 26.3 · Fabric";
+      String mcVer = "Minecraft 1.21.1 · Fabric";
       g.text(this.font, mcVer, this.width - this.font.width(mcVer) - 12, this.height - 14, 1728053247);
    }
 
