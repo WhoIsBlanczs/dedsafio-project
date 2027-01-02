@@ -15,7 +15,11 @@ public final class LeviatanCanoe extends Boat {
    public static final double[] SEAT = new double[]{-3.1, -1.9, -0.7, 0.5, 1.7, 2.9};
 
    public LeviatanCanoe(EntityType<? extends Boat> type, Level level) {
-      super(type, level, () -> Leviatan.CANOE_ITEM);
+      super(type, level);
+   }
+
+   public net.minecraft.world.item.Item getDropItem() {
+      return Leviatan.CANOE_ITEM;
    }
 
    protected int getMaxPassengers() {
@@ -28,7 +32,7 @@ public final class LeviatanCanoe extends Boat {
 
    protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
       int index = Math.clamp(this.getPassengers().indexOf(passenger), 0, 5);
-      return new Vec3(0.0, this.rideHeight(dimensions), SEAT[index]).yRot(-this.getYRot() * (float) (Math.PI / 180.0));
+      return new Vec3(0.0, dimensions.height() / 3.0F, SEAT[index]).yRot(-this.getYRot() * (float) (Math.PI / 180.0));
    }
 
    public boolean hurt(DamageSource source, float amount) {

@@ -206,7 +206,7 @@ public final class GlebaMobs {
 
    private static void egg(String name, EntityType<?> type) {
       ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Spaceflight.id(name + "_spawn_egg"));
-      SpawnEggItem egg = (SpawnEggItem)Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(type, 0xFFFFFF, 0xFFFFFF, new Properties()));
+      SpawnEggItem egg = (SpawnEggItem)Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem((EntityType<? extends net.minecraft.world.entity.Mob>)type, 0xFFFFFF, 0xFFFFFF, new Properties()));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register((ModifyEntries)out -> out.accept(egg));
    }
 

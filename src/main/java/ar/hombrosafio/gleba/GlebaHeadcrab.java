@@ -33,7 +33,6 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -53,7 +52,7 @@ public final class GlebaHeadcrab extends Monster {
       this.xpReward = 5;
    }
 
-   public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
+   public boolean checkSpawnRules(LevelAccessor level, net.minecraft.world.entity.MobSpawnType reason) {
       return RedPlanetWorld.is(this.level()) || super.checkSpawnRules(level, reason);
    }
 
@@ -147,7 +146,7 @@ public final class GlebaHeadcrab extends Monster {
                   this.setNoGravity(false);
                } else if (player.isAlive() && !player.isSpectator()) {
                   if (player.level() != this.level()) {
-                     this.teleport(
+                     ar.hombrosafio.compat.P.teleport(this, 
                         new DimensionTransition(
                            player.level(), player.getEyePosition().add(0.0, -0.18, 0.0), Vec3.ZERO, player.getYRot(), 0.0F, DimensionTransition.DO_NOTHING
                         )
@@ -176,7 +175,7 @@ public final class GlebaHeadcrab extends Monster {
                         );
                         if (ally != null) {
                            player.attack(ally);
-                           player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
+                           player.swing(InteractionHand.MAIN_HAND, true);
                         }
                      }
 

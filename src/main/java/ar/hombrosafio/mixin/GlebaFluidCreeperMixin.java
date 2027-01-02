@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GlebaFluidCreeperMixin {
    @Inject(method = "explodeCreeper", at = @At("HEAD"))
    private void hs$fluidHallucination(CallbackInfo ci) {
-      if (this instanceof YellowCreeper creeper && creeper.level() instanceof ServerLevel level) {
+      if ((Object)this instanceof YellowCreeper creeper && creeper.level() instanceof ServerLevel level) {
          for (ServerPlayer player : level.players()) {
             if (player.isAlive() && !player.isSpectator() && !player.isCreative() && creeper.distanceToSqr(player) < 64.0) {
                ServerPlayNetworking.send(player, new FluidHallucinationPayload());

@@ -182,7 +182,7 @@ public final class GulagFoundryArena {
          }
       } else {
          if (y == 111 && r2 >= 1225) {
-            return ((Block)Blocks.CUT_COPPER.waxed().pick(WeatherState.UNAFFECTED)).defaultBlockState();
+            return Blocks.WAXED_CUT_COPPER.defaultBlockState();
          }
 
          if (y == 112 && r2 >= 1444) {
@@ -193,7 +193,7 @@ public final class GulagFoundryArena {
             int px = (int)Math.round(36.0 * Math.cos(p * Math.PI / 4.0));
             int pz = (int)Math.round(36.0 * Math.sin(p * Math.PI / 4.0));
             if (Math.abs(x - px) <= 1 && Math.abs(z - pz) <= 1) {
-               return y % 8 == 0 ? ((Block)Blocks.CUT_COPPER.waxed().pick(WeatherState.UNAFFECTED)).defaultBlockState() : DARK;
+               return y % 8 == 0 ? Blocks.WAXED_CUT_COPPER.defaultBlockState() : DARK;
             }
 
             if (x == CENTERS[p][0] && z == CENTERS[p][1] && y >= 114) {

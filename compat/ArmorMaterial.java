@@ -19,7 +19,7 @@ public final class ArmorMaterial {
     private ArmorMaterial(int durabilidad, Map<ArmorType, Integer> defensa, int encanto, Holder<SoundEvent> sonido, float dureza, float empuje, Supplier<Ingredient> repara, ResourceLocation textura) {
         this.durabilidad = durabilidad; this.defensa = defensa; this.dureza = dureza; this.empuje = empuje;
         Map<ArmorItem.Type, Integer> m = new EnumMap<>(ArmorItem.Type.class); for (ArmorType t : ArmorType.values()) m.put(t.viejo, defensa.getOrDefault(t, 0));
-        holder = Registry.registerForHolder(BuiltInRegistries.ARMOR_MATERIAL, textura, new net.minecraft.world.item.ArmorMaterial(m, encanto, sonido, repara, List.of(new net.minecraft.world.item.ArmorMaterial.Layer(textura)), dureza, empuje)); }
+        holder = Registry.registerForHolder(BuiltInRegistries.ARMOR_MATERIAL, textura, new net.minecraft.world.item.ArmorMaterial(m, encanto, sonido, repara, (textura.getPath().startsWith("vacio_") ? List.of() : List.of(new net.minecraft.world.item.ArmorMaterial.Layer(textura))), dureza, empuje)); }
     public static Map<ArmorType, Integer> makeDefense(int botas, int piernas, int pecho, int casco, int cuerpo) { return Map.of(ArmorType.BOOTS, botas, ArmorType.LEGGINGS, piernas, ArmorType.CHESTPLATE, pecho, ArmorType.HELMET, casco, ArmorType.BODY, cuerpo); }
     public Item.Properties props(Item.Properties p, ArmorType t) { return p.durability(t.getDurability(durabilidad)); }
     public Item pieza(ArmorType t, Item.Properties p) { return new ArmorItem(holder, t.viejo, props(p, t)); }

@@ -94,7 +94,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.ClickEvent.RunCommand;
 import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
@@ -1526,7 +1525,7 @@ public final class Gulag {
                Component.literal(" [" + rating + "★] ")
                   .withStyle(
                      style -> style.withColor(score < 3 ? ChatFormatting.RED : (score == 3 ? ChatFormatting.YELLOW : ChatFormatting.GREEN))
-                        .withClickEvent(new RunCommand("/gulag buildbattle votar " + score + " " + buildBattle.number + " " + buildBattle.reviewIndex()))
+                        .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/gulag buildbattle votar " + score + " " + buildBattle.number + " " + buildBattle.reviewIndex()))
                   )
             );
          }
@@ -2638,7 +2637,7 @@ public final class Gulag {
       prepareRunner(p, spawn);
       normalizePillarHealth(p, true);
       p.setAbsorptionAmount(0.0F);
-      p.damageCooldownTime = 0;
+      p.invulnerableTime = 0;
       p.setAirSupply(p.getMaxAirSupply());
       p.containerMenu.setCarried(ItemStack.EMPTY);
       p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(SpaceSuit.HELMET));
@@ -3392,7 +3391,7 @@ public final class Gulag {
          p.getFoodData().setFoodLevel(18);
          p.getFoodData().setSaturation(0.0F);
          p.setAbsorptionAmount(0.0F);
-         p.damageCooldownTime = 0;
+         p.invulnerableTime = 0;
          runners.add(p.getUUID());
          floorStarts.put(p.getUUID(), p.position());
          ColiseoGulag.kit(p.getInventory(), 0, new ItemStack(Items.IRON_PICKAXE));

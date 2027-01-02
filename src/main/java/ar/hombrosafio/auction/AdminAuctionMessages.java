@@ -1,12 +1,11 @@
 package ar.hombrosafio.auction;
 
-import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 
 public final class AdminAuctionMessages {
-   public static final Resource FONT = new Resource(ResourceLocation.fromNamespaceAndPath("hombrosafio", "auction_chips"));
+   public static final ResourceLocation FONT = ResourceLocation.fromNamespaceAndPath("hombrosafio", "auction_chips");
 
    private AdminAuctionMessages() {
    }

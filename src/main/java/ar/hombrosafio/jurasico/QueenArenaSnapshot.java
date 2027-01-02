@@ -104,8 +104,8 @@ public final class QueenArenaSnapshot {
          if (P.getIntOr(d, "Version", 0) == 1
             && P.getLongOr(d, "Seed", 0L) == level.getSeed()
             && P.getStringOr(d, "Dimension", "").equals(level.dimension().location().toString())
-            && Arrays.equals((int[])d.getIntArray("Center").orElseThrow(), new int[]{center.getX(), center.getY(), center.getZ()})
-            && Arrays.equals((int[])d.getIntArray("Chunk").orElseThrow(), new int[]{chunk.x, chunk.z})
+            && Arrays.equals((int[])d.getIntArray("Center"), new int[]{center.getX(), center.getY(), center.getZ()})
+            && Arrays.equals((int[])d.getIntArray("Chunk"), new int[]{chunk.x, chunk.z})
             && P.getIntOr(d, "MinY", Integer.MIN_VALUE) == QueenArena.minY(center)) {
             ListTag entries = P.getListOrEmpty(d, "Palette");
             BlockState[] palette = new BlockState[entries.size()];
@@ -124,7 +124,7 @@ public final class QueenArenaSnapshot {
                palette[n++] = NbtUtils.readBlockState(level.registryAccess().lookupOrThrow(Registries.BLOCK), tag);
             }
 
-            int[] indices = (int[])d.getIntArray("States").orElseThrow();
+            int[] indices = (int[])d.getIntArray("States");
             if (indices.length == 35328 && palette.length != 0) {
                for (int i : indices) {
                   if (i < 0 || i >= palette.length) {

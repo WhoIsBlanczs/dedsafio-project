@@ -129,7 +129,7 @@ public class ModEntities {
    }
 
    private static void registerSpawns() {
-      Predicate<BiomeSelectionContext> dappledBiomeSelector = BiomeSelectors.includeByKey(new ResourceKey[]{Biomes.DAPPLED_FOREST});
+      Predicate<BiomeSelectionContext> dappledBiomeSelector = BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.BIRCH_FOREST, net.minecraft.world.level.biome.Biomes.OLD_GROWTH_BIRCH_FOREST);
       BiomeModifications.addSpawn(dappledBiomeSelector, MobCategory.MONSTER, DAPPLED_TREANT, 10, 1, 2);
       BiomeModifications.addSpawn(dappledBiomeSelector, MobCategory.MONSTER, DAPPLED_CREEPER, 50, 1, 2);
       BiomeModifications.addSpawn(dappledBiomeSelector, MobCategory.MONSTER, DAPPLED_ZOMBIE, 60, 2, 4);

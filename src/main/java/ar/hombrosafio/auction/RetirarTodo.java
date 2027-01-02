@@ -37,7 +37,7 @@ public final class RetirarTodo {
          int var6 = 0;
          int var7 = 0;
 
-         for (String var9 : var3) {
+         for (String var9 : (List<String>)var3) {
             ItemStack var10;
             try {
                var10 = var1.decode(var9);
@@ -49,7 +49,7 @@ public final class RetirarTodo {
 
             ArrayList var11 = new ArrayList();
 
-            for (ItemStack var13 : var4) {
+            for (ItemStack var13 : (Iterable<ItemStack>)var4) {
                var11.add(var13.copy());
             }
 

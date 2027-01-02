@@ -27,7 +27,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
-import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -62,7 +61,7 @@ public final class Distillation {
          )
       );
       TYPE = (BlockEntityType<DistillationEntity>)Registry.register(
-         BuiltInRegistries.BLOCK_ENTITY_TYPE, OilMachine.id("distillation_tower"), new BlockEntityType(DistillationEntity::new, Set.of(BLOCK))
+         BuiltInRegistries.BLOCK_ENTITY_TYPE, OilMachine.id("distillation_tower"), new BlockEntityType(DistillationEntity::new, Set.of(BLOCK), null)
       );
       ResourceKey<Item> ik = ResourceKey.create(Registries.ITEM, OilMachine.id("distillation_tower"));
       ITEM = (Item)Registry.register(BuiltInRegistries.ITEM, ik, new BlockItem(BLOCK, new net.minecraft.world.item.Item.Properties().stacksTo(1)));
@@ -160,7 +159,7 @@ public final class Distillation {
       }
 
       ItemStack portable = new ItemStack(ITEM);
-      portable.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(TYPE, e.saveWithoutMetadata(l.registryAccess())));
+      portable.set(DataComponents.BLOCK_ENTITY_DATA, ar.hombrosafio.compat.P.datosBloque(TYPE, e.saveWithoutMetadata(l.registryAccess())));
       OilMachine.edit(() -> {
          for (int i = 0; i < 3; i++) {
             if (l.getBlockState(base.above(i)).is(BLOCK)) {

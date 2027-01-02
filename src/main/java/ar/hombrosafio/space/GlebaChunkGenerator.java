@@ -1,6 +1,5 @@
 package ar.hombrosafio.space;
 
-import ar.hombrosafio.compat.P;
 import ar.hombrosafio.gleba.GlebaResources;
 import ar.hombrosafio.jurasico.JurassicTerrain;
 import ar.hombrosafio.space.GlebaTerrain.Column;
@@ -28,7 +27,7 @@ import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.level.levelgen.blending.Blender;
 
-public final class GlebaChunkGenerator extends ChunkGenerator {
+public final class GlebaChunkGenerator extends ar.hombrosafio.Generador {
    public static final MapCodec<GlebaChunkGenerator> CODEC = BiomeSource.CODEC.fieldOf("biome_source").xmap(GlebaChunkGenerator::new, g -> g.biomeSource);
 
    public GlebaChunkGenerator(BiomeSource source) {
@@ -66,16 +65,8 @@ public final class GlebaChunkGenerator extends ChunkGenerator {
       }
    }
 
-   public CompletableFuture<ChunkAccess> buildTerrain(
-      ChunkAccess chunk,
-      Blender blender,
-      RandomState random,
-      StructureManager structures,
-      BiomeManager biomes,
-      WorldGenRegion region,
-      Set<Holder<Biome>> possible
-   ) {
-      long seed = random.seed();
+   public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState random, StructureManager structures, ChunkAccess chunk) {
+      long seed = this.seed();
       MutableBlockPos pos = new MutableBlockPos();
       int minX = chunk.getPos().getMinBlockX();
       int minZ = chunk.getPos().getMinBlockZ();
@@ -85,7 +76,7 @@ public final class GlebaChunkGenerator extends ChunkGenerator {
             Column c = GlebaTerrain.column(seed, x, z);
 
             for (int y = 0; y <= Math.max(42, c.surface()); y++) {
-               P.setBlockState(chunk, pos.set(x, y, z), state(seed, x, y, z, c));
+               ar.hombrosafio.Generador.pon(chunk, pos.set(x, y, z), state(seed, x, y, z, c));
             }
          }
       }
@@ -109,7 +100,7 @@ public final class GlebaChunkGenerator extends ChunkGenerator {
          BlockPos p = new BlockPos(x, y, z);
          BlockState old = c.getBlockState(p);
          if (old.isAir() || old.is(GlebaContent.GRASS) || wood && (old.is(GlebaContent.CANOPY) || old.is(GlebaContent.BUD))) {
-            P.setBlockState(c, p, s);
+            ar.hombrosafio.Generador.pon(c, p, s);
          }
       }
    }
@@ -285,7 +276,7 @@ public final class GlebaChunkGenerator extends ChunkGenerator {
                         for (int dy = -5; dy <= 7; dy++) {
                            double q = dx * dx / 49.0 + dz * dz / 49.0 + dy * dy / 36.0;
                            if (q < 1.0 && inside(c, x + dx, y + dy, z + dz)) {
-                              P.setBlockState(c, new BlockPos(x + dx, y + dy, z + dz), Blocks.AIR.defaultBlockState());
+                              ar.hombrosafio.Generador.pon(c, new BlockPos(x + dx, y + dy, z + dz), Blocks.AIR.defaultBlockState());
                            }
                         }
                      }
@@ -296,7 +287,7 @@ public final class GlebaChunkGenerator extends ChunkGenerator {
                         for (int dz = -2; dz <= 2; dz++) {
                            for (int dy = 0; dy < 6; dy++) {
                               if (dx * dx + dz * dz <= 5 && inside(c, x + side * 3 + dx, y + dy - 3, z + dz)) {
-                                 P.setBlockState(c, new BlockPos(x + side * 3 + dx, y + dy - 3, z + dz), GlebaResources.LUNG_MEMBRANE.defaultBlockState());
+                                 ar.hombrosafio.Generador.pon(c, new BlockPos(x + side * 3 + dx, y + dy - 3, z + dz), GlebaResources.LUNG_MEMBRANE.defaultBlockState());
                               }
                            }
                         }
@@ -305,7 +296,7 @@ public final class GlebaChunkGenerator extends ChunkGenerator {
 
                   for (int side : new int[]{-1, 1}) {
                      if (inside(c, x + side * 3, y, z)) {
-                        P.setBlockState(c, new BlockPos(x + side * 3, y, z), GlebaResources.LUNG.defaultBlockState());
+                        ar.hombrosafio.Generador.pon(c, new BlockPos(x + side * 3, y, z), GlebaResources.LUNG.defaultBlockState());
                      }
                   }
                }
@@ -314,7 +305,7 @@ public final class GlebaChunkGenerator extends ChunkGenerator {
       }
    }
 
-   protected MapCodec<? extends ChunkGenerator> codec() {
+   protected MapCodec<? extends ar.hombrosafio.Generador> codec() {
       return CODEC;
    }
 
@@ -331,16 +322,16 @@ public final class GlebaChunkGenerator extends ChunkGenerator {
    }
 
    public int getBaseHeight(int x, int z, Types t, LevelHeightAccessor a, RandomState r) {
-      return (t != Types.OCEAN_FLOOR_WG && t != Types.OCEAN_FLOOR ? Math.max(42, GlebaTerrain.surface(r.seed(), x, z)) : GlebaTerrain.surface(r.seed(), x, z))
+      return (t != Types.OCEAN_FLOOR_WG && t != Types.OCEAN_FLOOR ? Math.max(42, GlebaTerrain.surface(this.seed(), x, z)) : GlebaTerrain.surface(this.seed(), x, z))
          + 1;
    }
 
    public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor a, RandomState r) {
       BlockState[] states = new BlockState[320];
-      Column column = GlebaTerrain.column(r.seed(), x, z);
+      Column column = GlebaTerrain.column(this.seed(), x, z);
 
       for (int y = 0; y < states.length; y++) {
-         states[y] = state(r.seed(), x, y, z, column);
+         states[y] = state(this.seed(), x, y, z, column);
       }
 
       return new NoiseColumn(0, states);
@@ -352,9 +343,9 @@ public final class GlebaChunkGenerator extends ChunkGenerator {
    public void addDebugScreenInfo(List<String> out, RandomState r, BlockPos p) {
       out.add(
          "Gleba: meseta="
-            + GlebaTerrain.column(r.seed(), p.getX(), p.getZ()).plateau()
+            + GlebaTerrain.column(this.seed(), p.getX(), p.getZ()).plateau()
             + ", suelo="
-            + GlebaTerrain.floor(r.seed(), p.getX(), p.getZ())
+            + GlebaTerrain.floor(this.seed(), p.getX(), p.getZ())
             + ", mar blanco=42"
       );
    }

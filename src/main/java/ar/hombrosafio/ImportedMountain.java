@@ -93,7 +93,7 @@ public final class ImportedMountain {
                         this.palette = new BlockState[count];
 
                         for (int i = 0; i < count; i++) {
-                           this.palette[i] = BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK, in.readUTF(), false).blockState();
+                           this.palette[i] = BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK.asLookup(), in.readUTF(), false).blockState();
                         }
 
                         this.columns = new short[this.total()][];
@@ -325,7 +325,7 @@ public final class ImportedMountain {
             }
          }
 
-         for (CompoundTag saved : (List)this.tiles.getOrDefault(cursor, List.of())) {
+         for (CompoundTag saved : (List<CompoundTag>)(List)this.tiles.getOrDefault(cursor, List.of())) {
             pos.setY(data.y + P.getIntOr(saved, "y", 0));
             BlockEntity entity = level.getBlockEntity(pos);
             if (entity != null) {
@@ -333,7 +333,7 @@ public final class ImportedMountain {
                tag.putInt("x", x);
                tag.putInt("y", pos.getY());
                tag.putInt("z", z);
-               entity.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), tag));
+               entity.loadWithComponents(tag, level.registryAccess());
                entity.setChanged();
                level.sendBlockUpdated(pos, entity.getBlockState(), entity.getBlockState(), 2);
             }
@@ -378,18 +378,18 @@ public final class ImportedMountain {
    }
 
    public void placeBiomes(ServerLevel level, Data d, int cursor) {
-      Registry<Biome> registry = level.registryAccess().lookupOrThrow(Registries.BIOME);
+      Registry<Biome> registry = level.registryAccess().registryOrThrow(Registries.BIOME);
       ArrayList<Holder<Biome>> holders = new ArrayList();
 
       for (String name : this.biomeNames) {
-         holders.add(registry.getOrThrow(ResourceKey.create(Registries.BIOME, ResourceLocation.parse(name))));
+         holders.add(registry.getHolderOrThrow(ResourceKey.create(Registries.BIOME, ResourceLocation.parse(name))));
       }
 
       int cw = Math.floorDiv(d.x + this.minX + this.width - 1, 16) - Math.floorDiv(d.x + this.minX, 16) + 1;
       int cx = Math.floorDiv(d.x + this.minX, 16) + cursor % cw;
       int cz = Math.floorDiv(d.z + this.minZ, 16) + cursor / cw;
       LevelChunk chunk = level.getChunk(cx, cz);
-      chunk.fillBiomesFromNoise((qx, qy, qz) -> {
+      chunk.fillBiomesFromNoise((qx, qy, qz, muestra) -> {
          int dx = qx * 4 + 2 - d.x;
          int dz = qz * 4 + 2 - d.z;
          int dy = qy * 4 + 2 - d.y;

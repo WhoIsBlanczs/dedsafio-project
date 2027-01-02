@@ -31,7 +31,6 @@ import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.ContainerUser;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -81,7 +80,7 @@ public final class GlebaChest {
          BuiltInRegistries.ITEM, itemKey, new BlockItem(BLOCK, P.useBlockDescriptionPrefix(new net.minecraft.world.item.Item.Properties()))
       );
       TYPE = (BlockEntityType<GlebaChest.Entity>)Registry.register(
-         BuiltInRegistries.BLOCK_ENTITY_TYPE, Spaceflight.id("gleba_chest"), new BlockEntityType(GlebaChest.Entity::new, Set.of(BLOCK))
+         BuiltInRegistries.BLOCK_ENTITY_TYPE, Spaceflight.id("gleba_chest"), new BlockEntityType(GlebaChest.Entity::new, Set.of(BLOCK), null)
       );
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register((ModifyEntries)out -> out.accept(ITEM));
    }
@@ -160,6 +159,10 @@ public final class GlebaChest {
    }
 
    public static final class ChestBlock extends BaseEntityBlock {
+   protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+      return simpleCodec(p$ -> this);
+   }
+
       public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
       public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
       private static final VoxelShape SHAPE = Block.box(0.5, 0.0, 1.5, 15.5, 15.0, 15.5);
@@ -182,7 +185,7 @@ public final class GlebaChest {
       }
 
       protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
-         Containers.updateNeighboursAfterDestroy(state, level, pos);
+         level.updateNeighbourForOutputSignal(pos, state.getBlock());
       }
 
       protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
@@ -249,8 +252,8 @@ public final class GlebaChest {
       protected void saveAdditional(net.minecraft.nbt.CompoundTag output$, net.minecraft.core.HolderLookup.Provider r$) {
       ValueOutput output = new ValueOutput(output$, r$);
          super.saveAdditional(output$, r$);
-         if (!this.trySaveLootTable(output)) {
-            ContainerHelper.saveAllItems(output, this.items);
+         if (!this.trySaveLootTable(output.tag())) {
+            ar.hombrosafio.compat.P.saveAllItems(output, this.items);
          }
       }
 
@@ -258,8 +261,8 @@ public final class GlebaChest {
       ValueInput input = new ValueInput(input$, r$);
          super.loadAdditional(input$, r$);
          this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-         if (!this.tryLoadLootTable(input)) {
-            ContainerHelper.loadAllItems(input, this.items);
+         if (!this.tryLoadLootTable(input.tag())) {
+            ar.hombrosafio.compat.P.loadAllItems(input, this.items);
          }
       }
 
@@ -283,22 +286,19 @@ public final class GlebaChest {
          return ChestMenu.threeRows(id, inventory, this);
       }
 
-      public void startOpen(ContainerUser user) {
-         if (!this.remove && !user.getLivingEntity().isSpectator()) {
+      public void startOpen(Player user) {
+         if (!this.remove && !user.isSpectator()) {
             this.openers
-               .incrementOpeners(user.getLivingEntity(), this.getLevel(), this.getBlockPos(), this.getBlockState(), user.getContainerInteractionRange());
+               .incrementOpeners(user, this.getLevel(), this.getBlockPos(), this.getBlockState());
          }
       }
 
-      public void stopOpen(ContainerUser user) {
-         if (!this.remove && !user.getLivingEntity().isSpectator()) {
-            this.openers.decrementOpeners(user.getLivingEntity(), this.getLevel(), this.getBlockPos(), this.getBlockState());
+      public void stopOpen(Player user) {
+         if (!this.remove && !user.isSpectator()) {
+            this.openers.decrementOpeners(user, this.getLevel(), this.getBlockPos(), this.getBlockState());
          }
       }
 
-      public List<ContainerUser> getEntitiesWithContainerOpen() {
-         return this.openers.getEntitiesWithContainerOpen(this.getLevel(), this.getBlockPos());
-      }
 
       void recheckOpen() {
          if (!this.remove) {

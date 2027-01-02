@@ -29,7 +29,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -74,7 +73,7 @@ public final class OilMachine {
          )
       );
       TYPE = (BlockEntityType<OilPumpEntity>)Registry.register(
-         BuiltInRegistries.BLOCK_ENTITY_TYPE, id("oil_extractor"), new BlockEntityType(OilPumpEntity::new, Set.of(BLOCK))
+         BuiltInRegistries.BLOCK_ENTITY_TYPE, id("oil_extractor"), new BlockEntityType(OilPumpEntity::new, Set.of(BLOCK), null)
       );
       ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id("oil_extractor"));
       ITEM = (Item)Registry.register(
@@ -201,7 +200,7 @@ public final class OilMachine {
          Direction facing = (Direction)e.getBlockState().getValue(OilPumpBlock.FACING);
          closeViewers(e);
          ItemStack portable = new ItemStack(ITEM);
-         portable.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(TYPE, e.saveWithoutMetadata(level.registryAccess())));
+         portable.set(DataComponents.BLOCK_ENTITY_DATA, ar.hombrosafio.compat.P.datosBloque(TYPE, e.saveWithoutMetadata(level.registryAccess())));
          edit(() -> {
             for (int i = 0; i < 18; i++) {
                BlockPos p = OilPumpBlock.part(base, facing, i);

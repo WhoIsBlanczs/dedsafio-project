@@ -57,7 +57,7 @@ public final class PrimitiveBagItem extends Item {
    public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip$, TooltipFlag flag) {
       Consumer<Component> tooltip = tooltip$::add;
       super.appendHoverText(stack, context, tooltip$, flag);
-      long occupied = ((ItemContainerContents)stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY)).nonEmptyItemCopyStream().count();
+      long occupied = ((ItemContainerContents)stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY)).nonEmptyStream().count();
       tooltip.accept(Component.translatable("tooltip.hombrosafio.bag.capacity", new Object[]{occupied, this.capacity}).withStyle(ChatFormatting.GRAY));
       tooltip.accept(Component.translatable("tooltip.hombrosafio.primitive_bag.open").withStyle(ChatFormatting.GRAY));
    }

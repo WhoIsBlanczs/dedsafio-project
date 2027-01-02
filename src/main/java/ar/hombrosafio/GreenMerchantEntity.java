@@ -129,7 +129,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
       }
    }
 
-   protected void updateTrades(ServerLevel level) {
+   protected void updateTrades() {
       this.offers = GreenMerchants.createOffers(this.kind, this.merchantXp, this.dailyUses, this.catalog());
    }
 
@@ -330,7 +330,6 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
    private void syncTradingMenu() {
       if (this.getTradingPlayer() instanceof ServerPlayer player && player.containerMenu instanceof MerchantMenu menu) {
          player.sendMerchantOffers(menu.containerId, this.getOffers(), GreenMerchants.levelForXp(this.merchantXp), this.merchantXp, true, this.canRestock());
-         menu.updateSellItem();
          menu.broadcastChanges();
       }
    }
@@ -401,7 +400,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
    public ItemStack collectedItem() {
       this.restockForNewDay();
       ItemStack item = new ItemStack(GreenMerchants.DORMANT_ITEM);
-      TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, this.level().registryAccess());
+      TagValueOutput output = TagValueOutput.createWithContext(null, this.level().registryAccess());
       this.writeMerchantState(output);
       item.set(DataComponents.CUSTOM_DATA, CustomData.of(output.buildResult()));
       item.set(DataComponents.MAX_STACK_SIZE, 1);
@@ -415,7 +414,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
    public void initializeFromItem(ItemStack item, ServerPlayer placer) {
       CustomData data = (CustomData)item.get(DataComponents.CUSTOM_DATA);
       if (data != null && data.copyTag().contains("HombrosafioMerchantKind")) {
-         this.readMerchantState(TagValueInput.create(ProblemReporter.DISCARDING, this.level().registryAccess(), data.copyTag()));
+         this.readMerchantState(TagValueInput.create(null, this.level().registryAccess(), data.copyTag()));
       }
 
       if (this.owner == null) {
@@ -483,7 +482,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
       return null;
    }
 
-   public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
+   public boolean checkSpawnRules(LevelAccessor level, net.minecraft.world.entity.MobSpawnType reason) {
       return reason == EntitySpawnReason.SPAWN_ITEM_USE
          || reason == EntitySpawnReason.DISPENSER
          || reason == EntitySpawnReason.COMMAND

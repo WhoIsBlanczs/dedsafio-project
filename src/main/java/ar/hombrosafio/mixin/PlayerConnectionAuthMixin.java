@@ -5,7 +5,6 @@ import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
-import net.minecraft.server.permissions.LevelBasedPermissionSet;
 import net.minecraft.server.players.PlayerList;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,11 +19,11 @@ public abstract class PlayerConnectionAuthMixin {
    }
 
    @Inject(
-      method = "sendPlayerPermissionLevel(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/server/permissions/LevelBasedPermissionSet;)V",
+      method = "sendPlayerPermissionLevel(Lnet/minecraft/server/level/ServerPlayer;I)V",
       at = @At("HEAD"),
       cancellable = true
    )
-   private void hs$hideOperatorPacketBeforeLogin(ServerPlayer player, LevelBasedPermissionSet permissions, CallbackInfo ci) {
+   private void hs$hideOperatorPacketBeforeLogin(ServerPlayer player, int permissions, CallbackInfo ci) {
       if (!AuthManager.getInstance().isAuthenticated(player)) {
          player.connection.send(new ClientboundEntityEventPacket(player, (byte)24));
          ci.cancel();

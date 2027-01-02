@@ -30,7 +30,7 @@ public final class EndAccess {
    }
 
    public static CompoundTag redirectSavedPlayer(CompoundTag original) {
-      if (closed() && ((String)original.getString("Dimension").orElse("")).equals(Level.END.location().toString())) {
+      if (closed() && original.getString("Dimension").equals(Level.END.location().toString())) {
          CompoundTag redirected = original.copy();
          redirected.putString("Dimension", Level.OVERWORLD.location().toString());
          redirected.remove("Pos");
@@ -52,7 +52,7 @@ public final class EndAccess {
       if (blocked(player.level()) && !player.isRemoved()) {
          player.setCamera(null);
          player.stopRiding();
-         if (player.teleport(exit(player)) != null) {
+         if (ar.hombrosafio.compat.P.teleport(player, exit(player)) != null) {
             player.fallDistance = (float)(0.0);
          }
       }

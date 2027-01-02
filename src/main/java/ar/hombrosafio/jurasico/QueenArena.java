@@ -50,9 +50,7 @@ import net.minecraft.world.phys.AABB;
 public final class QueenArena {
    public static final int SCAN_BUDGET = 6000;
    public static final int WRITE_BUDGET = 1200;
-   private static final TicketType BUILD_TICKET = (TicketType)Registry.register(
-      BuiltInRegistries.TICKET_TYPE, JurassicContent.id("queen_arena_build"), new TicketType(80L, 14)
-   );
+   private static final TicketType<ChunkPos> BUILD_TICKET = ar.hombrosafio.compat.P.boleto(JurassicContent.id("queen_arena_build"), 80L);
    private static final Gson JSON = new GsonBuilder().setPrettyPrinting().create();
    private static MinecraftServer server;
    private static QueenArena.Job job;
@@ -275,13 +273,13 @@ public final class QueenArena {
       }
 
       BlockPos target = player.blockPosition();
-      check(player.level(), target);
+      check((ServerLevel)player.level(), target);
       dimension = player.level().dimension();
       center = target.immutable();
       original = "";
       lastArena = "";
       snapshotComplete = false;
-      return prepare(player.level(), true, player.getUUID());
+      return prepare((ServerLevel)player.level(), true, player.getUUID());
    }
 
    private static void check(ServerLevel level, BlockPos location) {

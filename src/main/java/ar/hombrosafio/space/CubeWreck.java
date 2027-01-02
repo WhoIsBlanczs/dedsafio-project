@@ -77,7 +77,7 @@ public final class CubeWreck {
    public static final int BOUND = 75;
    static final int COLUMNS_PER_TICK = 300;
    static final int OPS_PER_TICK = 16000;
-   private static final TicketType TICKET = (TicketType)Registry.register(BuiltInRegistries.TICKET_TYPE, Spaceflight.id("cube_wreck"), new TicketType(0L, 14));
+   private static final TicketType<ChunkPos> TICKET = ar.hombrosafio.compat.P.boleto(Spaceflight.id("cube_wreck"), 0L);
    private static final BlockState AIR = Blocks.AIR.defaultBlockState();
    private static CubeWreck.Job job;
    private static CubeWreck.Undo undo;
@@ -275,8 +275,8 @@ public final class CubeWreck {
                }
                break;
             case DECOR:
-               CubeWreck.Plan plan = (CubeWreck.Plan)j.plan.join();
-               decor(j, plan);
+               CubeWreck.Plan plan2 = (CubeWreck.Plan)j.plan.join();
+               decor(j, plan2);
                save(j);
                j.result = new CubeWreck.Result(j.center(), j.ground, plan.chests, j.before.size());
                P.removeTicketWithRadius(j.level.getChunkSource(), TICKET, j.chunk(), 10);
@@ -918,8 +918,8 @@ public final class CubeWreck {
          palette[n++] = NbtUtils.readBlockState(level.registryAccess().lookupOrThrow(Registries.BLOCK), t);
       }
 
-      long[] pos = (long[])d.getLongArray("Pos").orElseThrow();
-      int[] state = (int[])d.getIntArray("States").orElseThrow();
+      long[] pos = (long[])d.getLongArray("Pos");
+      int[] state = (int[])d.getIntArray("States");
       if (pos.length != state.length) {
          throw new IllegalStateException("copia incompleta");
       }
@@ -938,7 +938,7 @@ public final class CubeWreck {
          }
       }
 
-      int[] at = (int[])d.getIntArray("At").orElseThrow();
+      int[] at = (int[])d.getIntArray("At");
       return new CubeWreck.Undo(level, file, pos, state, palette, entities, new ChunkPos(at[0] >> 4, at[2] >> 4));
    }
 

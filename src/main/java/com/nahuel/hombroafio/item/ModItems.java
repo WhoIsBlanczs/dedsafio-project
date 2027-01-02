@@ -1,8 +1,7 @@
 package com.nahuel.hombroafio.item;
 
+import ar.hombrosafio.compat.ArmorMaterial;
 import ar.hombrosafio.compat.ArmorType;
-import net.minecraft.world.item.ArmorMaterials;
-import net.minecraft.world.item.ArmorMaterial;
 import com.nahuel.hombroafio.HombroafioMod;
 import com.nahuel.hombroafio.block.ModBlocks;
 import com.nahuel.hombroafio.entity.ModEntities;
@@ -21,7 +20,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.Item.Properties;
-import net.minecraft.world.item.equipment.EquipmentAssets;
 
 public class ModItems {
    public static final Item VOID_STALKER_SPAWN_EGG = registerSpawnEgg("void_stalker_spawn_egg", ModEntities.VOID_STALKER);
@@ -38,23 +36,23 @@ public class ModItems {
    public static final Item DAPPLED_TREANT_SPAWN_EGG = registerSpawnEgg("dappled_treant_spawn_egg", ModEntities.DAPPLED_TREANT);
    public static final ArmorMaterial SULFUR_ARMOR_MATERIAL = new ArmorMaterial(
       37,
-      ArmorMaterials.makeDefense(3, 6, 8, 3, 11),
+      ArmorMaterial.makeDefense(3, 6, 8, 3, 11),
       15,
       SoundEvents.ARMOR_EQUIP_NETHERITE,
       3.0F,
       0.1F,
-      ItemTags.REPAIRS_NETHERITE_ARMOR,
-      ResourceKey.create(EquipmentAssets.ROOT_ID, ResourceLocation.fromNamespaceAndPath("hombroafio", "sulfur"))
+      net.minecraft.world.item.Items.NETHERITE_INGOT,
+      ResourceLocation.fromNamespaceAndPath("hombroafio", "sulfur")
    );
    public static final ArmorMaterial DAPPLED_ARMOR_MATERIAL = new ArmorMaterial(
       35,
-      ArmorMaterials.makeDefense(3, 6, 8, 3, 11),
+      ArmorMaterial.makeDefense(3, 6, 8, 3, 11),
       15,
       SoundEvents.ARMOR_EQUIP_GENERIC,
       2.5F,
       0.1F,
-      ItemTags.REPAIRS_COPPER_ARMOR,
-      ResourceKey.create(EquipmentAssets.ROOT_ID, ResourceLocation.fromNamespaceAndPath("hombroafio", "dappled"))
+      net.minecraft.world.item.Items.COPPER_INGOT,
+      ResourceLocation.fromNamespaceAndPath("hombroafio", "dappled")
    );
    public static final Item PRIMORDIAL_ELIXIR = registerItem(
       "primordial_elixir", new PrimordialElixirItem(new Properties())
@@ -89,19 +87,19 @@ public class ModItems {
    private static Item registerSpawnEgg(String name, EntityType<?> entityType) {
       ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("hombroafio", name));
       Properties properties = new Properties()/*huevo:entityType*/;
-      return (Item)Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(properties));
+      return (Item)Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem((EntityType<? extends net.minecraft.world.entity.Mob>)entityType, 0xFFFFFF, 0xFFFFFF, properties));
    }
 
    private static Item registerArmorItem(String name, ArmorType armorType) {
       ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("hombroafio", name));
-      Properties properties = new Properties().fireResistant().humanoidArmor(SULFUR_ARMOR_MATERIAL, armorType);
-      return (Item)Registry.register(BuiltInRegistries.ITEM, key, new SulfurArmorItem(properties));
+      Properties properties = new Properties().fireResistant();
+      return (Item)Registry.register(BuiltInRegistries.ITEM, key, new SulfurArmorItem(SULFUR_ARMOR_MATERIAL, armorType, properties));
    }
 
    private static Item registerDappledArmorItem(String name, ArmorType armorType) {
       ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("hombroafio", name));
-      Properties properties = new Properties().fireResistant().humanoidArmor(DAPPLED_ARMOR_MATERIAL, armorType);
-      return (Item)Registry.register(BuiltInRegistries.ITEM, key, new DappledArmorItem(properties));
+      Properties properties = new Properties().fireResistant();
+      return (Item)Registry.register(BuiltInRegistries.ITEM, key, new DappledArmorItem(DAPPLED_ARMOR_MATERIAL, armorType, properties));
    }
 
    public static void registerModItems() {

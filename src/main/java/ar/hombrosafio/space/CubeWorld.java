@@ -740,7 +740,7 @@ public final class CubeWorld {
             away = away.lengthSqr() < 0.01 ? new Vec3(0.0, 1.0, 0.0) : away.normalize();
             P.hurtServer(p, level, level.damageSources().explosion(null, null), 30.0F);
             p.setDeltaMovement(away.scale(3.0));
-            p.needsSync = true;
+            p.hasImpulse = true;
             p.sendSystemMessage(Component.literal("\ud83d\udca5 El Cubo Phora explotó con vos adentro.").withColor(16734810));
          }
 

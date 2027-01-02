@@ -57,10 +57,6 @@ public class CubeReactor extends Monster {
    public void push(double x, double y, double z) {
    }
 
-   public boolean canBreatheUnderwater() {
-      return true;
-   }
-
    public boolean causeFallDamage(double distance, float multiplier, DamageSource source) {
       return false;
    }
@@ -74,7 +70,7 @@ public class CubeReactor extends Monster {
    }
 
    public boolean isInvulnerableTo(DamageSource source) {
-      return CubeWorld.sealed(level.getServer()) && !source.is(DamageTypes.GENERIC_KILL) || super.isInvulnerableTo(source);
+      return CubeWorld.sealed(this.level().getServer()) && !source.is(DamageTypes.GENERIC_KILL) || super.isInvulnerableTo(source);
    }
 
    public void tick() {
@@ -117,7 +113,7 @@ public class CubeReactor extends Monster {
                         away = away.lengthSqr() < 0.01 ? new Vec3(0.0, 1.0, 0.0) : away.normalize();
                         P.hurtServer(p, l, this.damageSources().indirectMagic(this, this), 6.0F);
                         p.setDeltaMovement(away.scale(1.6));
-                        p.needsSync = true;
+                        p.hasImpulse = true;
                      }
                   }
                }
@@ -150,7 +146,7 @@ public class CubeReactor extends Monster {
 
    public boolean hurt(DamageSource source, float amount) {
       if (!(this.level() instanceof net.minecraft.server.level.ServerLevel level)) return false;
-      if (CubeWorld.sealed(level.getServer()) && source.getEntity() instanceof Player p) {
+      if (CubeWorld.sealed(this.level().getServer()) && source.getEntity() instanceof Player p) {
          P.sendOverlayMessage(p, Component.literal("El núcleo está sellado: hacen falta los cuatro generadores.").withColor(16763238));
          return false;
       }
@@ -190,7 +186,7 @@ public class CubeReactor extends Monster {
             }));
          }
 
-         for (ItemStack stack : loot) {
+         for (ItemStack stack : (Iterable<ItemStack>)(Object)loot) {
             ItemEntity item = new ItemEntity(l, var10.x, var10.y, var10.z, stack);
             Vec3 dir = new Vec3(r.nextDouble() - 0.5, r.nextDouble() - 0.5, r.nextDouble() - 0.5).normalize();
             item.setDeltaMovement(dir.scale(0.12));

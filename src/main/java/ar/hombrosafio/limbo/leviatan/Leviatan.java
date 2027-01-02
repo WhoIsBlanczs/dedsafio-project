@@ -56,7 +56,7 @@ public final class Leviatan {
       HAZARD = type("leviatan_hazard", Builder.of(LeviatanHazard::new, MobCategory.MISC).sized(0.1F, 0.1F).clientTrackingRange(16).updateInterval(100).noSave());
       CANOE = type("leviatan_canoe", P.noLootTable(Builder.of(LeviatanCanoe::new, MobCategory.MISC)).sized(2.2F, 0.6F).eyeHeight(0.6F).clientTrackingRange(10));
       ResourceKey<Item> item = ResourceKey.create(Registries.ITEM, Limbo.id("leviatan_canoe"));
-      CANOE_ITEM = (Item)Registry.register(BuiltInRegistries.ITEM, item, new BoatItem(CANOE, new Properties().stacksTo(1).rarity(Rarity.RARE)));
+      CANOE_ITEM = (Item)Registry.register(BuiltInRegistries.ITEM, item, new CanoaItem(new Properties().stacksTo(1).rarity(Rarity.RARE)));
 
       for (Attack attack : Attack.values()) {
          ResourceKey<Item> id = ResourceKey.create(Registries.ITEM, Limbo.id("leviatan_control_" + attack.id));

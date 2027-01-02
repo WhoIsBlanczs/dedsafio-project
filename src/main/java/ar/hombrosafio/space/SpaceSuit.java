@@ -1,7 +1,7 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.ArmorMaterial;
 import ar.hombrosafio.compat.ArmorType;
-import net.minecraft.world.item.ArmorMaterial;
 import ar.hombrosafio.compat.TooltipDisplay;
 import ar.hombrosafio.config.Settings;
 import ar.hombrosafio.space.OxygenTanks.Tank;
@@ -28,9 +28,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
-import net.minecraft.world.item.equipment.EquipmentAsset;
-import net.minecraft.world.item.equipment.EquipmentAssets;
-import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.phys.Vec3;
 
 public final class SpaceSuit {
@@ -39,7 +36,7 @@ public final class SpaceSuit {
    public static Item LEGGINGS;
    public static Item BOOTS;
    public static final int OXYGEN = 6000;
-   public static final ResourceKey<EquipmentAsset> ASSET = ResourceKey.create(EquipmentAssets.ROOT_ID, Spaceflight.id("space_suit"));
+   public static final net.minecraft.resources.ResourceLocation ASSET = Spaceflight.id("space_suit");
    public static final double SUIT_PUSH = 0.045;
    public static final double SUIT_MAX = 1.0;
    public static final double BARE_PUSH = 0.008;
@@ -63,13 +60,10 @@ public final class SpaceSuit {
       LEGGINGS = piece("space_suit_leggings", ArmorType.LEGGINGS, material);
       BOOTS = piece("space_suit_boots", ArmorType.BOOTS, material);
       ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Spaceflight.id("space_suit_chestplate"));
-      Equippable equip = Equippable.builder(EquipmentSlot.CHEST).setEquipSound(SoundEvents.ARMOR_EQUIP_IRON).setAsset(ASSET).setDamageOnHurt(false).build();
       CHESTPLATE = (Item)Registry.register(
          BuiltInRegistries.ITEM,
          key,
-         new SpaceSuit.Chest(
-            new Properties().humanoidArmor(material, ArmorType.CHESTPLATE).durability(6000).component(DataComponents.EQUIPPABLE, equip)
-         )
+         new SpaceSuit.Chest(material, new Properties())
       );
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register((ModifyEntries)out -> {
          out.accept(HELMET);
@@ -81,7 +75,7 @@ public final class SpaceSuit {
 
    private static Item piece(String name, ArmorType type, ArmorMaterial material) {
       ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Spaceflight.id(name));
-      return (Item)Registry.register(BuiltInRegistries.ITEM, key, new SpaceSuit.Piece(new Properties().humanoidArmor(material, type)));
+      return (Item)Registry.register(BuiltInRegistries.ITEM, key, new SpaceSuit.Piece(material, type, new Properties()));
    }
 
    public static boolean fullSuit(LivingEntity who) {
@@ -169,8 +163,9 @@ public final class SpaceSuit {
    }
 
    public static final class Chest extends Tank {
-      public Chest(Properties p) {
-         super(p);
+      public Chest(ArmorMaterial material, Properties p) {
+         super(material.holder, p.durability(6000));
+         this.traje = material;
       }
 
       public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip$, TooltipFlag flag) {
@@ -178,11 +173,17 @@ public final class SpaceSuit {
          super.appendHoverText(stack, context, tooltip$, flag);
          tooltip.accept(SpaceSuit.HINT);
       }
+
+      private final ArmorMaterial traje;
+
+      public net.minecraft.world.item.component.ItemAttributeModifiers getDefaultAttributeModifiers() {
+         return this.traje.createAttributes(ArmorType.CHESTPLATE);
+      }
    }
 
-   public static final class Piece extends Item {
-      public Piece(Properties p) {
-         super(p);
+   public static final class Piece extends net.minecraft.world.item.ArmorItem {
+      public Piece(ArmorMaterial material, ArmorType type, Properties p) {
+         super(material.holder, type.viejo, material.props(p, type));
       }
 
       public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip$, TooltipFlag flag) {

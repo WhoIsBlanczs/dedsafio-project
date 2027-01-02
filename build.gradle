@@ -11,6 +11,7 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${System.getenv('FAPI')}"
 }
 loom {
+    accessWidenerPath = file("src/main/resources/hombrosafio.accesswidener")
     mixin { useLegacyMixinAp = false }
     runs {
         server { vmArg '-Dfabric-api.gametest'; vmArg '-Dhombro.prueba=true'; vmArg "-Dhombro.sal=${rootDir}/sal"; runDir 'run' }

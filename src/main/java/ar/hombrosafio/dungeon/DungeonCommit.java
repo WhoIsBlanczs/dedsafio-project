@@ -35,7 +35,7 @@ final class DungeonCommit {
       } else {
          if (i.commitFuture == null) {
             SimpleRegionStorage regions = ((DungeonEntityStorageAccessor)entities.hs$dungeonEntityStorage()).hs$dungeonRegions();
-            i.commitFuture = CompletableFuture.allOf(new CompletableFuture[]{level.getChunkSource().chunkMap.synchronize(true), regions.synchronize(true)});
+            i.commitFuture = CompletableFuture.allOf(new CompletableFuture[]{((ar.hombrosafio.mixin.ChunkStorageAccessor)level.getChunkSource().chunkMap).hs$worker().synchronize(true), regions.synchronize(true)});
             return false;
          }
 

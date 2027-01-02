@@ -52,11 +52,11 @@ public final class NetheriteHammer {
       ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("hombrosafio", "netherite_hammer"));
       ITEM = (Item)Registry.register(BuiltInRegistries.ITEM, key, new NetheriteHammer.HammerItem(new Properties().stacksTo(1).fireResistant()));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register((ModifyEntries)output -> output.accept(ITEM));
-      CreativeModeTabEvents.MODIFY_OUTPUT_ALL.register((ModifyOutputAll)(tab, output) -> {
+      net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.MODIFY_ENTRIES_ALL.register((net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.ModifyEntriesAll)(tab, output) -> {
          output.getDisplayStacks().removeIf(NetheriteHammer::isEmptyEnchantedBook);
          output.getSearchTabStacks().removeIf(NetheriteHammer::isEmptyEnchantedBook);
       });
-      UseItemCallback.EVENT.register((UseItemCallback)(player, level, hand) -> use(player, null));
+      UseItemCallback.EVENT.register(ar.hombrosafio.compat.P.usar((ar.hombrosafio.compat.P.Usar)(player, level, hand) -> use(player, null)));
       UseBlockCallback.EVENT.register((UseBlockCallback)(player, level, hand, hit) -> use(player, null));
       UseEntityCallback.EVENT.register((UseEntityCallback)(player, level, hand, entity, hit) -> use(player, entity instanceof Player target ? target : null));
    }

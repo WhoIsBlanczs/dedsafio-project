@@ -155,9 +155,9 @@ public final class Casino {
 
          TOKEN = CHIPS[ChipTier.ORANGE.ordinal()];
          ENTITY_TYPE = (BlockEntityType<SlotMachineEntity>)Registry.register(
-            BuiltInRegistries.BLOCK_ENTITY_TYPE, MACHINE_ID, new BlockEntityType(SlotMachineEntity::new, Set.of(MACHINE))
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, MACHINE_ID, new BlockEntityType(SlotMachineEntity::new, Set.of(MACHINE), null)
          );
-         ServerChunkEvents.CHUNK_LOAD.register((Load)(level, chunk, generated) -> queueChunkUpgrade(level, chunk));
+         ServerChunkEvents.CHUNK_LOAD.register((Load)(level, chunk) -> queueChunkUpgrade(level, chunk));
          ServerChunkEvents.CHUNK_UNLOAD.register((Unload)(level, chunk) -> UPGRADES.remove(new Casino.UpgradeKey(level, chunk.getPos())));
          ServerEntityEvents.ENTITY_LOAD
             .register(
@@ -648,7 +648,7 @@ public final class Casino {
 
    private static ItemStack enchantedArmor(ServerLevel level, int symbol) {
       ItemStack stack = new ItemStack(symbolItem(symbol));
-      Registry<Enchantment> registry = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+      Registry<Enchantment> registry = level.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
       LinkedHashMap<ResourceKey<Enchantment>, Integer> enchantments = new LinkedHashMap();
       enchantments.put(Enchantments.PROTECTION, 4);
       enchantments.put(Enchantments.UNBREAKING, 3);
@@ -668,7 +668,7 @@ public final class Casino {
          enchantments.put(Enchantments.SOUL_SPEED, 3);
       }
 
-      enchantments.forEach((key, value) -> stack.enchant(registry.getOrThrow(key), value));
+      enchantments.forEach((key, value) -> stack.enchant(registry.getHolderOrThrow(key), value));
       return stack;
    }
 
@@ -680,7 +680,7 @@ public final class Casino {
          .toList();
       Reference<Enchantment> enchantment = (Reference<Enchantment>)choices.get(level.getRandom().nextInt(choices.size()));
       int bookLevel = Math.clamp(jackpot ? 4L : 2L, ((Enchantment)enchantment.value()).getMinLevel(), ((Enchantment)enchantment.value()).getMaxLevel());
-      return EnchantmentHelper.createBook(new EnchantmentInstance(enchantment, bookLevel));
+      return net.minecraft.world.item.EnchantedBookItem.createForEnchantment(new EnchantmentInstance(enchantment, bookLevel));
    }
 
    private static ItemStack namedFork() {

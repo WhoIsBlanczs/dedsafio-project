@@ -68,7 +68,7 @@ public final class PaginasMercado {
       for (int var4 : new int[]{45, 46}) {
          ItemStack var5 = var0.getContainer().getItem(var4);
          if (!var5.isEmpty() && var5.getItem() == Items.ARROW) {
-            var5.set(DataComponents.ITEM_MODEL, ResourceLocation.withDefaultNamespace("air"));
+            var5.set(ar.hombrosafio.compat.Componentes.ITEM_MODEL, ResourceLocation.withDefaultNamespace("air"));
          } else if (var5.getItem() == Items.GLASS_PANE) {
             var0.getContainer().setItem(var4, ItemStack.EMPTY);
          }

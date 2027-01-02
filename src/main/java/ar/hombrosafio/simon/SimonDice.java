@@ -1,7 +1,7 @@
 package ar.hombrosafio.simon;
 
 import ar.hombrosafio.compat.P;
-import net.minecraft.client.player.Input;
+import ar.hombrosafio.compat.Input;
 import ar.hombrosafio.auth.AuthManager;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -390,7 +390,7 @@ public final class SimonDice {
          case ABAJO -> p.getXRot() >= 50.0F;
          case NORTE -> Direction.fromYRot(p.getYRot()) == Direction.NORTH;
          case MANO_VACIA -> p.getMainHandItem().isEmpty();
-         case TIERRA -> below.is(BlockTags.DIRT) || below.is(BlockTags.GRASS_BLOCKS) || below.is(Blocks.DIRT_PATH) || below.is(Blocks.FARMLAND);
+         case TIERRA -> below.is(BlockTags.DIRT) || below.is(Blocks.DIRT_PATH) || below.is(Blocks.FARMLAND);
          case PIEDRA -> below.is(BlockTags.BASE_STONE_OVERWORLD) || below.is(BlockTags.STONE_BRICKS);
          case MADERA -> below.is(BlockTags.PLANKS) || below.is(BlockTags.LOGS) || below.is(BlockTags.WOODEN_SLABS) || below.is(BlockTags.WOODEN_STAIRS);
          case ARENA -> below.is(BlockTags.SAND);

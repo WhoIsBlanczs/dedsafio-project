@@ -20,7 +20,7 @@ public final class PreservationFruit {
    private static final String DEATH = "hs_preservation_death";
    public static final AttachmentType<Integer> REMAINING = AttachmentRegistry.create(
       JurassicContent.id("inventory_preservation_ticks"),
-      builder -> builder.persistent(Codec.intRange(0, 72000)).syncWith(ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.targetOnly(), 20)
+      builder -> builder.persistent(Codec.intRange(0, 72000)).syncWith((net.minecraft.network.codec.StreamCodec)ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.targetOnly())
    );
 
    private PreservationFruit() {

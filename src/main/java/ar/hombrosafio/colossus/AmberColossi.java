@@ -44,9 +44,6 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.Item.Properties;
-import net.minecraft.world.item.component.BlocksAttacks;
-import net.minecraft.world.item.component.BlocksAttacks.DamageReduction;
-import net.minecraft.world.item.component.BlocksAttacks.ItemDamageFunction;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -106,20 +103,7 @@ public final class AmberColossi implements ModInitializer {
                .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)
                .component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY)
                .component(DataComponents.BASE_COLOR, DyeColor.ORANGE)
-               .equippableUnswappable(EquipmentSlot.OFFHAND)
-               .delayedComponent(
-                  DataComponents.BLOCKS_ATTACKS,
-                  context -> new BlocksAttacks(
-                     0.25F,
-                     1.0F,
-                     List.of(new DamageReduction(90.0F, Optional.empty(), 0.0F, 1.0F)),
-                     new ItemDamageFunction(3.0F, 1.0F, 1.0F),
-                     Optional.of(context.getOrThrow(DamageTypeTags.BYPASSES_SHIELD)),
-                     Optional.of(SoundEvents.SHIELD_BLOCK),
-                     Optional.of(SoundEvents.SHIELD_BREAK)
-                  )
-               )
-               .component(DataComponents.BREAK_SOUND, SoundEvents.SHIELD_BREAK)
+               
          )
       );
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register((ModifyEntries)out -> out.accept(EGG));

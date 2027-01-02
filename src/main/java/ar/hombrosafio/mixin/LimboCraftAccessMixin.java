@@ -35,7 +35,7 @@ public class LimboCraftAccessMixin {
          Optional<RecipeHolder<CraftingRecipe>> recipe = level.getServer()
             .getRecipeManager()
             .getRecipeFor(RecipeType.CRAFTING, input.asCraftInput(), level, hint);
-         if (!recipe.isEmpty() && LimboAccess.hiddenRecipe(((RecipeHolder)recipe.get()).id().location())) {
+         if (!recipe.isEmpty() && LimboAccess.hiddenRecipe(((RecipeHolder)recipe.get()).id())) {
             result.setRecipeUsed(null);
             result.setItem(0, ItemStack.EMPTY);
             menu.setRemoteSlot(0, ItemStack.EMPTY);

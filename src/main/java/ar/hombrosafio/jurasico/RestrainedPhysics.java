@@ -1,6 +1,6 @@
 package ar.hombrosafio.jurasico;
 
-import net.minecraft.client.player.Input;
+import ar.hombrosafio.compat.Input;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.MoverType;

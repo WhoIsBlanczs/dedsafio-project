@@ -104,8 +104,7 @@ public final class SulfurProgression {
                ResourceLocation.withDefaultNamespace("container/slot/leggings"),
                ResourceLocation.withDefaultNamespace("container/slot/boots")
             ),
-            List.of(ResourceLocation.withDefaultNamespace("container/slot/ingot")),
-            new Properties()
+            List.of(ResourceLocation.withDefaultNamespace("container/slot/ingot"))
          )
       );
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register((ModifyEntries)o -> o.accept(ORE_ITEM));
@@ -163,7 +162,7 @@ public final class SulfurProgression {
    static void reward(LivingEntity mob, DamageSource damage) {
       if (mob.level() instanceof ServerLevel level && P.entityTags(mob).contains("hs_sulfur") && !P.entityTags(mob).contains("hs_sulfur_paid")) {
          if (damage.getEntity() instanceof ServerPlayer || P.getLastHurtByPlayerMemoryTime(mob) > 0 && P.getLastHurtByPlayer(mob) instanceof ServerPlayer) {
-            if ((Boolean)level.getGameRules().get(GameRules.MOB_DROPS)) {
+            if (level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
                mob.addTag("hs_sulfur_paid");
                level.addFreshEntity(new ItemEntity(level, mob.getX(), mob.getY() + 0.5, mob.getZ(), new ItemStack(CORE)));
             }

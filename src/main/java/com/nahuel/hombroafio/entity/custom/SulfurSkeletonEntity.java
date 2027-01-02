@@ -37,7 +37,7 @@ public class SulfurSkeletonEntity extends Skeleton implements GeoEntity {
       return Skeleton.createAttributes().add(Attributes.MAX_HEALTH, 24.0).add(Attributes.MOVEMENT_SPEED, 0.25);
    }
 
-   public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, SpawnGroupData spawnGroupData) {
+   public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, net.minecraft.world.entity.MobSpawnType spawnReason, SpawnGroupData spawnGroupData) {
       SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnReason, spawnGroupData);
       this.populateDefaultEquipmentSlots(level.getRandom(), difficulty);
       this.reassessWeaponGoal();

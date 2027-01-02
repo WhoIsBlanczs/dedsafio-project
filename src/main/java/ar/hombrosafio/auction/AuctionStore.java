@@ -114,7 +114,7 @@ public final class AuctionStore {
       }
 
       CompoundTag nbt = NbtIo.readCompressed(playerFile, NbtAccounter.unlimitedHeap());
-      return P.getListOrEmpty(nbt, "Tags").stream().anyMatch(tag -> ((String)P.asString(tag).orElse("")).equals(marker));
+      return P.getListOrEmpty(nbt, "Tags").stream().anyMatch(tag -> P.asString(tag).equals(marker));
    }
 
    private void load() throws IOException {

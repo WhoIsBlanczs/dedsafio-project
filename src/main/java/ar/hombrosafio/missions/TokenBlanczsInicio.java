@@ -11,7 +11,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 public final class TokenBlanczsInicio implements ModInitializer {
    public void onInitialize() {
       ResourceKey var1 = ResourceKey.create(Registries.ITEM, DailyMissions.id("token_blanczs"));
-      ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register((ModifyEntries)var1x -> var1x.accept(var0));
+      ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register((ModifyEntries)var1x -> var1x.accept((net.minecraft.world.level.ItemLike)TokenHombro.ITEM));
       ServerTickEvents.END_SERVER_TICK.register(TokenBlanczs::tic);
    }
 }

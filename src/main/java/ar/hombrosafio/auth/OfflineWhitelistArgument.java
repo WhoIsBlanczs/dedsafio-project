@@ -37,12 +37,11 @@ public final class OfflineWhitelistArgument extends GameProfileArgument {
 
          try {
             if (name.startsWith("@")) {
-               Collection<NameAndId> targets = original.getNames(source);
-               return this.removing ? OfflineWhitelist.removalTargets(source.getServer(), targets) : targets;
+               Collection<NameAndId> targets = ar.hombrosafio.compat.P.perfiles(original.getNames(source));
+               return (this.removing ? OfflineWhitelist.removalTargets(source.getServer(), targets) : targets).stream().map(NameAndId::perfil).toList();
             } else {
-               return (Collection)(this.removing
-                  ? OfflineWhitelist.removalTargets(source.getServer(), name)
-                  : List.of(OfflineWhitelist.resolve(source.getServer(), name)));
+               Collection<NameAndId> uno = this.removing ? OfflineWhitelist.removalTargets(source.getServer(), name) : List.of(OfflineWhitelist.resolve(source.getServer(), name));
+               return uno.stream().map(NameAndId::perfil).toList();
             }
          } catch (IllegalArgumentException | IllegalStateException e) {
             throw new SimpleCommandExceptionType(Component.literal(e.getMessage())).create();

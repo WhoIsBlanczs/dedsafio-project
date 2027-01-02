@@ -269,7 +269,7 @@ public final class ColiseoGulag {
    static void cleanup(ServerLevel var0) {
       AABB var1 = new AABB(10446.0, 90.0, 8146.0, 10547.0, 160.0, 8239.0);
 
-      for (Entity var3 : new ArrayList(var0.getEntities((Entity)null, var1, var0x -> !(var0x instanceof Player)))) {
+      for (Entity var3 : new ArrayList<>(var0.getEntities((Entity)null, var1, var0x -> !(var0x instanceof Player)))) {
          var3.discard();
       }
    }
@@ -311,10 +311,10 @@ public final class ColiseoGulag {
 
    private static void regeneracion(ServerLevel var0) {
       if (regenAntes == null) {
-         regenAntes = (Boolean)var0.getGameRules().get(GameRules.NATURAL_HEALTH_REGENERATION);
+         regenAntes = var0.getGameRules().getBoolean(GameRules.RULE_NATURAL_REGENERATION);
          regenNivel = var0;
          if (!regenAntes) {
-            var0.getGameRules().set(GameRules.NATURAL_HEALTH_REGENERATION, true, var0.getServer());
+            var0.getGameRules().getRule(GameRules.RULE_NATURAL_REGENERATION).set(true, var0.getServer());
          }
       }
    }
@@ -322,7 +322,7 @@ public final class ColiseoGulag {
    static void cerrar(MinecraftServer var0) {
       if (regenAntes != null) {
          if (!regenAntes && var0 != null && regenNivel.getServer() == var0) {
-            regenNivel.getGameRules().set(GameRules.NATURAL_HEALTH_REGENERATION, false, var0);
+            regenNivel.getGameRules().getRule(GameRules.RULE_NATURAL_REGENERATION).set(false, var0);
          }
 
          regenAntes = null;

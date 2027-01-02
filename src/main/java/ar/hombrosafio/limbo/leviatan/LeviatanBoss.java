@@ -156,7 +156,7 @@ public final class LeviatanBoss extends PathfinderMob {
       ServerTickEvents.END_SERVER_TICK.register((EndTick)server -> {
          serverTicks++;
 
-         for (LeviatanBoss boss : new ArrayList(SHOWN)) {
+         for (LeviatanBoss boss : new ArrayList<>(SHOWN)) {
             if (boss.isRemoved() || serverTicks - boss.lastTick > 5L) {
                boss.hideBar();
             }
@@ -285,7 +285,7 @@ public final class LeviatanBoss extends PathfinderMob {
    }
 
    private boolean landed(boolean hurt) {
-      this.damageCooldownTime = 0;
+      this.invulnerableTime = 0;
       return hurt;
    }
 
@@ -297,10 +297,6 @@ public final class LeviatanBoss extends PathfinderMob {
             ? false
             : this.landed(super.hurt(source, amount));
       }
-   }
-
-   public boolean canBreatheUnderwater() {
-      return true;
    }
 
    public boolean isPushedByFluid() {
@@ -395,7 +391,7 @@ public final class LeviatanBoss extends PathfinderMob {
          this.lastTick = serverTicks;
          ServerBossEvent bar = this.bar();
 
-         for (ServerPlayer p : new ArrayList(bar.getPlayers())) {
+         for (ServerPlayer p : new ArrayList<>(bar.getPlayers())) {
             if (!viewers.contains(p)) {
                bar.removePlayer(p);
             }
@@ -888,7 +884,7 @@ public final class LeviatanBoss extends PathfinderMob {
    private void tickHazards(ServerLevel l, List<LivingEntity> players) {
       double floor = this.floor();
       Vec3 c = this.center();
-      Iterator<LeviatanBoss.Charge> it = this.charges.iterator();
+      Iterator<?> it = this.charges.iterator();
 
       while (it.hasNext()) {
          LeviatanBoss.Charge ch = (LeviatanBoss.Charge)it.next();
@@ -1003,7 +999,7 @@ public final class LeviatanBoss extends PathfinderMob {
          this.waves.clear();
          this.tides.clear();
 
-         for (Entity e : new ArrayList(
+         for (Entity e : new ArrayList<>(
             l.getEntitiesOfClass(Entity.class, this.getBoundingBox().inflate(160.0), ex -> P.entityTags(ex).contains(this.ownerTag()))
          )) {
             e.discard();

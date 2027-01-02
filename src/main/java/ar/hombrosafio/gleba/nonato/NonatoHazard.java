@@ -39,7 +39,7 @@ public final class NonatoHazard extends Entity {
    private static final EntityDataAccessor<Integer> START = SynchedEntityData.defineId(NonatoHazard.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Float> A = SynchedEntityData.defineId(NonatoHazard.class, EntityDataSerializers.FLOAT);
    private static final EntityDataAccessor<Float> B = SynchedEntityData.defineId(NonatoHazard.class, EntityDataSerializers.FLOAT);
-   private static final EntityDataAccessor<Vector3fc> ORIGIN = SynchedEntityData.defineId(NonatoHazard.class, EntityDataSerializers.VECTOR3);
+   private static final EntityDataAccessor<Vector3f> ORIGIN = SynchedEntityData.defineId(NonatoHazard.class, EntityDataSerializers.VECTOR3);
 
    public NonatoHazard(EntityType<? extends NonatoHazard> type, Level level) {
       super(type, level);

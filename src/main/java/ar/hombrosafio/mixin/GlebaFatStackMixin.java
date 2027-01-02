@@ -18,17 +18,17 @@ public abstract class GlebaFatStackMixin {
    @Shadow
    @Final
    @Mutable
-   private Holder<Item> item;
+   private Item item;
    @Shadow
    @Final
    @Mutable
    private PatchedDataComponentMap components;
 
-   @Inject(method = "<init>(Lnet/minecraft/core/Holder;ILnet/minecraft/core/component/PatchedDataComponentMap;)V", at = @At("RETURN"))
-   private void hs$canonicalGlebaResource(Holder<Item> original, int count, PatchedDataComponentMap originalComponents, CallbackInfo ci) {
-      Item canonical = GlebaResources.canonicalItem((Item)this.item.value());
-      if (canonical != this.item.value()) {
-         this.item = canonical.builtInRegistryHolder();
+   @Inject(method = "<init>(Lnet/minecraft/world/level/ItemLike;ILnet/minecraft/core/component/PatchedDataComponentMap;)V", at = @At("RETURN"))
+   private void hs$canonicalGlebaResource(net.minecraft.world.level.ItemLike original, int count, PatchedDataComponentMap originalComponents, CallbackInfo ci) {
+      Item canonical = GlebaResources.canonicalItem(this.item);
+      if (canonical != this.item) {
+         this.item = canonical;
          this.components = PatchedDataComponentMap.fromPatch(this.item.components(), this.components.asPatch());
       }
    }

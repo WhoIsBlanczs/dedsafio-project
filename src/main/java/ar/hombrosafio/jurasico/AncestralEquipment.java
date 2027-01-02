@@ -1,15 +1,14 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.ToolMaterial;
+import ar.hombrosafio.compat.ArmorMaterial;
 import ar.hombrosafio.compat.ArmorType;
-import net.minecraft.world.item.ArmorMaterial;
 import java.util.Map;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.ToolMaterial;
-import net.minecraft.world.item.equipment.EquipmentAssets;
 
 public final class AncestralEquipment {
    public static final ToolMaterial CRYSTAL = new ToolMaterial(
@@ -23,7 +22,7 @@ public final class AncestralEquipment {
       4.0F,
       0.15F,
       TagKey.create(Registries.ITEM, JurassicContent.id("repairs_jungle_armor")),
-      ResourceKey.create(EquipmentAssets.ROOT_ID, JurassicContent.id("jungle"))
+      JurassicContent.id("jungle")
    );
 
    private AncestralEquipment() {

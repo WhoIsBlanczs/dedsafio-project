@@ -1,6 +1,5 @@
 package ar.hombrosafio.limbo;
 
-import ar.hombrosafio.compat.P;
 import com.mojang.serialization.MapCodec;
 import java.util.List;
 import java.util.Set;
@@ -23,7 +22,7 @@ import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.level.levelgen.blending.Blender;
 
-public final class LimboChunkGenerator extends ChunkGenerator {
+public final class LimboChunkGenerator extends ar.hombrosafio.Generador {
    public static final MapCodec<LimboChunkGenerator> CODEC = BiomeSource.CODEC.fieldOf("biome_source").xmap(LimboChunkGenerator::new, g -> g.biomeSource);
    private volatile LimboChunkGenerator.Plan plan;
 
@@ -41,20 +40,12 @@ public final class LimboChunkGenerator extends ChunkGenerator {
       return p.layout;
    }
 
-   protected MapCodec<? extends ChunkGenerator> codec() {
+   protected MapCodec<? extends ar.hombrosafio.Generador> codec() {
       return CODEC;
    }
 
-   public CompletableFuture<ChunkAccess> buildTerrain(
-      ChunkAccess chunk,
-      Blender blender,
-      RandomState random,
-      StructureManager structures,
-      BiomeManager biomes,
-      WorldGenRegion region,
-      Set<Holder<Biome>> possible
-   ) {
-      LimboLayout layout = this.layout(random.seed());
+   public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState random, StructureManager structures, ChunkAccess chunk) {
+      LimboLayout layout = this.layout(this.seed());
       MutableBlockPos pos = new MutableBlockPos();
 
       for (int x = chunk.getPos().getMinBlockX(); x <= chunk.getPos().getMaxBlockX(); x++) {
@@ -62,7 +53,7 @@ public final class LimboChunkGenerator extends ChunkGenerator {
             for (int y = 0; y < 160; y++) {
                BlockState s = layout.state(x, y, z);
                if (!s.isAir()) {
-                  P.setBlockState(chunk, pos.set(x, y, z), s);
+                  ar.hombrosafio.Generador.pon(chunk, pos.set(x, y, z), s);
                }
             }
          }
@@ -85,7 +76,7 @@ public final class LimboChunkGenerator extends ChunkGenerator {
    }
 
    public int getBaseHeight(int x, int z, Types type, LevelHeightAccessor a, RandomState r) {
-      LimboLayout l = this.layout(r.seed());
+      LimboLayout l = this.layout(this.seed());
 
       for (int y = 159; y >= 0; y--) {
          if (type.isOpaque().test(l.state(x, y, z))) {
@@ -98,7 +89,7 @@ public final class LimboChunkGenerator extends ChunkGenerator {
 
    public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor a, RandomState r) {
       BlockState[] s = new BlockState[160];
-      LimboLayout l = this.layout(r.seed());
+      LimboLayout l = this.layout(this.seed());
 
       for (int y = 0; y < 160; y++) {
          s[y] = l.state(x, y, z);

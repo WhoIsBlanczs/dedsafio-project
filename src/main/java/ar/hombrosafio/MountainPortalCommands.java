@@ -164,7 +164,7 @@ final class MountainPortalCommands {
          return fail(source, "Primero colocá ese portal con /micosafio admin portal " + name + ".");
       }
 
-      if (!MountainPortal.safe(player.level(), player.blockPosition())) {
+      if (!MountainPortal.safe((ServerLevel)player.level(), player.blockPosition())) {
          return fail(source, "Elegí un punto con suelo firme y dos bloques libres, sin agua ni lava.");
       }
 
@@ -205,7 +205,7 @@ final class MountainPortalCommands {
          return fail(source, "Ese extremo no está configurado.");
       }
 
-      MountainPortal.removePanel(player.level(), endpoint);
+      MountainPortal.removePanel((ServerLevel)player.level(), endpoint);
       if (name.equals("cima")) {
          config.cima = null;
       } else {

@@ -41,7 +41,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
-import net.minecraft.core.particles.ExplosionParticleInfo;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -58,7 +57,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.BossEvent.BossBarColor;
 import net.minecraft.world.BossEvent.BossBarOverlay;
@@ -534,7 +532,6 @@ public final class RedDisasters {
             ExplosionInteraction.BLOCK,
             ParticleTypes.EXPLOSION,
             ParticleTypes.EXPLOSION_EMITTER,
-            WeightedList.builder().add(new ExplosionParticleInfo(ParticleTypes.LARGE_SMOKE, 0.35F, 0.6F)).build(),
             SoundEvents.GENERIC_EXPLODE
          );
 

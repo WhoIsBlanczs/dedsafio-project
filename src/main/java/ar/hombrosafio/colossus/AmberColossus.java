@@ -350,7 +350,7 @@ public final class AmberColossus extends PathfinderMob implements GeoEntity {
    }
 
    private void smash(ServerLevel level, AABB area, int budget) {
-      if (!Dungeons.guardian(this) && (Boolean)level.getGameRules().get(GameRules.MOB_GRIEFING)) {
+      if (!Dungeons.guardian(this) && level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
          int removed = 0;
 
          for (BlockPos pos : BlockPos.betweenClosed(

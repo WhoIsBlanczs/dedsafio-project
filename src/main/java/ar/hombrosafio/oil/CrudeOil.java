@@ -37,7 +37,7 @@ public abstract class CrudeOil extends FlowingFluid {
       return OilMachine.CRUDE;
    }
 
-   protected boolean canConvertToSource(ServerLevel l) {
+   protected boolean canConvertToSource(net.minecraft.world.level.Level l) {
       return false;
    }
 

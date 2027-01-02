@@ -44,7 +44,6 @@ public final class ModeratorAccess {
          file = null;
       });
       if (FabricLoader.getInstance().isModLoaded("fabric-permissions-api-v0")) {
-         LedgerModeratorPermissions.register();
       }
    }
 

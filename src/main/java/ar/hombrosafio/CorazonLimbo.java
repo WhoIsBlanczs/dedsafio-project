@@ -21,7 +21,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
-import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.level.Level;
 
 public final class CorazonLimbo extends Item {
@@ -67,7 +66,7 @@ public final class CorazonLimbo extends Item {
          BuiltInRegistries.ITEM,
          var0,
          new CorazonLimbo(
-            new Properties().food(sinHambre()).component(DataComponents.CONSUMABLE, Consumable.builder().consumeSeconds(1.6F).build())
+            new Properties().food(ar.hombrosafio.compat.P.comida(sinHambre(), 1.6F))
          )
       );
    }

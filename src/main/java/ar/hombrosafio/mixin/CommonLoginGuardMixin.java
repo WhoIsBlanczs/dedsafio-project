@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class CommonLoginGuardMixin {
    @Inject(method = {"handleCustomPayload", "handleCustomClickAction"}, at = @At("HEAD"), cancellable = true)
    private void hs$guardCustomActions(CallbackInfo ci) {
-      if (this instanceof ServerGamePacketListenerImpl listener && !AuthManager.getInstance().isAuthenticated(listener.player)) {
+      if ((Object)this instanceof ServerGamePacketListenerImpl listener && !AuthManager.getInstance().isAuthenticated(listener.player)) {
          ci.cancel();
       }
    }

@@ -1,6 +1,6 @@
 package ar.hombrosafio.jurasico;
 
-import net.minecraft.client.player.Input;
+import ar.hombrosafio.compat.Input;
 import ar.hombrosafio.auth.AuthManager;
 import java.util.List;
 import java.util.Map;

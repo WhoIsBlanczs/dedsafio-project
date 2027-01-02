@@ -105,7 +105,7 @@ public final class JurassicTravel {
          DECORATIONS.clear();
          NOTICES.clear();
       });
-      ServerChunkEvents.CHUNK_LOAD.register((Load)(level, chunk, generated) -> {
+      ServerChunkEvents.CHUNK_LOAD.register((Load)(level, chunk) -> {
          if (level.dimension().equals(Level.OVERWORLD)) {
             chunk.findBlocks(state -> state.is(JurassicContent.block("rope_anchor")) && state.getValue(RotatedPillarBlock.AXIS) == Axis.Y, (pos, state) -> {
                if (chunk.getBlockState(pos.above()).is(JurassicContent.block("transition_mist"))) {

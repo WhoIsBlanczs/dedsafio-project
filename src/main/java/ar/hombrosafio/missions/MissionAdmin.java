@@ -456,7 +456,7 @@ public final class MissionAdmin {
                      yield var17;
                   } else if (MissionRewards.openEditor(player, null, m.id())) {
                      LoggerFactory.getLogger("MissionAdmin").info("{} abrió los premios de la misión {}", P.name(player.getGameProfile()), m.day());
-                     Object var18 = null;
+                     MissionAdmin.Result var18 = null;
                      yield var18;
                   } else {
                      MissionAdmin.Result var19 = MissionAdmin.Result.fail("No se pudo abrir el editor de premios.");

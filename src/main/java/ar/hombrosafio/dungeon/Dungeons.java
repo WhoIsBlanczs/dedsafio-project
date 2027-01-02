@@ -75,9 +75,7 @@ public final class Dungeons {
    public static final int MAX_WRITES = 800;
    private static final long NANOS = 7000000L;
    private static final Gson JSON = new GsonBuilder().setPrettyPrinting().create();
-   private static final TicketType BUILD_TICKET = (TicketType)Registry.register(
-      BuiltInRegistries.TICKET_TYPE, ResourceLocation.fromNamespaceAndPath("hombrosafio", "dungeon_build"), new TicketType(80L, 14)
-   );
+   private static final TicketType<ChunkPos> BUILD_TICKET = ar.hombrosafio.compat.P.boleto(ResourceLocation.fromNamespaceAndPath("hombrosafio", "dungeon_build"), 80L);
    private static MinecraftServer server;
    private static Path file;
    private static DungeonData data = new DungeonData();

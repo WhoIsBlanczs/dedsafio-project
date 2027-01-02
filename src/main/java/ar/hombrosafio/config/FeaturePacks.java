@@ -3,8 +3,8 @@ package ar.hombrosafio.config;
 import com.mojang.logging.LogUtils;
 import java.util.ArrayList;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
-import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.network.chat.Component;
@@ -24,8 +24,8 @@ public final class FeaturePacks {
 
       for (Feature f : Feature.values()) {
          if (f.pack != null) {
-            ResourceLoader.registerBuiltinPack(
-               ResourceLocation.fromNamespaceAndPath("hombrosafio", f.pack), mod, Component.literal("Micosafío · " + f.title), PackActivationType.DEFAULT_ENABLED
+            ResourceManagerHelper.registerBuiltinResourcePack(
+               ResourceLocation.fromNamespaceAndPath("hombrosafio", f.pack), mod, Component.literal("Micosafío · " + f.title), ResourcePackActivationType.DEFAULT_ENABLED
             );
          }
       }

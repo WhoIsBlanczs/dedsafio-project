@@ -21,7 +21,7 @@ public final class DisabledNetheriteArmor {
    }
 
    public static void register() {
-      CreativeModeTabEvents.MODIFY_OUTPUT_ALL.register((ModifyOutputAll)(tab, output) -> {
+      net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.MODIFY_ENTRIES_ALL.register((net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.ModifyEntriesAll)(tab, output) -> {
          output.getDisplayStacks().removeIf(DisabledNetheriteArmor::isBlocked);
          output.getSearchTabStacks().removeIf(DisabledNetheriteArmor::isBlocked);
       });

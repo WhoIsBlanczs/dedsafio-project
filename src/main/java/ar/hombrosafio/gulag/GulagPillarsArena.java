@@ -189,7 +189,7 @@ public final class GulagPillarsArena {
       } else {
          AABB area = new AABB(9419.0, P.getMinY(world), 8139.0, 9526.0, P.getMaxY(world), 8246.0);
 
-         for (Entity entity : new ArrayList(world.getEntities((Entity)null, area, e -> !(e instanceof Player)))) {
+         for (Entity entity : new ArrayList<>(world.getEntities((Entity)null, area, e -> !(e instanceof Player)))) {
             entity.discard();
          }
       }

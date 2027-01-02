@@ -353,7 +353,7 @@ public final class ModerationTools implements ModInitializer {
          ((LiteralArgumentBuilder)Commands.literal("quitar_retorno")
                .then(Commands.literal("todos").executes(c -> run((CommandSourceStack)c.getSource(), ModerationTravel::clearAllReturns))))
             .then(Commands.argument("jugador", GameProfileArgument.gameProfile()).executes(c -> run((CommandSourceStack)c.getSource(), p -> {
-               Collection<NameAndId> targets = GameProfileArgument.getGameProfiles(c, "jugador");
+               Collection<NameAndId> targets = ar.hombrosafio.compat.P.perfiles(GameProfileArgument.getGameProfiles(c, "jugador"));
                if (targets.size() != 1) {
                   throw new IllegalArgumentException("Elegí un solo jugador.");
                }
@@ -444,7 +444,7 @@ public final class ModerationTools implements ModInitializer {
                                     c -> run(
                                        (CommandSourceStack)c.getSource(),
                                        p -> {
-                                          Collection<NameAndId> targets = GameProfileArgument.getGameProfiles(c, "jugador");
+                                          Collection<NameAndId> targets = ar.hombrosafio.compat.P.perfiles(GameProfileArgument.getGameProfiles(c, "jugador"));
                                           if (targets.size() != 1) {
                                              throw new IllegalArgumentException("Elegí un solo jugador.");
                                           }
@@ -457,7 +457,7 @@ public final class ModerationTools implements ModInitializer {
                                              ModeratorAccess.mute((CommandSourceStack)c.getSource(), target, duration, reason);
                                           } else {
                                              UserBanListEntry entry = new UserBanListEntry(
-                                                target,
+                                                target.perfil(),
                                                 new Date(),
                                                 p.getName().getString(),
                                                 new Date(System.currentTimeMillis() + ModeratorAccess.duration(duration)),
@@ -484,7 +484,7 @@ public final class ModerationTools implements ModInitializer {
       root.then(
          Commands.literal("unmute")
             .then(Commands.argument("jugador", GameProfileArgument.gameProfile()).executes(c -> run((CommandSourceStack)c.getSource(), p -> {
-               Collection<NameAndId> targets = GameProfileArgument.getGameProfiles(c, "jugador");
+               Collection<NameAndId> targets = ar.hombrosafio.compat.P.perfiles(GameProfileArgument.getGameProfiles(c, "jugador"));
                if (targets.size() != 1) {
                   throw new IllegalArgumentException("Elegí un solo jugador.");
                }

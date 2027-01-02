@@ -3,7 +3,7 @@ package ar.hombrosafio.gleba;
 import ar.hombrosafio.compat.P;
 import ar.hombrosafio.compat.ValueOutput;
 import ar.hombrosafio.compat.ValueInput;
-import net.minecraft.client.player.Input;
+import ar.hombrosafio.compat.Input;
 import net.minecraft.world.entity.animal.IronGolem;
 import ar.hombrosafio.auth.AuthManager;
 import java.util.ArrayList;

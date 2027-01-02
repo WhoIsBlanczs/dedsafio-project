@@ -102,7 +102,7 @@ public final class LimboLoot extends ar.hombrosafio.compat.SavedData26 {
 
          return InteractionResult.PASS;
       });
-      ServerChunkEvents.CHUNK_LOAD.register((Load)(l, chunk, generated) -> {
+      ServerChunkEvents.CHUNK_LOAD.register((Load)(l, chunk) -> {
          if (Limbo.is(l)) {
             for (BlockPos pos : List.copyOf(chunk.getBlockEntitiesPos())) {
                if (mazeChest(pos)) {

@@ -11,6 +11,6 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class GlebaFallDamageMixin {
    @ModifyReturnValue(method = "calculateFallDamage", at = @At("RETURN"))
    private int hs$glebaFall(int damage) {
-      return this instanceof Player p && RedPlanetWorld.is(p.level()) ? damage * 2 : damage;
+      return (Object)this instanceof Player p && RedPlanetWorld.is(p.level()) ? damage * 2 : damage;
    }
 }

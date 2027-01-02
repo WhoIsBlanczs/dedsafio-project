@@ -1,8 +1,8 @@
 package ar.hombrosafio.limbo;
 
+import ar.hombrosafio.compat.ArmorMaterial;
 import ar.hombrosafio.compat.P;
 import ar.hombrosafio.compat.ArmorType;
-import net.minecraft.world.item.ArmorMaterial;
 import ar.hombrosafio.compat.TooltipDisplay;
 import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.Hombrosafio;
@@ -58,18 +58,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
-import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.CustomModelData;
-import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
-import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -120,7 +115,7 @@ public final class LimboContent {
    private static void fill(ItemStack stack, int souls) {
       stack.set(
          DataComponents.CUSTOM_MODEL_DATA,
-         new CustomModelData(List.of((float)Math.round(souls * 100.0F / Math.max(1, soulsNeeded()))), List.of(), List.of(), List.of())
+         new CustomModelData(Math.round(souls * 100.0F / Math.max(1, soulsNeeded())))
       );
    }
 
@@ -175,7 +170,7 @@ public final class LimboContent {
          BuiltInRegistries.ENTITY_TYPE, eyeKey, P.build(Builder.of(LimboGhost::new, MobCategory.MONSTER).sized(2.0F, 2.0F).clientTrackingRange(12), eyeKey)
       );
       FabricDefaultAttributeRegistry.register(EYE, Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 60.0).add(Attributes.ATTACK_DAMAGE, 10.0));
-      SWORD = item("limbo_sword", p -> new Item(FantasmasMico.descripcion(p.sword(ToolMaterial.NETHERITE, 8.0F, -2.4F).durability(1800))));
+      SWORD = item("limbo_sword", p -> new net.minecraft.world.item.SwordItem(net.minecraft.world.item.Tiers.NETHERITE, FantasmasMico.descripcion(p.attributes(net.minecraft.world.item.SwordItem.createAttributes(net.minecraft.world.item.Tiers.NETHERITE, 8, -2.4F)).durability(1800))));
       item("limbo_upgrade_template", p -> new Item(p.rarity(Rarity.RARE)));
       item("ceniza", Item::new);
 
@@ -195,41 +190,17 @@ public final class LimboContent {
       });
       item(
          "limbo_soda",
-         p -> new Item(
-            p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(0).alwaysEdible().build())
-               .component(
-                  DataComponents.CONSUMABLE,
-                  Consumable.builder()
-                     .animation(ItemUseAnimation.DRINK)
-                     .hasConsumeParticles(false)
-                     .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1800, 2)))
-                     .build()
-               )
-         )
+         p -> new Item(p.food(P.comida(new net.minecraft.world.food.FoodProperties.Builder().nutrition(0).alwaysEdible().build(), 1.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1800, 2)))) { public net.minecraft.world.item.UseAnim getUseAnimation(ItemStack s) { return net.minecraft.world.item.UseAnim.DRINK; } }
       );
       item(
          "limbo_vision_fruit",
          p -> new Item(
-            p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).alwaysEdible().build())
-               .component(
-                  DataComponents.CONSUMABLE,
-                  Consumable.builder().onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 3600, 0))).build()
-               )
+            p.food(P.comida(new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).alwaysEdible().build(), 1.6F, new MobEffectInstance(MobEffects.NIGHT_VISION, 3600, 0)))
          )
       );
       item(
          "limbo_strength_elixir",
-         p -> new Item(
-            p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(0).alwaysEdible().build())
-               .component(
-                  DataComponents.CONSUMABLE,
-                  Consumable.builder()
-                     .animation(ItemUseAnimation.DRINK)
-                     .hasConsumeParticles(false)
-                     .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1200, 2)))
-                     .build()
-               )
-         )
+         p -> new Item(p.food(P.comida(new net.minecraft.world.food.FoodProperties.Builder().nutrition(0).alwaysEdible().build(), 1.6F, new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1200, 2)))) { public net.minecraft.world.item.UseAnim getUseAnimation(ItemStack s) { return net.minecraft.world.item.UseAnim.DRINK; } }
       );
       item("limbo_trident_handle", p -> new Item(p.rarity(Rarity.RARE)));
       item("limbo_trident_head", p -> new Item(p.rarity(Rarity.RARE)));
@@ -260,11 +231,11 @@ public final class LimboContent {
                      .getEntitiesOfClass(
                         LimboGhost.class,
                         px.getBoundingBox().inflate(32.0),
-                        g -> g.eye() && p.hasLineOfSight(g) && g.position().add(0.0, 1.0, 0.0).subtract(p.getEyePosition()).normalize().dot(direction) > 0.97
+                        g -> g.eye() && px.hasLineOfSight(g) && g.position().add(0.0, 1.0, 0.0).subtract(px.getEyePosition()).normalize().dot(direction) > 0.97
                      )
                      .stream()
                      .min(Comparator.comparingDouble(px::distanceToSqr));
-                  eye.ifPresent(g -> g.lightHit(p));
+                  eye.ifPresent(g -> g.lightHit(px));
 
                   for (int n = 1; n < 26; n++) {
                      Vec3 at = px.getEyePosition().add(direction.scale(n));
@@ -287,14 +258,14 @@ public final class LimboContent {
          8.0F,
          0.2F,
          TagKey.create(Registries.ITEM, Limbo.id("repairs_limbo_armor")),
-         ResourceKey.create(EquipmentAssets.ROOT_ID, Limbo.id("limbo"))
+         Limbo.id("limbo")
       );
 
       for (ArmorType type : List.of(ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS)) {
          item(
             "limbo_" + type.getName(),
-            p -> new Item(
-               p.humanoidArmor(mat, type)
+            p -> mat.pieza(type,
+               p
                   .attributes(
                      mat.createAttributes(type)
                         .withModifierAdded(

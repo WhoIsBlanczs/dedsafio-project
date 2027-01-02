@@ -1,6 +1,5 @@
 package ar.hombrosafio;
 
-import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TextColor;
@@ -8,8 +7,8 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 
 public final class RouletteAnnouncement {
-   public static final Resource FONT = new Resource(ResourceLocation.fromNamespaceAndPath("hombrosafio", "roulette_chat"));
-   public static final Resource ICON_FONT = new Resource(ResourceLocation.fromNamespaceAndPath("hombrosafio", "roulette_icons"));
+   public static final ResourceLocation FONT = ResourceLocation.fromNamespaceAndPath("hombrosafio", "roulette_chat");
+   public static final ResourceLocation ICON_FONT = ResourceLocation.fromNamespaceAndPath("hombrosafio", "roulette_icons");
    public static final char FIRST_ICON = '\ue7d0';
    public static final char MULTI_ICON = '\ue7d8';
    public static final int TITLE_MAX = 48;

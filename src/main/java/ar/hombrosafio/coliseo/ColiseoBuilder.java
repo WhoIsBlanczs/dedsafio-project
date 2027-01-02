@@ -62,9 +62,7 @@ import net.minecraft.world.level.storage.LevelResource;
 public final class ColiseoBuilder {
    public static final int SCAN_BUDGET = 4000;
    public static final int WRITE_BUDGET = 600;
-   private static final TicketType TICKET = (TicketType)Registry.register(
-      BuiltInRegistries.TICKET_TYPE, ResourceLocation.fromNamespaceAndPath("hombrosafio", "coliseo_build"), new TicketType(80L, 14)
-   );
+   private static final TicketType<ChunkPos> TICKET = ar.hombrosafio.compat.P.boleto(ResourceLocation.fromNamespaceAndPath("hombrosafio", "coliseo_build"), 80L);
    private static MinecraftServer server;
    private static ColiseoBuilder.Job job;
    private static String status = "none";
@@ -748,8 +746,8 @@ public final class ColiseoBuilder {
             CompoundTag d = NbtIo.readCompressed(path(level, id, chunk), NbtAccounter.create(67108864L));
             if (P.getIntOr(d, "Version", 0) == 1
                && P.getLongOr(d, "Seed", 0L) == level.getSeed()
-               && Arrays.equals((int[])d.getIntArray("Plan").orElseThrow(), new int[]{plan.floor.getX(), plan.floor.getY(), plan.floor.getZ(), plan.roomFloor})
-               && Arrays.equals((int[])d.getIntArray("Chunk").orElseThrow(), new int[]{chunk.x, chunk.z})) {
+               && Arrays.equals((int[])d.getIntArray("Plan"), new int[]{plan.floor.getX(), plan.floor.getY(), plan.floor.getZ(), plan.roomFloor})
+               && Arrays.equals((int[])d.getIntArray("Chunk"), new int[]{chunk.x, chunk.z})) {
                ListTag entries = P.getListOrEmpty(d, "Palette");
                BlockState[] palette = new BlockState[entries.size()];
                int n = 0;
@@ -762,7 +760,7 @@ public final class ColiseoBuilder {
                   palette[n++] = NbtUtils.readBlockState(level.registryAccess().lookupOrThrow(Registries.BLOCK), t);
                }
 
-               int[] indices = (int[])d.getIntArray("States").orElseThrow();
+               int[] indices = (int[])d.getIntArray("States");
 
                for (int i : indices) {
                   if (i < 0 || i >= palette.length) {

@@ -220,7 +220,7 @@ public final class ModerationTravel {
          }
 
          try {
-            move(target, actor.level(), actor.position(), actor.getYRot(), actor.getXRot());
+            move(target, (ServerLevel)actor.level(), actor.position(), actor.getYRot(), actor.getXRot());
          } catch (RuntimeException e) {
             state(target).moderatorReturn = null;
             persist();

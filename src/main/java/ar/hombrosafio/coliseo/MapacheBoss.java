@@ -157,7 +157,7 @@ public final class MapacheBoss {
             }
 
             fly(fresh, false);
-            immediateRespawn(fresh, (Boolean)fresh.level().getGameRules().get(GameRules.IMMEDIATE_RESPAWN));
+            immediateRespawn(fresh, fresh.level().getGameRules().getBoolean(GameRules.RULE_DO_IMMEDIATE_RESPAWN));
          }
       });
       ServerPlayConnectionEvents.DISCONNECT.register((Disconnect)(handler, server) -> pvpTesters.remove(handler.player.getUUID()));
@@ -572,7 +572,7 @@ public final class MapacheBoss {
 
          MapachePowers.take(player);
          fly(player, false);
-         immediateRespawn(player, (Boolean)player.level().getGameRules().get(GameRules.IMMEDIATE_RESPAWN));
+         immediateRespawn(player, player.level().getGameRules().getBoolean(GameRules.RULE_DO_IMMEDIATE_RESPAWN));
       }
 
       boss = null;

@@ -7,39 +7,35 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.DeathProtection;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntity.class)
 public abstract class CustomTotemLivingMixin {
+   @Unique
+   private ItemStack hs$totem = ItemStack.EMPTY;
+
    @WrapOperation(
       method = "checkTotemDeathProtection",
-      at = @At(
-         value = "INVOKE",
-         target = "Lnet/minecraft/world/item/component/DeathProtection;applyEffects(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;)V"
-      )
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z")
    )
-   private void hs$yunqueRepair(DeathProtection protection, ItemStack consumed, LivingEntity entity, Operation<Void> original) {
-      original.call(new Object[]{protection, consumed, entity});
-      if (entity instanceof ServerPlayer player && consumed.is(CustomTotems.LIMBO)) {
-         LimboHearts.totem(player);
+   private boolean hs$custom(ItemStack stack, Item totem, Operation<Boolean> original) {
+      if (!CustomTotems.protects(stack)) {
+         return false;
       }
 
-      if (entity instanceof ServerPlayer player) {
-         ChatPresentation.totemConsumed(player, consumed);
-      }
-
-      if (!entity.level().isClientSide() && consumed.is(CustomTotems.YUNQUE)) {
-         CustomTotems.repairEquippedItems(entity);
-      }
+      this.hs$totem = stack.copy();
+      return true;
    }
 
    @ModifyExpressionValue(
@@ -50,11 +46,7 @@ public abstract class CustomTotemLivingMixin {
       )
    )
    private ItemStack hs$inventoryEon(ItemStack held) {
-      if (!CustomTotems.protects(held)) {
-         held = ItemStack.EMPTY;
-      }
-
-      if (this instanceof ServerPlayer player
+      if ((Object)this instanceof ServerPlayer player
          && !CustomTotems.protects(held)
          && !CustomTotems.protects(player.getMainHandItem())
          && !CustomTotems.protects(player.getOffhandItem())) {
@@ -70,9 +62,30 @@ public abstract class CustomTotemLivingMixin {
       }
    }
 
+   @Inject(method = "checkTotemDeathProtection", at = @At("RETURN"))
+   private void hs$afterTotem(DamageSource source, CallbackInfoReturnable<Boolean> cir) {
+      if ((Boolean)cir.getReturnValue()) {
+         ItemStack consumed = this.hs$totem;
+         LivingEntity entity = (LivingEntity)(Object)this;
+         if (entity instanceof ServerPlayer player) {
+            if (consumed.is(CustomTotems.LIMBO)) {
+               LimboHearts.totem(player);
+            }
+
+            ChatPresentation.totemConsumed(player, consumed);
+         }
+
+         if (!entity.level().isClientSide() && consumed.is(CustomTotems.YUNQUE)) {
+            CustomTotems.repairEquippedItems(entity);
+         }
+      }
+
+      this.hs$totem = ItemStack.EMPTY;
+   }
+
    @Inject(method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z", at = @At("HEAD"))
    private void hs$preserveNewPotion(MobEffectInstance incoming, Entity source, CallbackInfoReturnable<Boolean> cir) {
-      if (this instanceof ServerPlayer player
+      if ((Object)this instanceof ServerPlayer player
          && incoming.is(MobEffects.NIGHT_VISION)
          && !CustomTotems.isLimboVision(incoming)
          && CustomTotems.isLimboVision(player.getEffect(MobEffects.NIGHT_VISION))) {

@@ -19,7 +19,7 @@ public abstract class RouletteZombieSpawnMixin {
    private static void hs$anyLight(
       EntityType<? extends Mob> type,
       ServerLevelAccessor level,
-      EntitySpawnReason reason,
+      net.minecraft.world.entity.MobSpawnType reason,
       BlockPos pos,
       RandomSource random,
       CallbackInfoReturnable<Boolean> result

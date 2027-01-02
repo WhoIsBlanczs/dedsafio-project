@@ -1,8 +1,8 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.ArmorMaterial;
 import ar.hombrosafio.compat.P;
 import ar.hombrosafio.compat.ArmorType;
-import net.minecraft.world.item.ArmorMaterial;
 import ar.hombrosafio.gleba.GlebaResources.OrganicBow;
 import java.util.List;
 import java.util.Map;
@@ -41,12 +41,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SmithingTemplateItem;
-import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.item.equipment.EquipmentAssets;
 
 public final class MagicTemplate {
    public static Item TEMPLATE;
@@ -71,7 +69,7 @@ public final class MagicTemplate {
       9.0F,
       0.25F,
       TagKey.create(Registries.ITEM, id("repairs_magic_armor")),
-      ResourceKey.create(EquipmentAssets.ROOT_ID, id("magic"))
+      id("magic")
    );
    public static final float FULL_SET_DAMAGE = 0.5F;
    public static final float PIECE_REDUCTION = 0.1575F;
@@ -99,8 +97,7 @@ public final class MagicTemplate {
                ResourceLocation.withDefaultNamespace("container/slot/leggings"),
                ResourceLocation.withDefaultNamespace("container/slot/boots")
             ),
-            List.of(ResourceLocation.withDefaultNamespace("container/slot/amethyst_shard")),
-            p.rarity(Rarity.EPIC)
+            List.of(ResourceLocation.withDefaultNamespace("container/slot/amethyst_shard"))
          )
       );
       CRYSTAL = item("cristal_magia", p -> new Item(p.rarity(Rarity.RARE)));
@@ -112,7 +109,7 @@ public final class MagicTemplate {
       CHESTPLATE = armor(ArmorType.CHESTPLATE);
       LEGGINGS = armor(ArmorType.LEGGINGS);
       BOOTS = armor(ArmorType.BOOTS);
-      SWORD = item("magic_sword", p -> new Item(p.rarity(Rarity.EPIC).fireResistant().sword(ToolMaterial.NETHERITE, 15.0F, -2.4F).durability(3600)));
+      SWORD = item("magic_sword", p -> new net.minecraft.world.item.SwordItem(net.minecraft.world.item.Tiers.NETHERITE, p.rarity(Rarity.EPIC).fireResistant().attributes(net.minecraft.world.item.SwordItem.createAttributes(net.minecraft.world.item.Tiers.NETHERITE, 15, -2.4F)).durability(3600)));
       BOW = item("magic_bow", p -> new MagicTemplate.MagicBow(P.enchantable(p.durability(1500), 22).rarity(Rarity.EPIC)));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register((ModifyEntries)out -> {
          out.accept(CRYSTAL);
@@ -210,14 +207,13 @@ public final class MagicTemplate {
          p -> {
             Properties props = p.rarity(Rarity.EPIC)
                .fireResistant()
-               .humanoidArmor(MATERIAL, type)
                .attributes(
                   MATERIAL.createAttributes(type)
                      .withModifierAdded(
                         Attributes.MAX_HEALTH, new AttributeModifier(id(name + "_health"), 2.0, Operation.ADD_VALUE), EquipmentSlotGroup.bySlot(type.getSlot())
                      )
                );
-            return (Item)(model ? new MagicArmorItem(props, type.getName()) : new Item(props));
+            return (Item)(model ? new MagicArmorItem(MATERIAL, type, props, type.getName()) : MATERIAL.pieza(type, props));
          }
       );
    }
@@ -246,8 +242,8 @@ public final class MagicTemplate {
          ensurePower(stack, level.registryAccess());
       }
 
-      public void onCraftedBy(ItemStack stack, Player player) {
-         super.onCraftedBy(stack, player);
+      public void onCraftedBy(ItemStack stack, net.minecraft.world.level.Level l$, Player player) {
+         super.onCraftedBy(stack, l$, player);
          ensurePower(stack, player.level().registryAccess());
       }
    }

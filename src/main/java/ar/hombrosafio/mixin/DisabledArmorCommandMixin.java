@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ItemInput.class)
 public abstract class DisabledArmorCommandMixin {
    @Inject(method = "createItemStack", at = @At("HEAD"), cancellable = true)
-   private void hs$rejectNetheriteArmor(int count, CallbackInfoReturnable<ItemStack> cir) throws CommandSyntaxException {
-      if (DisabledNetheriteArmor.isBlocked((Item)((ItemInput)(Object)this).item().value())) {
+   private void hs$rejectNetheriteArmor(int count, boolean checkSize, CallbackInfoReturnable<ItemStack> cir) throws CommandSyntaxException {
+      if (DisabledNetheriteArmor.isBlocked((Item)((ItemInput)(Object)this).getItem())) {
          throw new SimpleCommandExceptionType(Component.translatable("message.hombrosafio.netherite_armor_disabled")).create();
       }
    }

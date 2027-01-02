@@ -525,7 +525,7 @@ public final class NonatoWorld {
          cancel(server);
          ServerLevel level = level(server);
 
-         for (Entity e : new ArrayList(
+         for (Entity e : new ArrayList<>(
             level.getEntitiesOfClass(
                Entity.class,
                new AABB(data.centerX - 280, 0.0, data.centerZ - 280, data.centerX + 280, 320.0, data.centerZ + 280),
@@ -1062,7 +1062,7 @@ public final class NonatoWorld {
                   palette[n++] = NbtUtils.readBlockState(level.registryAccess().lookupOrThrow(Registries.BLOCK), (CompoundTag)entry);
                }
 
-               int[] states = (int[])tag.getIntArray("States").orElseThrow();
+               int[] states = (int[])tag.getIntArray("States");
                LevelChunk chunk = level.getChunk(cx, cz);
                MutableBlockPos p = new MutableBlockPos();
 

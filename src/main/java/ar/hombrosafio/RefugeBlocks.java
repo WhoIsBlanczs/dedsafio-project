@@ -58,7 +58,6 @@ public final class RefugeBlocks {
 
    private static Properties properties(String name) {
       return Properties.of()
-         .setId(ResourceKey.create(Registries.BLOCK, id(name)))
          .strength(-1.0F, 3600000.0F)
          .noLootTable()
          .pushReaction(PushReaction.BLOCK)
@@ -96,7 +95,7 @@ public final class RefugeBlocks {
          BuiltInRegistries.BLOCK, id("refuge_gate"), new RefugeBlocks.GateBlock(properties("refuge_gate").noOcclusion())
       );
       GATE_TYPE = (BlockEntityType<RefugeGateEntity>)Registry.register(
-         BuiltInRegistries.BLOCK_ENTITY_TYPE, id("refuge_gate"), new BlockEntityType(RefugeGateEntity::new, Set.of(GATE))
+         BuiltInRegistries.BLOCK_ENTITY_TYPE, id("refuge_gate"), new BlockEntityType(RefugeGateEntity::new, Set.of(GATE), null)
       );
       PlayerBlockBreakEvents.BEFORE.register((Before)(level, player, pos, state, entity) -> !protectedBlock(state));
       RefugeEvent.register();
@@ -106,6 +105,10 @@ public final class RefugeBlocks {
    }
 
    public static final class GateBlock extends BaseEntityBlock {
+   protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+      return simpleCodec(p$ -> this);
+   }
+
       GateBlock(Properties properties) {
          super(properties);
       }

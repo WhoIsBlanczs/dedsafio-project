@@ -533,7 +533,7 @@ public final class DailyMissionCommands {
    }
 
    private static String itemId(CommandContext<CommandSourceStack> c) {
-      return BuiltInRegistries.ITEM.getKey((Item)ItemArgument.getItem(c, "item").item().value()).toString();
+      return BuiltInRegistries.ITEM.getKey((Item)ItemArgument.getItem(c, "item").getItem()).toString();
    }
 
    private static RequiredArgumentBuilder<CommandSourceStack, Integer> number() {

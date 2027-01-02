@@ -26,10 +26,6 @@ public final class MerchantWorkshopStructure extends Structure {
    }
 
    protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
-      if (!context.couldValidBiomeExistOnTopOfChunkCenter()) {
-         return Optional.empty();
-      }
-
       if (!Feature.COMERCIANTES.on()) {
          return Optional.empty();
       }

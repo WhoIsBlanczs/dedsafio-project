@@ -575,7 +575,7 @@ public final class GulagDeathmatchArena {
 
       clearPocket(map, BlockPos.containing(observer()));
       ArrayList<Entry<BlockPos, BlockState>> sorted = new ArrayList(map.entrySet());
-      sorted.sort(Comparator.comparingLong(ex -> chunkKey((BlockPos)ex.getKey())).thenComparingLong(ex -> ((BlockPos)ex.getKey()).asLong()));
+      sorted.sort(Comparator.comparingLong((java.util.Map.Entry<BlockPos, ?> ex) -> chunkKey((BlockPos)ex.getKey())).thenComparingLong(ex -> ((BlockPos)ex.getKey()).asLong()));
       LinkedHashMap<BlockPos, BlockState> result = new LinkedHashMap(sorted.size());
 
       for (Entry<BlockPos, BlockState> e : sorted) {

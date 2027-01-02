@@ -123,7 +123,7 @@ public final class LimboFlashbang extends Monster {
       if (!this.popped) {
          this.popped = true;
          l.playSound(null, this.getX(), this.getY(), this.getZ(), BANG, SoundSource.HOSTILE, 2.5F, 1.0F);
-         l.sendParticles(P.create(ParticleTypes.FLASH, -1), this.getX(), this.getY() + 1.2, this.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
+         l.sendParticles(ParticleTypes.FLASH, this.getX(), this.getY() + 1.2, this.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
          l.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 1.0, this.getZ(), 2, 0.3, 0.4, 0.3, 0.0);
          l.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY() + 1.2, this.getZ(), 40, 0.2, 0.3, 0.2, 0.35);
          Vec3 eye = this.position().add(0.0, 1.5, 0.0);

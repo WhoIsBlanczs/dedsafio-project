@@ -27,7 +27,7 @@ public final class SulfurArmor {
    private static Item register(String piece, ArmorType type) {
       ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("hombrosafio", "sulfur_" + piece));
       return (Item)Registry.register(
-         BuiltInRegistries.ITEM, key, new SulfurArmorItem(new Properties().fireResistant().humanoidArmor(ArmorMaterials.NETHERITE, type), piece)
+         BuiltInRegistries.ITEM, key, new SulfurArmorItem(type, new Properties().fireResistant(), piece)
       );
    }
 

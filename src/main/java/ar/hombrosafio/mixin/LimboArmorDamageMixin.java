@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class LimboArmorDamageMixin {
    @ModifyReturnValue(method = "getDamageAfterMagicAbsorb", at = @At("RETURN"))
    private float hs$limboArmor(float damage, DamageSource source, float incoming) {
-      return !(damage <= 0.0F) && this instanceof ServerPlayer player && !source.is(DamageTypeTags.BYPASSES_ARMOR)
+      return !(damage <= 0.0F) && (Object)this instanceof ServerPlayer player && !source.is(DamageTypeTags.BYPASSES_ARMOR)
          ? damage * (1.0F - LimboContent.armorCount(player) * 0.065F)
          : damage;
    }

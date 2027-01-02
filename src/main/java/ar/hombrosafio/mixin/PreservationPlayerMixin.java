@@ -14,14 +14,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class PreservationPlayerMixin {
    @Inject(method = "dropEquipment", at = @At("HEAD"), cancellable = true)
    private void hs$preserveItems(ServerLevel level, CallbackInfo ci) {
-      if (this instanceof ServerPlayer p && PreservationFruit.keepingDeathInventory(p)) {
+      if ((Object)this instanceof ServerPlayer p && PreservationFruit.keepingDeathInventory(p)) {
          ci.cancel();
       }
    }
 
    @Inject(method = "getBaseExperienceReward", at = @At("HEAD"), cancellable = true)
    private void hs$preserveXp(ServerLevel level, CallbackInfoReturnable<Integer> result) {
-      if (this instanceof ServerPlayer p && PreservationFruit.keepingDeathInventory(p)) {
+      if ((Object)this instanceof ServerPlayer p && PreservationFruit.keepingDeathInventory(p)) {
          result.setReturnValue(0);
       }
    }

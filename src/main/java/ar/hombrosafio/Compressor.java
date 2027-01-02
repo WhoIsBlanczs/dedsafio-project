@@ -98,7 +98,7 @@ public final class Compressor {
          )
       );
       TYPE = (BlockEntityType<CompressorEntity>)Registry.register(
-         BuiltInRegistries.BLOCK_ENTITY_TYPE, id("compressor"), new BlockEntityType(CompressorEntity::new, Set.of(BLOCK))
+         BuiltInRegistries.BLOCK_ENTITY_TYPE, id("compressor"), new BlockEntityType(CompressorEntity::new, Set.of(BLOCK), null)
       );
       ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id("compressor"));
       ITEM = (Item)Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(BLOCK, new Properties()));

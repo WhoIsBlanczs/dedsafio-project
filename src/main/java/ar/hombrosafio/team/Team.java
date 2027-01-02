@@ -173,6 +173,6 @@ public class Team {
    }
 
    public UUID nextLeader() {
-      return (UUID)this.getMembers().stream().sorted(Comparator.comparingInt(id -> this.getRank(id).priority).reversed()).findFirst().orElse(null);
+      return (UUID)this.getMembers().stream().sorted(Comparator.comparingInt((UUID id) -> this.getRank(id).priority).reversed()).findFirst().orElse(null);
    }
 }

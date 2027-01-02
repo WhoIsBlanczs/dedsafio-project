@@ -180,7 +180,7 @@ public final class MissionGoals {
             EntityType<?> type = id == null ? null : (EntityType)BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
             var10000 = type == null
                ? new ItemStack(Items.IRON_SWORD)
-               : (ItemStack)SpawnEggItem.byId(type).map(h -> new ItemStack((ItemLike)h.value())).orElse(new ItemStack(Items.IRON_SWORD));
+               : (ItemStack)(SpawnEggItem.byId(type) == null ? new ItemStack(Items.IRON_SWORD) : new ItemStack(SpawnEggItem.byId(type)));
             break;
          case MINE:
             Block block = id == null ? null : (Block)BuiltInRegistries.BLOCK.getOptional(id).orElse(null);
@@ -193,9 +193,7 @@ public final class MissionGoals {
             var10000 = new ItemStack(Items.WHEAT);
             break;
          case VISIT:
-            var10000 = new ItemStack;
-
-            var10000./* $VF: Unable to resugar constructor */<init>(switch (target == null ? "" : target) {
+            var10000 = new ItemStack((ItemLike)switch (target == null ? "" : target) {
                case "minecraft:the_nether" -> Items.NETHERRACK;
                case "minecraft:the_end" -> Items.END_STONE;
                case "minecraft:overworld" -> Items.GRASS_BLOCK;
@@ -273,7 +271,7 @@ public final class MissionGoals {
       }
 
       if (!q.isEmpty()) {
-         first.sort(Comparator.comparingInt(e -> ((String)P.getValue(e)).length()).thenComparing(Entry::getValue));
+         first.sort(Comparator.comparingInt((Entry<String, String> e) -> e.getValue().length()).thenComparing(Entry::getValue));
       }
 
       ArrayList<String> all = new ArrayList();

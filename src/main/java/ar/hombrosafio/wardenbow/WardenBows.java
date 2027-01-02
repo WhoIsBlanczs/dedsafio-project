@@ -37,12 +37,7 @@ public final class WardenBows implements ModInitializer {
          BuiltInRegistries.ITEM,
          itemKey,
          new WardenBowItem(
-            P.enchantable(new Properties().durability(999).rarity(Rarity.EPIC), 15).delayedComponent(DataComponents.ENCHANTMENTS, context -> {
-               Mutable enchantments = new Mutable(ItemEnchantments.EMPTY);
-               enchantments.set(context.getOrThrow(Enchantments.POWER), 6);
-               enchantments.set(context.getOrThrow(Enchantments.INFINITY), 1);
-               return enchantments.toImmutable();
-            })
+            P.enchantable(new Properties().durability(999).rarity(Rarity.EPIC), 15)
          )
       );
       ResourceKey<EntityType<?>> entityKey = ResourceKey.create(Registries.ENTITY_TYPE, id("warden_echo"));

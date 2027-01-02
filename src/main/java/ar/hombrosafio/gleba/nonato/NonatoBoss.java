@@ -129,7 +129,7 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
       ServerTickEvents.END_SERVER_TICK.register((EndTick)server -> {
          serverTicks++;
 
-         for (NonatoBoss boss : new ArrayList(SHOWN)) {
+         for (NonatoBoss boss : new ArrayList<>(SHOWN)) {
             if (boss.isRemoved() || serverTicks - boss.lastTick > 5L) {
                boss.hideBar();
             }
@@ -262,7 +262,7 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
             this.lastTick = serverTicks;
             ServerBossEvent bar = this.bar();
 
-            for (ServerPlayer p : new ArrayList(bar.getPlayers())) {
+            for (ServerPlayer p : new ArrayList<>(bar.getPlayers())) {
                if (!var6.contains(p)) {
                   bar.removePlayer(p);
                }
@@ -516,10 +516,10 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
                   return;
                }
 
-               int life = 250;
-               NonatoHazard fx = NonatoHazard.spawn(l, this, 6, this.anchor, 0, life, 0.0F, 0.0F);
-               if (fx != null) {
-                  this.walls.add(new NonatoBoss.Wall(fx));
+               int life2 = 250;
+               NonatoHazard fx2 = NonatoHazard.spawn(l, this, 6, this.anchor, 0, life2, 0.0F, 0.0F);
+               if (fx2 != null) {
+                  this.walls.add(new NonatoBoss.Wall(fx2));
                }
 
                this.sound(SoundEvents.WARDEN_DIG, 6.0F, 0.5F);
@@ -577,7 +577,7 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
    }
 
    private void tickHazards(ServerLevel l, List<ServerPlayer> players) {
-      Iterator<NonatoBoss.Ring> it = this.rings.iterator();
+      Iterator<?> it = this.rings.iterator();
 
       while (it.hasNext()) {
          NonatoBoss.Ring ring = (NonatoBoss.Ring)it.next();
@@ -741,7 +741,7 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
          this.cords.clear();
          this.walls.clear();
 
-         for (Entity e : new ArrayList(
+         for (Entity e : new ArrayList<>(
             l.getEntitiesOfClass(
                Entity.class, this.getBoundingBox().inflate(160.0), ex -> P.entityTags(ex).contains(this.ownerTag()) || ex instanceof NonatoPlacenta
             )

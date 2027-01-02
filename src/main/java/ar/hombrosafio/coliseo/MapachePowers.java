@@ -69,7 +69,7 @@ public final class MapachePowers {
    }
 
    public static void register() {
-      UseItemCallback.EVENT.register((UseItemCallback)(player, level, hand) -> use(player, hand));
+      UseItemCallback.EVENT.register(ar.hombrosafio.compat.P.usar((ar.hombrosafio.compat.P.Usar)(player, level, hand) -> use(player, hand)));
       UseBlockCallback.EVENT
          .register(
             (UseBlockCallback)(player, level, hand, hit) -> (InteractionResult)(power(player.getItemInHand(hand)) == null
@@ -102,7 +102,7 @@ public final class MapachePowers {
                      return InteractionResult.SUCCESS;
                   }
 
-                  if (!roulette(boss.level(), pick(boss))) {
+                  if (!roulette((ServerLevel)boss.level(), pick(boss))) {
                      return InteractionResult.FAIL;
                   }
                   break;
@@ -213,7 +213,7 @@ public final class MapachePowers {
       Inventory inventory = boss.getInventory();
 
       for (MapachePowers.Power power : MapachePowers.Power.values()) {
-         ItemStack stack = item(power, boss.level());
+         ItemStack stack = item(power, (ServerLevel)boss.level());
          int slot = power.ordinal();
          ItemStack old = inventory.getItem(slot);
          if (!old.isEmpty() && !inventory.add(old.copy())) {
@@ -455,7 +455,7 @@ public final class MapachePowers {
       RUGIDO("Rugido", Items.GOAT_HORN, "Ralentiza y debilita a los jugadores cercanos."),
       ONDA("Onda expansiva", Items.ECHO_SHARD, "Un anillo sale de vos por el piso: daña y empuja lejos. Se esquiva saltando."),
       ESCUPITAJO("Escupitajo", Items.SLIME_BALL, "Marca círculos bajo los jugadores: al caer, daña y envenena a los que no salieron."),
-      TORMENTA("Tormenta", (Item)Items.LIGHTNING_ROD.asList().getFirst(), "Un rayo cae sobre cada jugador y le saca mucha vida."),
+      TORMENTA("Tormenta", (Item)Items.LIGHTNING_ROD, "Un rayo cae sobre cada jugador y le saca mucha vida."),
       TELETRANSPORTE("Teletransporte", Items.ENDER_EYE, "Te lleva a vos y a todos los que pelean a un lugar al azar."),
       AGARRE("Agarre", Items.LEAD, "Agarrás al de adelante y lo aplastás: daño constante hasta soltarlo."),
       BOLA_DE_FUEGO("Bola de fuego", Items.FIRE_CHARGE, "Lanzás una bola de fuego que explota, hace mucho daño y rompe todo.");

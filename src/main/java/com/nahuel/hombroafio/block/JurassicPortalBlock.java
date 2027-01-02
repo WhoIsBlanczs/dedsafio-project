@@ -180,9 +180,9 @@ public class JurassicPortalBlock extends Block implements Portal {
             if (transition != null) {
                player.teleportTo(
                   transition.newLevel(),
-                  transition.position().x(),
-                  transition.position().y(),
-                  transition.position().z(),
+                  transition.pos().x(),
+                  transition.pos().y(),
+                  transition.pos().z(),
                   Collections.emptySet(),
                   transition.yRot(),
                   transition.xRot(),

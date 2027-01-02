@@ -78,10 +78,10 @@ public final class GulagData {
             .entrySet()
             .stream()
             .sorted(
-               Comparator.comparingInt(e -> ((GulagData.Entrant)P.getValue(e)).points)
+               Comparator.comparingInt((Entry<String, GulagData.Entrant> e) -> e.getValue().points)
                   .reversed()
-                  .thenComparingInt(e -> ((GulagData.Entrant)P.getValue(e)).deathmatchDeaths)
-                  .thenComparing(e -> ((GulagData.Entrant)P.getValue(e)).name, String.CASE_INSENSITIVE_ORDER)
+                  .thenComparingInt((Entry<String, GulagData.Entrant> e) -> e.getValue().deathmatchDeaths)
+                  .thenComparing((Entry<String, GulagData.Entrant> e) -> e.getValue().name, String.CASE_INSENSITIVE_ORDER)
                   .thenComparing(Entry::getKey)
             )
             .toList();
@@ -91,11 +91,11 @@ public final class GulagData {
                .entrySet()
                .stream()
                .sorted(
-                  Comparator.comparingInt(e -> ((GulagData.Entrant)P.getValue(e)).points)
+                  Comparator.comparingInt((Entry<String, GulagData.Entrant> e) -> e.getValue().points)
                      .reversed()
-                     .thenComparing(Comparator.comparingInt(e -> ((GulagData.Entrant)P.getValue(e)).pillarWins).reversed())
-                     .thenComparing(Comparator.comparingInt(e -> ((GulagData.Entrant)P.getValue(e)).pillarKills).reversed())
-                     .thenComparing(e -> ((GulagData.Entrant)P.getValue(e)).name, String.CASE_INSENSITIVE_ORDER)
+                     .thenComparing(Comparator.comparingInt((Entry<String, GulagData.Entrant> e) -> e.getValue().pillarWins).reversed())
+                     .thenComparing(Comparator.comparingInt((Entry<String, GulagData.Entrant> e) -> e.getValue().pillarKills).reversed())
+                     .thenComparing((Entry<String, GulagData.Entrant> e) -> e.getValue().name, String.CASE_INSENSITIVE_ORDER)
                      .thenComparing(Entry::getKey)
                )
                .toList()
@@ -103,10 +103,10 @@ public final class GulagData {
                .entrySet()
                .stream()
                .sorted(
-                  Comparator.comparingInt(e -> ((GulagData.Entrant)P.getValue(e)).points)
+                  Comparator.comparingInt((Entry<String, GulagData.Entrant> e) -> e.getValue().points)
                      .reversed()
-                     .thenComparing(Comparator.comparingInt(e -> ((GulagData.Entrant)P.getValue(e)).tailTicks).reversed())
-                     .thenComparing(e -> ((GulagData.Entrant)P.getValue(e)).name, String.CASE_INSENSITIVE_ORDER)
+                     .thenComparing(Comparator.comparingInt((Entry<String, GulagData.Entrant> e) -> e.getValue().tailTicks).reversed())
+                     .thenComparing((Entry<String, GulagData.Entrant> e) -> e.getValue().name, String.CASE_INSENSITIVE_ORDER)
                      .thenComparing(Entry::getKey)
                )
                .toList();

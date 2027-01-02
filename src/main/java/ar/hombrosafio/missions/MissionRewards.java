@@ -114,7 +114,7 @@ public final class MissionRewards {
       List<Claim> claims = data.claims.values().stream().filter(c -> c.player().equals(player.getUUID().toString()) && c.submitted()).filter(c -> {
          Mission m = (Mission)data.missions.get(c.date());
          return m == null || !m.secondary();
-      }).sorted(Comparator.comparingInt(claim -> {
+      }).sorted(Comparator.comparingInt((Claim claim) -> {
          Mission mission = (Mission)data.missions.get(claim.date());
          return mission == null ? 0 : mission.day();
       }).thenComparing(Claim::date)).toList();

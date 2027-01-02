@@ -113,7 +113,7 @@ public final class DailyMissions implements ModInitializer {
       PEDESTAL_ITEM = (Item)Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(PEDESTAL, new Properties()));
       ((BlockItem)PEDESTAL_ITEM).registerBlocks(Item.BY_BLOCK, PEDESTAL_ITEM);
       PEDESTAL_TYPE = (BlockEntityType<MissionPedestalEntity>)Registry.register(
-         BuiltInRegistries.BLOCK_ENTITY_TYPE, id("daily_mission_pedestal"), new BlockEntityType(MissionPedestalEntity::new, Set.of(PEDESTAL))
+         BuiltInRegistries.BLOCK_ENTITY_TYPE, id("daily_mission_pedestal"), new BlockEntityType(MissionPedestalEntity::new, Set.of(PEDESTAL), null)
       );
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register((ModifyEntries)out -> out.accept(PEDESTAL_ITEM));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register((ModifyEntries)out -> out.accept(TOKEN));
@@ -470,7 +470,7 @@ public final class DailyMissions implements ModInitializer {
                held.shrink(1);
                player.containerMenu.broadcastChanges();
                P.sendOverlayMessage(player, Component.literal("§a✔ Ficha aceptada: §f" + mission.title()));
-               broadcastAnimation(player.level(), pos);
+               broadcastAnimation((ServerLevel)player.level(), pos);
                PENDING_FINISHES.add(new DailyMissions.PendingFinish(player.getUUID(), submitted, mission.title(), pos, player.level().dimension(), 170));
                return true;
             }
@@ -544,7 +544,7 @@ public final class DailyMissions implements ModInitializer {
          double cx = pos.getX() + 0.5;
          double cy = pos.getY() + 2.38;
          double cz = pos.getZ() + 0.5;
-         level.sendParticles(P.create(ParticleTypes.FLASH, -18192), cx, cy, cz, 1, 0.0, 0.0, 0.0, 0.0);
+         level.sendParticles(ParticleTypes.FLASH, cx, cy, cz, 1, 0.0, 0.0, 0.0, 0.0);
          level.sendParticles(ParticleTypes.END_ROD, cx, cy, cz, 38, 0.35, 0.35, 0.35, 0.14);
          level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, cx, cy, cz, 55, 0.45, 0.45, 0.45, 0.16);
       }

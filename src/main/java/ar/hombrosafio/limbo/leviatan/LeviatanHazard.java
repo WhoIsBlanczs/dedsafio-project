@@ -29,7 +29,7 @@ public final class LeviatanHazard extends Entity {
    private static final EntityDataAccessor<Float> A = SynchedEntityData.defineId(LeviatanHazard.class, EntityDataSerializers.FLOAT);
    private static final EntityDataAccessor<Float> B = SynchedEntityData.defineId(LeviatanHazard.class, EntityDataSerializers.FLOAT);
    private static final EntityDataAccessor<Float> ANGLE = SynchedEntityData.defineId(LeviatanHazard.class, EntityDataSerializers.FLOAT);
-   private static final EntityDataAccessor<Vector3fc> ORIGIN = SynchedEntityData.defineId(LeviatanHazard.class, EntityDataSerializers.VECTOR3);
+   private static final EntityDataAccessor<Vector3f> ORIGIN = SynchedEntityData.defineId(LeviatanHazard.class, EntityDataSerializers.VECTOR3);
 
    public LeviatanHazard(EntityType<? extends LeviatanHazard> type, Level level) {
       super(type, level);

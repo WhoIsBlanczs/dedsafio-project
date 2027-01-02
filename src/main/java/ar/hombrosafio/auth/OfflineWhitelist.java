@@ -129,9 +129,9 @@ public final class OfflineWhitelist {
          .getWhiteList()
          .getEntries()
          .stream()
-         .map(e -> (NameAndId)e.getUser())
+         .map(e -> P.usuario(e.getUser()))
          .filter(Objects::nonNull)
-         .filter(p -> P.name(p).equalsIgnoreCase(name))
+         .filter(p -> p.name().equalsIgnoreCase(name))
          .toList();
       return matches.isEmpty() ? List.of(resolve(server, name)) : matches;
    }
@@ -190,7 +190,7 @@ public final class OfflineWhitelist {
       int unknown = 0;
 
       for (UserWhiteListEntry entry : whitelist.getEntries()) {
-         NameAndId old = (NameAndId)entry.getUser();
+         NameAndId old = P.usuario(entry.getUser());
          if (old != null) {
             Optional<NameAndId> actual;
             try {

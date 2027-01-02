@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class DungeonDamageMixin {
    @ModifyReturnValue(method = "getDamageAfterMagicAbsorb", at = @At("RETURN"))
    private float hs$extraDungeonHeart(float damage, DamageSource source, float incoming) {
-      return !(damage <= 0.0F) && this instanceof ServerPlayer && source.getEntity() != null && P.entityTags(source.getEntity()).contains("hs_crypt_member")
+      return !(damage <= 0.0F) && (Object)this instanceof ServerPlayer && source.getEntity() != null && P.entityTags(source.getEntity()).contains("hs_crypt_member")
          ? damage + 2.0F
          : damage;
    }

@@ -24,8 +24,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.ClickEvent.RunCommand;
-import net.minecraft.network.chat.HoverEvent.ShowText;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -229,8 +227,8 @@ public final class TradeManager {
          .append(
             Component.literal("§a§l[CLIC PARA ACEPTAR]")
                .withStyle(
-                  style -> style.withClickEvent(new RunCommand("/trade " + sender.getScoreboardName()))
-                     .withHoverEvent(new ShowText(Component.literal("§7Clic para aceptar el intercambio con " + sender.getScoreboardName())))
+                  style -> style.withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/trade " + sender.getScoreboardName()))
+                     .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT, Component.literal("§7Clic para aceptar el intercambio con " + sender.getScoreboardName())))
                )
          );
       target.sendSystemMessage(inviteMsg);

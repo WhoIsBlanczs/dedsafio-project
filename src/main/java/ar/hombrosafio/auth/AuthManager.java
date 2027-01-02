@@ -41,7 +41,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.server.rcon.RconConsoleSource;
 import net.minecraft.world.phys.Vec3;
 
@@ -204,7 +203,7 @@ public final class AuthManager {
             .getOps()
             .getEntries()
             .stream()
-            .anyMatch(entry -> entry.getUser() != null && ((NameAndId)entry.getUser()).name().equalsIgnoreCase(player.getName().getString()));
+            .anyMatch(entry -> entry.getUser() != null && P.usuario(entry.getUser()).name().equalsIgnoreCase(player.getName().getString()));
    }
 
    private void authenticated(ServerPlayer player) {
@@ -231,14 +230,14 @@ public final class AuthManager {
 
    private void syncClientPermissions(ServerPlayer player) {
       MinecraftServer srv = player.level().getServer();
-      PermissionLevel level = this.isAuthenticated(player) ? srv.getProfilePermissions(P.nameAndId(player)).level() : PermissionLevel.ALL;
+      int level = this.isAuthenticated(player) ? P.getProfilePermissions(srv, P.nameAndId(player)) : 0;
 
       byte event = switch (level) {
-         case ALL -> 24;
-         case MODERATORS -> 25;
-         case GAMEMASTERS -> 26;
-         case ADMINS -> 27;
-         case OWNERS -> 28;
+         case 0 -> 24;
+         case 1 -> 25;
+         case 2 -> 26;
+         case 3 -> 27;
+         case 4 -> 28;
          default -> throw new MatchException(null, null);
       };
       player.connection.send(new ClientboundEntityEventPacket(player, event));
@@ -299,7 +298,7 @@ public final class AuthManager {
 
    public void tick(MinecraftServer server) {
       if (this.isAuthActive() && !this.unauthenticatedTicks.isEmpty()) {
-         for (Entry<UUID, Integer> entry : new HashMap(this.unauthenticatedTicks).entrySet()) {
+         for (Entry<UUID, Integer> entry : new HashMap<>(this.unauthenticatedTicks).entrySet()) {
             UUID uuid = (UUID)entry.getKey();
             int ticks = (Integer)entry.getValue() + 1;
             this.unauthenticatedTicks.put(uuid, ticks);
@@ -459,8 +458,8 @@ public final class AuthManager {
             .getOps()
             .getEntries()
             .stream()
-            .map(entry -> (NameAndId)entry.getUser())
-            .filter(user -> user != null && P.name(user).equalsIgnoreCase(username))
+            .map(entry -> P.usuario(entry.getUser()))
+            .filter(user -> user != null && user.name().equalsIgnoreCase(username))
             .findFirst();
          ServerPlayer online = this.server.getPlayerList().getPlayerByName(username);
          String key = username.toLowerCase(Locale.ROOT);
@@ -521,7 +520,7 @@ public final class AuthManager {
 
    private record FrozenSpot(ServerLevel level, Vec3 pos, float yaw, float pitch) {
       static AuthManager.FrozenSpot of(ServerPlayer player) {
-         return new AuthManager.FrozenSpot(player.level(), player.position(), player.getYRot(), player.getXRot());
+         return new AuthManager.FrozenSpot((ServerLevel)player.level(), player.position(), player.getYRot(), player.getXRot());
       }
    }
 

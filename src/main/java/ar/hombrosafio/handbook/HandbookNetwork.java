@@ -1,5 +1,6 @@
 package ar.hombrosafio.handbook;
 
+import ar.hombrosafio.compat.RecipeDisplay;
 import ar.hombrosafio.compat.P;
 import ar.hombrosafio.Compressor;
 import ar.hombrosafio.CompressorRecipe;
@@ -35,16 +36,10 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay;
-import net.minecraft.world.item.crafting.display.RecipeDisplay;
-import net.minecraft.world.item.crafting.display.SlotDisplayContext;
-import net.minecraft.world.item.crafting.display.SlotDisplay.ItemSlotDisplay;
-import net.minecraft.world.item.crafting.display.SlotDisplay.ItemStackSlotDisplay;
 
 public final class HandbookNetwork {
    private static final Set<String> NAMESPACES = Set.of("hombrosafio", "hombroafio", "dedsafio4remake");
@@ -163,28 +158,25 @@ public final class HandbookNetwork {
 
    private static void buildCatalog(ServerPlayer player, RecipeManager manager) {
       LinkedHashSet<String> items = new LinkedHashSet();
-      ContextMap context = SlotDisplayContext.fromLevel(player.level());
       ArrayList<RecipeInfo> recipes = new ArrayList();
 
-      for (RecipeHolder<?> holder : manager.getRecipes().stream().sorted(Comparator.comparing(r -> r.id().location().toString())).toList()) {
-         if (NAMESPACES.contains(holder.id().location().getNamespace()) && !LimboAccess.hiddenRecipe(holder.id().location())) {
+      for (RecipeHolder<?> holder : manager.getRecipes().stream().sorted(Comparator.comparing(r -> r.id().toString())).toList()) {
+         if (NAMESPACES.contains(holder.id().getNamespace()) && !LimboAccess.hiddenRecipe(holder.id())) {
             CompressorRecipe compression = holder.value() instanceof CompressorRecipe recipe ? recipe : null;
 
             for (RecipeDisplay display : compression == null
-               ? holder.value().display()
+               ? RecipeDisplay.de(holder.value(), player.level())
                : List.of(
-                  new FurnaceRecipeDisplay(
-                     compression.input().display(),
-                     new ItemSlotDisplay((Item)P.getValue(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath("hombrosafio", "amber"))),
-                     new ItemStackSlotDisplay(compression.result()),
-                     new ItemSlotDisplay(Compressor.ITEM),
-                     compression.durationTicks(),
-                     0.0F
+                  new RecipeDisplay(
+                     "furnace",
+                     List.of(RecipeDisplay.ops(compression.input()), List.of(new ItemStack((Item)P.getValue(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath("hombrosafio", "amber"))))),
+                     List.of(compression.result().create()),
+                     new ItemStack(Compressor.ITEM),
+                     compression.durationTicks()
                   )
                )) {
-               if (display.isEnabled(player.level().enabledFeatures())) {
-                  List<ItemStack> results = display.result()
-                     .resolveForStacks(context)
+               {
+                  List<ItemStack> results = display.results()
                      .stream()
                      .filter(
                         resultx -> !resultx.isEmpty() && resultx.isItemEnabled(player.level().enabledFeatures()) && !DisabledNetheriteArmor.isBlocked(resultx)
@@ -193,7 +185,7 @@ public final class HandbookNetwork {
                   if (!results.isEmpty()) {
                      recipes.add(
                         new RecipeInfo(
-                           holder.id().location().toString(),
+                           holder.id().toString(),
                            display,
                            compression == null ? 0 : compression.inputCount(),
                            compression == null ? 0 : compression.amberCost()

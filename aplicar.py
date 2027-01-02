@@ -89,7 +89,7 @@ def main():
                     q=m.index(n,p);ed(q,q+len(n),REN[n],n);continue
                 if n in('x','z') and con and 'ChunkPos' in t:
                     q=m.index('(',p);ed(q,cierra(m,q)+1,'',n);continue
-                if n in PUENTE:
+                if n in PUENTE and not re.search(r'kindname\.variable, \w+, (java\.lang\.)?Object, null',t):
                     q=m.index('(',p);va=m[q+1:cierra(m,q)].strip()==''
                     if con:
                         r=inicio(m,p);rec=m[r:p].strip()

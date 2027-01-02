@@ -92,7 +92,7 @@ public final class Spaceflight {
          BuiltInRegistries.ITEM,
          sk,
          new SpaceshipItem(
-            new net.minecraft.world.item.Item.Properties().stacksTo(1).component(DataComponents.DYED_COLOR, new DyedItemColor(15330793))
+            new net.minecraft.world.item.Item.Properties().stacksTo(1).component(DataComponents.DYED_COLOR, new DyedItemColor(15330793, true))
          )
       );
       STEEL_INGOT = component("steel_ingot");
@@ -218,7 +218,7 @@ public final class Spaceflight {
 
    public static ItemStack portable(int color, int fuel) {
       ItemStack s = new ItemStack(SHIP_ITEM);
-      s.set(DataComponents.DYED_COLOR, new DyedItemColor(color));
+      s.set(DataComponents.DYED_COLOR, new DyedItemColor(color, true));
       if (fuel > 0) {
          CompoundTag n = new CompoundTag();
          n.putInt("Fuel", Math.clamp(fuel, 0, 100));

@@ -19,7 +19,7 @@ public final class CryptArmaments {
 
    public static ItemStack visual(Item item, String model, String name) {
       ItemStack stack = new ItemStack(item);
-      stack.set(DataComponents.ITEM_MODEL, DungeonCreatures.id(model));
+      stack.set(ar.hombrosafio.compat.Componentes.ITEM_MODEL, DungeonCreatures.id(model));
       stack.set(DataComponents.ITEM_NAME, Component.literal(name));
       return stack;
    }

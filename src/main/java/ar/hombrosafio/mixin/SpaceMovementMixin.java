@@ -20,7 +20,7 @@ public abstract class SpaceMovementMixin {
 
    @Inject(method = "travel", at = @At("HEAD"), cancellable = true)
    private void space$float(Vec3 input, CallbackInfo ci) {
-      if (this instanceof Player p && p.level().isClientSide() && SpaceSuit.floating(p)) {
+      if ((Object)this instanceof Player p && p.level().isClientSide() && SpaceSuit.floating(p)) {
          SpaceSuit.travel(p, input, this.jumping);
          ci.cancel();
       }

@@ -62,7 +62,6 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -189,7 +188,7 @@ public final class RouletteDifficultyChanges {
       SINCE.remove(change);
       if (change == RouletteDifficultyChange.NATURAL_REGEN_OFF) {
          for (ServerLevel level : server.getAllLevels()) {
-            level.getGameRules().set(GameRules.NATURAL_HEALTH_REGENERATION, true, server);
+            level.getGameRules().getRule(GameRules.RULE_NATURAL_REGENERATION).set(true, server);
          }
       }
 
@@ -343,7 +342,7 @@ public final class RouletteDifficultyChanges {
    private static void apply(MinecraftServer server, RouletteDifficultyChange change) {
       if (change == RouletteDifficultyChange.NATURAL_REGEN_OFF) {
          for (ServerLevel level : server.getAllLevels()) {
-            level.getGameRules().set(GameRules.NATURAL_HEALTH_REGENERATION, false, server);
+            level.getGameRules().getRule(GameRules.RULE_NATURAL_REGENERATION).set(false, server);
          }
       }
 
@@ -581,7 +580,7 @@ public final class RouletteDifficultyChanges {
    private static void tickMoon(MinecraftServer server) {
       if ((moonKills() || moonBanishes()) && server.getTickCount() % 5 == 0) {
          ServerLevel level = server.overworld();
-         float angle = (Float)level.environmentAttributes().getDimensionValue(EnvironmentAttributes.MOON_ANGLE) * (float) (Math.PI / 180.0);
+         float angle = level.getTimeOfDay(1.0F) * (float) (Math.PI * 2.0) + (float) Math.PI;
          Vec3 moon = new Vec3(-Math.sin(angle), Math.cos(angle), 0.0);
          if (!(moon.y < 0.05)) {
             Reference<DamageType> type = level.registryAccess()

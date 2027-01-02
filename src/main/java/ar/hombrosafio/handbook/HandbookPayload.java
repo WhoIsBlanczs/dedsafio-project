@@ -7,7 +7,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.crafting.display.RecipeDisplay;
+import ar.hombrosafio.compat.RecipeDisplay;
 
 public record HandbookPayload(
    boolean open,

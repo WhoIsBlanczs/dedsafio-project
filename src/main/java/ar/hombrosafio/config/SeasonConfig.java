@@ -277,7 +277,7 @@ public final class SeasonConfig {
 
       ModerationAudit.action(source, detail);
 
-      for (BiConsumer<MinecraftServer, Boolean> listener : (List)FEATURE_LISTENERS.getOrDefault(feature, List.of())) {
+      for (BiConsumer<MinecraftServer, Boolean> listener : (List<BiConsumer<MinecraftServer, Boolean>>)(List)FEATURE_LISTENERS.getOrDefault(feature, List.of())) {
          listener.accept(server, on);
       }
 

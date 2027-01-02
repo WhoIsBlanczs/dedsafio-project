@@ -1,9 +1,6 @@
 package ar.hombrosafio.space;
 
 import ar.hombrosafio.compat.P;
-import com.github.quiltservertools.ledger.actions.AbstractActionType;
-import com.github.quiltservertools.ledger.api.LedgerApi;
-import com.github.quiltservertools.ledger.registry.ActionRegistry;
 import com.google.gson.Gson;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -36,8 +33,7 @@ public final class ShipAudit {
          ledgerReady = false;
          if (FabricLoader.getInstance().isModLoaded("ledger")) {
             try {
-               ShipAudit.LedgerBridge.register();
-               ledgerReady = true;
+               ledgerReady = false;
             } catch (LinkageError | RuntimeException e) {
                LOG.warn("No se pudo activar el registro de naves en Ledger; se conserva la auditoría JSONL", e);
             }
@@ -68,68 +64,8 @@ public final class ShipAudit {
          LOG.warn("No se pudo guardar la auditoría de la nave", e);
       }
 
-      if (ledgerReady) {
-         try {
-            ShipAudit.LedgerBridge.log(p, ship, action);
-         } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
-            LOG.warn("No se pudo enviar la acción de nave a Ledger; está guardada en JSONL", e);
-         }
-      }
    }
 
    private ShipAudit() {
-   }
-
-   public abstract static class Action extends AbstractActionType {
-      public String getTranslationType() {
-         return this.getIdentifier();
-      }
-
-      public Component getActionMessage() {
-         return Component.literal(this.getIdentifier().equals("spaceship-place") ? "colocó una nave" : "recogió una nave");
-      }
-
-      public Component getObjectMessage(CommandSourceStack s) {
-         return Component.literal(this.getExtraData());
-      }
-
-      public boolean rollback(MinecraftServer s) {
-         return false;
-      }
-
-      public boolean restore(MinecraftServer s) {
-         return false;
-      }
-   }
-
-   private static final class LedgerBridge {
-      static void register() {
-         ActionRegistry.INSTANCE.registerActionType(ShipAudit.Placed::new);
-         ActionRegistry.INSTANCE.registerActionType(ShipAudit.PickedUp::new);
-      }
-
-      static void log(ServerPlayer p, Spaceship ship, String event) throws ReflectiveOperationException {
-         ShipAudit.Action action = event.equals("place") ? new ShipAudit.Placed() : new ShipAudit.PickedUp();
-         action.setPos(ship.blockPosition());
-         action.setWorld(ship.level().dimension().location());
-         action.setObjectIdentifier(Spaceflight.id("spaceship"));
-         action.setSourceProfile(P.nameAndId(p));
-         action.setSourceName(p.getName().getString());
-         action.setExtraData("Nave de " + ship.ownerLabel() + " | " + ship.getUUID());
-         Object api = Class.forName("com.github.quiltservertools.ledger.Ledger").getMethod("getApi", new Class[0]).invoke(null, new Object[0]);
-         ((LedgerApi)api).logAction(action);
-      }
-   }
-
-   public static final class PickedUp extends ShipAudit.Action {
-      public String getIdentifier() {
-         return "spaceship-pickup";
-      }
-   }
-
-   public static final class Placed extends ShipAudit.Action {
-      public String getIdentifier() {
-         return "spaceship-place";
-      }
    }
 }

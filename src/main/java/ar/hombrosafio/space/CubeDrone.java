@@ -67,10 +67,6 @@ public class CubeDrone extends Monster {
       return false;
    }
 
-   public boolean canBreatheUnderwater() {
-      return true;
-   }
-
    public boolean causeFallDamage(double distance, float multiplier, DamageSource source) {
       return false;
    }

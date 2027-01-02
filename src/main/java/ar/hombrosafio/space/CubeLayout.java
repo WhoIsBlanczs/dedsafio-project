@@ -458,9 +458,9 @@ public final class CubeLayout {
             this.debris(room, 6);
             break;
          case DRONES:
-            int n = 2 + this.r.nextInt(2);
+            int n2 = 2 + this.r.nextInt(2);
 
-            for (int i = 0; i < n; i++) {
+            for (int i = 0; i < n2; i++) {
                this.drones.add(c.offset(this.r.nextInt(15) - 7, this.r.nextInt(15) - 7, this.r.nextInt(15) - 7));
             }
 

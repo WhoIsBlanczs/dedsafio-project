@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class SimonGlowMixin {
    @Inject(method = "getTeamColor", at = @At("HEAD"), cancellable = true)
    private void hs$simonRed(CallbackInfoReturnable<Integer> result) {
-      if (this instanceof Player player && SimonGlowState.red(player.getUUID())) {
+      if ((Object)this instanceof Player player && SimonGlowState.red(player.getUUID())) {
          result.setReturnValue(16722474);
       }
    }

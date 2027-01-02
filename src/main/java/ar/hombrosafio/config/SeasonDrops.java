@@ -5,8 +5,6 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.Set;
 import java.util.function.DoubleSupplier;
-import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
-import net.fabricmc.fabric.api.loot.v3.LootTableEvents.ModifyDrops;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
@@ -21,22 +19,10 @@ public final class SeasonDrops {
    }
 
    public static void register() {
-      LootTableEvents.MODIFY_DROPS.register((ModifyDrops)(table, context, drops) -> {
-         ResourceLocation key = (ResourceLocation)table.unwrapKey().map(k -> k.identifier()).orElse(null);
-         if (key != null) {
-            if (key.equals(WARDEN)) {
-               int hearts = Feature.CORAZON_WARDEN.on() ? Settings.CORAZON_WARDEN.getInt() : 0;
-               if (hearts > 0 && WardenHeart.ITEM != null) {
-                  drops.add(new ItemStack(WardenHeart.ITEM, hearts));
-               }
-            } else {
-               Setting multiplier = group(key);
-               if (multiplier != null) {
-                  scale(drops, multiplier.get(), () -> context.getRandom().nextDouble());
-               }
-            }
+      }
+
+   public static void modifica(ResourceLocation key, net.minecraft.world.level.storage.loot.LootContext context, List<ItemStack> drops) {
          }
-      });
    }
 
    public static Setting group(ResourceLocation key) {

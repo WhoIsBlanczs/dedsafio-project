@@ -41,7 +41,7 @@ public class DappledSkeletonEntity extends Skeleton implements GeoEntity {
       return createAttributes();
    }
 
-   public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, SpawnGroupData spawnGroupData) {
+   public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, net.minecraft.world.entity.MobSpawnType spawnReason, SpawnGroupData spawnGroupData) {
       SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnReason, spawnGroupData);
       this.populateDefaultEquipmentSlots(level.getRandom(), difficulty);
       this.reassessWeaponGoal();

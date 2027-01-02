@@ -81,7 +81,7 @@ public final class CompressorEntity extends BlockEntity {
    }
 
    ItemStack result(CompressorRecipe recipe) {
-      return recipe == null ? ItemStack.EMPTY : recipe.assemble(new SingleRecipeInput((ItemStack)this.items.get(0)));
+      return recipe == null ? ItemStack.EMPTY : recipe.assemble(new SingleRecipeInput((ItemStack)this.items.get(0)), this.level.registryAccess());
    }
 
    boolean outputRoom(CompressorRecipe recipe) {
@@ -206,7 +206,7 @@ public final class CompressorEntity extends BlockEntity {
    protected void saveAdditional(net.minecraft.nbt.CompoundTag out$, net.minecraft.core.HolderLookup.Provider r$) {
       ValueOutput out = new ValueOutput(out$, r$);
       super.saveAdditional(out$, r$);
-      ContainerHelper.saveAllItems(out, this.items);
+      ar.hombrosafio.compat.P.saveAllItems(out, this.items);
       if (this.owner != null) {
          out.putString("Owner", this.owner.toString());
       }
@@ -233,7 +233,7 @@ public final class CompressorEntity extends BlockEntity {
       ValueInput in = new ValueInput(in$, r$);
       super.loadAdditional(in$, r$);
       this.items.clear();
-      ContainerHelper.loadAllItems(in, this.items);
+      ar.hombrosafio.compat.P.loadAllItems(in, this.items);
 
       try {
          this.owner = UUID.fromString(in.getStringOr("Owner", ""));

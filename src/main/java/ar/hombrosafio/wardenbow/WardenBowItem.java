@@ -38,7 +38,7 @@ public final class WardenBowItem extends BowItem {
       return InteractionResult.CONSUME;
    }
 
-   public boolean releaseUsing(ItemStack stack, Level level, LivingEntity user, int remainingTime) {
+   public void releaseUsing(ItemStack stack, Level level, LivingEntity user, int remainingTime) {
       if (user instanceof Player player && !player.isSpectator()) {
          float charge = getPowerForTime(this.getUseDuration(stack, user) - remainingTime);
          if (charge < 0.1F) {

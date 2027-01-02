@@ -220,13 +220,13 @@ public final class SergioEntity extends PathfinderMob implements GeoEntity, Inve
    public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
       ValueOutput output = new ValueOutput(output$, this.registryAccess());
       super.addAdditionalSaveData(output$);
-      this.writeInventoryToTag(output);
+      this.writeInventoryToTag(output.tag(), output.lookup());
    }
 
    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
       ValueInput input = new ValueInput(input$, this.registryAccess());
       super.readAdditionalSaveData(input$);
-      this.readInventoryFromTag(input);
+      this.readInventoryFromTag(input.tag(), input.lookup());
       this.setPersistenceRequired();
    }
 

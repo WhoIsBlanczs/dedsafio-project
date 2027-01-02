@@ -39,14 +39,14 @@ public class BloodNautilus extends Monster {
       this.xpReward = 8;
    }
 
-   public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
+   public boolean checkSpawnRules(LevelAccessor level, net.minecraft.world.entity.MobSpawnType reason) {
       return RedPlanetWorld.is(this.level()) || super.checkSpawnRules(level, reason);
    }
 
    protected void registerGoals() {
    }
 
-   public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData group) {
+   public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, net.minecraft.world.entity.MobSpawnType reason, SpawnGroupData group) {
       SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, group);
       this.getAttribute(Attributes.SCALE).setBaseValue(level.getRandom().nextInt(4) == 0 ? 0.82 : 0.52);
       this.refreshDimensions();

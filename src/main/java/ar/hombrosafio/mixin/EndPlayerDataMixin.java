@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(PlayerList.class)
 public abstract class EndPlayerDataMixin {
-   @Inject(method = "loadPlayerData", at = @At("RETURN"), cancellable = true)
-   private void hs$redirectEndLogin(NameAndId profile, CallbackInfoReturnable<Optional<CompoundTag>> result) {
-      result.setReturnValue(((Optional)result.getReturnValue()).map(EndAccess::redirectSavedPlayer));
+   @Inject(method = "load", at = @At("RETURN"), cancellable = true)
+   private void hs$redirectEndLogin(net.minecraft.server.level.ServerPlayer profile, CallbackInfoReturnable<Optional<CompoundTag>> result) {
+      result.setReturnValue(result.getReturnValue().map(EndAccess::redirectSavedPlayer));
    }
 }

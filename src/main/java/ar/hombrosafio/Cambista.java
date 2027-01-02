@@ -140,7 +140,7 @@ public final class Cambista {
       protected void rewardTradeXp(MerchantOffer offer) {
       }
 
-      protected void updateTrades(ServerLevel level) {
+      protected void updateTrades() {
       }
 
       public void notifyTrade(MerchantOffer offer) {

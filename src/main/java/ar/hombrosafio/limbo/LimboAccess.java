@@ -46,7 +46,7 @@ public final class LimboAccess {
    public static void register() {
       TridentesLimbo.registra();
       UseItemCallback.EVENT
-         .register((UseItemCallback)(p, l, h) -> (InteractionResult)(blocked(p, p.getItemInHand(h)) ? InteractionResult.FAIL : InteractionResult.PASS));
+         .register(ar.hombrosafio.compat.P.usar((ar.hombrosafio.compat.P.Usar)(p, l, h) -> (InteractionResult)(blocked(p, p.getItemInHand(h)) ? InteractionResult.FAIL : InteractionResult.PASS)));
       UseBlockCallback.EVENT
          .register((UseBlockCallback)(p, l, h, hit) -> (InteractionResult)(blocked(p, p.getItemInHand(h)) ? InteractionResult.FAIL : InteractionResult.PASS));
       UseEntityCallback.EVENT

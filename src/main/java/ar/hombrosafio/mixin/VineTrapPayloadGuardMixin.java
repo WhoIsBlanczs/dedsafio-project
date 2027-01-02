@@ -14,14 +14,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class VineTrapPayloadGuardMixin {
    @Inject(method = "handleCustomPayload", at = @At("HEAD"), cancellable = true)
    private void hs$allowOnlyVineInput(ServerboundCustomPayloadPacket packet, CallbackInfo ci) {
-      if (this instanceof ServerGamePacketListenerImpl listener && VineTrapManager.isTrapped(listener.player) && !(packet.payload() instanceof VineKeyPayload)) {
+      if ((Object)this instanceof ServerGamePacketListenerImpl listener && VineTrapManager.isTrapped(listener.player) && !(packet.payload() instanceof VineKeyPayload)) {
          ci.cancel();
       }
    }
 
    @Inject(method = "handleCustomClickAction", at = @At("HEAD"), cancellable = true)
    private void hs$blockVineCustomClick(CallbackInfo ci) {
-      if (this instanceof ServerGamePacketListenerImpl listener && VineTrapManager.isTrapped(listener.player)) {
+      if ((Object)this instanceof ServerGamePacketListenerImpl listener && VineTrapManager.isTrapped(listener.player)) {
          ci.cancel();
       }
    }

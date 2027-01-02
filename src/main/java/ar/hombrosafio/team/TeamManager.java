@@ -26,8 +26,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.ClickEvent.RunCommand;
-import net.minecraft.network.chat.HoverEvent.ShowText;
 import net.minecraft.network.chat.numbers.BlankFormat;
 import net.minecraft.network.chat.numbers.FixedFormat;
 import net.minecraft.server.MinecraftServer;
@@ -363,15 +361,15 @@ public final class TeamManager {
          .withStyle(
             s -> s.withColor(ChatFormatting.GREEN)
                .withBold(true)
-               .withClickEvent(new RunCommand("/equipo aceptar " + team.getName()))
-               .withHoverEvent(new ShowText(Component.literal("Hacé clic para unirte a " + team.getName())))
+               .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/equipo aceptar " + team.getName()))
+               .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT, Component.literal("Hacé clic para unirte a " + team.getName())))
          );
       MutableComponent rejectBtn = Component.literal("  [✖ RECHAZAR]")
          .withStyle(
             s -> s.withColor(ChatFormatting.RED)
                .withBold(true)
-               .withClickEvent(new RunCommand("/equipo rechazar " + team.getName()))
-               .withHoverEvent(new ShowText(Component.literal("Hacé clic para rechazar")))
+               .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/equipo rechazar " + team.getName()))
+               .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT, Component.literal("Hacé clic para rechazar")))
          );
       inviteBox.append(acceptBtn).append(rejectBtn).append(Component.literal("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n").withStyle(ChatFormatting.GOLD));
       target.sendSystemMessage(inviteBox);

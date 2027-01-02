@@ -1,6 +1,5 @@
 package ar.hombrosafio.jurasico;
 
-import ar.hombrosafio.compat.P;
 import ar.hombrosafio.jurasico.JurassicTerrain.CaveKind;
 import ar.hombrosafio.jurasico.JurassicTerrain.Caves;
 import ar.hombrosafio.jurasico.JurassicTerrain.Column;
@@ -40,7 +39,15 @@ import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.level.levelgen.blending.Blender;
 
-public final class JurassicChunkGenerator extends ChunkGenerator {
+public final class JurassicChunkGenerator extends ar.hombrosafio.Generador {
+   public static ChunkAccess originalTerrain(net.minecraft.server.level.ServerLevel level, net.minecraft.world.level.ChunkPos pos) {
+      net.minecraft.world.level.chunk.ProtoChunk chunk = new net.minecraft.world.level.chunk.ProtoChunk(pos, net.minecraft.world.level.chunk.UpgradeData.EMPTY, level, level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BIOME), null);
+      JurassicChunkGenerator generator = new JurassicChunkGenerator(level.getChunkSource().getGenerator().getBiomeSource());
+      generator.conSemilla(level.getSeed());
+      generator.fillFromNoise(Blender.empty(), level.getChunkSource().randomState(), level.structureManager(), chunk).join();
+      return chunk;
+   }
+
    public static final MapCodec<JurassicChunkGenerator> CODEC = BiomeSource.CODEC.fieldOf("biome_source").xmap(JurassicChunkGenerator::new, g -> g.biomeSource);
 
    public JurassicChunkGenerator(BiomeSource biome) {
@@ -140,16 +147,8 @@ public final class JurassicChunkGenerator extends ChunkGenerator {
       }
    }
 
-   public CompletableFuture<ChunkAccess> buildTerrain(
-      ChunkAccess chunk,
-      Blender blender,
-      RandomState random,
-      StructureManager structures,
-      BiomeManager biomes,
-      WorldGenRegion region,
-      Set<Holder<Biome>> possible
-   ) {
-      long seed = random.seed();
+   public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState random, StructureManager structures, ChunkAccess chunk) {
+      long seed = this.seed();
       MutableBlockPos pos = new MutableBlockPos();
       JurassicChunkGenerator.Palette palette = new JurassicChunkGenerator.Palette();
       int minX = chunk.getPos().getMinBlockX();
@@ -166,7 +165,7 @@ public final class JurassicChunkGenerator extends ChunkGenerator {
             for (int y = 0; y < 320; y++) {
                BlockState s = state(seed, wx, y, wz, column, caves, palette);
                if (!s.isAir()) {
-                  P.setBlockState(chunk, pos.set(wx, y, wz), s);
+                  ar.hombrosafio.Generador.pon(chunk, pos.set(wx, y, wz), s);
                }
             }
          }
@@ -180,13 +179,6 @@ public final class JurassicChunkGenerator extends ChunkGenerator {
       return CompletableFuture.completedFuture(chunk);
    }
 
-   public static ChunkAccess originalTerrain(ServerLevel level, ChunkPos pos) {
-      ProtoChunk chunk = new ProtoChunk(pos, UpgradeData.EMPTY, level, level.palettedContainerFactory(), null);
-      JurassicChunkGenerator generator = new JurassicChunkGenerator(level.getChunkSource().getGenerator().getBiomeSource());
-      generator.buildTerrain(chunk, Blender.empty(), level.getChunkSource().randomState(), level.structureManager(), level.getBiomeManager(), null, Set.of())
-         .join();
-      return chunk;
-   }
 
    private static void put(ChunkAccess c, int x, int y, int z, BlockState s) {
       if (x >= c.getPos().getMinBlockX()
@@ -195,7 +187,7 @@ public final class JurassicChunkGenerator extends ChunkGenerator {
          && z <= c.getPos().getMaxBlockZ()
          && y > 3
          && y < 280) {
-         P.setBlockState(c, new BlockPos(x, y, z), s);
+         ar.hombrosafio.Generador.pon(c, new BlockPos(x, y, z), s);
       }
    }
 
@@ -458,7 +450,7 @@ public final class JurassicChunkGenerator extends ChunkGenerator {
       }
    }
 
-   protected MapCodec<? extends ChunkGenerator> codec() {
+   protected MapCodec<? extends ar.hombrosafio.Generador> codec() {
       return CODEC;
    }
 
@@ -480,12 +472,12 @@ public final class JurassicChunkGenerator extends ChunkGenerator {
 
    public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor a, RandomState r) {
       BlockState[] s = new BlockState[320];
-      Column column = JurassicTerrain.column(r.seed(), x, z);
-      List<Opening> caves = new Caves(r.seed(), x, z, x, z).openings(x, z);
+      Column column = JurassicTerrain.column(this.seed(), x, z);
+      List<Opening> caves = new Caves(this.seed(), x, z, x, z).openings(x, z);
       JurassicChunkGenerator.Palette palette = new JurassicChunkGenerator.Palette();
 
       for (int y = 0; y < 320; y++) {
-         s[y] = state(r.seed(), x, y, z, column, caves, palette);
+         s[y] = state(this.seed(), x, y, z, column, caves, palette);
       }
 
       return new NoiseColumn(0, s);
@@ -495,7 +487,7 @@ public final class JurassicChunkGenerator extends ChunkGenerator {
    }
 
    public void addDebugScreenInfo(List<String> out, RandomState r, BlockPos p) {
-      Column column = JurassicTerrain.column(r.seed(), p.getX(), p.getZ());
+      Column column = JurassicTerrain.column(this.seed(), p.getX(), p.getZ());
       out.add(
          "Selva Ancestral: " + column.region() + ", floor=" + column.floor() + ", river=" + String.format(Locale.ROOT, "%.2f", new Object[]{column.river()})
       );

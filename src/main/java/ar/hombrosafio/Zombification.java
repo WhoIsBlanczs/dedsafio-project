@@ -48,7 +48,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.Item.Properties;
-import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.LevelResource;
 
@@ -75,8 +74,7 @@ public final class Zombification {
                
                .rarity(Rarity.UNCOMMON)
                .stacksTo(16)
-               .food(new Builder().nutrition(0).saturationModifier(0.0F).alwaysEdible().build())
-               .component(DataComponents.CONSUMABLE, Consumable.builder().consumeSeconds(1.2F).build())
+               .food(P.comida(new Builder().nutrition(0).saturationModifier(0.0F).alwaysEdible().build(), 1.2F))
          )
       );
       EFFECT = Registry.registerForHolder(

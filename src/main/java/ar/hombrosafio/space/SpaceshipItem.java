@@ -82,7 +82,7 @@ public final class SpaceshipItem extends Item {
             ship.setYRot(p.getYRot());
             ship.home(base);
             ship.provenance(p, c.getItemInHand());
-            ship.color(((DyedItemColor)c.getItemInHand().getOrDefault(DataComponents.DYED_COLOR, new DyedItemColor(15330793))).rgb());
+            ship.color(((DyedItemColor)c.getItemInHand().getOrDefault(DataComponents.DYED_COLOR, new DyedItemColor(15330793, true))).rgb());
             CustomData data = (CustomData)c.getItemInHand().get(DataComponents.CUSTOM_DATA);
             if (data != null) {
                CompoundTag tag = data.copyTag();
@@ -135,7 +135,7 @@ public final class SpaceshipItem extends Item {
             ship.placeOnGleba(BlockPos.of(P.getLongOr(tag, "ReturnHome", 0L)), site);
             ship.provenance(p, c.getItemInHand());
             ship.setYRot(p.getYRot());
-            ship.color(((DyedItemColor)c.getItemInHand().getOrDefault(DataComponents.DYED_COLOR, new DyedItemColor(15330793))).rgb());
+            ship.color(((DyedItemColor)c.getItemInHand().getOrDefault(DataComponents.DYED_COLOR, new DyedItemColor(15330793, true))).rgb());
             ship.fuel(Spaceship.savedFuel(P.getIntOr(tag, "Fuel", P.getBooleanOr(tag, "Fueled", false) ? 1 : 0), P.getIntOr(tag, "FuelVersion", 0)));
             if (!l.addFreshEntity(ship)) {
                platform.release(ship.getUUID());

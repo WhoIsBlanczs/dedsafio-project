@@ -11,6 +11,6 @@ public final class JurassicWorld {
 
    public static void register() {
       Registry.register(BuiltInRegistries.CHUNK_GENERATOR, JurassicContent.id("jurassic"), JurassicChunkGenerator.CODEC);
-      Registry.register(BuiltInRegistries.FEATURE_TYPE, JurassicContent.id("jurassic_entrance"), JurassicEntrance.CODEC);
+      Registry.register(BuiltInRegistries.FEATURE, JurassicContent.id("jurassic_entrance"), JurassicEntrance.INSTANCE);
    }
 }

@@ -338,7 +338,7 @@ public final class RefugeEvent {
                String id = p.getUUID().toString();
                if (state.pendingDeaths.contains(id) && AuthManager.getInstance().isAuthenticated(p)) {
                   if (p.isAlive()) {
-                     p.kill(p.level());
+                     p.kill();
                   }
 
                   if (!p.isAlive()) {
@@ -356,7 +356,7 @@ public final class RefugeEvent {
             String id = p.getUUID().toString();
             if (state.pendingDeaths.contains(id) && AuthManager.getInstance().isAuthenticated(p)) {
                if (p.isAlive()) {
-                  p.kill(p.level());
+                  p.kill();
                }
 
                if (!p.isAlive()) {

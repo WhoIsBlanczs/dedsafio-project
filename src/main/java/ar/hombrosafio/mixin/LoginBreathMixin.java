@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class LoginBreathMixin {
    @Inject(method = "decreaseAirSupply", at = @At("HEAD"), cancellable = true)
    private void hs$holdBreathWhileLoggingIn(int air, CallbackInfoReturnable<Integer> result) {
-      if (this instanceof ServerPlayer player && !AuthManager.getInstance().isAuthenticated(player)) {
+      if ((Object)this instanceof ServerPlayer player && !AuthManager.getInstance().isAuthenticated(player)) {
          result.setReturnValue(player.getMaxAirSupply());
       }
    }

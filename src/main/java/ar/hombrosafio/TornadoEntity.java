@@ -21,8 +21,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.InterpolationHandler;
-import net.minecraft.world.entity.LinearInterpolationHandler;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.Level;
@@ -71,8 +69,10 @@ public final class TornadoEntity extends Entity {
       return this.manual;
    }
 
-   protected InterpolationHandler createInterpolationHandler() {
-      return LinearInterpolationHandler.create(this, 3);
+   private final ar.hombrosafio.compat.Interpolador interpolacion = new ar.hombrosafio.compat.Interpolador(this, 3);
+
+   public void lerpTo(double x, double y, double z, float yr, float xr, int pasos) {
+      this.interpolacion.objetivo(x, y, z, yr, xr);
    }
 
    protected void defineSynchedData(Builder b) {
@@ -100,7 +100,7 @@ public final class TornadoEntity extends Entity {
    public void tick() {
       super.tick();
       if (this.level().isClientSide()) {
-         this.getInterpolation().interpolate();
+         this.interpolacion.interpolate();
          this.spawnBaseParticles();
       } else {
          ServerLevel serverLevel = (ServerLevel)this.level();
@@ -241,7 +241,7 @@ public final class TornadoEntity extends Entity {
                }
 
                entity.setDeltaMovement(nextVel);
-               entity.needsSync = true;
+               entity.hasImpulse = true;
                if (entity instanceof ServerPlayer sp) {
                   sp.connection.send(new ClientboundSetEntityMotionPacket(sp));
                }

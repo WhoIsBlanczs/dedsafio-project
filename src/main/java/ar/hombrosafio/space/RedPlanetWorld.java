@@ -43,7 +43,7 @@ public final class RedPlanetWorld {
       }
 
       int hash = owner == null ? 0 : owner.hashCode();
-      long seed = level.getChunkSource().randomState().seed();
+      long seed = level.getSeed();
       BlockPos origin = (BlockPos)LANDING_SECTORS.getOrDefault(level, BlockPos.ZERO);
       int[] budget = new int[]{64};
       BlockPos site = search(level, origin, hash, seed, gleba, budget);

@@ -1,6 +1,5 @@
 package ar.hombrosafio.mixin;
 
-import net.minecraft.client.player.Input;
 import ar.hombrosafio.gleba.GlebaDevourer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
@@ -17,12 +16,12 @@ public abstract class DevourerGrabInputMixin {
 
    @Inject(
       method = "handlePlayerInput",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;setLastClientInput(Lnet/minecraft/world/entity/player/Input;)V"),
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;setPlayerInput(FFZZ)V"),
       cancellable = true
    )
    private void hs$holdMovement(CallbackInfo ci) {
       if (GlebaDevourer.isHeld(this.player)) {
-         this.player.setLastClientInput(Input.EMPTY);
+         this.player.setPlayerInput(0.0F, 0.0F, false, false);
          this.player.setShiftKeyDown(false);
          this.player.resetLastActionTime();
          ci.cancel();

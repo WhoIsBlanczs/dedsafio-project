@@ -39,8 +39,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.InterpolationHandler;
-import net.minecraft.world.entity.LinearInterpolationHandler;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Entity.MoveFunction;
@@ -259,8 +257,10 @@ public final class Spaceship extends Entity {
       b.define(NITRO, 0);
    }
 
-   protected InterpolationHandler createInterpolationHandler() {
-      return LinearInterpolationHandler.create(this, 2);
+   private final ar.hombrosafio.compat.Interpolador interpolacion = new ar.hombrosafio.compat.Interpolador(this, 2);
+
+   public void lerpTo(double x, double y, double z, float yr, float xr, int pasos) {
+      this.interpolacion.objetivo(x, y, z, yr, xr);
    }
 
    public int color() {
@@ -619,7 +619,7 @@ public final class Spaceship extends Entity {
       if (who instanceof ServerPlayer p && Spaceflight.auth(p) && !(p.distanceToSqr(this) > 36.0)) {
          ItemStack stack = p.getItemInHand(hand);
          if (this.flying() || this.phase() == 2 || !stack.is(Distillation.GASOLINE)) {
-            DyeColor dye = (DyeColor)stack.get(DataComponents.DYE);
+            DyeColor dye = stack.getItem() instanceof net.minecraft.world.item.DyeItem tinte ? tinte.getDyeColor() : null;
             if (this.phase() == 0 && this.owned(p) && this.getPassengers().isEmpty() && dye != null) {
                this.color(dye.getTextureDiffuseColor());
                if (!p.isCreative()) {
@@ -699,7 +699,7 @@ public final class Spaceship extends Entity {
       this.fallDistance = (float)(0.0);
       this.tickedAt = this.level().getGameTime();
       if (this.level().isClientSide()) {
-         this.getInterpolation().interpolate();
+         this.interpolacion.interpolate();
          this.animate();
       } else if (this.level() instanceof ServerLevel l) {
          if (this.isVehicle()) {
@@ -903,7 +903,7 @@ public final class Spaceship extends Entity {
 
                            this.setTilt(0.0F);
                            BlockPos safe = this.away() ? this.redSite : this.home;
-                           this.teleport(
+                           ar.hombrosafio.compat.P.teleport(this, 
                               new DimensionTransition(
                                  (ServerLevel)this.level(),
                                  new Vec3(safe.getX() + 0.5, this.getY(), safe.getZ() + 0.5),
@@ -1182,7 +1182,7 @@ public final class Spaceship extends Entity {
       }
 
       if (!(
-         this.teleport(new DimensionTransition(target, pos, velocity, this.getYRot(), this.getXRot(), DimensionTransition.DO_NOTHING)) instanceof Spaceship ship
+         ar.hombrosafio.compat.P.teleport(this, new DimensionTransition(target, pos, velocity, this.getYRot(), this.getXRot(), DimensionTransition.DO_NOTHING)) instanceof Spaceship ship
       )) {
          return null;
       } else {

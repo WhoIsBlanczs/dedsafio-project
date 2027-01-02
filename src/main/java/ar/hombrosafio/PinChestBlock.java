@@ -31,6 +31,10 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class PinChestBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
+   protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+      return simpleCodec(p$ -> this);
+   }
+
    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
    public static final EnumProperty<ChestType> TYPE = BlockStateProperties.CHEST_TYPE;
 

@@ -1,6 +1,5 @@
 package ar.hombrosafio.space;
 
-import ar.hombrosafio.compat.P;
 import ar.hombrosafio.jurasico.JurassicTerrain;
 import ar.hombrosafio.space.ThalassaTerrain.Column;
 import ar.hombrosafio.space.ThalassaTerrain.Palm;
@@ -35,7 +34,7 @@ import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.level.levelgen.blending.Blender;
 
-public final class ThalassaChunkGenerator extends ChunkGenerator {
+public final class ThalassaChunkGenerator extends ar.hombrosafio.Generador {
    public static final MapCodec<ThalassaChunkGenerator> CODEC = BiomeSource.CODEC.fieldOf("biome_source").xmap(ThalassaChunkGenerator::new, g -> g.biomeSource);
 
    public ThalassaChunkGenerator(BiomeSource source) {
@@ -77,16 +76,8 @@ public final class ThalassaChunkGenerator extends ChunkGenerator {
       }
    }
 
-   public CompletableFuture<ChunkAccess> buildTerrain(
-      ChunkAccess chunk,
-      Blender blender,
-      RandomState random,
-      StructureManager structures,
-      BiomeManager biomes,
-      WorldGenRegion region,
-      Set<Holder<Biome>> possible
-   ) {
-      long seed = random.seed();
+   public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState random, StructureManager structures, ChunkAccess chunk) {
+      long seed = this.seed();
       MutableBlockPos pos = new MutableBlockPos();
       int minX = chunk.getPos().getMinBlockX();
       int minZ = chunk.getPos().getMinBlockZ();
@@ -96,7 +87,7 @@ public final class ThalassaChunkGenerator extends ChunkGenerator {
             Column c = ThalassaTerrain.column(seed, x, z);
 
             for (int y = 0; y <= Math.max(96, c.floor()); y++) {
-               P.setBlockState(chunk, pos.set(x, y, z), state(seed, x, y, z, c));
+               ar.hombrosafio.Generador.pon(chunk, pos.set(x, y, z), state(seed, x, y, z, c));
             }
          }
       }
@@ -119,7 +110,7 @@ public final class ThalassaChunkGenerator extends ChunkGenerator {
          BlockPos p = new BlockPos(x, y, z);
          BlockState old = c.getBlockState(p);
          if (old.isAir() || old.is(Blocks.JUNGLE_LEAVES) && s.is(Blocks.JUNGLE_LOG)) {
-            P.setBlockState(c, p, s);
+            ar.hombrosafio.Generador.pon(c, p, s);
          }
       }
    }
@@ -251,7 +242,7 @@ public final class ThalassaChunkGenerator extends ChunkGenerator {
       }
    }
 
-   protected MapCodec<? extends ChunkGenerator> codec() {
+   protected MapCodec<? extends ar.hombrosafio.Generador> codec() {
       return CODEC;
    }
 
@@ -270,18 +261,18 @@ public final class ThalassaChunkGenerator extends ChunkGenerator {
    public int getBaseHeight(int x, int z, Types t, LevelHeightAccessor a, RandomState r) {
       return (
             t != Types.OCEAN_FLOOR_WG && t != Types.OCEAN_FLOOR
-               ? Math.max(96, ThalassaTerrain.surface(r.seed(), x, z))
-               : ThalassaTerrain.surface(r.seed(), x, z)
+               ? Math.max(96, ThalassaTerrain.surface(this.seed(), x, z))
+               : ThalassaTerrain.surface(this.seed(), x, z)
          )
          + 1;
    }
 
    public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor a, RandomState r) {
       BlockState[] states = new BlockState[200];
-      Column column = ThalassaTerrain.column(r.seed(), x, z);
+      Column column = ThalassaTerrain.column(this.seed(), x, z);
 
       for (int y = 0; y < states.length; y++) {
-         states[y] = state(r.seed(), x, y, z, column);
+         states[y] = state(this.seed(), x, y, z, column);
       }
 
       return new NoiseColumn(0, states);
@@ -291,7 +282,7 @@ public final class ThalassaChunkGenerator extends ChunkGenerator {
    }
 
    public void addDebugScreenInfo(List<String> out, RandomState r, BlockPos p) {
-      Column col = ThalassaTerrain.column(r.seed(), p.getX(), p.getZ());
+      Column col = ThalassaTerrain.column(this.seed(), p.getX(), p.getZ());
       out.add("Thalassa: isla=" + col.island() + ", fondo=" + col.floor() + ", mar=96");
    }
 }

@@ -1,8 +1,8 @@
 package ar.hombrosafio.gleba;
 
+import ar.hombrosafio.compat.ArmorMaterial;
 import ar.hombrosafio.compat.P;
 import ar.hombrosafio.compat.ArmorType;
-import net.minecraft.world.item.ArmorMaterial;
 import ar.hombrosafio.compat.TooltipDisplay;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import ar.hombrosafio.compat.EntitySpawnReason;
@@ -64,14 +64,10 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
-import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.ItemContainerContents;
-import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
-import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -157,27 +153,19 @@ public final class GlebaResources {
       add(
          "glebanoid_meat",
          p -> new Item(
-            p.food(new Builder().nutrition(4).saturationModifier(0.3F).alwaysEdible().build())
-               .component(
-                  DataComponents.CONSUMABLE,
-                  Consumable.builder().onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20, 0))).build()
-               )
+            p.food(P.comida(new Builder().nutrition(4).saturationModifier(0.3F).alwaysEdible().build(), 1.6F, new MobEffectInstance(MobEffects.SLOW_FALLING, 20, 0)))
          )
       );
       add(
          "amber_apple",
          p -> new Item(
-            p.food(new Builder().nutrition(4).saturationModifier(1.2F).alwaysEdible().build())
-               .component(
-                  DataComponents.CONSUMABLE,
-                  Consumable.builder().onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0))).build()
-               )
+            p.food(P.comida(new Builder().nutrition(4).saturationModifier(1.2F).alwaysEdible().build(), 1.6F, new MobEffectInstance(MobEffects.REGENERATION, 100, 0)))
          )
       );
       add("glebanoid_bag", p -> new PrimitiveBagItem(p.stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY), 54));
       GlebanoidBagRecipe.register();
       add("glebanoid_heart", p -> new GlebaResources.Heart(p.durability(100).rarity(Rarity.EPIC)));
-      add("glebanoid_sword", p -> new Item(p.sword(ToolMaterial.DIAMOND, 7.0F, -2.4F)));
+      add("glebanoid_sword", p -> new net.minecraft.world.item.SwordItem(net.minecraft.world.item.Tiers.DIAMOND, p.attributes(net.minecraft.world.item.SwordItem.createAttributes(net.minecraft.world.item.Tiers.DIAMOND, 7, -2.4F))));
       add("glebanoid_bow", p -> new GlebaResources.OrganicBow(P.enchantable(p.durability(1500), 22).rarity(Rarity.EPIC)));
       ArmorMaterial material = new ArmorMaterial(
          110,
@@ -187,15 +175,15 @@ public final class GlebaResources {
          5.0F,
          0.15F,
          TagKey.create(Registries.ITEM, Spaceflight.id("repairs_glebanoid_armor")),
-         ResourceKey.create(EquipmentAssets.ROOT_ID, Spaceflight.id("glebanoid"))
+         Spaceflight.id("glebanoid")
       );
 
       for (ArmorType type : List.of(ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS)) {
          String name = "glebanoid_" + type.getName();
          add(
             name,
-            p -> new Item(
-               p.humanoidArmor(material, type)
+            p -> material.pieza(type,
+               p
                   .attributes(
                      material.createAttributes(type)
                         .withModifierAdded(
@@ -393,14 +381,12 @@ public final class GlebaResources {
          super(p);
       }
 
-      public boolean releaseUsing(ItemStack stack, Level level, LivingEntity user, int remainingTime) {
+      public void releaseUsing(ItemStack stack, Level level, LivingEntity user, int remainingTime) {
          if (user instanceof Player player && !player.isSpectator()) {
             int duration = this.getUseDuration(stack, user);
             int elapsed = Math.clamp(duration - remainingTime, 0, duration);
             int vanillaTicks = elapsed * 20 / 12;
-            return super.releaseUsing(stack, level, user, duration - vanillaTicks);
-         } else {
-            return false;
+            super.releaseUsing(stack, level, user, duration - vanillaTicks);
          }
       }
 
@@ -435,10 +421,10 @@ public final class GlebaResources {
 
       protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
          if (player instanceof ServerPlayer server && AuthManager.getInstance().isAuthenticated(server.getUUID())) {
-            GlebaResources.Speaker key = new GlebaResources.Speaker(server.level(), pos.immutable());
+            GlebaResources.Speaker key = new GlebaResources.Speaker((ServerLevel)server.level(), pos.immutable());
             if (GlebaResources.SPEAKERS.remove(key) == null) {
                GlebaResources.SPEAKERS.put(key, world.getGameTime() + 200L);
-               GlebaResources.pulse(server.level(), pos);
+               GlebaResources.pulse((ServerLevel)server.level(), pos);
             }
          }
 

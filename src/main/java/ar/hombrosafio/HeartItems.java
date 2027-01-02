@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.compat.TooltipDisplay;
 import ar.hombrosafio.limbo.LimboHearts;
 import java.util.Locale;
@@ -33,7 +34,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
-import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.level.Level;
 
 public final class HeartItems {
@@ -90,8 +90,7 @@ public final class HeartItems {
             kind,
             new Properties()
                
-               .food(new Builder().nutrition(0).saturationModifier(0.0F).alwaysEdible().build())
-               .component(DataComponents.CONSUMABLE, Consumable.builder().consumeSeconds(1.6F).build())
+               .food(P.comida(new Builder().nutrition(0).saturationModifier(0.0F).alwaysEdible().build(), 1.6F))
          )
       );
    }

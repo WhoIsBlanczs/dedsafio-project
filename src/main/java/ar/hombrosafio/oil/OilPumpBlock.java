@@ -34,6 +34,10 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class OilPumpBlock extends BaseEntityBlock {
+   protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+      return simpleCodec(p$ -> this);
+   }
+
    public static final IntegerProperty PART = IntegerProperty.create("part", 0, 17);
    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
    public static final BooleanProperty RUNNING = BlockStateProperties.POWERED;

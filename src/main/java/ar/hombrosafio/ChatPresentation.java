@@ -1,14 +1,11 @@
 package ar.hombrosafio;
 
-import net.minecraft.server.packs.resources.Resource;
 import java.util.Arrays;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
-import net.minecraft.network.chat.HoverEvent.ShowText;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -19,14 +16,14 @@ import net.minecraft.world.item.ItemStack;
 public final class ChatPresentation {
    public static final TextColor PLAYER_NAME_COLOR = TextColor.fromRgb(4641173);
    public static final TextColor SPECIAL_NAME_COLOR = TextColor.fromRgb(16751908);
-   public static final Resource SPECIAL_NAME_FONT = new Resource(ResourceLocation.fromNamespaceAndPath("hombrosafio", "special_chat_name"));
+   public static final ResourceLocation SPECIAL_NAME_FONT = ResourceLocation.fromNamespaceAndPath("hombrosafio", "special_chat_name");
    public static final TextColor ADMIN_TAG_COLOR = TextColor.fromLegacyFormat(ChatFormatting.RED);
    public static final Component ADMIN_TAG = Component.literal("[Admin] ")
       .withStyle(
          s -> s.withColor(ADMIN_TAG_COLOR)
             .withBold(true)
-            .withFont(FontDescription.DEFAULT)
-            .withHoverEvent(new ShowText(Component.literal("Rango: Administrador").withStyle(ChatFormatting.RED)))
+            .withFont(net.minecraft.network.chat.Style.DEFAULT_FONT)
+            .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT, Component.literal("Rango: Administrador").withStyle(ChatFormatting.RED)))
       );
 
    public static TextColor nameColor(String name, boolean admin) {

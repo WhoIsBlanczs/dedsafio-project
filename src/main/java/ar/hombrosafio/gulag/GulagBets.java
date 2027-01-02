@@ -314,7 +314,7 @@ public final class GulagBets {
          distributed += value;
       }
 
-      List<String> order = stakes.keySet().stream().sorted(Comparator.comparing(remainders::get).reversed().thenComparing(k -> k)).toList();
+      List<String> order = stakes.keySet().stream().sorted(Comparator.comparing((String k) -> remainders.get(k)).reversed().thenComparing(k -> k)).toList();
 
       for (int i = 0; i < pool.total - distributed; i++) {
          result.merge((String)order.get(i), 1L, Math::addExact);

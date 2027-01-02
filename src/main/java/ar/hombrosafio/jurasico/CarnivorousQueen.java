@@ -128,7 +128,7 @@ public final class CarnivorousQueen extends PathfinderMob implements GeoEntity {
             List var6 = this.participants();
             List viewers = l.players().stream().filter(px -> this.distanceToSqr(px) < 10000.0).toList();
 
-            for (ServerPlayer p : new ArrayList(this.bar.getPlayers())) {
+            for (ServerPlayer p : new ArrayList<>(this.bar.getPlayers())) {
                if (!viewers.contains(p)) {
                   this.bar.removePlayer(p);
                }

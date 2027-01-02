@@ -38,7 +38,6 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
-import net.minecraft.world.item.component.DeathProtection;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 
 public final class CustomTotems {
@@ -63,7 +62,7 @@ public final class CustomTotems {
       PayloadTypeRegistry.playS2C().register(TotemActivationPayload.TYPE, TotemActivationPayload.CODEC);
       ServerTickEvents.END_SERVER_TICK.register((EndTick)server -> server.getPlayerList().getPlayers().forEach(CustomTotems::tickPassives));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register((ModifyEntries)output -> items().forEach(output::accept));
-      CreativeModeTabEvents.MODIFY_OUTPUT_ALL.register((ModifyOutputAll)(tab, output) -> {
+      net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.MODIFY_ENTRIES_ALL.register((net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.ModifyEntriesAll)(tab, output) -> {
          output.getDisplayStacks().removeIf(stack -> stack.is(Items.TOTEM_OF_UNDYING));
          output.getSearchTabStacks().removeIf(stack -> stack.is(Items.TOTEM_OF_UNDYING));
       });
@@ -78,8 +77,7 @@ public final class CustomTotems {
       Properties properties = new Properties()
          
          .stacksTo(1)
-         .rarity(Rarity.UNCOMMON)
-         .component(DataComponents.DEATH_PROTECTION, DeathProtection.TOTEM_OF_UNDYING);
+         .rarity(Rarity.UNCOMMON);
       if (path.equals("totem_hieron_gollem")) {
          properties.component(
             DataComponents.ATTRIBUTE_MODIFIERS,
@@ -137,7 +135,7 @@ public final class CustomTotems {
 
    public static ItemStack inventoryEon(Player player) {
       for (ItemStack stack : P.getNonEquipmentItems(player.getInventory())) {
-         if (stack.is(EON) && stack.has(DataComponents.DEATH_PROTECTION)) {
+         if (stack.is(EON)) {
             return stack;
          }
       }
@@ -152,7 +150,7 @@ public final class CustomTotems {
    }
 
    public static void repairEquippedItems(LivingEntity entity) {
-      for (EquipmentSlot slot : EquipmentSlot.VALUES) {
+      for (EquipmentSlot slot : EquipmentSlot.values()) {
          if (slot.isArmor() || slot == EquipmentSlot.MAINHAND || slot == EquipmentSlot.OFFHAND) {
             ItemStack stack = entity.getItemBySlot(slot);
             if (stack.isDamaged()) {
@@ -163,6 +161,6 @@ public final class CustomTotems {
    }
 
    public static boolean protects(ItemStack stack) {
-      return stack.has(DataComponents.DEATH_PROTECTION) && (!stack.is(Items.TOTEM_OF_UNDYING) || !Feature.TOTEM_VANILLA_OFF.on());
+      return (stack.is(Items.TOTEM_OF_UNDYING) || items().contains(stack.getItem())) && (!stack.is(Items.TOTEM_OF_UNDYING) || !Feature.TOTEM_VANILLA_OFF.on());
    }
 }

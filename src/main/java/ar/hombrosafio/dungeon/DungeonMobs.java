@@ -145,8 +145,8 @@ public final class DungeonMobs {
             if (before != null && after != null) {
                after.setBaseValue(before.getBaseValue());
 
-               for (AttributeModifier modifier : before.getPermanentModifiers()) {
-                  after.addPermanentModifier(modifier);
+               for (AttributeModifier modifier : before.getModifiers()) {
+                  after.addOrReplacePermanentModifier(modifier);
                }
             }
          }

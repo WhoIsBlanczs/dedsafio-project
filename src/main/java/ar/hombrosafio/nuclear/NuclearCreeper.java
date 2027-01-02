@@ -9,13 +9,11 @@ import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.List;
 import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ExplosionParticleInfo;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -127,7 +125,6 @@ public final class NuclearCreeper extends Creeper implements GeoEntity {
             ExplosionInteraction.MOB,
             particles,
             particles,
-            WeightedList.builder().add(new ExplosionParticleInfo(ParticleTypes.LARGE_SMOKE, 0.35F, 0.6F)).build(),
             SoundEvents.GENERIC_EXPLODE
          );
          level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY() + 1.2, this.getZ(), 6, 2.0, 1.0, 2.0, 0.0);

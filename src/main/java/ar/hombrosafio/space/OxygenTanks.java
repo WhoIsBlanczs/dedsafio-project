@@ -29,7 +29,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item.TooltipContext;
-import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -71,11 +70,10 @@ public final class OxygenTanks {
 
    private static Item tank(String name, int ticks) {
       ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Spaceflight.id(name));
-      Equippable equip = Equippable.builder(EquipmentSlot.CHEST).setEquipSound(SoundEvents.ARMOR_EQUIP_IRON).setDamageOnHurt(false).build();
       return (Item)Registry.register(
          BuiltInRegistries.ITEM,
          key,
-         new OxygenTanks.Tank(new net.minecraft.world.item.Item.Properties().durability(ticks).component(DataComponents.EQUIPPABLE, equip))
+         new OxygenTanks.Tank(new net.minecraft.world.item.Item.Properties().durability(ticks))
       );
    }
 
@@ -163,9 +161,19 @@ public final class OxygenTanks {
       }
    }
 
-   public static class Tank extends Item {
+   public static class Tank extends net.minecraft.world.item.ArmorItem {
+      private static final ar.hombrosafio.compat.ArmorMaterial LISO = new ar.hombrosafio.compat.ArmorMaterial(1, java.util.Map.of(), 0, SoundEvents.ARMOR_EQUIP_IRON, 0.0F, 0.0F, net.minecraft.world.item.Items.IRON_INGOT, Spaceflight.id("vacio_tanque"));
+
       public Tank(net.minecraft.world.item.Item.Properties p) {
-         super(p);
+         this(LISO.holder, p);
+      }
+
+      public Tank(net.minecraft.core.Holder<net.minecraft.world.item.ArmorMaterial> material, net.minecraft.world.item.Item.Properties p) {
+         super(material, net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, p.customDamage((stack, amount, entity, slot, breaks) -> 0));
+      }
+
+      public net.minecraft.world.item.component.ItemAttributeModifiers getDefaultAttributeModifiers() {
+         return net.minecraft.world.item.component.ItemAttributeModifiers.EMPTY;
       }
 
       public int getBarColor(ItemStack stack) {

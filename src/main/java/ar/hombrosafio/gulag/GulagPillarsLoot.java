@@ -31,7 +31,7 @@ public final class GulagPillarsLoot {
       int amount = stack.getItem() instanceof BlockItem ? 16 : (food != null ? 4 : 1);
       stack.setCount(Math.min(amount, stack.getMaxStackSize()));
       if (food != null) {
-         stack.set(DataComponents.FOOD, new FoodProperties(food.nutrition(), food.saturation(), true));
+         stack.set(DataComponents.FOOD, new FoodProperties(food.nutrition(), food.saturation(), true, food.eatSeconds(), food.usingConvertsTo(), food.effects()));
       }
 
       return stack;

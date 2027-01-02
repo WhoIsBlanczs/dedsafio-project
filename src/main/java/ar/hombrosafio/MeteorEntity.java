@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ExplosionParticleInfo;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
@@ -25,12 +24,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.InterpolationHandler;
-import net.minecraft.world.entity.LinearInterpolationHandler;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ClipContext;
@@ -102,8 +98,10 @@ public final class MeteorEntity extends Entity {
       this.setPos(start);
    }
 
-   protected InterpolationHandler createInterpolationHandler() {
-      return LinearInterpolationHandler.create(this, 2);
+   private final ar.hombrosafio.compat.Interpolador interpolacion = new ar.hombrosafio.compat.Interpolador(this, 2);
+
+   public void lerpTo(double x, double y, double z, float yr, float xr, int pasos) {
+      this.interpolacion.objetivo(x, y, z, yr, xr);
    }
 
    protected void defineSynchedData(Builder b) {
@@ -176,7 +174,7 @@ public final class MeteorEntity extends Entity {
    public void tick() {
       super.tick();
       if (this.level().isClientSide()) {
-         this.getInterpolation().interpolate();
+         this.interpolacion.interpolate();
          if (this.impactAge() < 0) {
             this.spawnFlightParticles();
          }
@@ -264,10 +262,6 @@ public final class MeteorEntity extends Entity {
             ExplosionInteraction.BLOCK,
             ParticleTypes.EXPLOSION,
             ParticleTypes.EXPLOSION_EMITTER,
-            WeightedList.builder()
-               .add(new ExplosionParticleInfo(ParticleTypes.LARGE_SMOKE, 0.4F, 0.7F))
-               .add(new ExplosionParticleInfo(ParticleTypes.FLAME, 0.5F, 0.9F))
-               .build(),
             SoundEvents.GENERIC_EXPLODE
          );
          this.scorchCrater(level, hit, size);

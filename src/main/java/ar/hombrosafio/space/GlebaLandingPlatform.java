@@ -180,7 +180,7 @@ public final class GlebaLandingPlatform extends ar.hombrosafio.compat.SavedData2
          return this.createOnSea(level, x, z);
       }
 
-      long seed = level.getChunkSource().randomState().seed();
+      long seed = level.getSeed();
       Column plan = GlebaTerrain.column(seed, x, z);
       if (plan.floor() >= 100 && !(plan.edge() < 0.95)) {
          level.getChunk(x >> 4, z >> 4);

@@ -95,7 +95,7 @@ public final class SpaceWorld {
    public static void toSpace(ServerPlayer player) {
       ServerLevel space = level(player.level().getServer(), Planet.of(player.level()));
       if (space != null) {
-         player.teleport(
+         ar.hombrosafio.compat.P.teleport(player, 
             new DimensionTransition(
                space,
                new Vec3(player.getX(), player.getY(), player.getZ()),
@@ -115,7 +115,7 @@ public final class SpaceWorld {
          WorldBorder border = target.getWorldBorder();
          double x = Math.clamp(player.getX(), border.getMinX() + 16.0, border.getMaxX() - 16.0);
          double z = Math.clamp(player.getZ(), border.getMinZ() + 16.0, border.getMaxZ() - 16.0);
-         if (player.teleport(
+         if (ar.hombrosafio.compat.P.teleport(player, 
             new DimensionTransition(
                target, new Vec3(x, player.getY(), z), player.getDeltaMovement(), player.getYRot(), player.getXRot(), DimensionTransition.DO_NOTHING
             )

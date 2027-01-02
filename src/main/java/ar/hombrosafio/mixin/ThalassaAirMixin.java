@@ -25,7 +25,7 @@ public abstract class ThalassaAirMixin {
       } else if (OxygenTanks.harsh(self)) {
          int next = air > 0 ? Math.max(0, air - 4) : air - 2;
          if (next <= -20) {
-            self.damageCooldownTime = 0;
+            self.invulnerableTime = 0;
          }
 
          cir.setReturnValue(next);

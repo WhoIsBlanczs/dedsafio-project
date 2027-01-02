@@ -189,7 +189,7 @@ public final class Limbo {
                }
             }
          );
-      UseItemCallback.EVENT.register((UseItemCallback)(p, level, hand) -> {
+      UseItemCallback.EVENT.register(ar.hombrosafio.compat.P.usar((ar.hombrosafio.compat.P.Usar)(p, level, hand) -> {
          if (is(level) && !p.isCreative() && p.getItemInHand(hand).is(Items.ENDER_PEARL)) {
             if (p instanceof ServerPlayer sp) {
                P.sendOverlayMessage(sp, Component.literal("Las ender pearls no funcionan en el Limbo.").withStyle(ChatFormatting.RED));
@@ -199,15 +199,15 @@ public final class Limbo {
          } else {
             return InteractionResult.PASS;
          }
-      });
-      UseItemCallback.EVENT.register((UseItemCallback)(p, level, hand) -> {
+      }));
+      UseItemCallback.EVENT.register(ar.hombrosafio.compat.P.usar((ar.hombrosafio.compat.P.Usar)(p, level, hand) -> {
          if (p.getItemInHand(hand).getItem() instanceof BucketItem && sealed(level, p, p.blockPosition())) {
             deny(p);
             return InteractionResult.FAIL;
          } else {
             return InteractionResult.PASS;
          }
-      });
+      }));
       PlayerBlockBreakEvents.AFTER
          .register(
             (After)(level, p, pos, state, be) -> {
@@ -263,7 +263,7 @@ public final class Limbo {
                                        ((CommandSourceStack)c.getSource())
                                           .sendFailure(Component.literal("Usá este comando en el punto seguro de la montaña, en el Overworld."));
                                        return 0;
-                                    } else if (!safe(p.level(), p.blockPosition())) {
+                                    } else if (!safe((ServerLevel)p.level(), p.blockPosition())) {
                                        ((CommandSourceStack)c.getSource())
                                           .sendFailure(Component.literal("El punto necesita suelo firme y dos bloques libres."));
                                        return 0;
@@ -467,7 +467,7 @@ public final class Limbo {
       if (is(player.level()) && eligible(player)) {
          MinecraftServer server = player.level().getServer();
          ServerLevel level = server.overworld();
-         LimboData data = LimboData.get(player.level());
+         LimboData data = LimboData.get((ServerLevel)player.level());
          BlockPos preferred = data.returnPos();
          if (preferred == null) {
             Sanctuary sanctuary = Hombrosafio.instance().getSanctuary();
@@ -480,7 +480,7 @@ public final class Limbo {
             P.sendOverlayMessage(player, 
                Component.literal("Falta configurar la salida en la montaña: /micosafio admin limbo fijar_salida").withStyle(ChatFormatting.RED)
             );
-            move(player, player.level(), new BlockPos(8016, 47, -143), 90.0F);
+            move(player, (ServerLevel)player.level(), new BlockPos(8016, 47, -143), 90.0F);
             return false;
          }
 
@@ -501,7 +501,7 @@ public final class Limbo {
          }
 
          P.sendOverlayMessage(player, Component.literal("La llegada a la montaña está obstruida. Avisale a un administrador.").withStyle(ChatFormatting.RED));
-         move(player, player.level(), new BlockPos(8016, 47, -143), 90.0F);
+         move(player, (ServerLevel)player.level(), new BlockPos(8016, 47, -143), 90.0F);
          return false;
       } else {
          return false;

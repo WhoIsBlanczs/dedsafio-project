@@ -27,7 +27,7 @@ public final class JurassicProjectile extends ThrowableItemProjectile implements
    }
 
    protected Item getDefaultItem() {
-      return JurassicContent.item(P.name(this));
+      return JurassicContent.item(this.name());
    }
 
    protected void onHitEntity(EntityHitResult hit) {
@@ -83,7 +83,7 @@ public final class JurassicProjectile extends ThrowableItemProjectile implements
 
    public void registerControllers(ControllerRegistrar controllers) {
       controllers.add(
-         new AnimationController(this, "flight", 0, test -> test.setAndContinue(RawAnimation.begin().thenLoop("animation." + P.name(this) + ".fly")))
+         new AnimationController(this, "flight", 0, test -> test.setAndContinue(RawAnimation.begin().thenLoop("animation." + this.name() + ".fly")))
       );
    }
 

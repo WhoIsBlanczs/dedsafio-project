@@ -513,7 +513,7 @@ public final class TeamCommands {
          .append(Component.literal(leaderName + "\n").withStyle(ChatFormatting.GOLD))
          .append(Component.literal("Miembros (" + team.getMembers().size() + "):\n").withStyle(ChatFormatting.GRAY));
 
-      for (UUID memberUuid : team.getMembers().stream().sorted(Comparator.comparingInt(id -> team.getRank(id).priority).reversed()).toList()) {
+      for (UUID memberUuid : team.getMembers().stream().sorted(Comparator.comparingInt((UUID id) -> team.getRank(id).priority).reversed()).toList()) {
          boolean isOnline = server != null && server.getPlayerList().getPlayer(memberUuid) != null;
          String memberName = TeamManager.getInstance().getPlayerName(memberUuid);
          boolean isLeader = team.isLeader(memberUuid);

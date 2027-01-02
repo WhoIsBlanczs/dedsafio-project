@@ -312,11 +312,11 @@ public final class PhoraBlaster extends Item {
          LivingEntity target = (LivingEntity)hit.getEntity();
          boolean headshot = to.y >= target.getY() + target.getBbHeight() * 0.72;
          float dmg = headshot ? s.damage() * s.headshotMult() : s.damage();
-         int prevCooldown = target.damageCooldownTime;
-         target.damageCooldownTime = 0;
+         int prevCooldown = target.invulnerableTime;
+         target.invulnerableTime = 0;
          boolean hurt = P.hurtServer(target, l, l.damageSources().playerAttack(p), dmg);
          if (!hurt) {
-            target.damageCooldownTime = prevCooldown;
+            target.invulnerableTime = prevCooldown;
          } else {
             victim = target;
             if (p instanceof ServerPlayer sp && ServerPlayNetworking.canSend(sp, PhoraBlaster.Hit.TYPE)) {

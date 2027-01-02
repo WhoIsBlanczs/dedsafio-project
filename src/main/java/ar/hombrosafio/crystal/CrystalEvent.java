@@ -270,8 +270,8 @@ public final class CrystalEvent {
             return entity instanceof ItemEntity ? 0.0F : 1.0F;
          }
 
-         public float getEntityDamageAmount(Explosion explosion, Entity entity, float exposure) {
-            return super.getEntityDamageAmount(explosion, entity, exposure) * scale;
+         public float getEntityDamageAmount(Explosion explosion, Entity entity) {
+            return super.getEntityDamageAmount(explosion, entity) * scale;
          }
       };
       level.explode(source, Explosion.getDefaultDamageSource(level, source), calculator, new Vec3(x, y, z), power, false, ExplosionInteraction.NONE);
@@ -430,7 +430,7 @@ public final class CrystalEvent {
    private static String here(ServerPlayer p) {
       if (color == null) {
          return "Primero iniciá un evento con /cristal iniciar.";
-      } else if (nearSpawn(p.level(), p.getBlockX(), p.getBlockZ())) {
+      } else if (nearSpawn((ServerLevel)p.level(), p.getBlockX(), p.getBlockZ())) {
          return "Muy cerca del spawn protegido: ahí no pueden aparecer criaturas.";
       } else if (p.level() instanceof ServerLevel level && level == p.level().getServer().overworld()) {
          CrystalEvent.Giant g = rise(level, p.blockPosition().relative(p.getDirection(), 14));

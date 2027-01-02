@@ -30,7 +30,7 @@ public final class NonatoEgg extends Entity {
    public static final int YOUNG = 2;
    public static final float HEALTH = 30.0F;
    private static final EntityDataAccessor<Integer> START = SynchedEntityData.defineId(NonatoEgg.class, EntityDataSerializers.INT);
-   private static final EntityDataAccessor<Vector3fc> ORIGIN = SynchedEntityData.defineId(NonatoEgg.class, EntityDataSerializers.VECTOR3);
+   private static final EntityDataAccessor<Vector3f> ORIGIN = SynchedEntityData.defineId(NonatoEgg.class, EntityDataSerializers.VECTOR3);
    private NonatoBoss boss;
    private float health = 30.0F;
 

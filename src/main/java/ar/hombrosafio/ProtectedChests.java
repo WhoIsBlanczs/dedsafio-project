@@ -38,7 +38,6 @@ import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
-import net.minecraft.world.entity.ContainerUser;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.inventory.ChestMenu;
@@ -95,7 +94,7 @@ public final class ProtectedChests {
          ENTITY_TYPE = (BlockEntityType<PinChestEntity>)Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE,
             ResourceLocation.fromNamespaceAndPath("hombrosafio", "protected_chest"),
-            new BlockEntityType(PinChestEntity::new, Set.of(BLOCK))
+            new BlockEntityType(PinChestEntity::new, Set.of(BLOCK), null)
          );
          ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("hombrosafio", "chest_protection_kit"));
          KIT = (Item)Registry.register(
@@ -604,14 +603,14 @@ public final class ProtectedChests {
          }
       }
 
-      public void startOpen(ContainerUser player) {
+      public void startOpen(Player player) {
          if (player == this.viewer && !this.opened && this.stillValid(this.viewer)) {
             this.opened = true;
             this.entities.forEach(e -> e.startViewing(this.viewer));
          }
       }
 
-      public void stopOpen(ContainerUser player) {
+      public void stopOpen(Player player) {
          if (player == this.viewer) {
             this.active = false;
             if (this.opened) {

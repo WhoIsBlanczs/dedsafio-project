@@ -5,29 +5,26 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.ServerExplosion;
+import net.minecraft.world.level.Explosion;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-@Mixin(ServerExplosion.class)
+@Mixin(Explosion.class)
 public abstract class QueenArenaExplosionMixin {
    @Shadow
    @Final
-   private ServerLevel level;
+   private net.minecraft.world.level.Level level;
+   @Shadow
+   @Final
+   private it.unimi.dsi.fastutil.objects.ObjectArrayList<BlockPos> toBlow;
 
-   @ModifyVariable(method = "interactWithBlocks", at = @At("HEAD"), argsOnly = true)
-   private List<BlockPos> hs$keepArenaBlocks(List<BlockPos> targets) {
-      ArrayList<BlockPos> result = new ArrayList(targets.size());
-
-      for (BlockPos p : targets) {
-         if (!QueenArena.protectedAt(this.level, p)) {
-            result.add(p);
-         }
+   @org.spongepowered.asm.mixin.injection.Inject(method = "finalizeExplosion", at = @At("HEAD"))
+   private void hs$keepBlocks(boolean particles, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+      if (this.level instanceof ServerLevel server) {
+         this.toBlow.removeIf(p -> QueenArena.protectedAt(server, p));
       }
-
-      return result;
    }
 }

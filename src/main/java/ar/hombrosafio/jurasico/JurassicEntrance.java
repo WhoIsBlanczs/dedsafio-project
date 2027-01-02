@@ -16,15 +16,14 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.level.levelgen.feature.Feature;
 
-public final class JurassicEntrance implements Feature {
-   public static final JurassicEntrance INSTANCE = new JurassicEntrance();
-   public static final MapCodec<JurassicEntrance> CODEC = MapCodec.unit(INSTANCE);
-
-   public MapCodec<JurassicEntrance> codec() {
-      return CODEC;
+public final class JurassicEntrance extends Feature<net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration> {
+   public JurassicEntrance() {
+      super(net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC);
    }
 
-   public boolean place(WorldGenLevel l, ChunkGenerator generator, RandomSource random, BlockPos origin) {
+   public static final JurassicEntrance INSTANCE = new JurassicEntrance();
+
+   public boolean place(net.minecraft.world.level.levelgen.feature.FeaturePlaceContext<net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration> c$) {
       return false;
    }
 

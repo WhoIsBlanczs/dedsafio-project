@@ -65,7 +65,7 @@ public class DappledTreantEntity extends PathfinderMob implements GeoEntity {
       this.targetSelector.addGoal(1, new HurtByTargetGoal(this, new Class[0]));
       this.targetSelector
          .addGoal(
-            2, new NearestAttackableTargetGoal(this, Mob.class, 5, false, false, (target, level) -> target instanceof Enemy && !(target instanceof Creeper))
+            2, new NearestAttackableTargetGoal(this, Mob.class, 5, false, false, (net.minecraft.world.entity.LivingEntity target) -> target instanceof Enemy && !(target instanceof Creeper))
          );
    }
 
@@ -94,7 +94,7 @@ public class DappledTreantEntity extends PathfinderMob implements GeoEntity {
       level.broadcastEntityEvent(this, (byte)4);
       boolean success = super.doHurtTarget(target);
       if (success && target instanceof LivingEntity living) {
-         living.knockback(1.6, this.getX() - living.getX(), this.getZ() - living.getZ(), this.damageSources().mobAttack(this), 1.0F);
+         living.knockback(1.6, this.getX() - living.getX(), this.getZ() - living.getZ());
          this.playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.2F, 0.7F);
          this.playSound(SoundEvents.WOOD_BREAK, 1.0F, 0.8F);
          level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, target.getX(), target.getY() + 0.2, target.getZ(), 8, 0.3, 0.1, 0.3, 0.05);

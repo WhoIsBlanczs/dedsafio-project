@@ -1,8 +1,9 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.ToolMaterial;
+import ar.hombrosafio.compat.ArmorMaterial;
 import ar.hombrosafio.compat.P;
 import ar.hombrosafio.compat.ArmorType;
-import net.minecraft.world.item.ArmorMaterial;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -28,7 +29,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SmithingTemplateItem;
-import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
@@ -171,10 +171,10 @@ public final class JurassicContent implements ModInitializer {
       registerItem("preservation_fruit", p -> new JurassicFruitItem(p.food(new Builder().nutrition(6).saturationModifier(1.2F).alwaysEdible().build()), 4));
       TagKey<Item> repairs = TagKey.create(Registries.ITEM, id("repairs_primitive_tools"));
       ToolMaterial material = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1750, 8.5F, 3.5F, 16, repairs);
-      registerItem("fang_sword", p -> new Item(p.fireResistant().sword(AncestralEquipment.CRYSTAL, 3.0F, -2.4F)));
-      registerItem("amber_sword", p -> new Item(p.sword(material, 4.0F, -2.6F)));
-      registerItem("claw_axe", p -> new Item(p.axe(material, 6.0F, -3.0F)));
-      registerItem("crystal_pickaxe", p -> new Item(p.pickaxe(material, 1.0F, -2.8F)));
+      registerItem("fang_sword", p -> new net.minecraft.world.item.SwordItem(AncestralEquipment.CRYSTAL, p.fireResistant().attributes(net.minecraft.world.item.SwordItem.createAttributes(AncestralEquipment.CRYSTAL, 3, -2.4F))));
+      registerItem("amber_sword", p -> new net.minecraft.world.item.SwordItem(material, p.attributes(net.minecraft.world.item.SwordItem.createAttributes(material, 4, -2.6F))));
+      registerItem("claw_axe", p -> new net.minecraft.world.item.AxeItem(material, p.attributes(net.minecraft.world.item.AxeItem.createAttributes(material, 6.0F, -3.0F))));
+      registerItem("crystal_pickaxe", p -> new net.minecraft.world.item.PickaxeItem(material, p.attributes(net.minecraft.world.item.PickaxeItem.createAttributes(material, 1.0F, -2.8F))));
       ArmorMaterial armor = AncestralEquipment.ARMOR;
 
       for (ArmorType type : List.of(ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS)) {
@@ -184,7 +184,7 @@ public final class JurassicContent implements ModInitializer {
             case LEGGINGS -> "leggings";
             default -> "boots";
          };
-         registerItem("jungle_" + piece, p -> new JungleArmorItem(p.fireResistant().humanoidArmor(armor, type), piece));
+         registerItem("jungle_" + piece, p -> new JungleArmorItem(armor, type, p.fireResistant(), piece));
       }
 
       registerItem(
@@ -195,8 +195,7 @@ public final class JurassicContent implements ModInitializer {
             Component.translatable("item.hombrosafio.ancestral_upgrade_template.base_slot"),
             Component.translatable("item.hombrosafio.ancestral_upgrade_template.addition_slot"),
             List.of(ResourceLocation.withDefaultNamespace("container/slot/helmet"), ResourceLocation.withDefaultNamespace("container/slot/chestplate")),
-            List.of(ResourceLocation.withDefaultNamespace("container/slot/ingot")),
-            p
+            List.of(ResourceLocation.withDefaultNamespace("container/slot/ingot"))
          )
       );
       JurassicDinosaurSounds.register();

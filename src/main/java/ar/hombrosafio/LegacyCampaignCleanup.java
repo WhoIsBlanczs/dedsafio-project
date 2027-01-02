@@ -17,7 +17,7 @@ final class LegacyCampaignCleanup {
          boolean variant = tags.contains("hs_variante");
          boolean marked = variant || tags.contains("hs_evaluado") || tags.contains("hs_veneno") || tags.stream().anyMatch(t -> t.startsWith("hs_rule_"));
          if (marked) {
-            AttributeSupplier defaults = DefaultAttributes.getSupplier(mob.getType());
+            AttributeSupplier defaults = DefaultAttributes.getSupplier((EntityType<? extends net.minecraft.world.entity.LivingEntity>)mob.getType());
             if (defaults != null) {
                if (variant || tags.contains("hs_rule_TITANS")) {
                   AttributeInstance attr = mob.getAttribute(Attributes.MAX_HEALTH);

@@ -53,7 +53,7 @@ public final class MapacheCutscene {
       watching.clear();
       MapacheCutscene.Payload payload = new MapacheCutscene.Payload(boss.getId(), 110, boss.getYRot());
 
-      for (ServerPlayer p : boss.level().players()) {
+      for (ServerPlayer p : ((ServerLevel)boss.level()).players()) {
          if ((p == boss || !(p.distanceTo(boss) > 160.0)) && ServerPlayNetworking.canSend(p, MapacheCutscene.Payload.TYPE)) {
             ServerPlayNetworking.send(p, payload);
             watching.add(p.getUUID());

@@ -127,7 +127,7 @@ public final class CasinoExchange {
    }
 
    public static void open(ServerPlayer player, BlockPos base) {
-      if (atPedestal(player, player.level(), base)) {
+      if (atPedestal(player, (ServerLevel)player.level(), base)) {
          CasinoExchange.ExchangeMerchant merchant = new CasinoExchange.ExchangeMerchant(player, base);
          OptionalInt container = player.openMenu(
             new SimpleMenuProvider(
@@ -236,7 +236,7 @@ public final class CasinoExchange {
          return null;
       }
 
-      protected void updateTrades(ServerLevel level) {
+      protected void updateTrades() {
       }
 
       protected void rewardTradeXp(MerchantOffer offer) {

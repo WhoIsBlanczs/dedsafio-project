@@ -15,7 +15,7 @@ public final class YellowCreeper extends Creeper {
       this.refreshDimensions();
    }
 
-   public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
+   public boolean checkSpawnRules(LevelAccessor level, net.minecraft.world.entity.MobSpawnType reason) {
       return RedPlanetWorld.is(this.level()) || super.checkSpawnRules(level, reason);
    }
 

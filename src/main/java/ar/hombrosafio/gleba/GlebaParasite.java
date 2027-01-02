@@ -98,11 +98,11 @@ public final class GlebaParasite extends Monster {
       return this.tickVariant() && (Boolean)this.entityData.get(CLIMBING);
    }
 
-   public boolean canBreatheUnderwater() {
-      return this.aquatic() || super.canBreatheUnderwater();
+   protected int decreaseAirSupply(int air) {
+      return this.aquatic() ? air : super.decreaseAirSupply(air);
    }
 
-   public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
+   public boolean checkSpawnRules(LevelAccessor level, net.minecraft.world.entity.MobSpawnType reason) {
       return RedPlanetWorld.is(this.level()) || super.checkSpawnRules(level, reason);
    }
 

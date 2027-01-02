@@ -59,7 +59,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.decoration.Mannequin;
+import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
@@ -936,7 +936,7 @@ public final class LeviatanWorld {
    private static String canoe(ServerPlayer player) {
       HitResult hit = player.pick(12.0, 0.0F, true);
       Vec3 at = hit.getLocation();
-      LeviatanCanoe canoe = spawnCanoe(player.level(), at.x, at.y + 0.1, at.z, player.getYRot());
+      LeviatanCanoe canoe = spawnCanoe((ServerLevel)player.level(), at.x, at.y + 0.1, at.z, player.getYRot());
       return canoe == null ? "No se pudo crear la canoa." : "Canoa de 6 lugares colocada.";
    }
 
@@ -1021,7 +1021,7 @@ public final class LeviatanWorld {
       int placed = 0;
 
       for (int i = 0; i < count; i++) {
-         Mannequin dummy = (Mannequin)ar.hombrosafio.compat.P.create(EntityType.MANNEQUIN, level, EntitySpawnReason.COMMAND);
+         Husk dummy = (Husk)ar.hombrosafio.compat.P.create(EntityType.HUSK, level, EntitySpawnReason.COMMAND);
          if (dummy != null) {
             double angle = (Math.PI * 2) * i / count + random.nextDouble() * 0.3;
             double radius = i % 2 == 0 ? 42.0 : 10.0 + random.nextDouble() * 24.0;
@@ -1030,6 +1030,8 @@ public final class LeviatanWorld {
             level.getChunk((int)Math.floor(x) >> 4, (int)Math.floor(z) >> 4);
             int y = arenaFloor(level, (int)Math.floor(x), (int)Math.floor(z));
             dummy.snapTo(x, y, z, (float)Math.toDegrees(Math.atan2(-(c.x - x), c.z - z)), 0.0F);
+            dummy.setNoAi(true);
+            dummy.setPersistenceRequired();
             dummy.addTag("leviatan_dummy");
             dummy.setCustomNameVisible(true);
             DUMMIES.put(dummy.getUUID(), new int[]{i + 1, 0});

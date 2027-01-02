@@ -67,7 +67,7 @@ public final class InfernalExtras implements ModInitializer {
    public void onInitialize() {
       ServerLivingEntityEvents.AFTER_DEATH.register(InfernalExtras::alMorir);
       ServerLivingEntityEvents.ALLOW_DAMAGE.register(InfernalExtras::permitirDanio);
-      ServerEntityEvents.ALLOW_LOAD.register(InfernalExtras::alCargar);
+      ServerEntityEvents.ENTITY_LOAD.register((e, l) -> alCargar(e, l, EntitySpawnReason.NATURAL, false));
       ServerTickEvents.END_SERVER_TICK.register(InfernalExtras::alTick);
    }
 

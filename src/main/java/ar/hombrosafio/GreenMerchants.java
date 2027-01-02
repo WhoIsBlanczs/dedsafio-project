@@ -90,7 +90,7 @@ public final class GreenMerchants {
          )
       );
       DORMANT_BLOCK_ENTITY_TYPE = (BlockEntityType<DormantMerchantBlockEntity>)Registry.register(
-         BuiltInRegistries.BLOCK_ENTITY_TYPE, id("comerciante_apagado"), new BlockEntityType(DormantMerchantBlockEntity::new, Set.of(DORMANT_BLOCK))
+         BuiltInRegistries.BLOCK_ENTITY_TYPE, id("comerciante_apagado"), new BlockEntityType(DormantMerchantBlockEntity::new, Set.of(DORMANT_BLOCK), null)
       );
       ResourceKey<Item> figureKey = ResourceKey.create(Registries.ITEM, id("comerciante_apagado"));
       DORMANT_ITEM = (Item)Registry.register(

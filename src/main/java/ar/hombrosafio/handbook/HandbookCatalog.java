@@ -1,5 +1,6 @@
 package ar.hombrosafio.handbook;
 
+import ar.hombrosafio.compat.RecipeDisplay;
 import ar.hombrosafio.compat.P;
 import net.minecraft.server.packs.resources.ResourceManager.Empty;
 import ar.hombrosafio.handbook.HandbookPayload.RecipeInfo;
@@ -13,17 +14,8 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay;
-import net.minecraft.world.item.crafting.display.RecipeDisplay;
-import net.minecraft.world.item.crafting.display.ShapedCraftingRecipeDisplay;
-import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
-import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.minecraft.world.item.crafting.display.SlotDisplayContext;
-import net.minecraft.world.item.crafting.display.SmithingRecipeDisplay;
-import net.minecraft.world.item.crafting.display.StonecutterRecipeDisplay;
 import net.minecraft.world.level.Level;
 
 public final class HandbookCatalog {
@@ -164,7 +156,7 @@ public final class HandbookCatalog {
          for (HandbookCatalog.Preview preview : entry.recipes()) {
             for (int i = 0; i < preview.slots().size(); i++) {
                if (i != 1 || !preview.kind().equals("furnace")) {
-                  for (ItemStack stack : (List)preview.slots().get(i)) {
+                  for (ItemStack stack : (List<ItemStack>)preview.slots().get(i)) {
                      if (!stack.isEmpty()) {
                         ((LinkedHashSet)uses.computeIfAbsent(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), k -> new LinkedHashSet())).add(entry);
                      }
@@ -193,7 +185,6 @@ public final class HandbookCatalog {
    }
 
    public static List<HandbookCatalog.Entry> build(Level level, List<String> items, List<RecipeInfo> recipes) {
-      ContextMap context = SlotDisplayContext.fromLevel(level);
       Map<String, List<HandbookCatalog.Preview>> byItem = new LinkedHashMap();
 
       for (String id : items) {
@@ -203,43 +194,11 @@ public final class HandbookCatalog {
       for (RecipeInfo info : recipes) {
          if (!LimboAccess.hiddenRecipe(ResourceLocation.tryParse(info.id()))) {
             RecipeDisplay display = info.display();
-            String kind = "special";
-            List<SlotDisplay> slots = new ArrayList();
-            if (!(display instanceof ShapedCraftingRecipeDisplay shaped)) {
-               if (display instanceof ShapelessCraftingRecipeDisplay shapeless) {
-                  kind = "shapeless";
-                  slots.addAll(shapeless.ingredients());
+            String kind = display.kind().equals("furnace") && info.inputCount() > 0 ? "compressor" : display.kind();
+            List<List<ItemStack>> resolved = display.slots();
+            ItemStack station = display.station().copy();
 
-                  while (slots.size() < 9) {
-                     slots.add(Empty.INSTANCE);
-                  }
-               } else if (display instanceof SmithingRecipeDisplay smithing) {
-                  kind = "smithing";
-                  slots.add(smithing.template());
-                  slots.add(smithing.base());
-                  slots.add(smithing.addition());
-               } else if (display instanceof FurnaceRecipeDisplay furnace) {
-                  kind = info.inputCount() > 0 ? "compressor" : "furnace";
-                  slots.add(furnace.ingredient());
-                  slots.add(furnace.fuel());
-               } else if (display instanceof StonecutterRecipeDisplay stonecutter) {
-                  kind = "stonecutter";
-                  slots.add(stonecutter.input());
-               }
-            } else {
-               kind = "shaped";
-
-               for (int y = 0; y < 3; y++) {
-                  for (int x = 0; x < 3; x++) {
-                     slots.add(x < shaped.width() && y < shaped.height() ? (SlotDisplay)shaped.ingredients().get(y * shaped.width() + x) : Empty.INSTANCE);
-                  }
-               }
-            }
-
-            List<List<ItemStack>> resolved = slots.stream().map(slot -> slot.resolveForStacks(context).stream().map(ItemStack::copy).toList()).toList();
-            ItemStack station = display.craftingStation().resolveForFirstStack(context).copy();
-
-            for (ItemStack result : display.result().resolveForStacks(context)) {
+            for (ItemStack result : display.results()) {
                if (!result.isEmpty()) {
                   String id = BuiltInRegistries.ITEM.getKey(result.getItem()).toString();
                   if (byItem.containsKey(id)) {
@@ -252,7 +211,7 @@ public final class HandbookCatalog {
                               station,
                               info.inputCount(),
                               info.amberCount(),
-                              display instanceof FurnaceRecipeDisplay furnace ? furnace.duration() : 0
+                              display.duration()
                            )
                         );
                   }
@@ -280,10 +239,10 @@ public final class HandbookCatalog {
          }
       );
       entries.sort(
-         Comparator.comparingInt(entry -> rank(P.id(entry))[0])
-            .thenComparingInt(entry -> rank(P.id(entry))[1])
+         Comparator.comparingInt((HandbookCatalog.Entry entry) -> rank(entry.id())[0])
+            .thenComparingInt((HandbookCatalog.Entry entry) -> rank(entry.id())[1])
             .thenComparing(entry -> entry.item().getHoverName().getString(), String.CASE_INSENSITIVE_ORDER)
-            .thenComparing(HandbookCatalog.Entry::id)
+            .thenComparing((HandbookCatalog.Entry e) -> e.id())
       );
       return List.copyOf(entries);
    }

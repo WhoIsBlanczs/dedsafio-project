@@ -115,8 +115,8 @@ public final class TornadoEvent {
          source.sendSuccess(() -> Component.literal("Tornado gigante invocado cerca de " + target.getName().getString() + "."), true);
          return 1;
       } else {
-         Vec3 fallback = aheadOnSurface(target.level(), target.position(), target.getLookAngle(), target.getYRot(), 20.0);
-         return spawnWithFeedback(source, target.level(), fallback, 1.1F, "cerca de " + target.getName().getString());
+         Vec3 fallback = aheadOnSurface((ServerLevel)target.level(), target.position(), target.getLookAngle(), target.getYRot(), 20.0);
+         return spawnWithFeedback(source, (ServerLevel)target.level(), fallback, 1.1F, "cerca de " + target.getName().getString());
       }
    }
 

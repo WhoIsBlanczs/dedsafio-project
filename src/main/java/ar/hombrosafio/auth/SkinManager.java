@@ -169,8 +169,8 @@ public final class SkinManager {
                                  }
 
                                  map.put("textures", new Property("textures", prop.value(), prop.signature()));
-                                 PropertyMap newProps = new PropertyMap(map);
-                                 GameProfile newProfile = new GameProfile(player.getUUID(), player.getName().getString(), newProps);
+                                                                  GameProfile newProfile = new GameProfile(player.getUUID(), player.getName().getString());
+                                 newProfile.getProperties().putAll(map);
                                  ((PlayerSkinAccessor)player).hombrosafio$setGameProfile(newProfile);
                                  requestedServer.getPlayerList().broadcastAll(new ClientboundPlayerInfoRemovePacket(List.of(player.getUUID())));
                                  requestedServer.getPlayerList().broadcastAll(ClientboundPlayerInfoUpdatePacket.createPlayerInitializing(List.of(player)));

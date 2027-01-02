@@ -157,7 +157,7 @@ public final class GulagBuildBattleArena {
             if (cursor == total) {
                AABB area = new AABB(x(plot), 96.0, z(plot), x(plot) + 21, 122.0, z(plot) + 21);
 
-               for (Entity e : new ArrayList(level.getEntities((Entity)null, area, ex -> !(ex instanceof Player)))) {
+               for (Entity e : new ArrayList<>(level.getEntities((Entity)null, area, ex -> !(ex instanceof Player)))) {
                   e.discard();
                }
 

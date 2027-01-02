@@ -425,7 +425,7 @@ public final class RouletteRevilMoments {
 
          for (ServerPlayer player : players) {
             destinations.add(
-               new RouletteRevilMoments.Destination(player.level(), player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot())
+               new RouletteRevilMoments.Destination((ServerLevel)player.level(), player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot())
             );
          }
 

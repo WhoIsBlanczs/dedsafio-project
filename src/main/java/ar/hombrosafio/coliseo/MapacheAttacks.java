@@ -125,7 +125,7 @@ public final class MapacheAttacks {
    static List<ServerPlayer> fighters(ServerPlayer boss, double range) {
       ArrayList<ServerPlayer> list = new ArrayList();
 
-      for (ServerPlayer p : boss.level().players()) {
+      for (ServerPlayer p : ((ServerLevel)boss.level()).players()) {
          if (p != boss && p.isAlive() && !p.isSpectator() && p.gameMode.getGameModeForPlayer() != GameType.CREATIVE && p.distanceTo(boss) <= range) {
             list.add(p);
          }
@@ -224,7 +224,7 @@ public final class MapacheAttacks {
       }
 
       for (Vec3 pos : chosen) {
-         spits.add(new MapacheAttacks.Spit(boss.level(), mouth, pos, boss.getUUID()));
+         spits.add(new MapacheAttacks.Spit((ServerLevel)boss.level(), mouth, pos, boss.getUUID()));
       }
 
       boss.level().playSound(null, boss.blockPosition(), SoundEvents.LLAMA_SPIT, SoundSource.HOSTILE, 5.0F, 0.4F);
@@ -282,7 +282,7 @@ public final class MapacheAttacks {
          return false;
       }
 
-      storms.add(new MapacheAttacks.Storm(boss.level(), targets.stream().map(Entity::getUUID).toList(), boss.getUUID()));
+      storms.add(new MapacheAttacks.Storm((ServerLevel)boss.level(), targets.stream().map(Entity::getUUID).toList(), boss.getUUID()));
 
       for (ServerPlayer p : targets) {
          p.level().playSound(null, p.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 1.2F, 0.6F);
@@ -612,7 +612,7 @@ public final class MapacheAttacks {
       }
 
       Vec3 look = boss.getLookAngle();
-      fireballs.add(new MapacheAttacks.Fireball(boss.level(), boss.getUUID(), boss.getEyePosition().add(look.scale(1.5 * boss.getScale())), look.scale(1.6)));
+      fireballs.add(new MapacheAttacks.Fireball((ServerLevel)boss.level(), boss.getUUID(), boss.getEyePosition().add(look.scale(1.5 * boss.getScale())), look.scale(1.6)));
       boss.level().playSound(null, boss.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 4.0F, 0.5F);
       boss.level().playSound(null, boss.blockPosition(), SoundEvents.GHAST_SHOOT, SoundSource.HOSTILE, 4.0F, 0.6F);
       return true;

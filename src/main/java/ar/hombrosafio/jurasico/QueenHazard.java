@@ -49,7 +49,7 @@ public final class QueenHazard extends Entity {
    public static final ResourceKey<DamageType> DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE, JurassicContent.id("queen_blast"));
    private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(QueenHazard.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Integer> AGE = SynchedEntityData.defineId(QueenHazard.class, EntityDataSerializers.INT);
-   private static final EntityDataAccessor<Vector3fc> ORIGIN = SynchedEntityData.defineId(QueenHazard.class, EntityDataSerializers.VECTOR3);
+   private static final EntityDataAccessor<Vector3f> ORIGIN = SynchedEntityData.defineId(QueenHazard.class, EntityDataSerializers.VECTOR3);
    private UUID target;
    private UUID owner;
    private int elapsed;

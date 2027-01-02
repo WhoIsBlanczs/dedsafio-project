@@ -17,7 +17,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.Join;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -496,14 +496,14 @@ public final class RouletteManager {
       }
 
       if (moment == RouletteRevilMoment.TARGET_BIOME) {
-         RequiredArgumentBuilder<CommandSourceStack, ResourceLocation> target = Commands.argument("bioma", IdentifierArgument.id()).suggests((c, b) -> {
+         RequiredArgumentBuilder<CommandSourceStack, ResourceLocation> target = Commands.argument("bioma", ResourceLocationArgument.id()).suggests((c, b) -> {
             ((CommandSourceStack)c.getSource()).getServer().registryAccess().lookupOrThrow(Registries.BIOME).keySet().forEach(id -> b.suggest(id.toString()));
             return b.buildFuture();
          });
          target.then(
             Commands.argument("segundos", IntegerArgumentType.integer(1, 7200))
                .executes(
-                  c -> startBiome((CommandSourceStack)c.getSource(), IdentifierArgument.getId(c, "bioma"), IntegerArgumentType.getInteger(c, "segundos"))
+                  c -> startBiome((CommandSourceStack)c.getSource(), ResourceLocationArgument.getId(c, "bioma"), IntegerArgumentType.getInteger(c, "segundos"))
                )
          );
          target.then(
@@ -512,7 +512,7 @@ public final class RouletteManager {
                   Commands.argument("minutos", IntegerArgumentType.integer(1, 120))
                      .executes(
                         c -> startBiome(
-                           (CommandSourceStack)c.getSource(), IdentifierArgument.getId(c, "bioma"), IntegerArgumentType.getInteger(c, "minutos") * 60
+                           (CommandSourceStack)c.getSource(), ResourceLocationArgument.getId(c, "bioma"), IntegerArgumentType.getInteger(c, "minutos") * 60
                         )
                      )
                )
@@ -594,7 +594,7 @@ public final class RouletteManager {
    }
 
    private static int startBiome(CommandSourceStack source, ResourceLocation biome, int seconds) {
-      Registry<Biome> registry = source.getServer().registryAccess().lookupOrThrow(Registries.BIOME);
+      Registry<Biome> registry = source.getServer().registryAccess().registryOrThrow(Registries.BIOME);
       if (!registry.containsKey(biome)) {
          return fail(source, "Ese bioma no existe: " + biome);
       }

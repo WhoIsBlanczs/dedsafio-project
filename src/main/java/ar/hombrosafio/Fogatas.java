@@ -349,7 +349,7 @@ public final class Fogatas implements ModInitializer {
       List var15 = conOriginal();
       if (!var15.isEmpty()) {
          for (double var16 = 0.0; var16 <= var13; var16 += 0.2) {
-            for (BlockPos var19 : var15) {
+            for (BlockPos var19 : (Iterable<BlockPos>)(Object)var15) {
                double var20 = var1 + var7 * var16 - var19.getX() - 0.5;
                double var22 = var3 + var9 * var16 - var19.getY();
                double var24 = var5 + var11 * var16 - var19.getZ() - 0.5;
