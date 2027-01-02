@@ -35,6 +35,5 @@ public final class Cliente implements ClientModInitializer {
         });
         FluidRenderHandlerRegistry.INSTANCE.register(Contenido.GLEBA.quieta, Contenido.GLEBA.corre, new SimpleFluidRenderHandler(Contenido.id("block/gleba_water_still"), Contenido.id("block/gleba_water_flow")));
         BlockRenderLayerMap.INSTANCE.putFluids(RenderType.translucent(), Contenido.LIMBO.quieta, Contenido.LIMBO.corre, Contenido.GLEBA.quieta, Contenido.GLEBA.corre);
-        if (Boolean.getBoolean("hombro.fotos")) Fotos.arranca();
     }
 }

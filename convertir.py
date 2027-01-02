@@ -35,7 +35,7 @@ src=open('mano/Contenido.java').read()
 H=re.findall(r'"([a-z_]+)"',src.split('// BLOQUES')[1].split('// FIN BLOQUES')[0]);H=[h for h in dict.fromkeys(H) if os.path.exists(O+f'assets/hombrosafio/blockstates/{h}.json')]
 A=[f[:-5] for f in os.listdir(O+'assets/hombroafio/blockstates')]
 IT=[x for x in re.findall(r'"([a-z_]+)"',src.split('// OBJETOS')[1].split('// FIN OBJETOS')[0]) if x!='anc']
-for f in glob.glob('mano/**/*.java',recursive=True):
+for f in glob.glob('mano/*.java'):
     t=open(f).read();p=re.search(r'package ([\w.]+);',t)[1].replace('.','/');w(D+p+'/'+os.path.basename(f),t)
 for f in glob.glob('mano/res/**',recursive=True):
     if os.path.isfile(f):w(R+os.path.relpath(f,'mano/res'),open(f).read())
@@ -80,14 +80,17 @@ for ns in('hombrosafio','hombroafio'):
         if f.endswith(('es_es.json','es_mx.json','en_us.json','es_ar.json')):w(R+f'assets/{ns}/lang/'+os.path.basename(f),json.dumps(j,ensure_ascii=False,indent=1))
 # ---------- dimensiones
 def col(h):return int(h.lstrip('#')[-6:],16)
-tiempo={'thalassa':12700,'space':18000,'red_planet':6000,'limbo':6000,'selva_ancestral':6000}
+tiempo={'thalassa':13050,'space':18000,'red_planet':6000,'limbo':6000,'selva_ancestral':6000}
 for f in glob.glob(O+'data/hombro*/dimension_type/*.json'):
     ns=f.split('/')[-3];n=os.path.basename(f)[:-5];j=json.load(open(f))
     q={'ultrawarm':False,'natural':False,'coordinate_scale':1.0,'has_skylight':j['has_skylight'],'has_ceiling':j['has_ceiling'],'ambient_light':0.9 if n=='space' else j['ambient_light'],'piglin_safe':False,'bed_works':False,'respawn_anchor_works':False,'has_raids':False,'logical_height':j['logical_height'],'min_y':j['min_y'],'height':j['height'],'infiniburn':j['infiniburn'],'effects':f'{ns}:{n}','monster_spawn_light_level':j['monster_spawn_light_level'],'monster_spawn_block_light_limit':j['monster_spawn_block_light_limit']}
     if n in tiempo:q['fixed_time']=tiempo[n]
     w(R+f'data/{ns}/dimension_type/{n}.json',json.dumps(q,indent=1))
 for f in glob.glob(O+'data/hombro*/dimension/*.json'):
-    w(R+os.path.relpath(f,O),open(f).read())
+    t=open(f).read()
+    if '/space' in f:t=t.replace('minecraft:the_void','hombrosafio:espacio')
+    w(R+os.path.relpath(f,O),t)
+w(R+'data/hombrosafio/worldgen/biome/espacio.json',json.dumps({'has_precipitation':False,'temperature':0.5,'downfall':0.0,'effects':{'fog_color':0x000206,'sky_color':0x000206,'water_color':0x3f76e4,'water_fog_color':0x050533},'spawners':{},'spawn_costs':{},'carvers':{},'features':[]}))
 DT={'limbo':'hombrosafio/dimension_type/limbo','red_planet':'hombrosafio/dimension_type/red_planet','selva_ancestral':'hombrosafio/dimension_type/selva_ancestral','thalassa':'hombrosafio/dimension_type/thalassa','selva_jurasica':'hombroafio/dimension_type/jurassic','llanura_primitiva':'hombroafio/dimension_type/jurassic','pantano_cretacico':'hombroafio/dimension_type/jurassic'}
 for f in glob.glob(O+'data/hombro*/worldgen/biome/*.json'):
     n=os.path.basename(f)[:-5];j=json.load(open(f));a={**json.load(open(O+'data/'+DT[n]+'.json'))['attributes'],**j['attributes']};g=lambda k,d:col(a.get('minecraft:visual/'+k,d))
@@ -112,7 +115,9 @@ def cond(c):
         if 'silk' in c:return [{'condition':'minecraft:match_tool','predicate':{'predicates':{'minecraft:enchantments':[{'enchantments':'minecraft:silk_touch','levels':{'min':1}}]}}}]
         if 'shears' in c:return [{'condition':'minecraft:match_tool','predicate':{'items':'minecraft:shears'}}]
         print('condicion',c);return []
-    c=dict(c);c['condition']=c.pop('type',c.get('condition')).replace('match_block','block_state_property');return [c]
+    c=dict(c);c['condition']=c.pop('type',c.get('condition')).replace('match_block','block_state_property')
+    if 'block_state' in c['condition'] and 'blocks' in c:c['block']=c.pop('blocks');c['properties']=c.pop('state')
+    return [c]
 def fun(m):
     L=m if isinstance(m,list) else [m];o=[]
     for x in L:

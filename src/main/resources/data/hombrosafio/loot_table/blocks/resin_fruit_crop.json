@@ -12,11 +12,11 @@
        "name": "hombrosafio:resin_fruit",
        "conditions": [
         {
-         "blocks": "hombrosafio:resin_fruit_crop",
-         "state": {
+         "condition": "minecraft:block_state_property",
+         "block": "hombrosafio:resin_fruit_crop",
+         "properties": {
           "age": "3"
-         },
-         "condition": "minecraft:block_state_property"
+         }
         }
        ]
       },

@@ -20,6 +20,8 @@ jobs:
           tail -60 sal/compila.txt
       - if: hashFiles('sal/fallo.txt') == ''
         run: |
+          cp solo_prueba/Prueba.java src/main/java/ar/hombrosafio/; cp solo_prueba/Fotos.java src/main/java/ar/hombrosafio/cliente/
+          sed -i 's/"ar.hombrosafio.Dimensiones"/"ar.hombrosafio.Dimensiones","ar.hombrosafio.Prueba"/;s/"ar.hombrosafio.cliente.Cliente"/"ar.hombrosafio.cliente.Cliente","ar.hombrosafio.cliente.Fotos"/;s/"entrypoints":{/"entrypoints":{"fabric-gametest":["ar.hombrosafio.Prueba"],/' src/main/resources/fabric.mod.json
           timeout 600 gradle runServer --no-daemon > sal/servidor.txt 2>&1 || true; grep PRUEBA sal/servidor.txt || tail -60 sal/servidor.txt
           sudo apt-get update -q >/dev/null; sudo apt-get install -yq xvfb libgl1-mesa-dri >/dev/null
           timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClient --no-daemon > sal/cliente.txt 2>&1 || true; grep FOTO sal/cliente.txt || tail -60 sal/cliente.txt

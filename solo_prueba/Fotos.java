@@ -18,8 +18,9 @@ import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 
 /** Solo para probar al compilar: abre un mundo, va a cada dimensión y saca una foto. */
-final class Fotos {
-    private static int t = -1, i; private static boolean creado;
+public final class Fotos implements net.fabricmc.api.ClientModInitializer {
+    @Override public void onInitializeClient() { arranca(); }
+    private static int t = -1, i; private static boolean creado, enviado; private static int k;
     private static final List<String> L = List.copyOf(Dimensiones.TODAS.keySet());
     static void arranca() { ClientTickEvents.END_CLIENT_TICK.register(Fotos::tic); }
     private static void tic(Minecraft m) {
@@ -31,14 +32,14 @@ final class Fotos {
         }
         if (m.player == null || m.getSingleplayerServer() == null) return;
         if (m.screen != null) m.setScreen(null);
-        t++;
-        if (t < 60) return;
-        int k = (t - 60) % 300;
-        if (k == 0) {
+        if (++t < 60) return;
+        if (!enviado) {
             if (i >= L.size()) { System.out.println("FOTOS FIN"); System.out.flush(); Runtime.getRuntime().halt(0); }
-            String n = L.get(i); m.options.hideGui = true;
-            m.getSingleplayerServer().execute(() -> { ServerPlayer j = m.getSingleplayerServer().getPlayerList().getPlayers().get(0); ServerLevel l = m.getSingleplayerServer().getLevel(Dimensiones.clave(n)); BlockPos p = Dimensiones.sitio(l, n); int alto = switch (n) { case "limbo" -> 3; case "selva" -> 14; default -> n.startsWith("esp") || n.equals("gulag") ? 3 : 24; }; j.teleportTo(l, p.getX() + .5, p.getY() + alto, p.getZ() + .5, 35, n.equals("limbo") ? 0 : 18); });
+            enviado = true; k = 0; String n = L.get(i); m.options.hideGui = true;
+            m.getSingleplayerServer().execute(() -> { ServerPlayer j = m.getSingleplayerServer().getPlayerList().getPlayers().get(0); ServerLevel l = m.getSingleplayerServer().getLevel(Dimensiones.clave(n)); BlockPos p = Dimensiones.sitio(l, n); int alto = switch (n) { case "limbo" -> 3; case "selva" -> 5; default -> n.startsWith("esp") || n.equals("gulag") ? 3 : 24; }; j.teleportTo(l, p.getX() + .5, p.getY() + alto, p.getZ() + .5, n.equals("limbo") ? 180 : 35, n.equals("limbo") || n.equals("selva") ? 0 : 18); });
         }
-        if (k == 290) { Screenshot.grab(m.gameDirectory, "foto_" + L.get(i) + ".png", m.getMainRenderTarget(), c -> System.out.println("FOTO " + c.getString())); i++; }
+        if (!m.level.dimension().equals(Dimensiones.clave(L.get(i)))) return;
+        k++;
+        if (k == 400) { Screenshot.grab(m.gameDirectory, "foto_" + L.get(i) + ".png", m.getMainRenderTarget(), c -> System.out.println("FOTO " + c.getString())); i++; enviado = false; }
     }
 }

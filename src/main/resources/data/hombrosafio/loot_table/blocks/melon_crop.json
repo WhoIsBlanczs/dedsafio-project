@@ -12,11 +12,11 @@
        "name": "hombrosafio:ancient_melon",
        "conditions": [
         {
-         "blocks": "hombrosafio:melon_crop",
-         "state": {
+         "condition": "minecraft:block_state_property",
+         "block": "hombrosafio:melon_crop",
+         "properties": {
           "age": "3"
-         },
-         "condition": "minecraft:block_state_property"
+         }
         }
        ]
       },

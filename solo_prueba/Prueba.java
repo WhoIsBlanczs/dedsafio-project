@@ -11,7 +11,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Solo para probar al compilar: genera terreno de cada dimensión y dice qué salió. No se activa en un servidor normal. */
-final class Prueba {
+public final class Prueba implements net.fabricmc.api.ModInitializer, net.fabricmc.fabric.api.gametest.v1.FabricGameTest {
+    @net.minecraft.gametest.framework.GameTest(template = EMPTY_STRUCTURE) public void nada(net.minecraft.gametest.framework.GameTestHelper h) { h.succeed(); }
+    @Override public void onInitialize() { if (Boolean.getBoolean("hombro.prueba")) arranca(); }
     static void arranca() { ServerLifecycleEvents.SERVER_STARTED.register(s -> { int mal = 0; try { for (String n : Dimensiones.TODAS.keySet()) mal += una(s, n) ? 0 : 1; } catch (Throwable t) { t.printStackTrace(); mal = 99; } System.out.println("PRUEBA FIN mal=" + mal); System.out.flush(); Runtime.getRuntime().halt(mal == 0 ? 0 : 3); }); }
     private static boolean una(MinecraftServer s, String n) throws Exception {
         ServerLevel l = s.getLevel(Dimensiones.clave(n));

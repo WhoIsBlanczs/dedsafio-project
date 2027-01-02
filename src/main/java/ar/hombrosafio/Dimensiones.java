@@ -58,7 +58,6 @@ public final class Dimensiones implements ModInitializer {
             if (!l.isClientSide) j.displayClientMessage(Component.literal("Aquí no puedes dormir."), true);
             return InteractionResult.sidedSuccess(l.isClientSide);
         });
-        if (Boolean.getBoolean("hombro.prueba")) Prueba.arranca();
     }
     private static void sale(ServerPlayer j) {
         ServerLevel o = j.server.overworld(); BlockPos p = o.getSharedSpawnPos(); o.getChunk(p);
@@ -81,14 +80,23 @@ public final class Dimensiones implements ModInitializer {
             for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) if (l.getBlockState(c.offset(x, 0, z)).isAir()) l.setBlock(c.offset(x, 0, z), s, 2);
             return c.above();
         }
+        if (n.equals("selva")) {
+            long s = ((Generador) l.getChunkSource().getGenerator()).seed();
+            for (int r = 0; r < 400; r++) { // claro con techo alto y sin agua, buscando en espiral desde el centro
+                double a = r * 2.4; int x = (int) (Math.cos(a) * r * 3), z = (int) (Math.sin(a) * r * 3); var c = ar.hombrosafio.jurasico.JurassicTerrain.column(s, x, z);
+                if (c.floor() <= c.water() + 1 || c.pillar() != null) continue;
+                l.getChunk(x >> 4, z >> 4); BlockPos p = new BlockPos(x, c.floor() + 1, z);
+                if (l.getBlockState(p).getCollisionShape(l, p).isEmpty() && l.getBlockState(p.above()).getCollisionShape(l, p).isEmpty() && l.getBlockState(p.below()).isSolidRender(l, p.below())) return p;
+            }
+        }
         for (int r = 0; r < 60; r++) for (int a = 0; a < 8; a++) {
             int x = (int) Math.round(Math.cos(a * Math.PI / 4) * r * 24), z = (int) Math.round(Math.sin(a * Math.PI / 4) * r * 24); l.getChunk(x >> 4, z >> 4);
-            int techo = n.equals("selva") ? 150 : l.getMaxBuildHeight() - 4;
+            int techo = l.getMaxBuildHeight() - 4;
             for (int y = techo; y > l.getMinBuildHeight() + 3; y--) {
                 BlockPos p = new BlockPos(x, y, z); BlockState s = l.getBlockState(p);
                 if (s.isAir()) continue;
                 if (s.getFluidState().isEmpty() && s.isSolidRender(l, p) && !s.is(Blocks.BEDROCK) && l.getBlockState(p.above()).isAir() && l.getBlockState(p.above(2)).isAir()) return p.above();
-                if (!n.equals("selva") || !s.getFluidState().isEmpty()) break;
+                break;
             }
         }
         return new BlockPos(0, 120, 0);
