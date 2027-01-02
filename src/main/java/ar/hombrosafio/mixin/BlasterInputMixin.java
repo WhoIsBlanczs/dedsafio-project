@@ -4,6 +4,7 @@ import ar.hombrosafio.compat.cliente.*;
 import ar.hombrosafio.jurasico.client.JurassicCreeperClient;
 import ar.hombrosafio.space.BlasterClient;
 import net.minecraft.client.Minecraft;
+import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;

@@ -3,6 +3,7 @@ package ar.hombrosafio.mixin;
 import ar.hombrosafio.compat.cliente.*;
 import ar.hombrosafio.gleba.DevourerGrabClient;
 import ar.hombrosafio.jurasico.client.QueenAttackClient;
+import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;

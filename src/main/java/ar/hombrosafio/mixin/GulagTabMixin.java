@@ -6,6 +6,7 @@ import ar.hombrosafio.gulag.GulagHud;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.Scoreboard;
+import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
