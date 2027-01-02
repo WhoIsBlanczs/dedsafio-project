@@ -19,9 +19,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import java.util.List;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
-import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import ar.hombrosafio.compat.cliente.EntityRenderState;
 import net.minecraft.client.renderer.RenderType;
@@ -42,10 +40,8 @@ public final class JurassicClient implements ClientModInitializer {
       QueenArenaAtmosphere.register();
       QueenAttackClient.register();
       PreservationHud.register();
-      BlockColorRegistry.register(List.of(BlockTintSources.grass()), new Block[]{JurassicContent.block("jurassic_grass_block")});
-      BlockColorRegistry.register(
-         List.of(BlockTintSources.grass()), (Block[])JurassicContent.OLD_DECORATIONS.stream().map(JurassicContent::block).toArray(Block[]::new)
-      );
+      ar.hombrosafio.compat.cliente.ClienteArranque.pasto(JurassicContent.block("jurassic_grass_block"));
+      ar.hombrosafio.compat.cliente.ClienteArranque.pasto((Block[])JurassicContent.OLD_DECORATIONS.stream().map(JurassicContent::block).toArray(Block[]::new));
       JurassicEntities.DINOSAURS.forEach((name, type) -> EntityRendererRegistry.register(type, c -> new JurassicClient.Renderer(c, name)));
       EntityRendererRegistry.register(JurassicEntities.QUEEN, c -> new JurassicClient.Renderer(c, "carnivorous_queen"));
       EntityRendererRegistry.register(JurassicEntities.QUEEN_BULB, c -> new JurassicClient.Renderer(c, "queen_bulb"));

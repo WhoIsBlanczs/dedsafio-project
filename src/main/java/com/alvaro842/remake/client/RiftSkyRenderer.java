@@ -88,10 +88,6 @@ public final class RiftSkyRenderer {
    }
 
    public static void close() {
-      if (cube != null) {
-         cube.close();
-         cube = null;
-      }
    }
 
    public static int tintClouds(int argb) {

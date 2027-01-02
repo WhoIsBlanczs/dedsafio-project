@@ -46,7 +46,7 @@ public final class VineTrapScreen extends ar.hombrosafio.compat.cliente.Pantalla
 
    public void freezePlayer() {
       if (this.minecraft.player != null && this.minecraft.player.isAlive()) {
-         this.minecraft.player.input.keyPresses = Input.EMPTY;
+         ar.hombrosafio.compat.cliente.C.sinTeclas(this.minecraft.player);
       }
    }
 

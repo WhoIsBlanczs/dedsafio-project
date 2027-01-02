@@ -1,12 +1,12 @@
 package ar.hombrosafio.limbo.leviatan;
 
+import com.mojang.math.Axis;
 import ar.hombrosafio.limbo.Limbo;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.function.Consumer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import ar.hombrosafio.compat.cliente.EntityModel;
-import net.minecraft.client.model.Model.Simple;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -14,9 +14,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.model.object.boat.AbstractBoatModel;
 import ar.hombrosafio.compat.cliente.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.AbstractBoatRenderer;
 import ar.hombrosafio.compat.cliente.EntityRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
@@ -534,31 +532,52 @@ public final class LeviatanClient {
       boolean hurt;
    }
 
-   private static final class CanoeModel extends AbstractBoatModel {
-      CanoeModel(ModelPart root) {
-         super(root);
-      }
-   }
-
-   private static final class CanoeRenderer extends AbstractBoatRenderer {
-      private final EntityModel<BoatRenderState> model;
-      private final Simple patch;
+   private static final class CanoeRenderer extends net.minecraft.client.renderer.entity.EntityRenderer<LeviatanCanoe> {
+      private final ModelPart model;
+      private final ModelPart patch;
 
       CanoeRenderer(Context c) {
-         super(c, LeviatanClient.CANOE_TEXTURE);
+         super(c);
          this.shadowRadius = 1.6F;
-         this.model = new LeviatanClient.CanoeModel(c.bakeLayer(LeviatanClient.CANOE));
-         this.patch = new Simple(c.bakeLayer(LeviatanClient.CANOE_PATCH), t -> RenderTypes.waterMask());
+         this.model = c.bakeLayer(LeviatanClient.CANOE);
+         this.patch = c.bakeLayer(LeviatanClient.CANOE_PATCH);
       }
 
-      protected EntityModel<BoatRenderState> model() {
-         return this.model;
+      public ResourceLocation getTextureLocation(LeviatanCanoe canoe) {
+         return LeviatanClient.CANOE_TEXTURE;
       }
 
-      protected void submitTypeAdditions(BoatRenderState s, PoseStack p, SubmitNodeCollector n, int light) {
-         if (!s.isUnderWater) {
-            n.submitModel(this.patch, Unit.INSTANCE, p, this.texture, light, OverlayTexture.NO_OVERLAY, s.outlineColor);
+      public void render(LeviatanCanoe canoe, float yaw, float partial, PoseStack p, net.minecraft.client.renderer.MultiBufferSource buffers, int light) {
+         p.pushPose();
+         p.translate(0.0F, 0.375F, 0.0F);
+         p.mulPose(Axis.YP.rotationDegrees(180.0F - yaw));
+         float hurt = canoe.getHurtTime() - partial;
+         if (hurt > 0.0F) {
+            p.mulPose(Axis.XP.rotationDegrees(net.minecraft.util.Mth.sin(hurt) * hurt * Math.max(canoe.getDamage() - partial, 0.0F) / 10.0F * canoe.getHurtDir()));
          }
+
+         p.scale(-1.0F, -1.0F, 1.0F);
+         p.mulPose(Axis.YP.rotationDegrees(90.0F));
+         for (int side = 0; side < 2; side++) {
+            String name = side == 0 ? "left_paddle" : "right_paddle";
+            if (this.model.hasChild(name)) {
+               ModelPart paddle = this.model.getChild(name);
+               float time = canoe.getRowingTime(side, partial);
+               paddle.xRot = net.minecraft.util.Mth.clampedLerp((float)(-Math.PI / 3), (float)(-Math.PI / 12), (net.minecraft.util.Mth.sin(-time) + 1.0F) / 2.0F);
+               paddle.yRot = net.minecraft.util.Mth.clampedLerp((float)(-Math.PI / 4), (float)(Math.PI / 4), (net.minecraft.util.Mth.sin(-time + 1.0F) + 1.0F) / 2.0F);
+               if (side == 1) {
+                  paddle.yRot = (float)Math.PI - paddle.yRot;
+               }
+            }
+         }
+
+         this.model.render(p, buffers.getBuffer(RenderTypes.entityCutout(LeviatanClient.CANOE_TEXTURE)), light, OverlayTexture.NO_OVERLAY);
+         if (!canoe.isUnderWater()) {
+            this.patch.render(p, buffers.getBuffer(RenderTypes.waterMask()), light, OverlayTexture.NO_OVERLAY);
+         }
+
+         p.popPose();
+         super.render(canoe, yaw, partial, p, buffers, light);
       }
    }
 

@@ -63,6 +63,6 @@ public final class FluidHallucinationScreen extends ar.hombrosafio.compat.client
    public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float partial) {
       this.extractPanorama(g, partial);
       this.extractBlurredBackground(g);
-      extractMenuBackgroundTexture(g, MENU_BACKGROUND, 0, 0, 0.0F, 0.0F, this.width, this.height);
+      renderMenuBackgroundTexture(g.g, MENU_BACKGROUND, 0, 0, 0.0F, 0.0F, this.width, this.height);
    }
 }

@@ -20,4 +20,4 @@ import net.minecraft.util.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.phys.*;
-public record LevelRenderContext(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, Estado levelState) { public static final class Estado { public final CameraRenderState cameraRenderState = CameraRenderState.ya(); } }
+public record LevelRenderContext(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, Estado levelState) { public static final class Estado { public final CameraRenderState cameraRenderState = CameraRenderState.ya(); public final float worldPartialTicks = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false); } }

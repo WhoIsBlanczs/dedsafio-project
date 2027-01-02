@@ -200,7 +200,6 @@ public final class HandbookScreen extends ar.hombrosafio.compat.cliente.Pantalla
       this.search = new EditBox(this.font, this.bodyX + 24, this.bodyY + 6, Math.max(30, this.gridW - 32), 12, tr("search"));
       this.search.setBordered(false);
       this.search.setTextColor(-12966892);
-      this.search.setTextShadow(false);
       this.search.setHint(Component.literal("Buscar…").withColor(-8756922));
       this.search.setMaxLength(64);
       this.search.setValue(query);

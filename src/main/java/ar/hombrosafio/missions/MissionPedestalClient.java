@@ -197,7 +197,7 @@ public final class MissionPedestalClient {
    private static MissionPedestalClient.ActivePedestal strongestNearby(Minecraft mc, float partial, double[] outCosmic, double[] outElapsed) {
       if (mc.level != null && !ACTIVE.isEmpty() && !(OrbitSkyRenderer.amount() > 0.4F)) {
          ResourceLocation dim = mc.level.dimension().location();
-         Vec3 camPos = C.mainCamera(mc.gameRenderer).position();
+         Vec3 camPos = C.mainCamera(mc.gameRenderer).getPosition();
          MissionPedestalClient.ActivePedestal best = null;
          double bestWeight = 0.0;
          double bestElapsed = 0.0;
@@ -481,10 +481,6 @@ public final class MissionPedestalClient {
 
 
    public static void close() {
-      if (skyCube != null) {
-         skyCube.close();
-         skyCube = null;
-      }
    }
 
    static {

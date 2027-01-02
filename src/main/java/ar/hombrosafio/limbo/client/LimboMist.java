@@ -13,9 +13,7 @@ import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.SingleQuadParticle.FacingCameraMode;
-import net.minecraft.client.particle.SingleQuadParticle.Layer;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
@@ -27,7 +25,6 @@ import net.minecraft.world.phys.Vec3;
 public final class LimboMist {
    static final int PER_TICK = 3;
    static final int RADIUS = 20;
-   private static final Layer LAYER = Layer.TRANSLUCENT;
 
    public static void register() {
       ParticleProviderRegistry.getInstance().register(Limbo.MIST, LimboMist.Provider::new);
@@ -66,13 +63,14 @@ public final class LimboMist {
    private LimboMist() {
    }
 
-   static final class Particle extends SingleQuadParticle {
+   static final class Particle extends net.minecraft.client.particle.TextureSheetParticle {
       private final FacingCameraMode tilt;
       private final float peak;
       private final float spin;
 
       Particle(ClientLevel level, double x, double y, double z, double vx, double vy, double vz, TextureAtlasSprite sprite) {
-         super(level, x, y, z, sprite);
+         super(level, x, y, z);
+         this.setSprite(sprite);
          this.xd = vx;
          this.yd = vy;
          this.zd = vz;
@@ -98,8 +96,8 @@ public final class LimboMist {
          return this.tilt;
       }
 
-      protected Layer getLayer() {
-         return LimboMist.LAYER;
+      public net.minecraft.client.particle.ParticleRenderType getRenderType() {
+         return net.minecraft.client.particle.ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
       }
 
       public void tick() {
@@ -109,7 +107,7 @@ public final class LimboMist {
          this.alpha = this.peak * Math.min(1.0F, this.age / 50.0F) * Math.min(1.0F, (this.lifetime - this.age) / 70.0F);
       }
 
-      public void extract(QuadParticleRenderState state, Camera camera, float partial) {
+      public void render(com.mojang.blaze3d.vertex.VertexConsumer state, Camera camera, float partial) {
          Vec3 eye = C.position(camera);
          double dx = this.x - eye.x;
          double dy = (this.y - eye.y) * 2.5;
@@ -117,19 +115,20 @@ public final class LimboMist {
          float near = (float)Math.clamp((Math.sqrt(dx * dx + dy * dy + dz * dz) - 1.0) / 2.5, 0.0, 1.0);
          float base = this.alpha;
          this.alpha = base * near;
-         super.extract(state, camera, partial);
+         super.render(state, camera, partial);
          this.alpha = base;
       }
 
-      protected int getLightCoords(float partial) {
-         return Math.max(super.getLightCoords(partial), 96);
+      protected int getLightColor(float partial) {
+         return Math.max(super.getLightColor(partial), 96);
       }
    }
 
    record Provider(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
       public net.minecraft.client.particle.Particle createParticle(
-         SimpleParticleType type, ClientLevel level, double x, double y, double z, double vx, double vy, double vz, RandomSource random
+         SimpleParticleType type, ClientLevel level, double x, double y, double z, double vx, double vy, double vz
       ) {
+         RandomSource random = level.random;
          return new LimboMist.Particle(level, x, y, z, vx, vy, vz, this.sprites.get(random));
       }
    }

@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import net.fabricmc.fabric.api.client.creativetab.v1.FabricCreativeModeInventoryScreen;
+import net.fabricmc.fabric.api.client.itemgroup.v1.FabricCreativeInventoryScreen;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.EndTick;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -49,11 +49,11 @@ public final class GulagHud {
             buildInventory = null;
          } else if (buildInventory != screen) {
             CreativeModeTab tab = (CreativeModeTab)P.getValue(BuiltInRegistries.CREATIVE_MODE_TAB, ResourceLocation.fromNamespaceAndPath("hombrosafio", "build_battle"));
-            FabricCreativeModeInventoryScreen pages = screen;
+            FabricCreativeInventoryScreen pages = (FabricCreativeInventoryScreen)(Object)screen;
             int page = pages.getPage(tab);
             if (page >= 0) {
                pages.switchToPage(page);
-               if (pages.setSelectedTab(tab)) {
+               if (pages.setSelectedItemGroup(tab)) {
                   buildInventory = screen;
                }
             }

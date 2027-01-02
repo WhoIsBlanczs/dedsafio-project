@@ -59,7 +59,8 @@ public final class AcidRainClient {
 
    private static final class Drop extends WaterDropParticle {
       Drop(ClientLevel level, double x, double y, double z, SpriteSet sprites, RandomSource random) {
-         super(level, x, y, z, sprites.get(random));
+         super(level, x, y, z);
+         this.setSprite(sprites.get(random));
          this.setColor(0.58F, 0.9F, 0.12F);
          this.yd = -0.8;
          this.gravity = 0.02F;
@@ -70,8 +71,9 @@ public final class AcidRainClient {
 
    private record Provider(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
       public Particle createParticle(
-         SimpleParticleType type, ClientLevel level, double x, double y, double z, double vx, double vy, double vz, RandomSource random
+         SimpleParticleType type, ClientLevel level, double x, double y, double z, double vx, double vy, double vz
       ) {
+         RandomSource random = level.random;
          return new AcidRainClient.Drop(level, x, y, z, this.sprites, random);
       }
    }

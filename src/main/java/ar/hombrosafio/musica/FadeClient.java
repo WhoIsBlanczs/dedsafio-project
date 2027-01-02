@@ -85,7 +85,7 @@ public final class FadeClient {
          SoundEngine engine = ((SoundManagerAccessor)mc.getSoundManager()).hs$engine();
 
          for (SoundSource source : SoundSource.values()) {
-            engine.refreshCategoryVolume(source);
+            engine.updateCategoryVolume(source, mc.options.getSoundSourceVolume(source));
          }
 
          Song song = ForcedMusicClient.current();

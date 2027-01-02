@@ -12,7 +12,6 @@ import ar.hombrosafio.compat.cliente.SubmitNodeCollector;
 import ar.hombrosafio.compat.cliente.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
 import ar.hombrosafio.compat.cliente.BlockEntityRenderState;
-import net.minecraft.client.renderer.item.ItemModelResolver;
 import ar.hombrosafio.compat.cliente.ItemStackRenderState;
 import ar.hombrosafio.compat.cliente.RenderTypes;
 import ar.hombrosafio.compat.cliente.CameraRenderState;
@@ -68,7 +67,6 @@ public final class SlotMachineRenderer implements BlockEntityRenderer<SlotMachin
    private static final List<SlotMachineRenderer.Quad> IDLE_BODY_QUADS;
    private static final List<SlotMachineRenderer.Quad> IDLE_REELS_QUADS;
    private final ItemStackRenderState[] symbols;
-   private final ItemModelResolver itemResolver;
    private final List<Item> prizeItems = Casino.decorativePrizeItems();
    private final IdentityHashMap<Item, Integer> itemIndices = new IdentityHashMap();
    private final int[] idleTopItems = new int[3];
@@ -77,7 +75,6 @@ public final class SlotMachineRenderer implements BlockEntityRenderer<SlotMachin
    private boolean itemsResolved;
 
    public SlotMachineRenderer(Context context) {
-      this.itemResolver = context.itemModelResolver();
       this.symbols = new ItemStackRenderState[this.prizeItems.size()];
 
       for (int i = 0; i < this.symbols.length; i++) {
@@ -100,11 +97,10 @@ public final class SlotMachineRenderer implements BlockEntityRenderer<SlotMachin
    }
 
    public void extractRenderState(SlotMachineEntity entity, SlotMachineRenderer.State state, float partial, Vec3 camera, Object overlay) {
-      super.extractRenderState(entity, state, partial, camera, overlay);
+      BlockEntityRenderer.super.extractRenderState(entity, state, partial, camera, overlay);
       if (!this.itemsResolved && entity.getLevel() != null) {
          for (int i = 0; i < this.symbols.length; i++) {
-            this.itemResolver
-               .updateForTopItem(this.symbols[i], new ItemStack((ItemLike)this.prizeItems.get(i)), ItemDisplayContext.FIXED, entity.getLevel(), null, i);
+            this.symbols[i].pila = new ItemStack((ItemLike)this.prizeItems.get(i));
          }
 
          this.itemsResolved = true;

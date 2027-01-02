@@ -10,7 +10,6 @@ import ar.hombrosafio.compat.cliente.HudElementRegistry;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import ar.hombrosafio.compat.cliente.GuiGraphicsExtractor;
-import net.minecraft.client.player.ClientInput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import ar.hombrosafio.compat.EntitySpawnReason;
@@ -44,7 +43,7 @@ public final class MapacheCutsceneClient {
    private static Entity previousCamera;
    private static CameraType previousType;
    private static boolean previousHidden;
-   private static ClientInput savedInput;
+   private static net.minecraft.client.player.Input savedInput;
 
    private MapacheCutsceneClient() {
    }
@@ -95,7 +94,7 @@ public final class MapacheCutsceneClient {
                }
 
                savedInput = mc.player.input;
-               mc.player.input = new ClientInput();
+               mc.player.input = new net.minecraft.client.player.Input();
                mc.setCameraEntity(camera);
             }
          }
@@ -131,8 +130,8 @@ public final class MapacheCutsceneClient {
          if (mc.level != null && mc.player != null) {
             Entity boss = mc.level.getEntity(bossId);
             if (++tick < duration && boss != null) {
-               if (mc.player.input.getClass() != ClientInput.class) {
-                  mc.player.input = new ClientInput();
+               if (mc.player.input.getClass() != net.minecraft.client.player.Input.class) {
+                  mc.player.input = new net.minecraft.client.player.Input();
                }
 
                place(mc, boss, tick, false);

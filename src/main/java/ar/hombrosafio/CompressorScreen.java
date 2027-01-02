@@ -82,14 +82,14 @@ public final class CompressorScreen extends ar.hombrosafio.compat.cliente.Pantal
 
                   for (int y = 0; y < this.iconHeight; y++) {
                      for (int x = 0; x < this.iconWidth; x++) {
-                        int color = image.getPixel(x, y);
+                        int color = ar.hombrosafio.compat.cliente.C.getPixel(image, x, y);
                         int luma = ((color >> 16 & 0xFF) * 54 + (color >> 8 & 0xFF) * 183 + (color & 0xFF) * 19) / 256;
-                        image.setPixel(x, y, color & 0xFF000000 | luma << 16 | luma << 8 | luma);
+                        ar.hombrosafio.compat.cliente.C.setPixel(image, x, y, color & 0xFF000000 | luma << 16 | luma << 8 | luma);
                      }
                   }
 
                   this.gray = Compressor.id("dynamic/compressor_preview_" + System.identityHashCode(this));
-                  this.minecraft.getTextureManager().register(this.gray, new DynamicTexture(() -> "Compressor grayscale preview", image));
+                  this.minecraft.getTextureManager().register(this.gray, new DynamicTexture(image));
                } catch (Throwable var11) {
                   if (stream != null) {
                      try {

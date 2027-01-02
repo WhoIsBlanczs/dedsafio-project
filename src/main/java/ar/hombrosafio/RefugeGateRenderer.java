@@ -37,7 +37,7 @@ public final class RefugeGateRenderer implements BlockEntityRenderer<RefugeGateE
    }
 
    public void extractRenderState(RefugeGateEntity entity, RefugeGateRenderer.State state, float partial, Vec3 camera, Object overlay) {
-      super.extractRenderState(entity, state, partial, camera, overlay);
+      BlockEntityRenderer.super.extractRenderState(entity, state, partial, camera, overlay);
       state.closure = entity.closure(partial);
       state.yaw = entity.yaw();
    }

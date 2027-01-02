@@ -1,9 +1,7 @@
 package ar.hombrosafio.limbo;
 
-import net.minecraft.client.resources.model.Material;
 import ar.hombrosafio.limbo.client.FlashbangClient;
 import ar.hombrosafio.limbo.client.LimboMist;
-import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import ar.hombrosafio.compat.cliente.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -13,7 +11,6 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.renderer.block.FluidModel.Unbaked;
 import ar.hombrosafio.compat.cliente.MobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import ar.hombrosafio.compat.cliente.LivingEntityRenderState;
@@ -39,16 +36,7 @@ public final class LimboClient {
    }
 
    static {
-      FluidRenderingRegistry.register(
-         LimboWater.STILL,
-         LimboWater.FLOWING,
-         new Unbaked(
-            new Material(ResourceLocation.withDefaultNamespace("block/water_still")),
-            new Material(ResourceLocation.withDefaultNamespace("block/water_flow")),
-            null,
-            state -> -8835938
-         )
-      );
+      net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry.INSTANCE.register(LimboWater.STILL, LimboWater.FLOWING, new net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler(ResourceLocation.withDefaultNamespace("block/water_still"), ResourceLocation.withDefaultNamespace("block/water_flow"), 0x792C9E));
    }
 
    private static final class EyeModel extends EntityModel<LimboClient.GhostState> {
@@ -197,18 +185,18 @@ public final class LimboClient {
 
       public ResourceLocation getTextureLocation(LimboClient.GhostState s) {
          ResourceLocation var10000 = Limbo.id("textures/entity/" + (s.soul ? "limbo_soul" : (s.eye ? "limbo_eye" : "limbo_ghost_white_v2")) + ".png");
-         this.model = NexoGhostModel.pick(this.model, s);
+         this.model = (EntityModel<LimboClient.GhostState>)(Object)NexoGhostModel.pick((EntityModel<?>)(Object)this.model, s);
          return NexoGhostModel.texture(var10000, s);
       }
 
       protected int getModelTint(LimboClient.GhostState s) {
          int var10000 = s.tint;
-         this.model = NexoGhostModel.pick(this.model, s);
+         this.model = (EntityModel<LimboClient.GhostState>)(Object)NexoGhostModel.pick((EntityModel<?>)(Object)this.model, s);
          return NexoGhostModel.tint(var10000, s);
       }
    }
 
-   private static final class GhostState extends LivingEntityRenderState {
+   static final class GhostState extends LivingEntityRenderState {
       int tint;
       float attack;
       float phase;

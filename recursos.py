@@ -185,7 +185,7 @@ for f in glob.glob(O+'*')+glob.glob(O+'credits/*'):
 J=L(O+'fabric.mod.json');SRC='src/main/java/'
 hay=lambda c:os.path.exists('/home/claude/w/h121t/'+SRC+c.replace('.','/')+'.java')
 E={k:[c for c in v if hay(c)] for k,v in J['entrypoints'].items()}
-E['main'].insert(0,'ar.hombrosafio.compat.Arranque');E={k:v for k,v in E.items() if v and k!='cpmapi'}
+E['main'].insert(0,'ar.hombrosafio.compat.Arranque');E['client'].insert(0,'ar.hombrosafio.compat.cliente.ClienteArranque');E={k:v for k,v in E.items() if v and k!='cpmapi'}
 M=L(O+'hombrosafio.mixins.json');P='ar.hombrosafio.mixin.'
 alg=sorted(os.path.basename(f)[:-5] for f in glob.glob('/home/claude/w/h121t/'+SRC+'ar/hombrosafio/mixin/*.java'))
 cli=set(M['client'])|{'RiftNieblaMixin'};M['mixins']=[m for m in alg if m not in cli and not open('/home/claude/w/h121t/'+SRC+f'ar/hombrosafio/mixin/{m}.java').read().count('//CLIENTE')];M['client']=[m for m in alg if m not in M['mixins']]
@@ -219,3 +219,40 @@ for ns,fr,ve,al,de in [('dedsafio4remake','rift_sky','rift_sky','',''),('hombros
     for k,(t,c) in UN.items():
         if re.search(r'uniform \w+ '+k+';',a+b):us.append({'name':k,'type':t,'count':c,'values':[1.0 if t=='matrix4x4' and i%5==0 else 0.0 if t=='matrix4x4' or k!='ColorModulator' else 1.0 for i in range(c)]})
     w(d+n+'.json',{'vertex':f'{ns}:{ve}','fragment':f'{ns}:{n}','attributes':at,'samplers':[{'name':x} for x in sorted(set(re.findall(r'uniform sampler2D (\w+);',b)))],'uniforms':us})
+
+# ---- capas de bloque, modelos por modo
+from PIL import Image
+def texturas(m,v=None):
+    v=v or {};T={}
+    while m:
+        ns,_,q=ID(m).partition(':');f=R+f'assets/{ns}/models/{q}.json'
+        if not os.path.exists(f):break
+        j=L(f);T={**j.get('textures',{}),**T};m=j.get('parent')
+    return [x for x in T.values() if not x.startswith('#')]
+CAP={}
+for f in glob.glob(R+'assets/*/blockstates/*.json'):
+    ns=f.split('/')[-3];n=os.path.basename(f)[:-5];c=0
+    for m in set(re.findall(r'"model"\s*:\s*"([^"]+)"',open(f).read())):
+        for t in texturas(m):
+            a,_,b=ID(t).partition(':');g=R+f'assets/{a}/textures/{b}.png'
+            if os.path.exists(g):
+                im=Image.open(g).convert('RGBA');h=im.getchannel('A').histogram();tot=sum(h)
+                if sum(h[1:255])>tot*.02:c=max(c,2)
+                elif sum(h[:255]):c=max(c,1)
+            elif a=='minecraft' and re.search('glass|leaves|grass$|fern|vine|sapling',b):c=max(c,1)
+    if c:CAP[f'{ns}:{n}']='translucido' if c==2 else 'recorte'
+w(R+'assets/hombrosafio/capas.json',CAP);print('capas',collections.Counter(CAP.values()))
+MOD={}
+for k,m in ESP.items():
+    md={};r=m
+    if m['type'].endswith('select'):
+        for c in m['cases']:
+            if 'using_item' in json.dumps(c['model']) or c['model']['type']!='minecraft:model':r=m
+            for x in ([c['when']] if isinstance(c['when'],str) else c['when']):
+                if x!='on_shelf':md[x]=hoja(c['model'])
+        r=m['fallback']
+    a=r['on_false'] if r['type'].endswith('condition') else r;b=r['on_true'] if r['type'].endswith('condition') else r
+    MOD[k]={'modos':md,'quieto':hoja(a),'usando':hoja(b)}
+w(R+'assets/hombrosafio/modos.json',MOD);print(json.dumps(MOD)[:1500])
+SU=sorted({f'{n}' for n in re.findall(r'(?:armed|model|weapon)\w*\(\w+, \w+, "([\w/]+)"',open('/home/claude/w/h121t/src/main/java/ar/hombrosafio/dungeon/CryptArmaments.java').read())})
+w(R+'assets/hombrosafio/sueltos.json',{'modelos':[f'hombrosafio:item/{x}' for x in SU if os.path.exists(R+f'assets/hombrosafio/models/item/{x}.json')]+['minecraft:item/air'] if 0 else [f'hombrosafio:item/{os.path.basename(f)[:-5]}' for f in glob.glob(R+'assets/hombrosafio/models/item/crypt_*.json')]})

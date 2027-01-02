@@ -8,7 +8,6 @@ import java.util.Arrays;
 import java.util.Locale;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import ar.hombrosafio.compat.cliente.HudElementRegistry;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -28,7 +27,7 @@ import ar.hombrosafio.compat.cliente.MobRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
-import net.minecraft.client.renderer.entity.layers.EyesLayer;
+import ar.hombrosafio.compat.cliente.EyesLayer;
 import ar.hombrosafio.compat.cliente.RenderLayer;
 import ar.hombrosafio.compat.cliente.EntityRenderState;
 import ar.hombrosafio.compat.cliente.HumanoidRenderState;
@@ -396,24 +395,31 @@ public final class CubeClient {
    }
 
    private static void registerJetpack() {
-      LivingEntityRenderLayerRegistrationCallback.EVENT.register((LivingEntityRenderLayerRegistrationCallback)(type, renderer, helper, context) -> {
+      net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
          if (renderer.getModel() instanceof HumanoidModel) {
-            helper.register(new RenderLayer(renderer) {
-               public void submit(PoseStack p, SubmitNodeCollector n, int light, EntityRenderState state, float yRot, float xRot) {
-                  if (state instanceof HumanoidRenderState h && h.chestEquipment.is(SpaceSuit.CHESTPLATE) && !h.isInvisible) {
-                     p.pushPose();
-                     ((HumanoidModel)this.getParentModel()).body.translateAndRotate(p);
-                     n.submitCustomGeometry(p, RenderTypes.entityCutout(CubeClient.JETPACK), (pose, vc) -> {
-                        for (float[] b : CubeClient.JETPACK_BOXES) {
-                           CubeClient.box(pose, vc, light, b);
-                        }
-                     });
-                     p.popPose();
-                  }
-               }
-            });
+            helper.register(new Jetpack(renderer));
          }
       });
+   }
+
+   @SuppressWarnings({"unchecked", "rawtypes"})
+   private static final class Jetpack extends net.minecraft.client.renderer.entity.layers.RenderLayer {
+      Jetpack(net.minecraft.client.renderer.entity.RenderLayerParent parent) {
+         super(parent);
+      }
+
+      public void render(PoseStack p, net.minecraft.client.renderer.MultiBufferSource buffers, int light, net.minecraft.world.entity.Entity e, float a, float b, float c, float d, float f, float g) {
+         if (e instanceof net.minecraft.world.entity.LivingEntity who && who.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(SpaceSuit.CHESTPLATE) && !who.isInvisible()) {
+            p.pushPose();
+            ((HumanoidModel)this.getParentModel()).body.translateAndRotate(p);
+            new SubmitNodeCollector(buffers).submitCustomGeometry(p, RenderTypes.entityCutout(CubeClient.JETPACK), (pose, vc) -> {
+               for (float[] box : CubeClient.JETPACK_BOXES) {
+                  CubeClient.box(pose, vc, light, box);
+               }
+            });
+            p.popPose();
+         }
+      }
    }
 
    private CubeClient() {

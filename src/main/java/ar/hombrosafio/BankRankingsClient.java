@@ -104,15 +104,9 @@ public final class BankRankingsClient {
          if (players && r.playerId() != null) {
             PlayerInfo info = mc.getConnection() == null ? null : mc.getConnection().getPlayerInfo(r.playerId());
             if (info != null) {
-               profiles.computeIfAbsent(r.playerId(), id -> ResolvableProfile.createResolved(info.getProfile()));
-            }
-
-            if (info != null) {
                PlayerFaceExtractor.extractRenderState(g, info.getSkin(), nameX, y, 9);
             } else {
-               C.extractRenderState(
-                  g, (ResolvableProfile)profiles.computeIfAbsent(r.playerId(), id -> ResolvableProfile.createUnresolved(r.name())), nameX, y, 9
-               );
+               PlayerFaceExtractor.extractRenderState(g, net.minecraft.client.resources.DefaultPlayerSkin.get(r.playerId()), nameX, y, 9);
             }
 
             nameX += 12;

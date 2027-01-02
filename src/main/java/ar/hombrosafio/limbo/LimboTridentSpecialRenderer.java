@@ -1,52 +1,34 @@
 package ar.hombrosafio.limbo;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.serialization.MapCodec;
-import java.util.function.Consumer;
-import net.minecraft.client.model.geom.ModelLayers;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.TridentModel;
-import ar.hombrosafio.compat.cliente.SubmitNodeCollector;
-import ar.hombrosafio.compat.cliente.RenderTypes;
-import net.minecraft.client.renderer.special.NoDataSpecialModelRenderer;
-import net.minecraft.client.renderer.special.SpecialModelRenderers;
-import net.minecraft.client.renderer.special.SpecialModelRenderer.BakingContext;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Unit;
-import org.joml.Vector3fc;
+import net.minecraft.world.item.Item;
 
-public final class LimboTridentSpecialRenderer implements NoDataSpecialModelRenderer {
+/** Dibuja el tridente del Limbo en la mano. */
+public final class LimboTridentSpecialRenderer {
    public static final ResourceLocation TEXTURE = Limbo.id("textures/entity/limbo_trident.png");
-   private final TridentModel model;
-
-   public LimboTridentSpecialRenderer(TridentModel model) {
-      this.model = model;
-   }
+   private static TridentModel model;
 
    public static void register() {
-      SpecialModelRenderers.ID_MAPPER.put(Limbo.id("limbo_trident"), LimboTridentSpecialRenderer.Unbaked.MAP_CODEC);
+      BuiltinItemRendererRegistry.INSTANCE.register((Item)LimboContent.ITEMS.get("limbo_trident"), (stack, mode, pose, buffers, light, overlay) -> {
+         if (model == null) {
+            model = new TridentModel(Minecraft.getInstance().getEntityModels().bakeLayer(ModelLayers.TRIDENT));
+         }
+
+         pose.pushPose();
+         pose.scale(1.0F, -1.0F, -1.0F);
+         VertexConsumer v = ItemRenderer.getFoilBufferDirect(buffers, model.renderType(TEXTURE), false, stack.hasFoil());
+         model.renderToBuffer(pose, v, light, overlay);
+         pose.popPose();
+      });
    }
 
-   public void submit(PoseStack poses, SubmitNodeCollector collector, int light, int overlay, boolean foil, int outline) {
-      if (foil) {
-         collector.submitModel(this.model, Unit.INSTANCE, poses, RenderTypes.entitySolidGlint(TEXTURE), light, overlay, outline);
-      } else {
-         collector.submitModel(this.model, Unit.INSTANCE, poses, TEXTURE, light, overlay, outline);
-      }
-   }
-
-   public void getExtents(Consumer<Vector3fc> out) {
-      this.model.root().getExtentsForGui(new PoseStack(), out);
-   }
-
-   public record Unbaked() implements net.minecraft.client.renderer.special.NoDataSpecialModelRenderer.Unbaked {
-      public static final MapCodec<LimboTridentSpecialRenderer.Unbaked> MAP_CODEC = MapCodec.unit(new LimboTridentSpecialRenderer.Unbaked());
-
-      public MapCodec<LimboTridentSpecialRenderer.Unbaked> type() {
-         return MAP_CODEC;
-      }
-
-      public LimboTridentSpecialRenderer bake(BakingContext c) {
-         return new LimboTridentSpecialRenderer(new TridentModel(c.entityModelSet().bakeLayer(ModelLayers.TRIDENT)));
-      }
+   private LimboTridentSpecialRenderer() {
    }
 }

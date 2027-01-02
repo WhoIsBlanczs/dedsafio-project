@@ -5,7 +5,6 @@ import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SmokeParticle;
 import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.client.particle.SingleQuadParticle.Layer;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
 
@@ -23,16 +22,16 @@ final class NuclearCloudParticle extends SmokeParticle {
       this.updateColour();
    }
 
-   public Layer getLayer() {
-      return Layer.TRANSLUCENT;
+   public net.minecraft.client.particle.ParticleRenderType getRenderType() {
+      return net.minecraft.client.particle.ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
    }
 
    public float getQuadSize(float partial) {
       return this.quadSize * (0.45F + 0.55F * Math.min(1.0F, (this.age + partial) / 12.0F));
    }
 
-   protected int getLightCoords(float partial) {
-      return this.age < 24 ? 15728880 : super.getLightCoords(partial);
+   protected int getLightColor(float partial) {
+      return this.age < 24 ? 15728880 : super.getLightColor(partial);
    }
 
    public void tick() {
@@ -50,8 +49,9 @@ final class NuclearCloudParticle extends SmokeParticle {
 
    record Provider(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
       public Particle createParticle(
-         SimpleParticleType type, ClientLevel level, double x, double y, double z, double vx, double vy, double vz, RandomSource random
+         SimpleParticleType type, ClientLevel level, double x, double y, double z, double vx, double vy, double vz
       ) {
+         RandomSource random = level.random;
          return new NuclearCloudParticle(level, x, y, z, vx, vy, vz, this.sprites);
       }
    }

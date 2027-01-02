@@ -81,7 +81,7 @@ public final class OrbitSkyRenderer {
       if (minecraft.level != null && enabled(minecraft.level) && !skyHidden(minecraft)) {
          boolean limbo = Limbo.is(minecraft.level);
          float blend = limbo ? 1.0F : amount();
-         double cameraY = C.mainCamera(minecraft.gameRenderer).position().y;
+         double cameraY = C.mainCamera(minecraft.gameRenderer).getPosition().y;
          double atmosphereY = FlightVisuals.atmosphereY(cameraY, redPlanet());
          float clouds = limbo ? 0.0F : cloudsAt(atmosphereY);
          if (!(blend <= 0.0F) || !(clouds <= 0.0F)) {
@@ -91,8 +91,8 @@ public final class OrbitSkyRenderer {
             }
 
             EXTRA.set(
-               (float)(C.mainCamera(minecraft.gameRenderer).position().x * 2.0E-5),
-               (float)(C.mainCamera(minecraft.gameRenderer).position().z * 2.0E-5),
+               (float)(C.mainCamera(minecraft.gameRenderer).getPosition().x * 2.0E-5),
+               (float)(C.mainCamera(minecraft.gameRenderer).getPosition().z * 2.0E-5),
                coverAt(atmosphereY)
             );
             PLANET_PARAMETERS.identity()
@@ -104,8 +104,8 @@ public final class OrbitSkyRenderer {
                .m21(destinationRed() ? 1.0F : 0.0F)
                .m23(here().away() ? 0.0F : 1.0F)
                .m13(jumpingToThalassa() ? 1.0F : 0.0F)
-               .m30((float)(C.mainCamera(minecraft.gameRenderer).position().x * 3.5E-4))
-               .m31((float)(C.mainCamera(minecraft.gameRenderer).position().z * 3.5E-4));
+               .m30((float)(C.mainCamera(minecraft.gameRenderer).getPosition().x * 3.5E-4))
+               .m31((float)(C.mainCamera(minecraft.gameRenderer).getPosition().z * 3.5E-4));
             boolean low = atmosphereY < 340.0;
             ar.hombrosafio.compat.cliente.CuboCielo.dibuja(
                limbo ? LIMBO_PIPELINE : PIPELINE, TIMING, EXTRA, PLANET_PARAMETERS,
@@ -130,7 +130,7 @@ public final class OrbitSkyRenderer {
    public static float amount() {
       Minecraft mc = Minecraft.getInstance();
       if (mc.level != null && enabled(mc.level) && !skyHidden(mc)) {
-         double y = FlightVisuals.atmosphereY(C.mainCamera(mc.gameRenderer).position().y, redPlanet());
+         double y = FlightVisuals.atmosphereY(C.mainCamera(mc.gameRenderer).getPosition().y, redPlanet());
          return here().away() && y < 340.0 ? 1.0F : blendAt(y);
       } else {
          return 0.0F;
@@ -160,7 +160,7 @@ public final class OrbitSkyRenderer {
 
    private static Planet here() {
       Minecraft mc = Minecraft.getInstance();
-      return Planet.at(mc.level, C.mainCamera(mc.gameRenderer).position().x);
+      return Planet.at(mc.level, C.mainCamera(mc.gameRenderer).getPosition().x);
    }
 
    public static Planet planetBelow() {
@@ -214,7 +214,7 @@ public final class OrbitSkyRenderer {
          && enabled(mc.level)
          && !SpaceWorld.is(mc.level)
          && !skyHidden(mc)
-         && FlightVisuals.atmosphereY(C.mainCamera(mc.gameRenderer).position().y, redPlanet()) >= 340.0;
+         && FlightVisuals.atmosphereY(C.mainCamera(mc.gameRenderer).getPosition().y, redPlanet()) >= 340.0;
    }
 
    private static float smooth(double value) {
@@ -225,7 +225,7 @@ public final class OrbitSkyRenderer {
    public static void tintFog(FogData data) {
       Minecraft mc = Minecraft.getInstance();
       if (mc.level != null && enabled(mc.level) && !skyHidden(mc)) {
-         double height = FlightVisuals.atmosphereY(C.mainCamera(mc.gameRenderer).position().y, redPlanet());
+         double height = FlightVisuals.atmosphereY(C.mainCamera(mc.gameRenderer).getPosition().y, redPlanet());
          if (here().away() && height < 300.0) {
             if (C.mainCamera(mc.gameRenderer).getFluidInCamera() != FogType.WATER) {
                if (ThalassaWorld.is(mc.level)) {
@@ -269,10 +269,6 @@ public final class OrbitSkyRenderer {
    }
 
    public static void close() {
-      if (cube != null) {
-         cube.close();
-         cube = null;
-      }
    }
 
    public static int tintClouds(int argb) {
@@ -282,7 +278,7 @@ public final class OrbitSkyRenderer {
       } else {
          return RedPlanetWorld.is(mc.level)
             ? argb & 16777215
-            : (int)((argb >>> 24 & 0xFF) * (1.0F - coverAt(C.mainCamera(mc.gameRenderer).position().y))) << 24 | argb & 16777215;
+            : (int)((argb >>> 24 & 0xFF) * (1.0F - coverAt(C.mainCamera(mc.gameRenderer).getPosition().y))) << 24 | argb & 16777215;
       }
    }
 

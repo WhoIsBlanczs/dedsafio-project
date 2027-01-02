@@ -9,9 +9,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.model.IllagerModel;
-import ar.hombrosafio.compat.cliente.IllagerRenderState;
 import ar.hombrosafio.compat.cliente.LivingEntityRenderState;
-import ar.hombrosafio.compat.cliente.ZombieRenderState;
 
 final class CryptModels {
    private CryptModels() {
@@ -130,7 +128,14 @@ final class CryptModels {
       return LayerDefinition.create(mesh, 64, 64);
    }
 
-   static final class Archer extends IllagerModel<IllagerRenderState> {
+   static LivingEntityRenderState paso(float pos, float speed) {
+      LivingEntityRenderState s = new LivingEntityRenderState();
+      s.walkAnimationPos = pos;
+      s.walkAnimationSpeed = speed;
+      return s;
+   }
+
+   static final class Archer extends IllagerModel<net.minecraft.world.entity.monster.Pillager> {
       private final ModelPart tail;
 
       Archer(ModelPart root) {
@@ -138,22 +143,24 @@ final class CryptModels {
          this.tail = root.getChild("body").getChild("tail");
       }
 
-      public void setupAnim(IllagerRenderState s) {
-         super.setupAnim(s);
-         CryptModels.tail(this.tail, s);
+      public void setupAnim(net.minecraft.world.entity.monster.Pillager e, float pos, float speed, float age, float yaw, float pitch) {
+         super.setupAnim(e, pos, speed, age, yaw, pitch);
+         CryptModels.tail(this.tail, paso(pos, speed));
       }
    }
 
-   static final class Reptile extends HumanoidModel<ZombieRenderState> {
+   static final class Reptile extends HumanoidModel<ar.hombrosafio.dungeon.DungeonCreatures.Reptile> {
       private final ModelPart tail = this.body.getChild("tail");
 
       Reptile(ModelPart root) {
          super(root);
       }
 
-      public void setupAnim(ZombieRenderState s) {
-         super.setupAnim(s);
-         CryptModels.tail(this.tail, s);
+      public void setupAnim(ar.hombrosafio.dungeon.DungeonCreatures.Reptile e, float pos, float speed, float age, float yaw, float pitch) {
+         this.rightArmPose = e.isUsingItem() ? ArmPose.BLOCK : e.getMainHandItem().isEmpty() ? ArmPose.EMPTY : ArmPose.ITEM;
+         this.leftArmPose = e.getOffhandItem().isEmpty() ? ArmPose.EMPTY : ArmPose.ITEM;
+         super.setupAnim(e, pos, speed, age, yaw, pitch);
+         CryptModels.tail(this.tail, paso(pos, speed));
       }
    }
 

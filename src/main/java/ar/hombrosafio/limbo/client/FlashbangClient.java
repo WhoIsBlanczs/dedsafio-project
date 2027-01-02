@@ -61,7 +61,7 @@ public final class FlashbangClient {
 
       stopRinging();
       ringing = new SimpleSoundInstance(
-         LimboFlashbang.RINGING.location(),
+         LimboFlashbang.RINGING.getLocation(),
          SoundSource.PLAYERS,
          Math.clamp(ticks / 50.0F, 0.4F, 1.0F),
          1.0F,

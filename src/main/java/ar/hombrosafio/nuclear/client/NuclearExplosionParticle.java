@@ -30,7 +30,7 @@ public final class NuclearExplosionParticle extends NoRenderParticle {
 
    public void tick() {
       if (this.age == 0) {
-         this.emit(P.create(ParticleTypes.FLASH, -2752648), 0.0, 1.0, 0.0, 0.0, 0.0, 0.0);
+         this.emit(ParticleTypes.FLASH, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0);
          this.level.playLocalSound(this.x, this.y, this.z, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 3.0F, 0.55F, false);
       }
 
@@ -87,13 +87,14 @@ public final class NuclearExplosionParticle extends NoRenderParticle {
    }
 
    private void emit(ParticleOptions type, double dx, double dy, double dz, double vx, double vy, double vz) {
-      this.level.addParticle(type, true, false, this.x + dx * this.scale, this.y + dy * this.scale, this.z + dz * this.scale, vx, vy, vz);
+      this.level.addParticle(type, true, this.x + dx * this.scale, this.y + dy * this.scale, this.z + dz * this.scale, vx, vy, vz);
    }
 
    public record Provider(double scale) implements ParticleProvider<SimpleParticleType> {
       public Particle createParticle(
-         SimpleParticleType type, ClientLevel level, double x, double y, double z, double dx, double dy, double dz, RandomSource random
+         SimpleParticleType type, ClientLevel level, double x, double y, double z, double dx, double dy, double dz
       ) {
+         RandomSource random = level.random;
          return new NuclearExplosionParticle(level, x, y, z, this.scale);
       }
    }

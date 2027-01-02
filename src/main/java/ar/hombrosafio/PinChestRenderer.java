@@ -74,7 +74,7 @@ public final class PinChestRenderer implements BlockEntityRenderer<PinChestEntit
    }
 
    public void extractRenderState(PinChestEntity entity, PinChestRenderer.State state, float partial, Vec3 camera, Object overlay) {
-      super.extractRenderState(entity, state, partial, camera, overlay);
+      BlockEntityRenderer.super.extractRenderState(entity, state, partial, camera, overlay);
       state.type = (ChestType)entity.getBlockState().getValue(PinChestBlock.TYPE);
       state.facing = (Direction)entity.getBlockState().getValue(PinChestBlock.FACING);
       state.paired = false;

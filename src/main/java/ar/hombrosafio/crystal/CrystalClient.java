@@ -317,7 +317,7 @@ public final class CrystalClient {
    }
 
    private static final class GlowLayer extends RenderLayer<CrystalClient.State, EntityModel<CrystalClient.State>> {
-      GlowLayer(RenderLayerParent<CrystalClient.State, EntityModel<CrystalClient.State>> parent) {
+      GlowLayer(MobRenderer<?, CrystalClient.State, EntityModel<CrystalClient.State>> parent) {
          super(parent);
       }
 

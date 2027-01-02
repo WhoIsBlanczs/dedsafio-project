@@ -73,11 +73,11 @@ public final class GifTexture {
       if (frame != this.uploadedFrame) {
          if (this.texture == null) {
             NativeImage image = new NativeImage(this.width, this.height, false);
-            image.getPixelBytes().order(ByteOrder.LITTLE_ENDIAN).asIntBuffer().put((int[])this.frames.get(frame));
-            this.texture = new DynamicTexture(() -> "hombrosafio_death_animation", image);
+            ar.hombrosafio.compat.cliente.C.pixeles(image, (int[])this.frames.get(frame));
+            this.texture = new DynamicTexture(image);
             this.client.getTextureManager().register(this.textureId, this.texture);
          } else {
-            this.texture.getPixels().getPixelBytes().order(ByteOrder.LITTLE_ENDIAN).asIntBuffer().put((int[])this.frames.get(frame));
+            ar.hombrosafio.compat.cliente.C.pixeles(this.texture.getPixels(), (int[])this.frames.get(frame));
             this.texture.upload();
          }
 

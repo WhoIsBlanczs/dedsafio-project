@@ -21,11 +21,7 @@ import net.minecraft.client.gui.Font;
 import ar.hombrosafio.compat.cliente.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import ar.hombrosafio.compat.cliente.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.player.AvatarRenderer;
-import ar.hombrosafio.compat.cliente.AvatarRenderState;
 import ar.hombrosafio.compat.cliente.RenderTypes;
-import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
-import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.resources.ResourceLocation;
@@ -77,8 +73,8 @@ public final class BlasterClient {
    private static final int GOLD = -10166;
 
    public static void register() {
-      Category category = Category.register(Spaceflight.id("weapons"));
-      RELOAD = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.hombrosafio.blaster_reload", 21, category));
+      String category = "key.category.hombrosafio.weapons";
+      RELOAD = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.hombrosafio.blaster_reload", 82, category));
       ClientTickEvents.END_CLIENT_TICK.register(BlasterClient::tick);
       ClientPlayNetworking.registerGlobalReceiver(Hit.TYPE, (v, c) -> c.client().execute(() -> {
          hitTicks = 9;
@@ -279,8 +275,6 @@ public final class BlasterClient {
    }
 
    public static void renderFirstPerson(
-      PlayerRenderState playerState,
-      FirstPersonHandsAndItemsRenderState handsState,
       float partialTicks,
       float equipProgress,
       PoseStack pose,
@@ -374,14 +368,14 @@ public final class BlasterClient {
             pose.pushPose();
             float ms = spec.modelScale();
             pose.scale(ms, ms, ms);
-            handsState.mainHandRenderState.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
+            mc.getItemRenderer().renderStatic(mc.player, mc.player.getMainHandItem(), mainArm == HumanoidArm.RIGHT ? net.minecraft.world.item.ItemDisplayContext.FIRST_PERSON_RIGHT_HAND : net.minecraft.world.item.ItemDisplayContext.FIRST_PERSON_LEFT_HAND, mainArm != HumanoidArm.RIGHT, pose, collector.b, mc.level, light, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
             if (flash > 0.01F) {
                float flashSize = (0.13F + 0.14F * flash) * spec.muzzleScale() * (1.0F - 0.25F * ads);
                submitMuzzleFlash(pose, collector, spec.muzzleZ(), flashSize, muzzleRoll, flash);
             }
 
-            submitPlayerArms(pose, playerState, collector, light, mc, mainArm, offArm, s, cant, magDrop, spec.pistolGrip());
+            submitPlayerArms(pose, collector, light, mc, mainArm, offArm, s, cant, magDrop, spec.pistolGrip());
             pose.popPose();
          }
       }
@@ -437,7 +431,6 @@ public final class BlasterClient {
 
    private static void submitPlayerArms(
       PoseStack pose,
-      PlayerRenderState playerState,
       SubmitNodeCollector collector,
       int light,
       Minecraft mc,
@@ -448,10 +441,8 @@ public final class BlasterClient {
       float magDrop,
       boolean pistolGrip
    ) {
-      AvatarRenderState avatarState = playerState.avatarRenderState;
-      if (avatarState != null) {
-         if (mc.getEntityRenderDispatcher().getRenderer(avatarState) instanceof AvatarRenderer<?> avatarRenderer) {
-            ResourceLocation skin = avatarState.skin.body().texturePath();
+      if (mc.player != null) {
+         if (mc.getEntityRenderDispatcher().getRenderer(mc.player) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer avatarRenderer) {
             if (pistolGrip) {
                renderAnchoredArm(
                   pose,
@@ -459,8 +450,6 @@ public final class BlasterClient {
                   light,
                   mainArm,
                   avatarRenderer,
-                  avatarState,
-                  skin,
                   s,
                   s * 0.035F,
                   -0.095F,
@@ -477,7 +466,7 @@ public final class BlasterClient {
                float fYaw = Mth.lerp(cant, s * -36.0F, s * -28.0F);
                float fPitch = Mth.lerp(cant, -78.0F, -64.0F) - 10.0F * magDrop;
                float fRoll = Mth.lerp(cant, s * 16.0F, s * 10.0F);
-               renderAnchoredArm(pose, collector, light, offArm, avatarRenderer, avatarState, skin, -s, fx, fy, fz, fYaw, fPitch, fRoll, 0.66F, 0.96F);
+               renderAnchoredArm(pose, collector, light, offArm, avatarRenderer, -s, fx, fy, fz, fYaw, fPitch, fRoll, 0.66F, 0.96F);
             } else {
                renderAnchoredArm(
                   pose,
@@ -485,8 +474,6 @@ public final class BlasterClient {
                   light,
                   mainArm,
                   avatarRenderer,
-                  avatarState,
-                  skin,
                   s,
                   s * 0.045F,
                   -0.095F,
@@ -503,7 +490,7 @@ public final class BlasterClient {
                float fYaw = Mth.lerp(cant, s * -58.0F, s * -44.0F);
                float fPitch = Mth.lerp(cant, -76.0F, -64.0F) - 10.0F * magDrop;
                float fRoll = Mth.lerp(cant, s * 18.0F, s * 12.0F);
-               renderAnchoredArm(pose, collector, light, offArm, avatarRenderer, avatarState, skin, -s, fx, fy, fz, fYaw, fPitch, fRoll, 0.68F, 0.98F);
+               renderAnchoredArm(pose, collector, light, offArm, avatarRenderer, -s, fx, fy, fz, fYaw, fPitch, fRoll, 0.68F, 0.98F);
             }
          }
       }
@@ -514,9 +501,7 @@ public final class BlasterClient {
       SubmitNodeCollector collector,
       int light,
       HumanoidArm arm,
-      AvatarRenderer<?> avatarRenderer,
-      AvatarRenderState avatarState,
-      ResourceLocation skin,
+      net.minecraft.client.renderer.entity.player.PlayerRenderer avatarRenderer,
       float armSign,
       float anchorX,
       float anchorY,
@@ -535,9 +520,9 @@ public final class BlasterClient {
       pose.scale(armThick, armLen, armThick);
       pose.translate(armSign * 0.375F, -0.67F, 0.0F);
       if (arm == HumanoidArm.RIGHT) {
-         avatarRenderer.renderRightHand(pose, collector, light, skin, avatarState.showRightSleeve);
+         avatarRenderer.renderRightHand(pose, collector.b, light, Minecraft.getInstance().player);
       } else {
-         avatarRenderer.renderLeftHand(pose, collector, light, skin, avatarState.showLeftSleeve);
+         avatarRenderer.renderLeftHand(pose, collector.b, light, Minecraft.getInstance().player);
       }
 
       pose.popPose();

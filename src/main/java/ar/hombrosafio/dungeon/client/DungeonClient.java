@@ -1,25 +1,17 @@
 package ar.hombrosafio.dungeon.client;
 
 import ar.hombrosafio.dungeon.DungeonCreatures;
-import ar.hombrosafio.dungeon.DungeonCreatures.Reptile;
 import ar.hombrosafio.dungeon.DungeonCreatures.Roach;
-import ar.hombrosafio.dungeon.client.CryptModels.Archer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.HumanoidModel.ArmPose;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.renderer.entity.ArmorModelSet;
-import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import ar.hombrosafio.compat.cliente.MobRenderer;
-import net.minecraft.client.renderer.entity.PillagerRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
-import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
-import ar.hombrosafio.compat.cliente.IllagerRenderState;
 import ar.hombrosafio.compat.cliente.LivingEntityRenderState;
-import ar.hombrosafio.compat.cliente.ZombieRenderState;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.HumanoidArm;
 
@@ -47,48 +39,28 @@ public final class DungeonClient {
       EntityRendererRegistry.register(DungeonCreatures.ACID, c -> new ThrownItemRenderer(c, 0.65F, false));
    }
 
-   private static final class ArcherRenderer extends PillagerRenderer {
+   private static final class ArcherRenderer extends net.minecraft.client.renderer.entity.PillagerRenderer {
       ArcherRenderer(Context c) {
          super(c);
-         this.model = new Archer(c.bakeLayer(DungeonClient.REPTILE));
+         this.model = new CryptModels.Archer(c.bakeLayer(DungeonClient.REPTILE));
       }
 
-      public ResourceLocation getTextureLocation(IllagerRenderState s) {
+      public ResourceLocation getTextureLocation(net.minecraft.world.entity.monster.Pillager s) {
          return DungeonClient.texture("archer");
       }
    }
 
-   private static final class ReptileRenderer extends HumanoidMobRenderer<Reptile, ZombieRenderState, ar.hombrosafio.dungeon.client.CryptModels.Reptile> {
+   private static final class ReptileRenderer extends net.minecraft.client.renderer.entity.HumanoidMobRenderer<DungeonCreatures.Reptile, CryptModels.Reptile> {
       private final ResourceLocation texture;
 
       ReptileRenderer(Context c, boolean cantor) {
-         super(c, new ar.hombrosafio.dungeon.client.CryptModels.Reptile(c.bakeLayer(cantor ? DungeonClient.CANTOR : DungeonClient.REPTILE)), 0.5F);
+         super(c, new CryptModels.Reptile(c.bakeLayer(cantor ? DungeonClient.CANTOR : DungeonClient.REPTILE)), 0.5F);
          this.texture = DungeonClient.texture(cantor ? "cantor" : "guard");
-         this.addLayer(
-            new HumanoidArmorLayer(this, ArmorModelSet.bake(ModelLayers.ZOMBIE_ARMOR, c.getModelSet(), HumanoidModel::new), c.getEquipmentRenderer())
-         );
+         this.addLayer(new net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer<>(this, new HumanoidModel<DungeonCreatures.Reptile>(c.bakeLayer(ModelLayers.ZOMBIE_INNER_ARMOR)), new HumanoidModel<DungeonCreatures.Reptile>(c.bakeLayer(ModelLayers.ZOMBIE_OUTER_ARMOR)), c.getModelManager()));
       }
 
-      public ZombieRenderState createRenderState() {
-         return new ZombieRenderState();
-      }
-
-      public ResourceLocation getTextureLocation(ZombieRenderState s) {
+      public ResourceLocation getTextureLocation(DungeonCreatures.Reptile s) {
          return this.texture;
-      }
-
-      public void extractRenderState(Reptile entity, ZombieRenderState state, float partial) {
-         super.extractRenderState(entity, state, partial);
-         state.isAggressive = entity.isAggressive();
-         state.isConverting = entity.isUnderWaterConverting();
-      }
-
-      protected ArmPose getArmPose(Reptile entity, HumanoidArm arm) {
-         if (entity.isUsingItem() && entity.getUsedItemHand().asArm(entity.getMainArm()) == arm) {
-            return ArmPose.BLOCK;
-         } else {
-            return entity.getItemHeldByArm(arm).isEmpty() ? ArmPose.EMPTY : ArmPose.ITEM;
-         }
       }
    }
 

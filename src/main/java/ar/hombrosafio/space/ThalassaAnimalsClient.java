@@ -64,7 +64,7 @@ public final class ThalassaAnimalsClient {
    }
 
    private static final class GlowLayer extends RenderLayer<ThalassaAnimalsClient.State, EntityModel<ThalassaAnimalsClient.State>> {
-      GlowLayer(RenderLayerParent<ThalassaAnimalsClient.State, EntityModel<ThalassaAnimalsClient.State>> parent) {
+      GlowLayer(MobRenderer<?, ThalassaAnimalsClient.State, EntityModel<ThalassaAnimalsClient.State>> parent) {
          super(parent);
       }
 

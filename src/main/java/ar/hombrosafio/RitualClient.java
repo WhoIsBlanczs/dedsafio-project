@@ -57,7 +57,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.PlayerModelType;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.FogType;
@@ -209,7 +208,7 @@ public final class RitualClient {
       Minecraft mc = Minecraft.getInstance();
       if (mc.level != null && ritualActive && !(OrbitSkyRenderer.amount() > 0.4F)) {
          double t = elapsedTime(C.getDeltaTracker(mc).getGameTimeDeltaPartialTick(false));
-         return cosmicEnvelope(t) * ritualVisibility(C.mainCamera(mc.gameRenderer).position(), 72.0, 24.0);
+         return cosmicEnvelope(t) * ritualVisibility(C.mainCamera(mc.gameRenderer).getPosition(), 72.0, 24.0);
       } else {
          return 0.0F;
       }
@@ -401,8 +400,8 @@ public final class RitualClient {
          if (!(sAlpha <= 0.01F)) {
             ensureModels(mc);
             PlayerSkin skin = resolveTargetSkin(mc, v);
-            RitualClient.RitualAvatarModel model = skin.model() == PlayerModelType.SLIM ? slimModel : wideModel;
-            ResourceLocation skinTex = skin.body().texturePath();
+            RitualClient.RitualAvatarModel model = skin.model() == PlayerSkin.Model.SLIM ? slimModel : wideModel;
+            ResourceLocation skinTex = skin.texture();
             RitualClient.RitualAvatarState state = new RitualClient.RitualAvatarState();
             state.isSpectator = false;
             state.showHat = true;
@@ -428,8 +427,7 @@ public final class RitualClient {
             int rByte = Math.round(Mth.lerp(sProg, 236.0F, 255.0F));
             int bByte = Math.round(Mth.lerp(sProg, 214.0F, 255.0F));
             int bodyTint = ARGB.color(alphaByte, rByte, 255, bByte);
-            collector.order(1)
-               .submitModel(model, state, poseStack, RenderTypes.entityTranslucent(skinTex), 15728880, OverlayTexture.NO_OVERLAY, bodyTint, null, 0);
+            model.dibuja(state, poseStack, collector.order(1), RenderTypes.entityTranslucent(skinTex), 15728880, OverlayTexture.NO_OVERLAY, bodyTint);
             float glowAlpha = (1.0F - sProg * 0.72F) * 0.34F * sAlpha;
             if (glowAlpha > 0.02F) {
                poseStack.pushPose();
@@ -437,8 +435,7 @@ public final class RitualClient {
                poseStack.scale(1.07F, 1.07F, 1.07F);
                poseStack.translate(0.0F, -0.75F, 0.0F);
                int auraTint = ARGB.color(Mth.clamp(Math.round(glowAlpha * 255.0F), 0, 255), 168, 255, 88);
-               collector.order(2)
-                  .submitModel(model, state, poseStack, RenderTypes.entityTranslucentEmissive(skinTex), 15728880, OverlayTexture.NO_OVERLAY, auraTint, null, 0);
+               model.dibuja(state, poseStack, collector.order(2), RenderTypes.entityTranslucentEmissive(skinTex), 15728880, OverlayTexture.NO_OVERLAY, auraTint);
                poseStack.popPose();
             }
 
@@ -635,10 +632,6 @@ public final class RitualClient {
 
 
    public static void close() {
-      if (skyCube != null) {
-         skyCube.close();
-         skyCube = null;
-      }
    }
 
    static {
@@ -659,13 +652,29 @@ public final class RitualClient {
       }
    }
 
-   private static final class RitualAvatarModel extends PlayerModel {
+   private static final class RitualAvatarModel extends PlayerModel<net.minecraft.client.player.AbstractClientPlayer> {
       RitualAvatarModel(ModelPart root, boolean slim) {
          super(root, slim);
       }
 
-      public void setupAnim(AvatarRenderState renderState) {
-         super.setupAnim(renderState);
+      public void dibuja(AvatarRenderState renderState, PoseStack pose, SubmitNodeCollector n, RenderType type, int light, int overlay, int color) {
+         this.anima(renderState);
+         this.hat.copyFrom(this.head);
+         this.leftPants.copyFrom(this.leftLeg);
+         this.rightPants.copyFrom(this.rightLeg);
+         this.leftSleeve.copyFrom(this.leftArm);
+         this.rightSleeve.copyFrom(this.rightArm);
+         this.jacket.copyFrom(this.body);
+         this.renderToBuffer(pose, n.b.getBuffer(type), light, overlay, color);
+      }
+
+      private void anima(AvatarRenderState renderState) {
+         this.head.resetPose();
+         this.body.resetPose();
+         this.leftArm.resetPose();
+         this.rightArm.resetPose();
+         this.leftLeg.resetPose();
+         this.rightLeg.resetPose();
          if (renderState instanceof RitualClient.RitualAvatarState s) {
             float air = 1.0F - (float)RitualClient.smooth(s.descentProgress);
             float sway = Mth.sin(s.animTime * 3.2F) * air;

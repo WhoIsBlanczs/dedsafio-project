@@ -1,48 +1,48 @@
 package com.nahuel.hombroafio.entity.client;
 
-import ar.hombrosafio.compat.cliente.C;
-import software.bernie.geckolib.animatable.GeoAnimatable;
-import software.bernie.geckolib.cache.object.GeoBone;
-import ar.hombrosafio.compat.cliente.GeoRenderState;
-import software.bernie.geckolib.renderer.GeoRenderer;
-import ar.hombrosafio.compat.cliente.ItemInHandGeoLayer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import ar.hombrosafio.compat.cliente.SubmitNodeCollector;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
-import ar.hombrosafio.compat.cliente.EntityRenderState;
-import ar.hombrosafio.compat.cliente.ItemStackRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import software.bernie.geckolib.animatable.GeoAnimatable;
+import software.bernie.geckolib.cache.object.GeoBone;
+import software.bernie.geckolib.renderer.GeoRenderer;
+import software.bernie.geckolib.renderer.layer.BlockAndItemGeoLayer;
 
-public class CustomItemInHandGeoLayer<T extends LivingEntity & GeoAnimatable, R extends GeoRenderState> extends ItemInHandGeoLayer<T, Void, R> {
-   public CustomItemInHandGeoLayer(Context context, GeoRenderer<T, Void, R> renderer, String rightHandBone, String leftHandBone) {
-      super(context, renderer, rightHandBone, leftHandBone);
+public class CustomItemInHandGeoLayer<T extends LivingEntity & GeoAnimatable, R> extends BlockAndItemGeoLayer<T> {
+   private final String right;
+   private final String left;
+
+   @SuppressWarnings("unchecked")
+   public CustomItemInHandGeoLayer(Context context, GeoRenderer<?> renderer, String rightHandBone, String leftHandBone) {
+      super((GeoRenderer<T>)renderer);
+      this.right = rightHandBone;
+      this.left = leftHandBone;
    }
 
-   protected void submitItemStackRender(
-      PoseStack poseStack,
-      GeoBone bone,
-      ItemStackRenderState renderState,
-      ItemDisplayContext displayContext,
-      R geoRenderState,
-      SubmitNodeCollector collector,
-      int light
-   ) {
-      if (!renderState.isEmpty()) {
-         poseStack.pushPose();
-         boolean isLeft = displayContext == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
-         poseStack.translate((isLeft ? -1.0F : 1.0F) / 16.0F, -0.625F, 0.0F);
-         C.rotateDegrees(poseStack, Axis.XP, -90.0F);
-         poseStack.translate(0.0F, 0.125F, -0.0625F);
-         int outlineColor = 0;
-         if (geoRenderState instanceof EntityRenderState entityRenderState) {
-            outlineColor = entityRenderState.outlineColor;
-         }
-
-         renderState.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, outlineColor);
-         poseStack.popPose();
+   protected ItemStack getStackForBone(GeoBone bone, T who) {
+      boolean diestro = who.getMainArm() == HumanoidArm.RIGHT;
+      if (bone.getName().equals(this.right)) {
+         return diestro ? who.getMainHandItem() : who.getOffhandItem();
+      } else {
+         return bone.getName().equals(this.left) ? (diestro ? who.getOffhandItem() : who.getMainHandItem()) : null;
       }
+   }
+
+   protected ItemDisplayContext getTransformTypeForStack(GeoBone bone, ItemStack stack, T who) {
+      return bone.getName().equals(this.left) ? ItemDisplayContext.THIRD_PERSON_LEFT_HAND : ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
+   }
+
+   protected void renderStackForBone(PoseStack pose, GeoBone bone, ItemStack stack, T who, MultiBufferSource buffers, float partial, int light, int overlay) {
+      pose.pushPose();
+      pose.translate((bone.getName().equals(this.left) ? -1.0F : 1.0F) / 16.0F, -0.625F, 0.0F);
+      pose.mulPose(Axis.XP.rotationDegrees(-90.0F));
+      pose.translate(0.0F, 0.125F, -0.0625F);
+      super.renderStackForBone(pose, bone, stack, who, buffers, partial, light, overlay);
+      pose.popPose();
    }
 }

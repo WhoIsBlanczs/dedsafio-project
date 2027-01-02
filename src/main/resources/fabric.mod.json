@@ -32,6 +32,7 @@
    "ar.hombrosafio.juggernaut.InfernalExtras"
   ],
   "client": [
+   "ar.hombrosafio.compat.cliente.ClienteArranque",
    "ar.hombrosafio.HombrosafioClient",
    "ar.hombrosafio.FogatasCliente",
    "com.nahuel.hombroafio.entity.client.HombroafioClient",

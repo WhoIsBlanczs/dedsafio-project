@@ -69,7 +69,7 @@ public final class CieloSeguro {
                   escribe("micosafio_limbo_probando.txt", "Prueba en curso.\n");
                }
 
-               if (RenderSystem.getCompiledPipelineNullable(OrbitSkyRenderer.LIMBO_PIPELINE) == null) {
+               if (ar.hombrosafio.compat.cliente.Sombreadores.de(OrbitSkyRenderer.LIMBO_PIPELINE) == null) {
                   if (!avisado) {
                      avisado = true;
                      buenos = 120;

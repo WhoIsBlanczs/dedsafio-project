@@ -29,8 +29,8 @@ public final class HandbookClient {
    }
 
    public static void register() {
-      Category category = Category.register(ResourceLocation.fromNamespaceAndPath("hombrosafio", "menu"));
-      OPEN_KEY = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.hombrosafio.handbook", 16, category));
+      String category = "key.category.hombrosafio.menu";
+      OPEN_KEY = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.hombrosafio.handbook", 77, category));
       ClientPlayNetworking.registerGlobalReceiver(HandbookPayload.TYPE, (payload, context) -> context.client().execute(() -> {
          snapshot = payload;
          hasSnapshot = true;

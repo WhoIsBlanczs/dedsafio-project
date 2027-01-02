@@ -41,7 +41,7 @@ public final class OilPumpRenderer implements BlockEntityRenderer<OilPumpEntity,
    }
 
    public void extractRenderState(OilPumpEntity e, OilPumpRenderer.State s, float partial, Vec3 camera, Object overlay) {
-      super.extractRenderState(e, s, partial, camera, overlay);
+      BlockEntityRenderer.super.extractRenderState(e, s, partial, camera, overlay);
       s.facing = (Direction)e.getBlockState().getValue(OilPumpBlock.FACING);
       s.running = (Boolean)e.getBlockState().getValue(OilPumpBlock.RUNNING);
       s.time = (float)e.getLevel().getGameTime() + partial;

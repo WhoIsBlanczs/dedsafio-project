@@ -203,18 +203,8 @@ public final class RouletteNoticeScreen extends ar.hombrosafio.compat.cliente.Pa
       this.titleBox.setValue(oldTitle);
       this.addRenderableWidget(this.titleBox);
       this.descY = this.titleY + 20;
-      this.descBox = MultiLineEditBox.builder()
-         .setX(this.cx)
-         .setY(this.descY)
-         .setShowBackground(false)
-         .setShowDecorations(false)
-         .setTextShadow(false)
-         .setTextColor(-12966892)
-         .setCursorColor(-12966892)
-         .setPlaceholder(Component.literal("Descripción (Enter para otra línea)").withColor(8020294))
-         .build(this.font, this.cw, 48, Component.literal("Descripción"));
+      this.descBox = new MultiLineEditBox(this.font, this.cx, this.descY, this.cw, 48, Component.literal("Descripción (Enter para otra línea)").withColor(8020294), Component.literal("Descripción"));
       this.descBox.setCharacterLimit(400);
-      this.descBox.setLineLimit(6);
       this.descBox.setValue(oldDesc);
       this.addRenderableWidget(this.descBox);
       int bottom = this.iy + this.ih - 3;
