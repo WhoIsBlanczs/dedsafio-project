@@ -1,8 +1,8 @@
 package ar.hombrosafio;
 
 import ar.hombrosafio.compat.cliente.GeoModel;
-import software.bernie.geckolib.renderer.GeoArmorRenderer;
-import software.bernie.geckolib.renderer.GeoArmorRenderer.ArmorSegment;
+import ar.hombrosafio.compat.cliente.GeoArmorRenderer;
+import ar.hombrosafio.compat.cliente.GeoArmorRenderer.ArmorSegment;
 import ar.hombrosafio.compat.cliente.GeoRenderState;
 import java.util.List;
 import net.fabricmc.api.EnvType;

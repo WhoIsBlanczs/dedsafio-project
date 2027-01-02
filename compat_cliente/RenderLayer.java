@@ -1,7 +1,12 @@
 package ar.hombrosafio.compat.cliente;
 import java.util.*;
 import java.util.function.*;
-import org.joml.*;
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
+import org.joml.Quaternionfc;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
+import org.joml.Vector4f;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -15,4 +20,4 @@ import net.minecraft.util.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.phys.*;
-public abstract class RenderLayer<S extends EntityRenderState, M extends EntityModel<? super S>> { final MobRenderer<?, S, M> r; public RenderLayer(MobRenderer<?, S, M> r) { this.r = r; } public M getParentModel() { return r.getModel(); } public abstract void submit(PoseStack p, SubmitNodeCollector n, int luz, S s, float yaw, float pitch); }
+public abstract class RenderLayer<S extends LivingEntityRenderState, M extends EntityModel<? super S>> { final MobRenderer<?, S, M> r; public RenderLayer(MobRenderer<?, S, M> r) { this.r = r; } public M getParentModel() { return r.getModel(); } public abstract void submit(PoseStack p, SubmitNodeCollector n, int luz, S s, float yaw, float pitch); }

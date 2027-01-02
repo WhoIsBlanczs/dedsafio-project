@@ -6,7 +6,7 @@ import ar.hombrosafio.nuclear.client.NuclearExplosionParticle.Provider;
 import software.bernie.geckolib.model.DefaultedEntityGeoModel;
 import ar.hombrosafio.compat.cliente.GeoEntityRenderer;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
+import ar.hombrosafio.compat.cliente.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import ar.hombrosafio.compat.cliente.LivingEntityRenderState;

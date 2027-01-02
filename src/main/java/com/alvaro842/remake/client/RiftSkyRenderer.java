@@ -8,23 +8,19 @@ import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.MeshData;
-import com.mojang.renderpearl.api.buffers.GpuBuffer;
-import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
-import com.mojang.renderpearl.api.commands.CommandEncoder;
-import com.mojang.renderpearl.api.commands.RenderPass;
-import com.mojang.renderpearl.api.pipeline.BlendFunction;
-import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.CompareOp;
-import com.mojang.renderpearl.api.pipeline.DepthStencilState;
-import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline.Snippet;
+import ar.hombrosafio.compat.cliente.BlendFunction;
+import ar.hombrosafio.compat.cliente.ColorTargetState;
+import ar.hombrosafio.compat.cliente.CompareOp;
+import ar.hombrosafio.compat.cliente.DepthStencilState;
+import ar.hombrosafio.compat.cliente.PrimitiveTopology;
+import ar.hombrosafio.compat.cliente.RenderPipeline;
+import ar.hombrosafio.compat.cliente.RenderPipeline.Snippet;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.BindGroupLayouts;
+import ar.hombrosafio.compat.cliente.BindGroupLayouts;
 import ar.hombrosafio.compat.cliente.FogData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -56,7 +52,6 @@ public final class RiftSkyRenderer {
    private static final Vector4f TIMING = new Vector4f();
    private static final Vector3f EXTRA = new Vector3f();
    private static final Matrix4f IDENTITY = new Matrix4f();
-   private static GpuBuffer cube;
 
    private RiftSkyRenderer() {
    }
@@ -67,40 +62,7 @@ public final class RiftSkyRenderer {
          if (ClientRiftState.update(minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(false))) {
             TIMING.set(ClientRiftState.seconds, ClientRiftState.spread, ClientRiftState.line, ClientRiftState.open);
             EXTRA.set(ClientRiftState.fade * (1.0F - OrbitSkyRenderer.amount()), ClientRiftState.seed, ClientRiftState.sweep);
-            GpuBufferSlice transforms = RenderSystem.getDynamicUniforms()
-               .writeTransform(minecraft.gameRenderer.mainCamera().getViewRotationMatrix(new Matrix4f()), TIMING, EXTRA, IDENTITY);
-            AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
-            GpuBuffer indexBuffer = indices.getBuffer(36);
-            RenderTarget target = minecraft.gameRenderer.mainRenderTarget();
-            CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
-            RenderPass pass = encoder.createRenderPass(
-               () -> "Cielo", target.getColorTextureView(), Optional.empty(), target.getDepthTextureView(), OptionalDouble.empty()
-            );
-
-            try {
-               pass.setPipeline(RenderSystem.getCompiledPipeline(PIPELINE));
-               RenderSystem.bindDefaultUniforms(pass);
-               pass.setUniform("DynamicTransforms", transforms);
-               pass.setVertexBuffer(0, cube().slice());
-               pass.setIndexBuffer(indexBuffer, indices.type());
-               pass.drawIndexed(36, 1, 0, 0, 0);
-            } catch (Throwable var10) {
-               if (pass != null) {
-                  try {
-                     pass.close();
-                  } catch (Throwable var9) {
-                     var10.addSuppressed(var9);
-                  }
-               }
-
-               throw var10;
-            }
-
-            if (pass != null) {
-               pass.close();
-            }
-
-            encoder.submit();
+            ar.hombrosafio.compat.cliente.CuboCielo.dibuja(PIPELINE, TIMING, EXTRA, IDENTITY);
          }
       }
    }
@@ -145,67 +107,4 @@ public final class RiftSkyRenderer {
       return a << 24 | r << 16 | g << 8 | b;
    }
 
-   private static GpuBuffer cube() {
-      if (cube != null) {
-         return cube;
-      }
-
-      VertexFormat format = DefaultVertexFormat.POSITION;
-      ByteBufferBuilder bytes = ByteBufferBuilder.exactlySized(24 * format.getVertexSize());
-
-      try {
-         BufferBuilder builder = new BufferBuilder(bytes, PrimitiveTopology.QUADS, format);
-         float s = 10.0F;
-         float[][] faces = new float[][]{
-            {-s, s, -s, s, s, -s, s, s, s, -s, s, s},
-            {-s, -s, -s, -s, -s, s, s, -s, s, s, -s, -s},
-            {s, -s, -s, s, -s, s, s, s, s, s, s, -s},
-            {-s, -s, -s, -s, s, -s, -s, s, s, -s, -s, s},
-            {-s, -s, s, -s, s, s, s, s, s, s, -s, s},
-            {-s, -s, -s, s, -s, -s, s, s, -s, -s, s, -s}
-         };
-
-         for (float[] face : faces) {
-            for (int i = 0; i < face.length; i += 3) {
-               builder.addVertex(face[i], face[i + 1], face[i + 2]);
-            }
-         }
-
-         MeshData mesh = builder.buildOrThrow();
-
-         try {
-            cube = RenderSystem.getDevice().createBuffer(null, 32, mesh.vertexBuffer());
-         } catch (Throwable var12) {
-            if (mesh != null) {
-               try {
-                  mesh.close();
-               } catch (Throwable var11) {
-                  var12.addSuppressed(var11);
-               }
-            }
-
-            throw var12;
-         }
-
-         if (mesh != null) {
-            mesh.close();
-         }
-      } catch (Throwable var13) {
-         if (bytes != null) {
-            try {
-               bytes.close();
-            } catch (Throwable var10) {
-               var13.addSuppressed(var10);
-            }
-         }
-
-         throw var13;
-      }
-
-      if (bytes != null) {
-         bytes.close();
-      }
-
-      return cube;
-   }
 }

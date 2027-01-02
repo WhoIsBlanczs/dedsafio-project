@@ -1,0 +1,23 @@
+package ar.hombrosafio.compat.cliente;
+import java.util.*;
+import java.util.function.*;
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
+import org.joml.Quaternionfc;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
+import org.joml.Vector4f;
+import com.mojang.blaze3d.vertex.*;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.*;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.phys.*;
+public final class ItemStackRenderState { public ItemStack pila = ItemStack.EMPTY; public ItemDisplayContext modo = ItemDisplayContext.FIXED; public boolean isEmpty() { return pila.isEmpty(); } public void clear() { pila = ItemStack.EMPTY; } public void submit(PoseStack p, SubmitNodeCollector n, int luz, int over, int c) { if (!pila.isEmpty()) n.submitItem(pila, modo, p, luz, over); } }

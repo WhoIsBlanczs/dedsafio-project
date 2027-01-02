@@ -24,8 +24,8 @@ public final class FluidHallucinationScreen extends ar.hombrosafio.compat.client
          this.capturedHud = true;
       }
 
-      if (!this.minecraft.options.hideGui) {
-         this.minecraft.options.hideGui = !this.minecraft.options.hideGui;
+      if (!net.minecraft.client.Minecraft.getInstance().options.hideGui) {
+         this.minecraft.options.hideGui = !net.minecraft.client.Minecraft.getInstance().options.hideGui;
       }
 
       this.layout = LinearLayout.vertical();
@@ -54,7 +54,7 @@ public final class FluidHallucinationScreen extends ar.hombrosafio.compat.client
 
    public void removed() {
       if (this.capturedHud && this.minecraft.options.hideGui != this.previouslyHidden) {
-         this.minecraft.options.hideGui = !this.minecraft.options.hideGui;
+         this.minecraft.options.hideGui = !net.minecraft.client.Minecraft.getInstance().options.hideGui;
       }
 
       super.removed();

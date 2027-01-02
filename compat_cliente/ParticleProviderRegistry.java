@@ -1,0 +1,23 @@
+package ar.hombrosafio.compat.cliente;
+import java.util.*;
+import java.util.function.*;
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
+import org.joml.Quaternionfc;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
+import org.joml.Vector4f;
+import com.mojang.blaze3d.vertex.*;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.*;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.phys.*;
+public final class ParticleProviderRegistry { private static final ParticleProviderRegistry I = new ParticleProviderRegistry(); public static ParticleProviderRegistry getInstance() { return I; } public <T extends net.minecraft.core.particles.ParticleOptions> void register(net.minecraft.core.particles.ParticleType<T> t, net.minecraft.client.particle.ParticleProvider<T> p) { net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry.getInstance().register(t, p); } public interface Con<T extends net.minecraft.core.particles.ParticleOptions> { net.minecraft.client.particle.ParticleProvider<T> create(net.fabricmc.fabric.api.client.particle.v1.FabricSpriteProvider s); } public <T extends net.minecraft.core.particles.ParticleOptions> void register(net.minecraft.core.particles.ParticleType<T> t, Con<T> p) { net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry.getInstance().register(t, p::create); } }

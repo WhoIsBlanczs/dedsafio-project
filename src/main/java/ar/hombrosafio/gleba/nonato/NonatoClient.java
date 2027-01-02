@@ -16,7 +16,7 @@ import ar.hombrosafio.compat.cliente.RenderTypes;
 import net.minecraft.resources.ResourceLocation;
 
 public final class NonatoClient {
-   private static final DataTicket<Boolean> AWAKE = DataTicket.create("hombrosafio_nonato_awake", Boolean.class);
+   private static final DataTicket<Boolean> AWAKE = ar.hombrosafio.compat.P.create("hombrosafio_nonato_awake", Boolean.class);
 
    private NonatoClient() {
    }

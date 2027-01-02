@@ -4,21 +4,21 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
-import com.mojang.renderpearl.api.pipeline.BlendFunction;
-import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.CompareOp;
-import com.mojang.renderpearl.api.pipeline.DepthStencilState;
-import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline.Snippet;
+import ar.hombrosafio.compat.cliente.BlendFunction;
+import ar.hombrosafio.compat.cliente.ColorTargetState;
+import ar.hombrosafio.compat.cliente.CompareOp;
+import ar.hombrosafio.compat.cliente.DepthStencilState;
+import ar.hombrosafio.compat.cliente.PrimitiveTopology;
+import ar.hombrosafio.compat.cliente.RenderPipeline;
+import ar.hombrosafio.compat.cliente.RenderPipeline.Snippet;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import ar.hombrosafio.compat.cliente.RenderPipelines;
 import ar.hombrosafio.compat.cliente.SubmitNodeCollector;
 import ar.hombrosafio.compat.cliente.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import ar.hombrosafio.compat.cliente.EntityRenderState;
-import net.minecraft.client.renderer.oit.OitPipelineSet;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
+import ar.hombrosafio.compat.cliente.OitPipelineSet;
+import ar.hombrosafio.compat.cliente.RenderSetup;
 import net.minecraft.client.renderer.RenderType;
 import ar.hombrosafio.compat.cliente.CameraRenderState;
 import net.minecraft.resources.ResourceLocation;
@@ -53,8 +53,8 @@ public final class MeteorClient {
          "hombrosafio_meteor_trail", RenderPipeline.builder(new Snippet[]{TRAIL_SNIPPET}).withShaderDefine("OIT_ADDITIVE")
       )
       .build();
-   public static final RenderType CORE_TYPE = RenderType.create("hombrosafio_meteor_core", RenderSetup.builder(CORE_PIPELINE).createRenderSetup());
-   public static final RenderType TRAIL_TYPE = RenderType.create(
+   public static final RenderType CORE_TYPE = ar.hombrosafio.compat.cliente.RenderTypes26.create("hombrosafio_meteor_core", RenderSetup.builder(CORE_PIPELINE).createRenderSetup());
+   public static final RenderType TRAIL_TYPE = ar.hombrosafio.compat.cliente.RenderTypes26.create(
       "hombrosafio_meteor_trail", RenderSetup.builder(TRAIL_PIPELINE).setOitPipelines(OIT_TRAIL).createRenderSetup()
    );
 

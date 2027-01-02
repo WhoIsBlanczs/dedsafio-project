@@ -20,7 +20,6 @@ import ar.hombrosafio.compat.cliente.SubmitNodeCollector;
 import ar.hombrosafio.compat.cliente.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
 import ar.hombrosafio.compat.cliente.BlockEntityRenderState;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay;
 import ar.hombrosafio.compat.cliente.RenderTypes;
 import ar.hombrosafio.compat.cliente.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -72,7 +71,7 @@ public final class PinChestRenderer implements BlockEntityRenderer<PinChestEntit
       return new PinChestRenderer.State();
    }
 
-   public void extractRenderState(PinChestEntity entity, PinChestRenderer.State state, float partial, Vec3 camera, CrumblingOverlay overlay) {
+   public void extractRenderState(PinChestEntity entity, PinChestRenderer.State state, float partial, Vec3 camera, Object overlay) {
       super.extractRenderState(entity, state, partial, camera, overlay);
       state.type = (ChestType)entity.getBlockState().getValue(PinChestBlock.TYPE);
       state.facing = (Direction)entity.getBlockState().getValue(PinChestBlock.FACING);

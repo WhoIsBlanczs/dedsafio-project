@@ -169,4 +169,5 @@ public final class P {
     public static float soltar(Mob m, EquipmentSlot s) { return m.getEquipmentDropChance(s); }
     public static boolean perla(DamageSource s) { return s.is(net.minecraft.world.damagesource.DamageTypes.FALL) && s.getDirectEntity() instanceof net.minecraft.world.entity.projectile.ThrownEnderpearl || s.is(net.minecraft.world.damagesource.DamageTypes.FALL) && s.getEntity() instanceof net.minecraft.world.entity.projectile.ThrownEnderpearl; }
     public static <T> software.bernie.geckolib.constant.dataticket.DataTicket<T> create(String n, Class<T> c) { return new software.bernie.geckolib.constant.dataticket.DataTicket<>(n, c); }
+    public static ResourceLocation identifier(ResourceKey<?> k) { return k.location(); }
 }

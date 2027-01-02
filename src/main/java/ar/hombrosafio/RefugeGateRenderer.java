@@ -10,7 +10,6 @@ import ar.hombrosafio.compat.cliente.SubmitNodeCollector;
 import ar.hombrosafio.compat.cliente.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
 import ar.hombrosafio.compat.cliente.BlockEntityRenderState;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay;
 import ar.hombrosafio.compat.cliente.RenderTypes;
 import ar.hombrosafio.compat.cliente.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -36,7 +35,7 @@ public final class RefugeGateRenderer implements BlockEntityRenderer<RefugeGateE
       return 256;
    }
 
-   public void extractRenderState(RefugeGateEntity entity, RefugeGateRenderer.State state, float partial, Vec3 camera, CrumblingOverlay overlay) {
+   public void extractRenderState(RefugeGateEntity entity, RefugeGateRenderer.State state, float partial, Vec3 camera, Object overlay) {
       super.extractRenderState(entity, state, partial, camera, overlay);
       state.closure = entity.closure(partial);
       state.yaw = entity.yaw();

@@ -18,8 +18,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 
 public final class WardenBowClient implements ClientModInitializer {
-   private static final DataTicket<Float> YAW = DataTicket.create("warden_echo_yaw", Float.class);
-   private static final DataTicket<Float> PITCH = DataTicket.create("warden_echo_pitch", Float.class);
+   private static final DataTicket<Float> YAW = ar.hombrosafio.compat.P.create("warden_echo_yaw", Float.class);
+   private static final DataTicket<Float> PITCH = ar.hombrosafio.compat.P.create("warden_echo_pitch", Float.class);
 
    public void onInitializeClient() {
       EntityRendererRegistry.register(WardenBows.ECHO, WardenBowClient.Renderer::new);

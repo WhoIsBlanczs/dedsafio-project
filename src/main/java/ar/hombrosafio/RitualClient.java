@@ -12,17 +12,13 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.math.Axis;
-import com.mojang.renderpearl.api.buffers.GpuBuffer;
-import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
-import com.mojang.renderpearl.api.commands.CommandEncoder;
-import com.mojang.renderpearl.api.commands.RenderPass;
-import com.mojang.renderpearl.api.pipeline.BlendFunction;
-import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.CompareOp;
-import com.mojang.renderpearl.api.pipeline.DepthStencilState;
-import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline.Snippet;
+import ar.hombrosafio.compat.cliente.BlendFunction;
+import ar.hombrosafio.compat.cliente.ColorTargetState;
+import ar.hombrosafio.compat.cliente.CompareOp;
+import ar.hombrosafio.compat.cliente.DepthStencilState;
+import ar.hombrosafio.compat.cliente.PrimitiveTopology;
+import ar.hombrosafio.compat.cliente.RenderPipeline;
+import ar.hombrosafio.compat.cliente.RenderPipeline.Snippet;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import java.util.Optional;
 import java.util.OptionalDouble;
@@ -30,21 +26,21 @@ import java.util.UUID;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.Disconnect;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import ar.hombrosafio.compat.cliente.LevelRenderContext;
+import ar.hombrosafio.compat.cliente.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.client.renderer.BindGroupLayouts;
+import ar.hombrosafio.compat.cliente.BindGroupLayouts;
 import ar.hombrosafio.compat.cliente.RenderPipelines;
 import ar.hombrosafio.compat.cliente.SubmitNodeCollector;
 import ar.hombrosafio.compat.cliente.AvatarRenderState;
 import ar.hombrosafio.compat.cliente.FogData;
-import net.minecraft.client.renderer.oit.OitPipelineSet;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
+import ar.hombrosafio.compat.cliente.OitPipelineSet;
+import ar.hombrosafio.compat.cliente.RenderSetup;
 import net.minecraft.client.renderer.RenderType;
 import ar.hombrosafio.compat.cliente.RenderTypes;
 import ar.hombrosafio.compat.cliente.LightmapRenderState;
@@ -109,10 +105,10 @@ public final class RitualClient {
          "hombrosafio_ritual_fx_translucent", RenderPipeline.builder(new Snippet[]{FX_SNIPPET})
       )
       .build();
-   public static final RenderType FX_ADDITIVE_TYPE = RenderType.create(
+   public static final RenderType FX_ADDITIVE_TYPE = ar.hombrosafio.compat.cliente.RenderTypes26.create(
       "hombrosafio_ritual_fx_additive", RenderSetup.builder(FX_ADDITIVE_PIPELINE).setOitPipelines(OIT_ADDITIVE).createRenderSetup()
    );
-   public static final RenderType FX_TRANSLUCENT_TYPE = RenderType.create(
+   public static final RenderType FX_TRANSLUCENT_TYPE = ar.hombrosafio.compat.cliente.RenderTypes26.create(
       "hombrosafio_ritual_fx_translucent", RenderSetup.builder(FX_TRANSLUCENT_PIPELINE).setOitPipelines(OIT_TRANSLUCENT).createRenderSetup()
    );
    private static final int SKY_INDEX_COUNT = 36;
@@ -132,7 +128,6 @@ public final class RitualClient {
    private static final Vector3f ZERO_VEC = new Vector3f();
    private static final Matrix4f IDENTITY_MAT = new Matrix4f();
    private static final ResourceLocation RITUAL_SOUND_ID = id("ritual.revive");
-   private static GpuBuffer skyCube;
    private static SoundInstance activeSound;
    private static EntityModelSet cachedModelSet;
    private static RitualClient.RitualAvatarModel wideModel;
@@ -226,40 +221,7 @@ public final class RitualClient {
          if (!(cosmic <= 0.002F)) {
             double t = elapsedTime(mc.getDeltaTracker().getGameTimeDeltaPartialTick(false));
             SKY_TIMING.set((float)(t / 20.0 % 1200.0), cosmic, supernovaFlash(t), 0.0F);
-            GpuBufferSlice transforms = RenderSystem.getDynamicUniforms()
-               .writeTransform(mc.gameRenderer.mainCamera().getViewRotationMatrix(new Matrix4f()), SKY_TIMING, ZERO_VEC, IDENTITY_MAT);
-            AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
-            GpuBuffer indexBuffer = indices.getBuffer(36);
-            RenderTarget target = mc.gameRenderer.mainRenderTarget();
-            CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
-            RenderPass pass = encoder.createRenderPass(
-               () -> "RitualSky", target.getColorTextureView(), Optional.empty(), target.getDepthTextureView(), OptionalDouble.empty()
-            );
-
-            try {
-               pass.setPipeline(RenderSystem.getCompiledPipeline(SKY_PIPELINE));
-               RenderSystem.bindDefaultUniforms(pass);
-               pass.setUniform("DynamicTransforms", transforms);
-               pass.setVertexBuffer(0, skyCube().slice());
-               pass.setIndexBuffer(indexBuffer, indices.type());
-               pass.drawIndexed(36, 1, 0, 0, 0);
-            } catch (Throwable var13) {
-               if (pass != null) {
-                  try {
-                     pass.close();
-                  } catch (Throwable var12) {
-                     var13.addSuppressed(var12);
-                  }
-               }
-
-               throw var13;
-            }
-
-            if (pass != null) {
-               pass.close();
-            }
-
-            encoder.submit();
+            ar.hombrosafio.compat.cliente.CuboCielo.dibuja(SKY_PIPELINE, SKY_TIMING, ZERO_VEC, IDENTITY_MAT);
          }
       }
    }
@@ -670,69 +632,6 @@ public final class RitualClient {
       return table;
    }
 
-   private static GpuBuffer skyCube() {
-      if (skyCube != null) {
-         return skyCube;
-      }
-
-      VertexFormat format = DefaultVertexFormat.POSITION;
-      ByteBufferBuilder bytes = ByteBufferBuilder.exactlySized(24 * format.getVertexSize());
-
-      try {
-         BufferBuilder builder = new BufferBuilder(bytes, PrimitiveTopology.QUADS, format);
-         float s = 10.0F;
-         float[][] faces = new float[][]{
-            {-s, s, -s, s, s, -s, s, s, s, -s, s, s},
-            {-s, -s, -s, -s, -s, s, s, -s, s, s, -s, -s},
-            {s, -s, -s, s, -s, s, s, s, s, s, s, -s},
-            {-s, -s, -s, -s, s, -s, -s, s, s, -s, -s, s},
-            {-s, -s, s, -s, s, s, s, s, s, s, -s, s},
-            {-s, -s, -s, s, -s, -s, s, s, -s, -s, s, -s}
-         };
-
-         for (float[] face : faces) {
-            for (int i = 0; i < face.length; i += 3) {
-               builder.addVertex(face[i], face[i + 1], face[i + 2]);
-            }
-         }
-
-         MeshData mesh = builder.buildOrThrow();
-
-         try {
-            skyCube = RenderSystem.getDevice().createBuffer(null, 32, mesh.vertexBuffer());
-         } catch (Throwable var12) {
-            if (mesh != null) {
-               try {
-                  mesh.close();
-               } catch (Throwable var11) {
-                  var12.addSuppressed(var11);
-               }
-            }
-
-            throw var12;
-         }
-
-         if (mesh != null) {
-            mesh.close();
-         }
-      } catch (Throwable var13) {
-         if (bytes != null) {
-            try {
-               bytes.close();
-            } catch (Throwable var10) {
-               var13.addSuppressed(var10);
-            }
-         }
-
-         throw var13;
-      }
-
-      if (bytes != null) {
-         bytes.close();
-      }
-
-      return skyCube;
-   }
 
    public static void close() {
       if (skyCube != null) {

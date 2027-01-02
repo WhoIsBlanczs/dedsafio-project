@@ -1,51 +1,16 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.cliente.RenderPipelines;
+
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.BlendFunction;
-import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline.Snippet;
-import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.function.DoubleUnaryOperator;
 import net.minecraft.client.Minecraft;
 import ar.hombrosafio.compat.cliente.GuiGraphicsExtractor;
-import net.minecraft.client.gui.navigation.ScreenRectangle;
-import net.minecraft.client.gui.render.TextureSetup;
-import ar.hombrosafio.compat.cliente.RenderPipelines;
-import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
-import net.minecraft.client.renderer.state.gui.GuiRenderState;
-import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.resources.ResourceLocation;
-import org.joml.Matrix3x2f;
-import org.joml.Matrix3x2fc;
 
 final class RouletteFx {
-   static final RenderPipeline ADDITIVE = additive();
-   private static final Field GUI_STATE = guiState();
-
-   private static RenderPipeline additive() {
-      try {
-         Field f = RenderPipelines.class.getDeclaredField("GUI_TEXTURED_SNIPPET");
-         f.setAccessible(true);
-         return RenderPipeline.builder(new Snippet[]{(Snippet)f.get(null)})
-            .withLocation(ResourceLocation.fromNamespaceAndPath("hombrosafio", "pipeline/roulette_additive"))
-            .withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING))
-            .build();
-      } catch (ReflectiveOperationException | RuntimeException e) {
-         return RenderPipelines.GUI_TEXTURED;
-      }
-   }
-
-   private static Field guiState() {
-      try {
-         Field f = GuiGraphicsExtractor.class.getDeclaredField("guiRenderState");
-         f.setAccessible(true);
-         return f;
-      } catch (ReflectiveOperationException e) {
-         return null;
-      }
-   }
+   static final RenderPipelines.Tipo ADDITIVE = RenderPipelines.Tipo.ADITIVO;
 
    static ResourceLocation tex(String name) {
       return ResourceLocation.fromNamespaceAndPath("hombrosafio", "textures/gui/roulette/" + name + ".png");
@@ -144,25 +109,6 @@ final class RouletteFx {
    private RouletteFx() {
    }
 
-   private record Element(
-      RenderPipeline pipeline, TextureSetup textureSetup, Matrix3x2fc pose, float[] xy, float[] uv, int[] col, int count, ScreenRectangle bounds
-   ) implements GuiElementRenderState {
-      public void buildVertices(VertexConsumer c) {
-         for (int i = 0; i < this.count; i++) {
-            VertexConsumer v = c.addVertexWith2DPose(this.pose, this.xy[i * 2], this.xy[i * 2 + 1]);
-            if (this.uv != null) {
-               v.setUv(this.uv[i * 2], this.uv[i * 2 + 1]);
-            }
-
-            v.setColor(this.col[i]);
-         }
-      }
-
-      public ScreenRectangle scissorArea() {
-         return null;
-      }
-   }
-
    static final class Mesh {
       private float[] xy = new float[1024];
       private float[] uv = new float[1024];
@@ -243,41 +189,8 @@ final class RouletteFx {
       }
 
       void submit(GuiGraphicsExtractor g, ResourceLocation texture, boolean add) {
-         if (this.n != 0 && RouletteFx.GUI_STATE != null) {
-            int x0 = (int)Math.floor(this.minX);
-            int y0 = (int)Math.floor(this.minY);
-            int w = (int)Math.ceil(this.maxX) - x0;
-            int h = (int)Math.ceil(this.maxY) - y0;
-            if (w > 0 && h > 0) {
-               RenderPipeline pipeline;
-               TextureSetup setup;
-               if (texture == null) {
-                  pipeline = RenderPipelines.GUI;
-                  setup = TextureSetup.noTexture();
-               } else {
-                  AbstractTexture t = Minecraft.getInstance().getTextureManager().getTexture(texture);
-                  pipeline = add ? RouletteFx.ADDITIVE : RenderPipelines.GUI_TEXTURED;
-                  setup = TextureSetup.singleTexture(t.getTextureView(), t.getSampler());
-               }
-
-               try {
-                  ((GuiRenderState)RouletteFx.GUI_STATE.get(g))
-                     .addGuiElement(
-                        new RouletteFx.Element(
-                           pipeline,
-                           setup,
-                           new Matrix3x2f(g.pose()),
-                           Arrays.copyOf(this.xy, this.n * 2),
-                           texture == null ? null : Arrays.copyOf(this.uv, this.n * 2),
-                           Arrays.copyOf(this.col, this.n),
-                           this.n,
-                           new ScreenRectangle(x0, y0, w, h).transformMaxBounds(g.pose())
-                        )
-                     );
-               } catch (IllegalAccessException e) {
-                  throw new IllegalStateException(e);
-               }
-            }
+         if (this.n != 0) {
+            g.malla(texture, add, this.xy, texture == null ? null : this.uv, this.col, this.n);
          }
       }
    }

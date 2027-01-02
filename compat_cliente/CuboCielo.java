@@ -1,0 +1,30 @@
+package ar.hombrosafio.compat.cliente;
+import java.util.*;
+import java.util.function.*;
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
+import org.joml.Quaternionfc;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
+import org.joml.Vector4f;
+import com.mojang.blaze3d.vertex.*;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.*;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.phys.*;
+/** Dibuja un cubo alrededor de la camara con un shader de cielo (lo usan los cielos del mod). */
+public final class CuboCielo { private static final float[][] C = { { -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1 }, { -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, -1, -1 }, { 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1 }, { -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, -1, 1 }, { -1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1 }, { -1, -1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1 } };
+    public static void dibuja(RenderPipeline p, Vector4f color, Vector3f extra, Matrix4f tex, ResourceLocation... texturas) { ShaderInstance s = Sombreadores.de(p); if (s == null) return; var R = com.mojang.blaze3d.systems.RenderSystem.getModelViewStack(); net.minecraft.client.Camera k = Minecraft.getInstance().gameRenderer.getMainCamera();
+        for (int i = 0; i < texturas.length; i++) com.mojang.blaze3d.systems.RenderSystem.setShaderTexture(i, texturas[i]); R.pushMatrix(); R.identity(); R.rotate(k.rotation().conjugate(new Quaternionf())); com.mojang.blaze3d.systems.RenderSystem.applyModelViewMatrix();
+        com.mojang.blaze3d.systems.RenderSystem.setShader(() -> s); float[] v = com.mojang.blaze3d.systems.RenderSystem.getShaderColor().clone(); com.mojang.blaze3d.systems.RenderSystem.setShaderColor(color.x, color.y, color.z, color.w); com.mojang.blaze3d.systems.RenderSystem.setTextureMatrix(tex); s.safeGetUniform("ModelOffset").set(extra.x, extra.y, extra.z);
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend(); com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc(); com.mojang.blaze3d.systems.RenderSystem.disableCull(); com.mojang.blaze3d.systems.RenderSystem.depthMask(false); com.mojang.blaze3d.systems.RenderSystem.enableDepthTest(); com.mojang.blaze3d.systems.RenderSystem.depthFunc(515);
+        BufferBuilder b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION); for (float[] c : C) for (int i = 0; i < 12; i += 3) b.addVertex(c[i] * 10, c[i + 1] * 10, c[i + 2] * 10); BufferUploader.drawWithShader(b.buildOrThrow());
+        com.mojang.blaze3d.systems.RenderSystem.depthMask(true); com.mojang.blaze3d.systems.RenderSystem.enableCull(); com.mojang.blaze3d.systems.RenderSystem.disableBlend(); com.mojang.blaze3d.systems.RenderSystem.resetTextureMatrix(); com.mojang.blaze3d.systems.RenderSystem.setShaderColor(v[0], v[1], v[2], v[3]); R.popMatrix(); com.mojang.blaze3d.systems.RenderSystem.applyModelViewMatrix(); } }

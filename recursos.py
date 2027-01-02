@@ -192,3 +192,30 @@ cli=set(M['client'])|{'RiftNieblaMixin'};M['mixins']=[m for m in alg if m not in
 M['compatibilityLevel']='JAVA_21';w(R+'hombrosafio.mixins.json',json.dumps(M,indent=1))
 J.update(version='0.33.13-micosafio.28+1.21.1',entrypoints=E,mixins=['hombrosafio.mixins.json'],depends={'fabricloader':'>=0.16.0','minecraft':'1.21.1','java':'>=21','fabric-api':'*','geckolib':'>=4.7'});w(R+'fabric.mod.json',json.dumps(J,ensure_ascii=False,indent=1))
 print(dict(AV));print('especiales',list(ESP))
+# ---- shaders: de GLSL con bloques (26.x) a uniformes sueltos (1.21.1)
+UN={'ModelViewMat':('matrix4x4',16),'ProjMat':('matrix4x4',16),'TextureMat':('matrix4x4',16),'ColorModulator':('float',4),'ModelOffset':('float',3),'GameTime':('float',1),'ScreenSize':('float',2),'FogStart':('float',1),'FogEnd':('float',1),'FogColor':('float',4)}
+INC={'dynamictransforms':'uniform mat4 ModelViewMat;\nuniform mat4 TextureMat;\nuniform vec4 ColorModulator;\nuniform vec3 ModelOffset;\n','projection':'uniform mat4 ProjMat;\n','globals':'uniform float GameTime;\nuniform vec2 ScreenSize;\n','oit':'','fog':'''uniform float FogStart;
+uniform float FogEnd;
+uniform vec4 FogColor;
+#define FogEnvironmentalStart FogStart
+#define FogEnvironmentalEnd FogEnd
+#define FogRenderDistanceStart FogStart
+#define FogRenderDistanceEnd FogEnd
+float fog_spherical_distance(vec3 p) { return length(p); }
+float fog_cylindrical_distance(vec3 p) { return max(length(p.xz), abs(p.y)); }
+float linear_fog_value(float d, float a, float b) { return d <= a ? 0.0 : (d < b ? smoothstep(a, b, d) : 1.0); }
+float total_fog_value(float s, float c, float a, float b, float e, float f) { return max(linear_fog_value(s, a, b), linear_fog_value(c, e, f)); }
+vec4 apply_fog(vec4 color, float s, float c, float a, float b, float e, float f, vec4 fogc) { return vec4(mix(color.rgb, fogc.rgb, total_fog_value(s, c, a, b, e, f) * fogc.a), color.a); }
+'''}
+def sombra(f,defs=''):
+    s=open(f).read();s=s.replace('#version 330','#version 150'+defs);s=re.sub(r'#extension.*\n','',s);s=re.sub(r'#include <minecraft:(\w+)\.glsl>',lambda m:INC[m[1]],s);s=re.sub(r'layout\s*\(location\s*=\s*\d+\)\s*','',s)
+    if f.endswith('.vsh'):s=re.sub(r'gl_Position = vec4\(clip\.xy, 0\.0, clip\.w\);.*','gl_Position = vec4(clip.xy, clip.w * 0.99999, clip.w);',s)
+    return s
+AT={'sky':['Position'],'meteor_core':['Position','UV0','Color','Normal']}
+for ns,fr,ve,al,de in [('dedsafio4remake','rift_sky','rift_sky','',''),('hombrosafio','ritual_sky','orbit_sky','',''),('hombrosafio','mission_pedestal_sky','orbit_sky','',''),('hombrosafio','orbit_sky','orbit_sky','',''),('hombrosafio','limbo_sky','orbit_sky','',''),('hombrosafio','ritual_fx','ritual_fx','',''),('hombrosafio','ritual_fx','ritual_fx','_additive','\n#define OIT_ADDITIVE'),('hombrosafio','mission_pedestal_fx','ritual_fx','',''),('hombrosafio','mission_pedestal_fx','ritual_fx','_additive','\n#define OIT_ADDITIVE'),('hombrosafio','meteor_trail','meteor_trail','','\n#define OIT_ADDITIVE'),('hombrosafio','tornado_vortex','tornado_vortex','',''),('hombrosafio','meteor_core','meteor_core','','')]:
+    d=R+f'assets/{ns}/shaders/core/';o=O+f'assets/{ns}/shaders/core/';a=sombra(o+ve+'.vsh');b=sombra(o+fr+'.fsh',de);n=fr+al
+    w(d+n+'.fsh',b);w(d+ve+'.vsh',a)
+    at=next((v for k,v in AT.items() if fr.endswith(k)),['Position','UV0','Color']);us=[]
+    for k,(t,c) in UN.items():
+        if re.search(r'uniform \w+ '+k+';',a+b):us.append({'name':k,'type':t,'count':c,'values':[1.0 if t=='matrix4x4' and i%5==0 else 0.0 if t=='matrix4x4' or k!='ColorModulator' else 1.0 for i in range(c)]})
+    w(d+n+'.json',{'vertex':f'{ns}:{ve}','fragment':f'{ns}:{n}','attributes':at,'samplers':[{'name':x} for x in sorted(set(re.findall(r'uniform sampler2D (\w+);',b)))],'uniforms':us})

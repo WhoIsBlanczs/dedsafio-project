@@ -1,7 +1,12 @@
 package ar.hombrosafio.compat.cliente;
 import java.util.*;
 import java.util.function.*;
-import org.joml.*;
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
+import org.joml.Quaternionfc;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
+import org.joml.Vector4f;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -15,4 +20,4 @@ import net.minecraft.util.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.phys.*;
-public final class RenderTypes { public static RenderType entityCutout(ResourceLocation r) { return RenderType.entityCutoutNoCull(r); } public static RenderType entityTranslucent(ResourceLocation r) { return RenderType.entityTranslucent(r); } public static RenderType entityTranslucentEmissive(ResourceLocation r) { return RenderType.entityTranslucentEmissive(r); } public static RenderType eyes(ResourceLocation r) { return RenderType.eyes(r); } public static RenderType entitySolidGlint(ResourceLocation r) { return RenderType.entitySolid(r); } public static RenderType waterMask() { return RenderType.waterMask(); } public static RenderType entityGlint() { return RenderType.entityGlint(); } }
+public final class RenderTypes { public static RenderType entityCutout(ResourceLocation r) { return RenderType.entityCutoutNoCull(r); } public static RenderType entityTranslucent(ResourceLocation r) { return RenderType.entityTranslucent(r); } public static RenderType entityTranslucentEmissive(ResourceLocation r) { return RenderType.entityTranslucentEmissive(r); } public static RenderType entityTranslucentCull(ResourceLocation r) { return RenderType.entityTranslucentCull(r); } public static RenderType entityCutoutCull(ResourceLocation r) { return RenderType.entityCutout(r); } public static RenderType eyes(ResourceLocation r) { return RenderType.eyes(r); } public static RenderType entitySolidGlint(ResourceLocation r) { return RenderType.entitySolid(r); } public static RenderType waterMask() { return RenderType.waterMask(); } public static RenderType entityGlint() { return RenderType.entityGlint(); } }

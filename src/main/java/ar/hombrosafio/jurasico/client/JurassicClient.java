@@ -31,10 +31,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.Vec3;
 
 public final class JurassicClient implements ClientModInitializer {
-   private static final DataTicket<Boolean> PHASE = DataTicket.create("hombrosafio_queen_phase", Boolean.class);
-   private static final DataTicket<Float> ROOT_SCALE = DataTicket.create("hombrosafio_root_scale", Float.class);
-   private static final DataTicket<Float> SHOT_YAW = DataTicket.create("hombrosafio_shot_yaw", Float.class);
-   private static final DataTicket<Float> SHOT_PITCH = DataTicket.create("hombrosafio_shot_pitch", Float.class);
+   private static final DataTicket<Boolean> PHASE = ar.hombrosafio.compat.P.create("hombrosafio_queen_phase", Boolean.class);
+   private static final DataTicket<Float> ROOT_SCALE = ar.hombrosafio.compat.P.create("hombrosafio_root_scale", Float.class);
+   private static final DataTicket<Float> SHOT_YAW = ar.hombrosafio.compat.P.create("hombrosafio_shot_yaw", Float.class);
+   private static final DataTicket<Float> SHOT_PITCH = ar.hombrosafio.compat.P.create("hombrosafio_shot_pitch", Float.class);
 
    public void onInitializeClient() {
       JurassicCreeperClient.register();

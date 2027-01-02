@@ -8,7 +8,6 @@ import ar.hombrosafio.compat.cliente.SubmitNodeCollector;
 import ar.hombrosafio.compat.cliente.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
 import ar.hombrosafio.compat.cliente.BlockEntityRenderState;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay;
 import ar.hombrosafio.compat.cliente.RenderTypes;
 import ar.hombrosafio.compat.cliente.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -40,7 +39,7 @@ public final class OilPumpRenderer implements BlockEntityRenderer<OilPumpEntity,
       return 96;
    }
 
-   public void extractRenderState(OilPumpEntity e, OilPumpRenderer.State s, float partial, Vec3 camera, CrumblingOverlay overlay) {
+   public void extractRenderState(OilPumpEntity e, OilPumpRenderer.State s, float partial, Vec3 camera, Object overlay) {
       super.extractRenderState(e, s, partial, camera, overlay);
       s.facing = (Direction)e.getBlockState().getValue(OilPumpBlock.FACING);
       s.running = (Boolean)e.getBlockState().getValue(OilPumpBlock.RUNNING);

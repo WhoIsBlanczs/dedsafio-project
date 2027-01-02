@@ -4,21 +4,21 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
-import com.mojang.renderpearl.api.pipeline.BlendFunction;
-import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.CompareOp;
-import com.mojang.renderpearl.api.pipeline.DepthStencilState;
-import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline.Snippet;
+import ar.hombrosafio.compat.cliente.BlendFunction;
+import ar.hombrosafio.compat.cliente.ColorTargetState;
+import ar.hombrosafio.compat.cliente.CompareOp;
+import ar.hombrosafio.compat.cliente.DepthStencilState;
+import ar.hombrosafio.compat.cliente.PrimitiveTopology;
+import ar.hombrosafio.compat.cliente.RenderPipeline;
+import ar.hombrosafio.compat.cliente.RenderPipeline.Snippet;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import ar.hombrosafio.compat.cliente.RenderPipelines;
 import ar.hombrosafio.compat.cliente.SubmitNodeCollector;
 import ar.hombrosafio.compat.cliente.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import ar.hombrosafio.compat.cliente.EntityRenderState;
-import net.minecraft.client.renderer.oit.OitPipelineSet;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
+import ar.hombrosafio.compat.cliente.OitPipelineSet;
+import ar.hombrosafio.compat.cliente.RenderSetup;
 import net.minecraft.client.renderer.RenderType;
 import ar.hombrosafio.compat.cliente.CameraRenderState;
 import net.minecraft.resources.ResourceLocation;
@@ -39,7 +39,7 @@ public final class TornadoClient {
       .build();
    public static final OitPipelineSet OIT_VORTEX = OitPipelineSet.builder("hombrosafio_tornado_vortex", RenderPipeline.builder(new Snippet[]{VORTEX_SNIPPET}))
       .build();
-   public static final RenderType VORTEX_TYPE = RenderType.create(
+   public static final RenderType VORTEX_TYPE = ar.hombrosafio.compat.cliente.RenderTypes26.create(
       "hombrosafio_tornado_vortex", RenderSetup.builder(VORTEX_PIPELINE).setOitPipelines(OIT_VORTEX).createRenderSetup()
    );
 

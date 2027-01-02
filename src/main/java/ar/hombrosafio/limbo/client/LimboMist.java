@@ -3,7 +3,7 @@ package ar.hombrosafio.limbo.client;
 import ar.hombrosafio.limbo.Limbo;
 import ar.hombrosafio.limbo.LimboLayout;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
+import ar.hombrosafio.compat.cliente.ParticleProviderRegistry;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;

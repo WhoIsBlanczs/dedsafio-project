@@ -11,17 +11,13 @@ import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
-import com.mojang.renderpearl.api.buffers.GpuBuffer;
-import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
-import com.mojang.renderpearl.api.commands.CommandEncoder;
-import com.mojang.renderpearl.api.commands.RenderPass;
-import com.mojang.renderpearl.api.pipeline.BlendFunction;
-import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.CompareOp;
-import com.mojang.renderpearl.api.pipeline.DepthStencilState;
-import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline.Snippet;
+import ar.hombrosafio.compat.cliente.BlendFunction;
+import ar.hombrosafio.compat.cliente.ColorTargetState;
+import ar.hombrosafio.compat.cliente.CompareOp;
+import ar.hombrosafio.compat.cliente.DepthStencilState;
+import ar.hombrosafio.compat.cliente.PrimitiveTopology;
+import ar.hombrosafio.compat.cliente.RenderPipeline;
+import ar.hombrosafio.compat.cliente.RenderPipeline.Snippet;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -32,15 +28,15 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.Disconnect;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import ar.hombrosafio.compat.cliente.LevelRenderContext;
+import ar.hombrosafio.compat.cliente.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.BindGroupLayouts;
+import ar.hombrosafio.compat.cliente.BindGroupLayouts;
 import ar.hombrosafio.compat.cliente.RenderPipelines;
 import ar.hombrosafio.compat.cliente.SubmitNodeCollector;
 import ar.hombrosafio.compat.cliente.FogData;
-import net.minecraft.client.renderer.oit.OitPipelineSet;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
+import ar.hombrosafio.compat.cliente.OitPipelineSet;
+import ar.hombrosafio.compat.cliente.RenderSetup;
 import net.minecraft.client.renderer.RenderType;
 import ar.hombrosafio.compat.cliente.LightmapRenderState;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -99,10 +95,10 @@ public final class MissionPedestalClient {
          "hombrosafio_pedestal_fx_translucent", RenderPipeline.builder(new Snippet[]{FX_SNIPPET})
       )
       .build();
-   public static final RenderType FX_ADDITIVE_TYPE = RenderType.create(
+   public static final RenderType FX_ADDITIVE_TYPE = ar.hombrosafio.compat.cliente.RenderTypes26.create(
       "hombrosafio_pedestal_fx_additive", RenderSetup.builder(FX_ADDITIVE_PIPELINE).setOitPipelines(OIT_ADDITIVE).createRenderSetup()
    );
-   public static final RenderType FX_TRANSLUCENT_TYPE = RenderType.create(
+   public static final RenderType FX_TRANSLUCENT_TYPE = ar.hombrosafio.compat.cliente.RenderTypes26.create(
       "hombrosafio_pedestal_fx_translucent", RenderSetup.builder(FX_TRANSLUCENT_PIPELINE).setOitPipelines(OIT_TRANSLUCENT).createRenderSetup()
    );
    private static final ResourceLocation CLAIM_SOUND_ID = id("mission.pedestal_claim");
@@ -118,7 +114,6 @@ public final class MissionPedestalClient {
    private static final Vector3f ZERO_VEC = new Vector3f();
    private static final Matrix4f IDENTITY_MAT = new Matrix4f();
    private static final List<MissionPedestalClient.ActivePedestal> ACTIVE = new ArrayList();
-   private static GpuBuffer skyCube;
 
    private MissionPedestalClient() {
    }
@@ -250,40 +245,7 @@ public final class MissionPedestalClient {
          if (strongestNearby(mc, partial, weight, elapsed) != null && !(weight[0] <= 0.002)) {
             double t = elapsed[0];
             SKY_TIMING.set((float)(t / 20.0 % 1200.0), (float)weight[0], burstFlash(t), 0.0F);
-            GpuBufferSlice transforms = RenderSystem.getDynamicUniforms()
-               .writeTransform(mc.gameRenderer.mainCamera().getViewRotationMatrix(new Matrix4f()), SKY_TIMING, ZERO_VEC, IDENTITY_MAT);
-            AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
-            GpuBuffer indexBuffer = indices.getBuffer(36);
-            RenderTarget target = mc.gameRenderer.mainRenderTarget();
-            CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
-            RenderPass pass = encoder.createRenderPass(
-               () -> "MissionPedestalSky", target.getColorTextureView(), Optional.empty(), target.getDepthTextureView(), OptionalDouble.empty()
-            );
-
-            try {
-               pass.setPipeline(RenderSystem.getCompiledPipeline(SKY_PIPELINE));
-               RenderSystem.bindDefaultUniforms(pass);
-               pass.setUniform("DynamicTransforms", transforms);
-               pass.setVertexBuffer(0, skyCube().slice());
-               pass.setIndexBuffer(indexBuffer, indices.type());
-               pass.drawIndexed(36, 1, 0, 0, 0);
-            } catch (Throwable var15) {
-               if (pass != null) {
-                  try {
-                     pass.close();
-                  } catch (Throwable var14) {
-                     var15.addSuppressed(var14);
-                  }
-               }
-
-               throw var15;
-            }
-
-            if (pass != null) {
-               pass.close();
-            }
-
-            encoder.submit();
+            ar.hombrosafio.compat.cliente.CuboCielo.dibuja(SKY_PIPELINE, SKY_TIMING, ZERO_VEC, IDENTITY_MAT);
          }
       }
    }
@@ -516,69 +478,6 @@ public final class MissionPedestalClient {
       vc.addVertex(pose, x, y, z).setUv(u, v).setColor(mode, param, seed, Mth.clamp(alpha, 0.0F, 1.0F));
    }
 
-   private static GpuBuffer skyCube() {
-      if (skyCube != null) {
-         return skyCube;
-      }
-
-      VertexFormat format = DefaultVertexFormat.POSITION;
-      ByteBufferBuilder bytes = ByteBufferBuilder.exactlySized(24 * format.getVertexSize());
-
-      try {
-         BufferBuilder builder = new BufferBuilder(bytes, PrimitiveTopology.QUADS, format);
-         float s = 10.0F;
-         float[][] faces = new float[][]{
-            {-s, s, -s, s, s, -s, s, s, s, -s, s, s},
-            {-s, -s, -s, -s, -s, s, s, -s, s, s, -s, -s},
-            {s, -s, -s, s, -s, s, s, s, s, s, s, -s},
-            {-s, -s, -s, -s, s, -s, -s, s, s, -s, -s, s},
-            {-s, -s, s, -s, s, s, s, s, s, s, -s, s},
-            {-s, -s, -s, s, -s, -s, s, s, -s, -s, s, -s}
-         };
-
-         for (float[] face : faces) {
-            for (int i = 0; i < face.length; i += 3) {
-               builder.addVertex(face[i], face[i + 1], face[i + 2]);
-            }
-         }
-
-         MeshData mesh = builder.buildOrThrow();
-
-         try {
-            skyCube = RenderSystem.getDevice().createBuffer(null, 32, mesh.vertexBuffer());
-         } catch (Throwable var12) {
-            if (mesh != null) {
-               try {
-                  mesh.close();
-               } catch (Throwable var11) {
-                  var12.addSuppressed(var11);
-               }
-            }
-
-            throw var12;
-         }
-
-         if (mesh != null) {
-            mesh.close();
-         }
-      } catch (Throwable var13) {
-         if (bytes != null) {
-            try {
-               bytes.close();
-            } catch (Throwable var10) {
-               var13.addSuppressed(var10);
-            }
-         }
-
-         throw var13;
-      }
-
-      if (bytes != null) {
-         bytes.close();
-      }
-
-      return skyCube;
-   }
 
    public static void close() {
       if (skyCube != null) {

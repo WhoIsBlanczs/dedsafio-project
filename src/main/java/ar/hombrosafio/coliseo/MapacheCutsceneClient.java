@@ -90,7 +90,7 @@ public final class MapacheCutsceneClient {
                mc.options.setCameraType(CameraType.FIRST_PERSON);
                previousHidden = mc.options.hideGui;
                if (!previousHidden) {
-                  mc.options.hideGui = !this.minecraft.options.hideGui;
+                  mc.options.hideGui = !net.minecraft.client.Minecraft.getInstance().options.hideGui;
                }
 
                savedInput = mc.player.input;
@@ -116,7 +116,7 @@ public final class MapacheCutsceneClient {
          }
 
          if (mc.options.hideGui != previousHidden) {
-            mc.options.hideGui = !this.minecraft.options.hideGui;
+            mc.options.hideGui = !net.minecraft.client.Minecraft.getInstance().options.hideGui;
          }
 
          camera = null;

@@ -11,9 +11,8 @@ import ar.hombrosafio.compat.cliente.SubmitNodeCollector;
 import ar.hombrosafio.compat.cliente.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
 import ar.hombrosafio.compat.cliente.BlockEntityRenderState;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay;
 import net.minecraft.client.renderer.item.ItemModelResolver;
-import net.minecraft.client.renderer.item.ItemStackRenderState;
+import ar.hombrosafio.compat.cliente.ItemStackRenderState;
 import ar.hombrosafio.compat.cliente.RenderTypes;
 import ar.hombrosafio.compat.cliente.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -99,7 +98,7 @@ public final class SlotMachineRenderer implements BlockEntityRenderer<SlotMachin
       return true;
    }
 
-   public void extractRenderState(SlotMachineEntity entity, SlotMachineRenderer.State state, float partial, Vec3 camera, CrumblingOverlay overlay) {
+   public void extractRenderState(SlotMachineEntity entity, SlotMachineRenderer.State state, float partial, Vec3 camera, Object overlay) {
       super.extractRenderState(entity, state, partial, camera, overlay);
       if (!this.itemsResolved && entity.getLevel() != null) {
          for (int i = 0; i < this.symbols.length; i++) {
