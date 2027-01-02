@@ -1,0 +1,76 @@
+package ar.hombrosafio;
+
+import ar.hombrosafio.config.Feature;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.ServerStarted;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.Join;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.portal.TeleportTransition;
+import net.minecraft.world.level.storage.LevelData.RespawnData;
+import net.minecraft.world.phys.Vec3;
+
+public final class EndAccess {
+   public static boolean closed() {
+      return !Feature.END.on();
+   }
+
+   private EndAccess() {
+   }
+
+   public static boolean blocked(Level level) {
+      return closed() && Level.END.equals(level.dimension());
+   }
+
+   public static CompoundTag redirectSavedPlayer(CompoundTag original) {
+      if (closed() && ((String)original.getString("Dimension").orElse("")).equals(Level.END.identifier().toString())) {
+         CompoundTag redirected = original.copy();
+         redirected.putString("Dimension", Level.OVERWORLD.identifier().toString());
+         redirected.remove("Pos");
+         redirected.remove("Rotation");
+         return redirected;
+      } else {
+         return original;
+      }
+   }
+
+   public static TeleportTransition exit(ServerPlayer player) {
+      ServerLevel overworld = player.level().getServer().overworld();
+      RespawnData spawn = overworld.getRespawnData();
+      BlockPos safe = player.adjustSpawnLocation(overworld, spawn.pos());
+      return new TeleportTransition(overworld, Vec3.atBottomCenterOf(safe), Vec3.ZERO, spawn.yaw(), spawn.pitch(), TeleportTransition.DO_NOTHING);
+   }
+
+   public static void evacuate(ServerPlayer player) {
+      if (blocked(player.level()) && !player.isRemoved()) {
+         player.setCamera(null);
+         player.stopRiding();
+         if (player.teleport(exit(player)) != null) {
+            player.fallDistance = 0.0;
+         }
+      }
+   }
+
+   public static void register() {
+      ServerLifecycleEvents.SERVER_STARTED.register((ServerStarted)server -> {
+         RespawnData spawn = server.overworld().getRespawnData();
+         if (closed() && Level.END.equals(spawn.dimension())) {
+            server.setRespawnData(RespawnData.of(Level.OVERWORLD, spawn.pos(), spawn.yaw(), spawn.pitch()));
+         }
+      });
+      ServerPlayConnectionEvents.JOIN.register((Join)(handler, sender, server) -> evacuate(handler.player));
+      ServerTickEvents.END_SERVER_TICK.register(EndAccess::evacuatePlayers);
+   }
+
+   private static void evacuatePlayers(MinecraftServer server) {
+      for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+         evacuate(player);
+      }
+   }
+}

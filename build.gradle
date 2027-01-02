@@ -1,0 +1,19 @@
+plugins { id 'fabric-loom' version '1.9-SNAPSHOT' }
+version = '0.1.0+1.21.1'; group = 'ar.hombrosafio'
+base { archivesName = 'hombrosafio' }
+repositories { maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }; maven { url = 'https://maven.maxhenkel.de/repository/public' } }
+dependencies {
+    modImplementation 'software.bernie.geckolib:geckolib-fabric-1.21.1:4.7.5.1'
+    compileOnly 'de.maxhenkel.voicechat:voicechat-api:2.5.27'
+    minecraft 'com.mojang:minecraft:1.21.1'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${System.getenv('FAPI')}"
+}
+loom {
+    runs {
+        server { vmArg '-Dfabric-api.gametest'; vmArg '-Dhombro.prueba=true'; vmArg "-Dhombro.sal=${rootDir}/sal"; runDir 'run' }
+        client { vmArg '-Dhombro.prueba=true'; vmArg "-Dhombro.sal=${rootDir}/sal"; runDir 'runc' }
+    }
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21; options.encoding = 'UTF-8'; options.compilerArgs += ['-Xmaxerrs', '60000', '-nowarn', '-XDshould-stop.ifError=FLOW', '-XDrawDiagnostics'] }

@@ -1,0 +1,49 @@
+package com.nahuel.hombroafio.entity.custom;
+
+import com.geckolib.animatable.GeoEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.util.GeckoLibUtil;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder;
+import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.level.Level;
+
+public class SulfurCreeperEntity extends Creeper implements GeoEntity {
+   private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+
+   public SulfurCreeperEntity(EntityType<? extends Creeper> entityType, Level world) {
+      super(entityType, world);
+      this.xpReward = 15;
+   }
+
+   public static Builder setAttributes() {
+      return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 35.0).add(Attributes.MOVEMENT_SPEED, 0.28).add(Attributes.FOLLOW_RANGE, 24.0);
+   }
+
+   public void registerControllers(ControllerRegistrar controllers) {
+      controllers.add(
+         new AnimationController(
+            "controller",
+            5,
+            event -> {
+               if (this.getSwelling(0.0F) > 0.0F) {
+                  return event.setAndContinue(RawAnimation.begin().thenPlay("animation.sulfur_creeper.swell"));
+               } else {
+                  return event.isMoving()
+                     ? event.setAndContinue(RawAnimation.begin().thenLoop("animation.sulfur_creeper.walk"))
+                     : event.setAndContinue(RawAnimation.begin().thenLoop("animation.sulfur_creeper.idle"));
+               }
+            }
+         )
+      );
+   }
+
+   public AnimatableInstanceCache getAnimatableInstanceCache() {
+      return this.cache;
+   }
+}

@@ -1,0 +1,187 @@
+package ar.hombrosafio.space;
+
+import java.util.function.Consumer;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.ModifyOutput;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.Item.TooltipContext;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.equipment.Equippable;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
+import net.minecraft.world.phys.BlockHitResult;
+
+public final class OxygenTanks {
+   public static final int THALASSA_AIR_LOSS = 4;
+   public static Item SMALL;
+   public static Item MEDIUM;
+   public static Item LARGE;
+   public static Item ABYSSAL;
+   public static Item STATION_ITEM;
+   public static Block STATION;
+
+   public static void register() {
+      SMALL = tank("oxygen_tank_small", 1200);
+      MEDIUM = tank("oxygen_tank_medium", 2400);
+      LARGE = tank("oxygen_tank_large", 4800);
+      ABYSSAL = tank("oxygen_tank_abyssal", 9600);
+      ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Spaceflight.id("oxygen_station"));
+      STATION = (Block)Registry.register(
+         BuiltInRegistries.BLOCK,
+         key,
+         new OxygenTanks.Station(Properties.of().setId(key).strength(3.5F, 6.0F).sound(SoundType.COPPER).requiresCorrectToolForDrops())
+      );
+      ResourceKey<Item> item = ResourceKey.create(Registries.ITEM, Spaceflight.id("oxygen_station"));
+      STATION_ITEM = (Item)Registry.register(BuiltInRegistries.ITEM, item, new BlockItem(STATION, new net.minecraft.world.item.Item.Properties().setId(item)));
+      ((BlockItem)STATION_ITEM).registerBlocks(Item.BY_BLOCK, STATION_ITEM);
+      CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register((ModifyOutput)out -> {
+         out.accept(SMALL);
+         out.accept(MEDIUM);
+         out.accept(LARGE);
+         out.accept(ABYSSAL);
+         out.accept(STATION_ITEM);
+      });
+   }
+
+   private static Item tank(String name, int ticks) {
+      ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Spaceflight.id(name));
+      Equippable equip = Equippable.builder(EquipmentSlot.CHEST).setEquipSound(SoundEvents.ARMOR_EQUIP_IRON).setDamageOnHurt(false).build();
+      return (Item)Registry.register(
+         BuiltInRegistries.ITEM,
+         key,
+         new OxygenTanks.Tank(new net.minecraft.world.item.Item.Properties().setId(key).durability(ticks).component(DataComponents.EQUIPPABLE, equip))
+      );
+   }
+
+   public static int seconds(int ticks) {
+      return Math.round(ticks / 20.0F);
+   }
+
+   public static int oxygen(ItemStack tank) {
+      return tank.getMaxDamage() - tank.getDamageValue();
+   }
+
+   public static ItemStack worn(LivingEntity who) {
+      ItemStack chest = who.getItemBySlot(EquipmentSlot.CHEST);
+      return chest.getItem() instanceof OxygenTanks.Tank ? chest : ItemStack.EMPTY;
+   }
+
+   public static boolean breathe(LivingEntity who) {
+      ItemStack tank = worn(who);
+      if (!tank.isEmpty() && oxygen(tank) > 0) {
+         tank.setDamageValue(tank.getDamageValue() + 1);
+         if (oxygen(tank) == 0 && who instanceof Player p) {
+            p.sendOverlayMessage(Component.literal("¡Tanque de oxígeno vacío!").withStyle(ChatFormatting.RED));
+            p.level().playSound(null, p.blockPosition(), (SoundEvent)SoundEvents.ITEM_BREAK.value(), SoundSource.PLAYERS, 0.6F, 1.6F);
+         }
+
+         return true;
+      } else {
+         return false;
+      }
+   }
+
+   public static void refill(LivingEntity who, int ticks) {
+      ItemStack tank = worn(who);
+      if (!tank.isEmpty() && tank.getDamageValue() > 0) {
+         tank.setDamageValue(Math.max(0, tank.getDamageValue() - ticks));
+      }
+   }
+
+   public static boolean harsh(LivingEntity who) {
+      return who instanceof Player p && !p.getAbilities().invulnerable && ThalassaWorld.is(p.level()) || SpaceWorld.vacuum(who);
+   }
+
+   private OxygenTanks() {
+   }
+
+   public static final class Station extends Block {
+      public Station(Properties p) {
+         super(p);
+      }
+
+      protected InteractionResult useItemOn(
+         ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit
+      ) {
+         if (!(stack.getItem() instanceof OxygenTanks.Tank)) {
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
+         }
+
+         if (!level.isClientSide()) {
+            fill(level, pos, stack);
+         }
+
+         return InteractionResult.SUCCESS;
+      }
+
+      protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+         ItemStack worn = OxygenTanks.worn(player);
+         if (worn.isEmpty()) {
+            return InteractionResult.PASS;
+         }
+
+         if (!level.isClientSide()) {
+            fill(level, pos, worn);
+         }
+
+         return InteractionResult.SUCCESS;
+      }
+
+      private static void fill(Level level, BlockPos pos, ItemStack tank) {
+         tank.setDamageValue(0);
+         level.playSound(null, pos, SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE, SoundSource.BLOCKS, 1.0F, 1.3F);
+         level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4F, 1.8F);
+         if (level instanceof ServerLevel l) {
+            l.sendParticles(ParticleTypes.BUBBLE_POP, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 14, 0.25, 0.15, 0.25, 0.02);
+         }
+      }
+   }
+
+   public static class Tank extends Item {
+      public Tank(net.minecraft.world.item.Item.Properties p) {
+         super(p);
+      }
+
+      public int getBarColor(ItemStack stack) {
+         return 5232895;
+      }
+
+      public boolean isBarVisible(ItemStack stack) {
+         return true;
+      }
+
+      public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
+         super.appendHoverText(stack, context, display, tooltip, flag);
+         tooltip.accept(
+            Component.literal("Oxígeno: " + OxygenTanks.seconds(OxygenTanks.oxygen(stack)) + " s de " + OxygenTanks.seconds(stack.getMaxDamage()) + " s")
+               .withStyle(ChatFormatting.AQUA)
+         );
+         tooltip.accept(Component.literal("Se lleva en el lugar de la pechera").withStyle(ChatFormatting.GRAY));
+      }
+   }
+}
