@@ -497,7 +497,7 @@ public final class RouletteManager {
 
       if (moment == RouletteRevilMoment.TARGET_BIOME) {
          RequiredArgumentBuilder<CommandSourceStack, ResourceLocation> target = Commands.argument("bioma", ResourceLocationArgument.id()).suggests((c, b) -> {
-            ((CommandSourceStack)c.getSource()).getServer().registryAccess().lookupOrThrow(Registries.BIOME).keySet().forEach(id -> b.suggest(id.toString()));
+            ((CommandSourceStack)c.getSource()).getServer().registryAccess().registryOrThrow(Registries.BIOME).keySet().forEach(id -> b.suggest(id.toString()));
             return b.buildFuture();
          });
          target.then(

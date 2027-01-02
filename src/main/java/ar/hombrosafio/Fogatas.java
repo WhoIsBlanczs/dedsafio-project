@@ -426,7 +426,7 @@ public final class Fogatas implements ModInitializer {
    }
 
    private static BlockState suelo(ServerLevel var0, BlockPos var1) {
-      HashMap var2 = new HashMap();
+      HashMap<BlockState, Integer> var2 = new HashMap<>();
       BlockState var3 = Blocks.DIRT.defaultBlockState();
       int var4 = 0;
 

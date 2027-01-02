@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import net.minecraft.world.entity.EntityType;
 import ar.hombrosafio.compat.P;
 import java.util.Set;
 import net.minecraft.world.effect.MobEffectInstance;

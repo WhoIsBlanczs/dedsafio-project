@@ -198,7 +198,7 @@ public final class AuthManager {
 
    private boolean protectedOperatorName(ServerPlayer player) {
       MinecraftServer srv = player.level().getServer();
-      return srv.getPlayerList().isOp(P.nameAndId(player))
+      return P.isOp(srv.getPlayerList(), P.nameAndId(player))
          || srv.getPlayerList()
             .getOps()
             .getEntries()

@@ -10,8 +10,8 @@ import net.minecraft.resources.ResourceLocation;
 public final class ItemNameColors {
    public static void register() {
       DefaultItemComponentEvents.MODIFY
-         .register((ModifyCallback)context -> context.modify(item -> isModItem(BuiltInRegistries.ITEM.getKey(item)), (builder, registries, item) -> {
-            Component name = (Component)builder.build().get(DataComponents.ITEM_NAME);
+         .register((ModifyCallback)context -> context.modify(item -> isModItem(BuiltInRegistries.ITEM.getKey(item)), (builder, item) -> {
+            Component name = (Component)builder.getOrCreate(DataComponents.ITEM_NAME);
             if (name == null) {
                name = Component.translatable(item.getDescriptionId());
             }

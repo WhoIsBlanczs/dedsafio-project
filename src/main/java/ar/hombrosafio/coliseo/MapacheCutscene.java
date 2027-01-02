@@ -1,5 +1,6 @@
 package ar.hombrosafio.coliseo;
 
+import net.minecraft.server.level.ServerLevel;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;

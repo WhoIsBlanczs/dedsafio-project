@@ -100,7 +100,7 @@ public final class AmberColossi implements ModInitializer {
                
                .durability(336)
                .rarity(Rarity.EPIC)
-               .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)
+               .component(DataComponents.UNBREAKABLE, new net.minecraft.world.item.component.Unbreakable(true))
                .component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY)
                .component(DataComponents.BASE_COLOR, DyeColor.ORANGE)
                

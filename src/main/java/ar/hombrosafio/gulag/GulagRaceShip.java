@@ -1,5 +1,6 @@
 package ar.hombrosafio.gulag;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.compat.ValueOutput;
 import ar.hombrosafio.compat.ValueInput;
 import net.minecraft.core.particles.ParticleTypes;
@@ -113,7 +114,7 @@ public final class GulagRaceShip extends Entity {
          this.boost(this.boost() - 1);
       }
 
-      if (this.isLocalInstanceAuthoritative() && this.getControllingPassenger() instanceof Player pilot) {
+      if (P.isLocalInstanceAuthoritative(this) && this.getControllingPassenger() instanceof Player pilot) {
          this.fly(pilot);
       } else if (!this.level().isClientSide() && this.getControllingPassenger() == null) {
          this.setDeltaMovement(this.getDeltaMovement().scale(0.85));

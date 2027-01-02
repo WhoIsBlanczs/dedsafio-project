@@ -403,7 +403,7 @@ public final class ImportedMountain {
          } else {
             return chunk.getNoiseBiome(qx, qy, qz);
          }
-      });
+      }, level.getChunkSource().randomState().sampler());
       P.markUnsaved(chunk);
       level.getChunkSource().chunkMap.resendBiomesForChunks(List.of(chunk));
    }

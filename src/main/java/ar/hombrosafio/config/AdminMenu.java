@@ -49,7 +49,7 @@ public final class AdminMenu {
       MENU = (MenuType<AdminConfigMenu>)Registry.register(
          BuiltInRegistries.MENU,
          ResourceLocation.fromNamespaceAndPath("hombrosafio", "admin_config"),
-         new ExtendedScreenHandlerType(AdminConfigMenu::new, AdminMenu.Snapshot.CODEC)
+         new ExtendedScreenHandlerType<AdminConfigMenu, AdminMenu.Snapshot>(AdminConfigMenu::new, AdminMenu.Snapshot.CODEC)
       );
       PayloadTypeRegistry.playS2C().register(AdminMenu.SyncPayload.TYPE, AdminMenu.SyncPayload.CODEC);
       PayloadTypeRegistry.playC2S().register(AdminMenu.ActionPayload.TYPE, AdminMenu.ActionPayload.CODEC);

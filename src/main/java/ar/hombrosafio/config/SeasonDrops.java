@@ -19,9 +19,21 @@ public final class SeasonDrops {
    }
 
    public static void register() {
-      }
+   }
 
    public static void modifica(ResourceLocation key, net.minecraft.world.level.storage.loot.LootContext context, List<ItemStack> drops) {
+         if (key != null) {
+            if (key.equals(WARDEN)) {
+               int hearts = Feature.CORAZON_WARDEN.on() ? Settings.CORAZON_WARDEN.getInt() : 0;
+               if (hearts > 0 && WardenHeart.ITEM != null) {
+                  drops.add(new ItemStack(WardenHeart.ITEM, hearts));
+               }
+            } else {
+               Setting multiplier = group(key);
+               if (multiplier != null) {
+                  scale(drops, multiplier.get(), () -> context.getRandom().nextDouble());
+               }
+            }
          }
    }
 

@@ -158,11 +158,10 @@ public final class RouletteDifficultyChanges {
       ServerTickEvents.END_SERVER_TICK.register(RouletteDifficultyChanges::tickMoon);
       ServerTickEvents.END_SERVER_TICK.register(RouletteDifficultyChanges::tickFlashbangs);
       UseItemCallback.EVENT
-         .register(
-            (UseItemCallback)(player, level, hand) -> (InteractionResult)(!level.isClientSide() && blocksMilk(player.getItemInHand(hand))
+         .register(ar.hombrosafio.compat.P.usar((ar.hombrosafio.compat.P.Usar)(player, level, hand) -> (InteractionResult)(!level.isClientSide() && blocksMilk(player.getItemInHand(hand))
                ? InteractionResult.FAIL
                : InteractionResult.PASS)
-         );
+         ));
       UseEntityCallback.EVENT
          .register(
             (UseEntityCallback)(player, level, hand, entity, hit) -> (InteractionResult)(!level.isClientSide()
@@ -231,7 +230,7 @@ public final class RouletteDifficultyChanges {
             }
 
             EquipmentSlot slot = EquipmentSlot.MAINHAND;
-            if (zombie.getItemBySlot(slot).is(Items.IRON_SWORD) && zombie.getDropChances().byEquipment(slot) == 0.0F) {
+            if (zombie.getItemBySlot(slot).is(Items.IRON_SWORD) && ar.hombrosafio.compat.P.soltar(zombie, slot) == 0.0F) {
                zombie.setItemSlot(slot, ItemStack.EMPTY);
             }
          }
@@ -239,7 +238,7 @@ public final class RouletteDifficultyChanges {
          if (change == RouletteDifficultyChange.ZOMBIES_DIAMOND) {
             for (Entry<EquipmentSlot, Item> piece : DIAMOND_ARMOR.entrySet()) {
                if (zombie.getItemBySlot((EquipmentSlot)piece.getKey()).is((Item)piece.getValue())
-                  && zombie.getDropChances().byEquipment((EquipmentSlot)piece.getKey()) == 0.0F) {
+                  && ar.hombrosafio.compat.P.soltar(zombie, (EquipmentSlot)piece.getKey()) == 0.0F) {
                   zombie.setItemSlot((EquipmentSlot)piece.getKey(), ItemStack.EMPTY);
                }
             }
@@ -459,11 +458,11 @@ public final class RouletteDifficultyChanges {
          for (Entry<EquipmentSlot, Item> piece : DIAMOND_ARMOR.entrySet()) {
             EquipmentSlot slot = (EquipmentSlot)piece.getKey();
             ItemStack worn = zombie.getItemBySlot(slot);
-            if ((!zombie.getDropChances().isPreserved(slot) || worn.isEmpty())
+            if ((!(ar.hombrosafio.compat.P.soltar(zombie, slot) > 1.0F) || worn.isEmpty())
                && (
                   !worn.is((Item)piece.getValue())
                      || EnchantmentHelper.getItemEnchantmentLevel(protection, worn) < 4
-                     || zombie.getDropChances().byEquipment(slot) != 0.0F
+                     || ar.hombrosafio.compat.P.soltar(zombie, slot) != 0.0F
                )) {
                ItemStack stack = new ItemStack((ItemLike)piece.getValue());
                stack.enchant(protection, 4);
@@ -658,7 +657,7 @@ public final class RouletteDifficultyChanges {
          return 10000.0F;
       }
 
-      if (source.is(DamageTypes.ENDER_PEARL) && ACTIVE.contains(RouletteDifficultyChange.PEARL_DAMAGE_10)) {
+      if (ar.hombrosafio.compat.P.perla(source) && ACTIVE.contains(RouletteDifficultyChange.PEARL_DAMAGE_10)) {
          amount = 10.0F;
       }
 
@@ -686,7 +685,7 @@ public final class RouletteDifficultyChanges {
    }
 
    public static boolean ignoresArmor(DamageSource source) {
-      return ACTIVE.contains(RouletteDifficultyChange.PEARL_BYPASS_ARMOR) && source.is(DamageTypes.ENDER_PEARL);
+      return ACTIVE.contains(RouletteDifficultyChange.PEARL_BYPASS_ARMOR) && ar.hombrosafio.compat.P.perla(source);
    }
 
    public static boolean blocksMilk(ItemStack stack) {

@@ -183,7 +183,7 @@ public final class Spaceflight {
       LASER_BOLT = (EntityType<LaserBolt>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          lk,
-         Builder.of(LaserBolt::new, MobCategory.MISC).sized(0.2F, 0.2F).clientTrackingRange(10).updateInterval(20).noSummon().noSave().build(lk)
+         ar.hombrosafio.compat.P.build(Builder.<LaserBolt>of(LaserBolt::new, MobCategory.MISC).sized(0.2F, 0.2F).clientTrackingRange(10).updateInterval(20).noSummon().noSave(), lk)
       );
       PayloadTypeRegistry.playC2S().register(ShipControlPayload.TYPE, ShipControlPayload.CODEC);
       ServerPlayNetworking.registerGlobalReceiver(ShipControlPayload.TYPE, (v, c) -> c.server().execute(() -> {

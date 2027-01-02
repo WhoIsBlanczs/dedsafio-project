@@ -260,7 +260,7 @@ public final class ModeratorAccess {
       if (admin(source) || source.getEntity() instanceof ServerPlayer p && allowed(p)) {
          if (!admin(source)
             && (
-               source.getServer().getPlayerList().isOp(target)
+               P.isOp(source.getServer().getPlayerList(), target)
                   || state.moderators.containsKey(target.id().toString())
                   || state.admins.containsKey(target.id().toString())
             )) {

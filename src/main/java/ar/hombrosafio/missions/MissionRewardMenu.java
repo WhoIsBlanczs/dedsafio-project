@@ -80,13 +80,21 @@ public final class MissionRewardMenu extends AbstractContainerMenu {
                }
 
                public ItemStack safeClone(Player player) {
-                  return MissionRewardMenu.this.editor && MissionRewardMenu.this.stillValid(player) ? super.safeClone(player) : ItemStack.EMPTY;
+                  return MissionRewardMenu.this.editor && MissionRewardMenu.this.stillValid(player) ? (player.hasInfiniteMaterials() && this.hasItem() ? this.getItem().copyWithCount(this.getItem().getMaxStackSize()) : ItemStack.EMPTY) : ItemStack.EMPTY;
                }
             });
          }
       }
 
-      this.addStandardInventorySlots(inventory, 15, 125);
+      for (int row = 0; row < 3; row++) {
+         for (int col = 0; col < 9; col++) {
+            this.addSlot(new Slot(inventory, col + row * 9 + 9, 15 + col * 18, 125 + row * 18));
+         }
+      }
+
+      for (int col = 0; col < 9; col++) {
+         this.addSlot(new Slot(inventory, col, 15 + col * 18, 183));
+      }
    }
 
    public boolean stillValid(Player player) {

@@ -127,7 +127,7 @@ public final class ColiseoGulag {
 
                for (int var5 = 0; var5 < var2; var5++) {
                   String var6 = var1.readUTF();
-                  var3[var5] = BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK, var6, false).blockState();
+                  var3[var5] = BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK.asLookup(), var6, false).blockState();
                   var4[var5] = var6.contains("iron_bars") || var6.contains("_wall[");
                }
 
@@ -299,7 +299,7 @@ public final class ColiseoGulag {
          P.setSelectedSlot(var0, 0);
          var3.getFoodData().setFoodLevel(20);
          var3.getFoodData().setSaturation(5.0F);
-         regeneracion(var3.level());
+         regeneracion((ServerLevel)var3.level());
       } else {
          var0.setItem(var1, var2);
       }

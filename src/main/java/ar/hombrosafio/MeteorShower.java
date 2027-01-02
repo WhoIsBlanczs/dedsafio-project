@@ -53,7 +53,7 @@ public final class MeteorShower {
       TYPE = (EntityType<MeteorEntity>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(MeteorEntity::new, MobCategory.MISC).sized(2.4F, 2.4F).clientTrackingRange(16).updateInterval(2).fireImmune().build(key)
+         ar.hombrosafio.compat.P.build(Builder.<MeteorEntity>of(MeteorEntity::new, MobCategory.MISC).sized(2.4F, 2.4F).clientTrackingRange(16).updateInterval(2).fireImmune(), key)
       );
       ServerTickEvents.END_SERVER_TICK.register(MeteorShower::tick);
       ServerLifecycleEvents.SERVER_STOPPED.register((ServerStopped)server -> COOLDOWNS.clear());

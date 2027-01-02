@@ -176,6 +176,13 @@ public final class SafeBlock extends Block {
       return super.playerWillDestroy(level, pos, state, player);
    }
 
+   protected void onRemove(BlockState viejo$, Level mundo$, BlockPos sitio$, BlockState nuevo$, boolean movido$) {
+      super.onRemove(viejo$, mundo$, sitio$, nuevo$, movido$);
+      if (!viejo$.is(nuevo$.getBlock()) && mundo$ instanceof ServerLevel nivel$) {
+         this.affectNeighborsAfterRemoval(viejo$, nivel$, sitio$, movido$);
+      }
+   }
+
    protected void affectNeighborsAfterRemoval(BlockState old, ServerLevel level, BlockPos pos, boolean moved) {
       if (!this.dismantling) {
          this.dismantling = true;
@@ -199,7 +206,5 @@ public final class SafeBlock extends Block {
             this.dismantling = false;
          }
       }
-
-      super.affectNeighborsAfterRemoval(old, level, pos, moved);
    }
 }

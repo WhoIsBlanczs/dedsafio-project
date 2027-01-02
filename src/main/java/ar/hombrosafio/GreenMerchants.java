@@ -55,13 +55,13 @@ public final class GreenMerchants {
    public static void register() {
       MerchantSounds.register();
       MENU_TYPE = (MenuType<ManagedMerchantMenu>)Registry.register(
-         BuiltInRegistries.MENU, id("comerciante"), new ExtendedScreenHandlerType(ManagedMerchantMenu::new, ByteBufCodecs.VAR_INT)
+         BuiltInRegistries.MENU, id("comerciante"), new ExtendedScreenHandlerType<ManagedMerchantMenu, Integer>(ManagedMerchantMenu::new, (net.minecraft.network.codec.StreamCodec)ByteBufCodecs.VAR_INT)
       );
       ResourceKey<EntityType<?>> entityKey = ResourceKey.create(Registries.ENTITY_TYPE, id("comerciante"));
       TYPE = (EntityType<GreenMerchantEntity>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          entityKey,
-         P.noLootTable(Builder.of(GreenMerchantEntity::new, MobCategory.MISC).sized(0.75F, 2.125F).eyeHeight(1.75F).clientTrackingRange(8)).build(entityKey)
+         P.build(P.noLootTable(Builder.of(GreenMerchantEntity::new, MobCategory.MISC).sized(0.75F, 2.125F).eyeHeight(1.75F).clientTrackingRange(8)), entityKey)
       );
       FabricDefaultAttributeRegistry.register(TYPE, GreenMerchantEntity.createAttributes());
       ResourceKey<Item> crystalKey = ResourceKey.create(Registries.ITEM, id("cristal_verde"));

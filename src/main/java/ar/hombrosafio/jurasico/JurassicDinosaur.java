@@ -99,12 +99,13 @@ public class JurassicDinosaur extends PathfinderMob implements GeoEntity, Ranged
       return this.cachedSpecies;
    }
 
-   protected AABB makeBoundingBox(Vec3 pos) {
+   protected AABB makeBoundingBox() {
+      Vec3 pos = this.position();
       if (this.cachedDimensions == null) {
          this.cachedDimensions = DinosaurDimensions.profile(this.species());
       }
 
-      return this.cachedDimensions == null ? super.makeBoundingBox(pos) : this.cachedDimensions.box(this, pos);
+      return this.cachedDimensions == null ? super.makeBoundingBox() : this.cachedDimensions.box(this, pos);
    }
 
    public void setYBodyRot(float yaw) {
@@ -520,7 +521,7 @@ public class JurassicDinosaur extends PathfinderMob implements GeoEntity, Ranged
                         : (
                            JurassicDinosaurSounds.supports(this.species())
                                  && !this.species().equals("titanodon")
-                                 && e.getDataOrDefault(CHASING_ANIMATION, false)
+                                 && P.getDataOrDefault(e, CHASING_ANIMATION, false)
                               ? "run"
                               : "walk"
                         )
@@ -528,7 +529,7 @@ public class JurassicDinosaur extends PathfinderMob implements GeoEntity, Ranged
                e.setControllerSpeed(
                   !JurassicDinosaurSounds.supports(this.species()) || !movement.equals("walk") && !movement.equals("run")
                      ? 1.0F
-                     : (Float)e.getDataOrDefault(MOTION_RATE_ANIMATION, 1.0F)
+                     : (Float)P.getDataOrDefault(e, MOTION_RATE_ANIMATION, 1.0F)
                );
                return e.setAndContinue(RawAnimation.begin().thenLoop("animation." + this.species() + "." + movement));
             }

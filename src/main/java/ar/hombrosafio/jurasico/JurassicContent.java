@@ -192,6 +192,7 @@ public final class JurassicContent implements ModInitializer {
          p -> new SmithingTemplateItem(
             Component.translatable("item.hombrosafio.ancestral_upgrade_template.applies_to"),
             Component.translatable("item.hombrosafio.ancestral_upgrade_template.ingredients"),
+            Component.translatable("item.hombrosafio.ancestral_upgrade_template").withStyle(net.minecraft.ChatFormatting.GRAY),
             Component.translatable("item.hombrosafio.ancestral_upgrade_template.base_slot"),
             Component.translatable("item.hombrosafio.ancestral_upgrade_template.addition_slot"),
             List.of(ResourceLocation.withDefaultNamespace("container/slot/helmet"), ResourceLocation.withDefaultNamespace("container/slot/chestplate")),

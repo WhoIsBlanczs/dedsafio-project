@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.compat.ValueOutput;
 import ar.hombrosafio.compat.ValueInput;
 import java.nio.charset.StandardCharsets;
@@ -223,7 +224,7 @@ public final class PinChestEntity extends BlockEntity {
    protected void saveAdditional(net.minecraft.nbt.CompoundTag out$, net.minecraft.core.HolderLookup.Provider r$) {
       ValueOutput out = new ValueOutput(out$, r$);
       super.saveAdditional(out$, r$);
-      ContainerHelper.saveAllItems(out, this.items);
+      P.saveAllItems(out, this.items);
       if (this.owner != null) {
          out.putString("Owner", this.owner.toString());
       }
@@ -249,7 +250,7 @@ public final class PinChestEntity extends BlockEntity {
       ValueInput in = new ValueInput(in$, r$);
       super.loadAdditional(in$, r$);
       this.items.clear();
-      ContainerHelper.loadAllItems(in, this.items);
+      P.loadAllItems(in, this.items);
       this.owner = uuid(in.getStringOr("Owner", ""));
       this.vault = uuid(in.getStringOr("Vault", ""));
       this.partner = (BlockPos)in.getLong("Partner").map(BlockPos::of).orElse(null);

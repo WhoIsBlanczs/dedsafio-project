@@ -155,7 +155,7 @@ public final class ThalassaContent {
                         : (Mob)ar.hombrosafio.compat.P.create(EntityType.DROWNED, level, EntitySpawnReason.EVENT);
                      if (mob != null) {
                         P.snapTo(mob, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, level.getRandom().nextFloat() * 360.0F, 0.0F);
-                        mob.finalizeSpawn(level, level.getCurrentDifficultyAt(at), EntitySpawnReason.EVENT, null);
+                        mob.finalizeSpawn(level, level.getCurrentDifficultyAt(at), net.minecraft.world.entity.MobSpawnType.EVENT, null);
                         if (!guardian && level.getRandom().nextFloat() < 0.35F) {
                            mob.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.TRIDENT));
                         }

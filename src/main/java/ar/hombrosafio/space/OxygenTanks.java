@@ -96,7 +96,7 @@ public final class OxygenTanks {
          tank.setDamageValue(tank.getDamageValue() + 1);
          if (oxygen(tank) == 0 && who instanceof Player p) {
             P.sendOverlayMessage(p, Component.literal("¡Tanque de oxígeno vacío!").withStyle(ChatFormatting.RED));
-            p.level().playSound(null, p.blockPosition(), (SoundEvent)SoundEvents.ITEM_BREAK.value(), SoundSource.PLAYERS, 0.6F, 1.6F);
+            p.level().playSound(null, p.blockPosition(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 0.6F, 1.6F);
          }
 
          return true;

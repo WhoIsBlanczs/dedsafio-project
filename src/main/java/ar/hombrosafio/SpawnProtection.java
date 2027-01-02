@@ -43,7 +43,7 @@ public final class SpawnProtection {
          }
 
          MinecraftServer srv = player.level().getServer();
-         return srv != null && srv.getPlayerList().isOp(P.nameAndId(player));
+         return srv != null && P.isOp(srv.getPlayerList(), P.nameAndId(player));
       }
    }
 
@@ -60,7 +60,7 @@ public final class SpawnProtection {
          MinecraftServer srv = level.getServer();
          int radius = 32;
          if (srv instanceof DedicatedServer ds) {
-            int r = ds.spawnProtectionRadius();
+            int r = P.spawnProtectionRadius(ds);
             if (r > 0) {
                radius = r;
             }

@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.compat.Input;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -8,13 +9,13 @@ import net.minecraft.world.phys.Vec3;
 
 public final class RestrainedPhysics {
    public static void step(ServerPlayer p, Vec3 pull) {
-      p.setLastClientInput(Input.EMPTY);
+      P.setLastClientInput(p, Input.EMPTY);
       p.setJumping(false);
       Vec3 before = p.position();
       Vec3 incoming = p.getDeltaMovement();
       p.travel(Vec3.ZERO);
       Vec3 moved = p.position().subtract(before);
-      if (!p.isLocalInstanceAuthoritative()) {
+      if (!P.isLocalInstanceAuthoritative(p)) {
          p.doCheckFallDamage(moved.x, moved.y, moved.z, p.onGround());
       }
 

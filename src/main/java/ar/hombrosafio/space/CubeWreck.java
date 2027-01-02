@@ -278,7 +278,7 @@ public final class CubeWreck {
                CubeWreck.Plan plan2 = (CubeWreck.Plan)j.plan.join();
                decor(j, plan2);
                save(j);
-               j.result = new CubeWreck.Result(j.center(), j.ground, plan.chests, j.before.size());
+               j.result = new CubeWreck.Result(j.center(), j.ground, plan2.chests, j.before.size());
                P.removeTicketWithRadius(j.level.getChunkSource(), TICKET, j.chunk(), 10);
                job = null;
                BlockPos c = j.center();

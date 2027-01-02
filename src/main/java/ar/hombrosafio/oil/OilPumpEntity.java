@@ -1,5 +1,6 @@
 package ar.hombrosafio.oil;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.compat.ValueOutput;
 import ar.hombrosafio.compat.ValueInput;
 import ar.hombrosafio.jurasico.JurassicContent;
@@ -104,7 +105,7 @@ public final class OilPumpEntity extends BlockEntity {
    protected void saveAdditional(net.minecraft.nbt.CompoundTag out$, net.minecraft.core.HolderLookup.Provider r$) {
       ValueOutput out = new ValueOutput(out$, r$);
       super.saveAdditional(out$, r$);
-      ContainerHelper.saveAllItems(out, this.items);
+      P.saveAllItems(out, this.items);
       out.putInt("Oil", this.oil);
       out.putInt("FuelLeft", this.fuelLeft);
       out.putInt("Cycle", this.cycle);
@@ -115,7 +116,7 @@ public final class OilPumpEntity extends BlockEntity {
       ValueInput in = new ValueInput(in$, r$);
       super.loadAdditional(in$, r$);
       this.items.clear();
-      ContainerHelper.loadAllItems(in, this.items);
+      P.loadAllItems(in, this.items);
       this.oil = Math.clamp(in.getIntOr("Oil", 0), 0, 8000);
       this.cycle = Math.clamp(in.getIntOr("Cycle", 600), 20, 12000);
       this.fuelLeft = Math.clamp(in.getIntOr("FuelLeft", 0), 0, this.cycle);

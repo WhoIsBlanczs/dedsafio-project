@@ -65,7 +65,7 @@ public class DappledTreantEntity extends PathfinderMob implements GeoEntity {
       this.targetSelector.addGoal(1, new HurtByTargetGoal(this, new Class[0]));
       this.targetSelector
          .addGoal(
-            2, new NearestAttackableTargetGoal(this, Mob.class, 5, false, false, (net.minecraft.world.entity.LivingEntity target) -> target instanceof Enemy && !(target instanceof Creeper))
+            2, new NearestAttackableTargetGoal(this, Mob.class, 5, false, false, (java.util.function.Predicate<net.minecraft.world.entity.LivingEntity>)(target -> target instanceof Enemy && !(target instanceof Creeper)))
          );
    }
 

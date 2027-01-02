@@ -1029,7 +1029,7 @@ public final class LeviatanWorld {
             double z = c.z + Math.sin(angle) * radius;
             level.getChunk((int)Math.floor(x) >> 4, (int)Math.floor(z) >> 4);
             int y = arenaFloor(level, (int)Math.floor(x), (int)Math.floor(z));
-            dummy.snapTo(x, y, z, (float)Math.toDegrees(Math.atan2(-(c.x - x), c.z - z)), 0.0F);
+            P.snapTo(dummy, x, y, z, (float)Math.toDegrees(Math.atan2(-(c.x - x), c.z - z)), 0.0F);
             dummy.setNoAi(true);
             dummy.setPersistenceRequired();
             dummy.addTag("leviatan_dummy");

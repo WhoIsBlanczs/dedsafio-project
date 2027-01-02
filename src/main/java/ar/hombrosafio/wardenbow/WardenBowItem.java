@@ -42,18 +42,18 @@ public final class WardenBowItem extends BowItem {
       if (user instanceof Player player && !player.isSpectator()) {
          float charge = getPowerForTime(this.getUseDuration(stack, user) - remainingTime);
          if (charge < 0.1F) {
-            return false;
+            return;
          }
 
          if (level instanceof ServerLevel server) {
-            int power = EnchantmentHelper.getItemEnchantmentLevel(server.registryAccess().getOrThrow(Enchantments.POWER), stack);
+            int power = EnchantmentHelper.getItemEnchantmentLevel(server.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.POWER), stack);
             WardenEcho echo = new WardenEcho(WardenBows.ECHO, server);
             echo.setOwner(player);
             echo.setPos(player.getX(), player.getEyeY() - 0.1, player.getZ());
             echo.setShotDamage(damageForCharge(charge, power));
             echo.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, charge * 3.0F, 1.0F);
             if (!server.addFreshEntity(echo)) {
-               return false;
+               return;
             }
 
             stack.hurtAndBreak(1, player, player.getUsedItemHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
@@ -70,9 +70,9 @@ public final class WardenBowItem extends BowItem {
             player.awardStat(Stats.ITEM_USED.get(this));
          }
 
-         return true;
+         return;
       } else {
-         return false;
+         return;
       }
    }
 

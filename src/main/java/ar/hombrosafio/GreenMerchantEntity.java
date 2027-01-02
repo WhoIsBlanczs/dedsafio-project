@@ -483,11 +483,11 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
    }
 
    public boolean checkSpawnRules(LevelAccessor level, net.minecraft.world.entity.MobSpawnType reason) {
-      return reason == EntitySpawnReason.SPAWN_ITEM_USE
-         || reason == EntitySpawnReason.DISPENSER
-         || reason == EntitySpawnReason.COMMAND
-         || reason == EntitySpawnReason.LOAD
-         || reason == EntitySpawnReason.DIMENSION_TRAVEL;
+      return reason == net.minecraft.world.entity.MobSpawnType.SPAWN_EGG
+         || reason == net.minecraft.world.entity.MobSpawnType.DISPENSER
+         || reason == net.minecraft.world.entity.MobSpawnType.COMMAND
+         || false
+         || false;
    }
 
    public void registerControllers(ControllerRegistrar controllers) {

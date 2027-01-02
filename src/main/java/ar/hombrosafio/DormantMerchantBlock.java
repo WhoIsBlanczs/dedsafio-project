@@ -152,12 +152,17 @@ public final class DormantMerchantBlock extends Block implements EntityBlock {
       return super.playerWillDestroy(level, pos, state, player);
    }
 
+   protected void onRemove(BlockState viejo$, Level mundo$, BlockPos sitio$, BlockState nuevo$, boolean movido$) {
+      super.onRemove(viejo$, mundo$, sitio$, nuevo$, movido$);
+      if (!viejo$.is(nuevo$.getBlock()) && mundo$ instanceof ServerLevel nivel$) {
+         this.affectNeighborsAfterRemoval(viejo$, nivel$, sitio$, movido$);
+      }
+   }
+
    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
       if (!(Boolean)CLEARING_PARTNER.get()) {
          this.clearPartner(level, pos, state);
       }
-
-      super.affectNeighborsAfterRemoval(state, level, pos, moved);
    }
 
    protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {

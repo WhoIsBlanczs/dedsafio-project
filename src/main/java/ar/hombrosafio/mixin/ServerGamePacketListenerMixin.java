@@ -65,10 +65,10 @@ public abstract class ServerGamePacketListenerMixin {
       method = "handleUseItemOn",
       at = @At(
          value = "INVOKE",
-         target = "Lnet/minecraft/server/level/ServerLevel;mayInteract(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;)Z"
+         target = "Lnet/minecraft/server/level/ServerLevel;mayInteract(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Z"
       )
    )
-   private boolean hs$bypassMayInteractOnUse(ServerLevel level, Entity entity, BlockPos pos) {
+   private boolean hs$bypassMayInteractOnUse(ServerLevel level, net.minecraft.world.entity.player.Player entity, BlockPos pos) {
       if (entity instanceof ServerPlayer sp && !AuthManager.getInstance().isAuthenticated(sp)) {
          return false;
       } else {

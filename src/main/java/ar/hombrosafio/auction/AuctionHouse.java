@@ -55,7 +55,7 @@ public final class AuctionHouse implements ModInitializer {
 
    public void onInitialize() {
       ResourceLocation priceId = ResourceLocation.fromNamespaceAndPath("hombrosafio", "auction_price");
-      PRICE_MENU = (MenuType<AuctionPriceMenu>)Registry.register(BuiltInRegistries.MENU, priceId, new ExtendedScreenHandlerType(AuctionPriceMenu::new, Opening.CODEC));
+      PRICE_MENU = (MenuType<AuctionPriceMenu>)Registry.register(BuiltInRegistries.MENU, priceId, new ExtendedScreenHandlerType<AuctionPriceMenu, AuctionPriceMenu.Opening>(AuctionPriceMenu::new, Opening.CODEC));
       PayloadTypeRegistry.playC2S().register(AuctionPricePayload.TYPE, AuctionPricePayload.CODEC);
       ServerPlayNetworking.registerGlobalReceiver(AuctionPricePayload.TYPE, (payload, context) -> context.server().execute(() -> {
          ServerPlayer p = context.player();

@@ -1035,11 +1035,6 @@ public final class LeviatanBoss extends PathfinderMob {
       super.remove(reason);
    }
 
-   public void onRemoval(RemovalReason reason) {
-      this.hideBar();
-      super.onRemoval(reason);
-   }
-
    protected void defineSynchedData(Builder builder) {
       super.defineSynchedData(builder);
       builder.define(PHASE, 0);

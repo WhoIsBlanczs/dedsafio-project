@@ -134,7 +134,7 @@ public final class CarnivorousQueen extends PathfinderMob implements GeoEntity {
                }
             }
 
-            viewers.forEach(this.bar::addPlayer);
+            ((List<ServerPlayer>)(Object)viewers).forEach(this.bar::addPlayer);
             this.bar.setProgress(Math.max(0.0F, this.getHealth() / this.getMaxHealth()));
             if (!this.secondPhase() && this.getHealth() <= this.getMaxHealth() * 0.5F) {
                this.entityData.set(PHASE2, true);

@@ -374,7 +374,7 @@ public final class GlebaDevourer extends PathfinderMob {
          this.entityData.set(LIFT_BASE, (float)Math.max(0.0, player.getY() - this.getY()));
          if (P.startRiding(player, this, true, true)) {
             this.entityData.set(HELD, player.getId());
-            player.setLastClientInput(Input.EMPTY);
+            P.setLastClientInput(player, Input.EMPTY);
             player.setShiftKeyDown(false);
             player.resetFallDistance();
             this.positionRider(player);

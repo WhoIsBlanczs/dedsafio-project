@@ -431,7 +431,7 @@ public final class LimboContent {
          ItemStack stack = p.getItemBySlot(slot);
          if (ITEMS.entrySet()
             .stream()
-            .anyMatch(e -> ((String)e.getKey()).startsWith("limbo_") && e.getValue() == stack.getItem() && stack.has(DataComponents.EQUIPPABLE))) {
+            .anyMatch(e -> ((String)e.getKey()).startsWith("limbo_") && e.getValue() == stack.getItem() && stack.getItem() instanceof net.minecraft.world.item.ArmorItem)) {
             n++;
          }
       }

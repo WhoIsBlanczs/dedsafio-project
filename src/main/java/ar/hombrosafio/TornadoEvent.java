@@ -57,7 +57,7 @@ public final class TornadoEvent {
       TYPE = (EntityType<TornadoEntity>)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(TornadoEntity::new, MobCategory.MISC).sized(6.0F, 12.0F).clientTrackingRange(20).updateInterval(3).fireImmune().build(key)
+         ar.hombrosafio.compat.P.build(Builder.<TornadoEntity>of(TornadoEntity::new, MobCategory.MISC).sized(6.0F, 12.0F).clientTrackingRange(20).updateInterval(3).fireImmune(), key)
       );
       ServerTickEvents.END_SERVER_TICK.register(TornadoEvent::tick);
       CommandRegistrationCallback.EVENT.register((CommandRegistrationCallback)(dispatcher, registry, selection) -> {

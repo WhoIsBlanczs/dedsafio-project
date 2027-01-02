@@ -361,7 +361,7 @@ public final class SimonDice {
    }
 
    private static void watch(ServerPlayer p) {
-      Input input = p.getLastClientInput();
+      Input input = P.getLastClientInput(p);
 
       boolean action = switch (order) {
          case AGACHATE -> input.shift() || p.isShiftKeyDown();

@@ -96,6 +96,7 @@ public final class SulfurProgression {
          new SmithingTemplateItem(
             Component.translatable("item.hombrosafio.sulfur_upgrade_template.applies_to"),
             Component.translatable("item.hombrosafio.sulfur_upgrade_template.ingredients"),
+            Component.translatable("item.hombrosafio.sulfur_upgrade_template").withStyle(net.minecraft.ChatFormatting.GRAY),
             Component.translatable("item.hombrosafio.sulfur_upgrade_template.base_slot"),
             Component.translatable("item.hombrosafio.sulfur_upgrade_template.addition_slot"),
             List.of(

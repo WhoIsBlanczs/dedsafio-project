@@ -13,3 +13,4 @@ accessible method net/minecraft/world/entity/Display$TextDisplay setText (Lnet/m
 accessible method net/minecraft/world/entity/Display$TextDisplay setLineWidth (I)V
 accessible method net/minecraft/world/entity/Display$TextDisplay setBackgroundColor (I)V
 accessible method net/minecraft/server/players/StoredUserEntry getUser ()Ljava/lang/Object;
+accessible method net/minecraft/world/entity/Mob getEquipmentDropChance (Lnet/minecraft/world/entity/EquipmentSlot;)F

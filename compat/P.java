@@ -166,4 +166,7 @@ public final class P {
     public static int spawnProtectionRadius(net.minecraft.server.MinecraftServer s) { return s.getSpawnProtectionRadius(); }
     public static void readInventoryFromTag(net.minecraft.world.entity.npc.InventoryCarrier c, ValueInput i) { c.readInventoryFromTag(i.tag(), i.lookup()); }
     public static void writeInventoryToTag(net.minecraft.world.entity.npc.InventoryCarrier c, ValueOutput o) { c.writeInventoryToTag(o.tag(), o.lookup()); }
+    public static float soltar(Mob m, EquipmentSlot s) { return m.getEquipmentDropChance(s); }
+    public static boolean perla(DamageSource s) { return s.is(net.minecraft.world.damagesource.DamageTypes.FALL) && s.getDirectEntity() instanceof net.minecraft.world.entity.projectile.ThrownEnderpearl || s.is(net.minecraft.world.damagesource.DamageTypes.FALL) && s.getEntity() instanceof net.minecraft.world.entity.projectile.ThrownEnderpearl; }
+    public static <T> software.bernie.geckolib.constant.dataticket.DataTicket<T> create(String n, Class<T> c) { return new software.bernie.geckolib.constant.dataticket.DataTicket<>(n, c); }
 }

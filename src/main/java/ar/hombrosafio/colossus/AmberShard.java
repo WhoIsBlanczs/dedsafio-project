@@ -63,7 +63,6 @@ public final class AmberShard extends ThrowableItemProjectile {
 
    public void tick() {
       if (this.level().isClientSide() || this.getOwner() != null && this.getOwner().isAlive()) {
-         this.checkLeftOwner();
          this.baseTick();
          Vec3 movement = this.getDeltaMovement();
          Vec3 from = this.position();

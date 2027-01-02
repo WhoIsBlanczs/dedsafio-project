@@ -91,6 +91,13 @@ public class TallPedestalBlock extends Block {
       }
    }
 
+   protected void onRemove(BlockState viejo$, Level mundo$, BlockPos sitio$, BlockState nuevo$, boolean movido$) {
+      super.onRemove(viejo$, mundo$, sitio$, nuevo$, movido$);
+      if (!viejo$.is(nuevo$.getBlock()) && mundo$ instanceof ServerLevel nivel$) {
+         this.affectNeighborsAfterRemoval(viejo$, nivel$, sitio$, movido$);
+      }
+   }
+
    protected void affectNeighborsAfterRemoval(BlockState old, ServerLevel level, BlockPos pos, boolean moved) {
       if (!(Boolean)CLEARING_PARTNER.get()) {
          this.pedestalRemoved(level, basePos(pos, old));
@@ -106,8 +113,6 @@ public class TallPedestalBlock extends Block {
             }
          }
       }
-
-      super.affectNeighborsAfterRemoval(old, level, pos, moved);
    }
 
    protected void pedestalRemoved(ServerLevel level, BlockPos base) {

@@ -43,7 +43,7 @@ public final class PrimitiveBags {
       MENU_TYPE = (MenuType<PrimitiveBagMenu>)Registry.register(
          BuiltInRegistries.MENU,
          ResourceLocation.fromNamespaceAndPath("hombrosafio", "primitive_bag"),
-         new ExtendedScreenHandlerType(PrimitiveBagMenu::new, ByteBufCodecs.VAR_INT)
+         new ExtendedScreenHandlerType<PrimitiveBagMenu, Integer>(PrimitiveBagMenu::new, (net.minecraft.network.codec.StreamCodec)ByteBufCodecs.VAR_INT)
       );
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register((ModifyEntries)output -> output.accept(ITEM));
    }

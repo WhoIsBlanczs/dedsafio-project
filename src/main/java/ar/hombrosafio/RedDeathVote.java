@@ -216,7 +216,7 @@ public final class RedDeathVote {
          r.votes.values().forEach(id -> totals.merge(id, 1, Integer::sum));
          ArrayList<Entry> ranked = new ArrayList(r.roster.stream().filter(Entry::eligible).toList());
          Collections.shuffle(ranked);
-         ranked.sort(Comparator.comparingInt(ex -> (Integer)totals.getOrDefault(P.id(ex), 0)).reversed());
+         ranked.sort(Comparator.comparingInt((Entry ex) -> (Integer)totals.getOrDefault(ex.id(), 0)).reversed());
 
          for (Entry e : ranked.stream().limit(r.deaths).toList()) {
             r.verdicts.add(e.id());

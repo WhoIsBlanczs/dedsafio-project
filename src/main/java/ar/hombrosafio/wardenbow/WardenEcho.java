@@ -52,7 +52,7 @@ public final class WardenEcho extends ThrowableItemProjectile implements GeoEnti
    }
 
    public DamageSource echoDamageSource() {
-      return new DamageSource(this.level().registryAccess().getOrThrow(WardenBows.ECHO_DAMAGE), this, this.getOwner());
+      return new DamageSource(this.level().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getHolderOrThrow(WardenBows.ECHO_DAMAGE), this, this.getOwner());
    }
 
    protected void onHitEntity(EntityHitResult hit) {

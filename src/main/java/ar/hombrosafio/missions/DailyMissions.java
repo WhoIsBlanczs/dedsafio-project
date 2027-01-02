@@ -88,10 +88,10 @@ public final class DailyMissions implements ModInitializer {
    public void onInitialize() {
       PayloadTypeRegistry.playS2C().register(MissionPedestalAnimPayload.TYPE, MissionPedestalAnimPayload.CODEC);
       SELECTION_MENU = (MenuType<MissionSelectionMenu>)Registry.register(
-         BuiltInRegistries.MENU, id("mission_selection"), new ExtendedScreenHandlerType(MissionSelectionMenu::new, Opening.CODEC)
+         BuiltInRegistries.MENU, id("mission_selection"), new ExtendedScreenHandlerType<MissionSelectionMenu, MissionSelectionMenu.Opening>(MissionSelectionMenu::new, Opening.CODEC)
       );
       REWARD_MENU = (MenuType<MissionRewardMenu>)Registry.register(
-         BuiltInRegistries.MENU, id("mission_rewards"), new ExtendedScreenHandlerType(MissionRewardMenu::new, ByteBufCodecs.BOOL)
+         BuiltInRegistries.MENU, id("mission_rewards"), new ExtendedScreenHandlerType<MissionRewardMenu, Boolean>(MissionRewardMenu::new, (net.minecraft.network.codec.StreamCodec)ByteBufCodecs.BOOL)
       );
       ResourceKey<Item> tokenKey = ResourceKey.create(Registries.ITEM, id("daily_mission_token"));
       TOKEN = (Item)Registry.register(BuiltInRegistries.ITEM, tokenKey, new Item(new Properties().stacksTo(1)));

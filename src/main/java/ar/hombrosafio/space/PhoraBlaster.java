@@ -211,7 +211,7 @@ public final class PhoraBlaster extends Item {
       MAGAZINE_DATA = (DataComponentType<PhoraBlaster.Magazine>)Registry.register(
          BuiltInRegistries.DATA_COMPONENT_TYPE,
          Spaceflight.id("blaster_magazine"),
-         DataComponentType.builder().persistent(PhoraBlaster.Magazine.CODEC).networkSynchronized(PhoraBlaster.Magazine.STREAM).build()
+         DataComponentType.<PhoraBlaster.Magazine>builder().persistent(PhoraBlaster.Magazine.CODEC).networkSynchronized(PhoraBlaster.Magazine.STREAM).build()
       );
       PayloadTypeRegistry.playC2S().register(PhoraBlaster.Fire.TYPE, PhoraBlaster.Fire.CODEC);
       PayloadTypeRegistry.playC2S().register(PhoraBlaster.Reload.TYPE, PhoraBlaster.Reload.CODEC);

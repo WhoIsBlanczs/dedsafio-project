@@ -38,8 +38,7 @@ public final class QueenArenaProtection {
             }
          );
       UseItemCallback.EVENT
-         .register(
-            (UseItemCallback)(player, level, hand) -> {
+         .register(ar.hombrosafio.compat.P.usar((ar.hombrosafio.compat.P.Usar)(player, level, hand) -> {
                if (!(player.getItemInHand(hand).getItem() instanceof BucketItem)) {
                   return InteractionResult.PASS;
                } else {
@@ -54,6 +53,6 @@ public final class QueenArenaProtection {
                      : InteractionResult.FAIL);
                }
             }
-         );
+         ));
    }
 }

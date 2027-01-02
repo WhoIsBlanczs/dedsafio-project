@@ -634,7 +634,7 @@ public final class PiglinJuggernaut extends PathfinderMob implements GeoEntity {
       controllers.add(new AnimationController(this, "movement", 4, state -> {
          if (!this.isAlive()) {
             return PlayState.STOP;
-         } else if (!(Boolean)state.getDataOrDefault(CHARGING_TICKET, false) && !this.isCharging()) {
+         } else if (!(Boolean)P.getDataOrDefault(state, CHARGING_TICKET, false) && !this.isCharging()) {
             state.setControllerSpeed(this.isEnraged() ? 1.15F : 1.0F);
             String clip = state.isMoving() ? "animation.piglin_juggernaut.walk" : "animation.piglin_juggernaut.idle";
             return state.setAndContinue(RawAnimation.begin().thenLoop(clip));

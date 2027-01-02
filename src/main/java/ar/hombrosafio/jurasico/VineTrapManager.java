@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.compat.Input;
 import ar.hombrosafio.auth.AuthManager;
 import java.util.List;
@@ -56,13 +57,13 @@ public final class VineTrapManager {
             player.closeContainer();
             player.stopUsingItem();
             player.stopRiding();
-            player.setLastClientInput(Input.EMPTY);
+            P.setLastClientInput(player, Input.EMPTY);
             VineChallenge challenge = new VineChallenge(65 + player.getRandom().nextInt(26));
             VineTrapManager.Trap trap = new VineTrapManager.Trap(
-               player, player.level(), player.position(), player.getYRot(), player.getXRot(), challenge, owner
+               player, (net.minecraft.server.level.ServerLevel)player.level(), player.position(), player.getYRot(), player.getXRot(), challenge, owner
             );
             TRAPS.put(player.getUUID(), trap);
-            player.setLastClientInput(Input.EMPTY);
+            P.setLastClientInput(player, Input.EMPTY);
             send(trap, true);
          }
       }
@@ -86,7 +87,7 @@ public final class VineTrapManager {
    public static void release(ServerPlayer player) {
       VineTrapManager.Trap trap = (VineTrapManager.Trap)TRAPS.remove(player.getUUID());
       if (trap != null) {
-         player.setLastClientInput(Input.EMPTY);
+         P.setLastClientInput(player, Input.EMPTY);
          if (ServerPlayNetworking.canSend(player, VineTrapPayload.TYPE)) {
             send(trap, false);
          }

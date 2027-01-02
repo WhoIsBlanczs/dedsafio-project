@@ -269,7 +269,7 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
             }
 
             if (this.phase() > 0) {
-               var6.forEach(bar::addPlayer);
+               ((Iterable<ServerPlayer>)(Object)var6).forEach(bar::addPlayer);
                if (!var6.isEmpty()) {
                   SHOWN.add(this);
                }
@@ -773,11 +773,6 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
    public void remove(RemovalReason reason) {
       this.hideBar();
       super.remove(reason);
-   }
-
-   public void onRemoval(RemovalReason reason) {
-      this.hideBar();
-      super.onRemoval(reason);
    }
 
    protected void defineSynchedData(Builder builder) {

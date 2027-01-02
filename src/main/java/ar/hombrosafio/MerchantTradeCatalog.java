@@ -64,8 +64,8 @@ public final class MerchantTradeCatalog {
          MerchantTradeCatalog.Buy first = (MerchantTradeCatalog.Buy)catalog.get(tier * 2);
          MerchantTradeCatalog.Buy second = (MerchantTradeCatalog.Buy)catalog.get(tier * 2 + 1);
          if (first.resource().equals(second.resource())
-            || ((List)POOLS.get(tier)).stream().noneMatch(choice -> choice.accepts(first))
-            || ((List)POOLS.get(tier)).stream().noneMatch(choice -> choice.accepts(second))) {
+            || POOLS.get(tier).stream().noneMatch(choice -> choice.accepts(first))
+            || POOLS.get(tier).stream().noneMatch(choice -> choice.accepts(second))) {
             return false;
          }
       }

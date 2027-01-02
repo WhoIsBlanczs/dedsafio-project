@@ -116,7 +116,10 @@ public final class GlebaParasite extends Monster {
          this.move(MoverType.SELF, this.getDeltaMovement());
          this.setDeltaMovement(this.getDeltaMovement().scale(0.88));
       } else if (this.flying()) {
-         this.travelFlying(input, 0.02F);
+         this.moveRelative(0.02F, input);
+         this.move(MoverType.SELF, this.getDeltaMovement());
+         this.setDeltaMovement(this.getDeltaMovement().scale(0.91F));
+         this.calculateEntityAnimation(false);
       } else {
          super.travel(input);
       }

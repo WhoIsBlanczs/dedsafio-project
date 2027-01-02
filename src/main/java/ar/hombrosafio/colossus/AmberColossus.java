@@ -588,10 +588,10 @@ public final class AmberColossus extends PathfinderMob implements GeoEntity {
          new AnimationController(this, "body",
             3,
             state -> {
-               int id = (Integer)state.getDataOrDefault(ACTION_TICKET, (Integer)this.entityData.get(ACTION));
+               int id = (Integer)P.getDataOrDefault(state, ACTION_TICKET, (Integer)this.entityData.get(ACTION));
                AmberColossus.Action action = AmberColossus.Action.values()[Math.clamp(id, 0, AmberColossus.Action.values().length - 1)];
                if (action == AmberColossus.Action.IDLE) {
-                  state.setControllerSpeed(state.getDataOrDefault(FURY_TICKET, false) ? 1.15F : 1.0F);
+                  state.setControllerSpeed(P.getDataOrDefault(state, FURY_TICKET, false) ? 1.15F : 1.0F);
                   return state.setAndContinue(RawAnimation.begin().thenLoop("animation.amber_colossus." + (state.isMoving() ? "walk" : "idle")));
                } else {
                   state.setControllerSpeed(1.0F);

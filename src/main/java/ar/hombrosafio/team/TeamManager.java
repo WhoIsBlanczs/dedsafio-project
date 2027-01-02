@@ -201,7 +201,7 @@ public final class TeamManager {
             }
 
             pt.setDisplayName(Component.literal(team.getName()).withStyle(s -> s.withColor(P.textColor(team.getColor()))));
-            pt.setColor(Optional.of(team.getColor()));
+            P.setColor(pt, Optional.of(team.getColor()));
             pt.setPlayerPrefix(Component.empty());
             pt.setPlayerSuffix(Component.empty());
             PlayerTeam current = scoreboard.getPlayersTeam(player.getScoreboardName());

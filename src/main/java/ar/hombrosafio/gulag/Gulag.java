@@ -378,7 +378,7 @@ public final class Gulag {
       GulagRaceShip.TYPE = (EntityType)Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          raceKey,
-         Builder.of(GulagRaceShip::new, MobCategory.MISC).sized(1.4F, 0.6F).clientTrackingRange(16).updateInterval(1).noSummon().build(raceKey)
+         ar.hombrosafio.compat.P.build(Builder.<GulagRaceShip>of(GulagRaceShip::new, MobCategory.MISC).sized(1.4F, 0.6F).clientTrackingRange(16).updateInterval(1).noSummon(), raceKey)
       );
       PayloadTypeRegistry.playS2C().register(GulagPayload.TYPE, GulagPayload.CODEC);
       CommandRegistrationCallback.EVENT.register((CommandRegistrationCallback)(d, r, e) -> GulagCommands.register(d));
@@ -561,8 +561,7 @@ public final class Gulag {
                : InteractionResult.FAIL)
          );
       UseItemCallback.EVENT
-         .register(
-            (UseItemCallback)(p, l, h) -> {
+         .register(ar.hombrosafio.compat.P.usar((ar.hombrosafio.compat.P.Usar)(p, l, h) -> {
                if (!l.isClientSide() && inMap(l) && p instanceof ServerPlayer sp) {
                   if (buildBattleManaged(sp)) {
                      return (InteractionResult)(buildInteractive(sp) && GulagBuildPalette.allowed(p.getItemInHand(h))
@@ -583,7 +582,7 @@ public final class Gulag {
                   return InteractionResult.PASS;
                }
             }
-         );
+         ));
    }
 
    private static void load(MinecraftServer s) {

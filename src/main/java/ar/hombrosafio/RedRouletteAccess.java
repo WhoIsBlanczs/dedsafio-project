@@ -149,7 +149,7 @@ public final class RedRouletteAccess {
    }
 
    public static Component entryDenied(MinecraftServer server, NameAndId profile) {
-      return !server.getPlayerList().isOp(profile) && !ModeratorAccess.hasAdminRank(profile.id()) ? entryDenied(profile.id()) : null;
+      return !P.isOp(server.getPlayerList(), profile) && !ModeratorAccess.hasAdminRank(profile.id()) ? entryDenied(profile.id()) : null;
    }
 
    static Component entryDenied(UUID id, long time) {
