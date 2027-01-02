@@ -31,6 +31,19 @@
    "ar.hombrosafio.sergio.SergioContent",
    "ar.hombrosafio.juggernaut.InfernalExtras"
   ],
+  "client": [
+   "ar.hombrosafio.HombrosafioClient",
+   "ar.hombrosafio.FogatasCliente",
+   "com.nahuel.hombroafio.entity.client.HombroafioClient",
+   "com.alvaro842.remake.client.Dedsafio4RemakeClient",
+   "ar.hombrosafio.jurasico.client.JurassicClient",
+   "ar.hombrosafio.nuclear.client.NuclearCreeperClient",
+   "ar.hombrosafio.juggernaut.client.PiglinJuggernautClient",
+   "ar.hombrosafio.wardenbow.client.WardenBowClient",
+   "ar.hombrosafio.auction.client.AuctionClient",
+   "ar.hombrosafio.colossus.client.AmberColossusClient",
+   "ar.hombrosafio.sergio.client.SergioClient"
+  ],
   "voicechat": [
    "ar.hombrosafio.sergio.SergioVoice"
   ]

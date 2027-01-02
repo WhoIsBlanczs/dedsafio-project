@@ -52,6 +52,20 @@ public class DappledArmorItem extends net.minecraft.world.item.ArmorItem impleme
    public void registerControllers(software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar controllers) {
    }
 
+   public void createGeoRenderer(java.util.function.Consumer<software.bernie.geckolib.animatable.client.GeoRenderProvider> consumer) {
+      consumer.accept(new software.bernie.geckolib.animatable.client.GeoRenderProvider() {
+         private net.minecraft.client.model.HumanoidModel<?> dibujo;
+
+         public <T extends net.minecraft.world.entity.LivingEntity> net.minecraft.client.model.HumanoidModel<?> getGeoArmorRenderer(T who, ItemStack stack, net.minecraft.world.entity.EquipmentSlot slot, net.minecraft.client.model.HumanoidModel<T> original) {
+            if (this.dibujo == null) {
+               this.dibujo = new com.nahuel.hombroafio.item.client.DappledArmorRenderer();
+            }
+
+            return this.dibujo;
+         }
+      });
+   }
+
    public AnimatableInstanceCache getAnimatableInstanceCache() {
       return this.cache;
    }

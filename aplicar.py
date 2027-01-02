@@ -7,6 +7,7 @@ for c in CLA:
 import os
 COMP={f[:-5] for f in os.listdir('compat')}
 PUENTE=set(re.findall(r'public static (?:<[^(]*?> )?[\w.<>\[\], ?]+ (\w+)\(',open('compat/P.java').read()))
+PC=set(re.findall(r'public static (?:<[^(]*?> )?[\w.<>\[\], ?]+ (\w+)\(',open('compat_cliente/C.java').read()))
 REN={'identifier':'location','clientboundPlay':'playS2C','serverboundPlay':'playC2S','affectNeighborsAfterRemoval':'affectNeighborsAfterRemoval','asList':'asList'}
 def mascara(s):
     return re.sub(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])+\'',lambda m:m[0][0]+'_'*(len(m[0])-2)+m[0][-1],s)
@@ -89,15 +90,17 @@ def main():
                     q=m.index(n,p);ed(q,q+len(n),REN[n],n);continue
                 if n in('x','z') and con and 'ChunkPos' in t:
                     q=m.index('(',p);ed(q,cierra(m,q)+1,'',n);continue
-                if n in PUENTE and not re.search(r'kindname\.variable, \w+, (java\.lang\.)?Object, null',t):
+                CLI='net.minecraft.client' in s or 'compat.cliente' in s
+                Q='C' if n in PC and CLI else 'P'
+                if (n in PUENTE or Q=='C') and not re.search(r'kindname\.variable, \w+, (java\.lang\.)?Object, null',t):
                     q=m.index('(',p);va=m[q+1:cierra(m,q)].strip()==''
                     if con:
                         r=inicio(m,p);rec=m[r:p].strip()
                         if rec=='super':continue
-                        if rec and rec[0].isupper() and re.fullmatch(r'\w+',rec):ed(r,q+1,f'P.{n}(',n)
-                        else:ed(r,r,f'P.{n}(',n);ed(p,q+1,'' if va else ', ',n)
-                    elif m[p:p+len(n)]==n:ed(p,q+1,f'P.{n}(this'+('' if va else ', '),n)
-                    imp['P']='ar.hombrosafio.compat.P';continue
+                        if rec and rec[0].isupper() and re.fullmatch(r'\w+',rec):ed(r,q+1,f'{Q}.{n}(',n)
+                        else:ed(r,r,f'{Q}.{n}(',n);ed(p,q+1,'' if va else ', ',n)
+                    elif m[p:p+len(n)]==n:ed(p,q+1,f'{Q}.{n}(this'+('' if va else ', '),n)
+                    imp[Q]='ar.hombrosafio.compat.P' if Q=='P' else 'ar.hombrosafio.compat.cliente.C';continue
             if k=='prob.found.req' and 'possible.loss.of.precision: double, float' in t:
                 # el punto es el operador o el parentesis: se envuelve el argumento completo
                 n=0;b=p
