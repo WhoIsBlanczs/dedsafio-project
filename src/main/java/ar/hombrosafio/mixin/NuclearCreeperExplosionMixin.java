@@ -18,10 +18,14 @@ public abstract class NuclearCreeperExplosionMixin {
       method = "explodeCreeper",
       at = @At(
          value = "INVOKE",
-         target = "Lnet/minecraft/server/level/ServerLevel;explode(Lnet/minecraft/world/entity/Entity;DDDFLnet/minecraft/world/level/Level$ExplosionInteraction;)V"
+         target = "Lnet/minecraft/world/level/Level;explode(Lnet/minecraft/world/entity/Entity;DDDFLnet/minecraft/world/level/Level$ExplosionInteraction;)Lnet/minecraft/world/level/Explosion;"
       )
    )
-   private void hs$nuclearBlast(ServerLevel level, Entity source, double x, double y, double z, float power, ExplosionInteraction interaction) {
+   private net.minecraft.world.level.Explosion hs$nuclearBlast(net.minecraft.world.level.Level mundo, Entity source, double x, double y, double z, float power, ExplosionInteraction interaction) {
+      if (!(mundo instanceof ServerLevel level)) {
+         return null;
+      }
+
       if (source instanceof JurassicCreeper jurassic) {
          jurassic.jurassicExplosion(level);
       } else if (source instanceof NuclearCreeper nuclear) {
@@ -29,7 +33,9 @@ public abstract class NuclearCreeperExplosionMixin {
       } else if (source instanceof Geode) {
          CrystalEvent.geodeBlast(level, source, x, y, z, power);
       } else {
-         level.explode(source, x, y, z, power, interaction);
+         return level.explode(source, x, y, z, power, interaction);
       }
+
+      return null;
    }
 }

@@ -13,9 +13,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(PlayerList.class)
 public abstract class RedRouletteLoginMixin {
    @Inject(method = "canPlayerLogin", at = @At("RETURN"), cancellable = true)
-   private void hs$redEntry(SocketAddress address, NameAndId profile, CallbackInfoReturnable<Component> cir) {
+   private void hs$redEntry(SocketAddress address, com.mojang.authlib.GameProfile profile, CallbackInfoReturnable<Component> cir) {
       if (cir.getReturnValue() == null) {
-         Component denied = RedRouletteAccess.entryDenied(((PlayerList)(Object)this).getServer(), profile);
+         Component denied = RedRouletteAccess.entryDenied(((PlayerList)(Object)this).getServer(), new NameAndId(profile));
          if (denied != null) {
             cir.setReturnValue(denied);
          }

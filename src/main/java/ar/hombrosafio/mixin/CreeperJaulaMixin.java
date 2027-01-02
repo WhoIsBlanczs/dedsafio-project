@@ -13,12 +13,11 @@ import net.minecraft.world.level.block.entity.trialspawner.TrialSpawner;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin({BaseSpawner.class, TrialSpawner.class})
+@Mixin(BaseSpawner.class)
 public abstract class CreeperJaulaMixin {
    @WrapOperation(
-      method = {"serverTick", "spawnMob"},
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/EntityType;loadEntityRecursive(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/world/level/Level;Ljava/util/function/Function;)Lnet/minecraft/world/entity/Entity;"),
-      require = 0
+      method = "serverTick",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/EntityType;loadEntityRecursive(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/world/level/Level;Ljava/util/function/Function;)Lnet/minecraft/world/entity/Entity;")
    )
    private Entity hs$creeper(CompoundTag tag, Level level, Function<Entity, Entity> f, Operation<Entity> original) {
       return CreeperReemplazo.cambia(original.call(tag, level, f), level, EntitySpawnReason.SPAWNER);

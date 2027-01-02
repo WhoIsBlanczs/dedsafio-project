@@ -144,9 +144,10 @@ def dato(f,base):
         if k=='biome':
             a={**L(O+'data/'+DT[n]+'.json')['attributes'],**j['attributes']};g=lambda k,d:col(a.get('minecraft:visual/'+k,d))
             e={k:col(v) if str(v).startswith('#') else v for k,v in j['effects'].items()};e.update(fog_color=g('fog_color','#c0d8ff'),sky_color=g('sky_color','#78a7ff'),water_fog_color=g('water_fog_color','#050533'));e.setdefault('water_color',0x3f76e4)
-            sp=a.get('minecraft:gameplay/natural_mob_spawns') or j.get('spawners') or {}
-            if sp:AV['bioma con apariciones '+n]+=1
-            w(D+r,{'has_precipitation':j['has_precipitation'],'temperature':j['temperature'],'downfall':j['downfall'],'effects':e,'spawners':j.get('spawners') or {},'spawn_costs':{},'carvers':{'air':j['carvers']} if j['carvers'] else {},'features':j['features']})
+            sp=(a.get('minecraft:gameplay/natural_mob_spawns') or {}).get('argument',{}).get('spawns_by_category',{})
+            mm=lambda c,i:c if isinstance(c,int) else c[i]
+            sp={k:[{'type':x['type'],'weight':x['weight'],'minCount':mm(x['count'],'min_inclusive'),'maxCount':mm(x['count'],'max_inclusive')} for x in v] for k,v in sp.items()}
+            w(D+r,{'has_precipitation':j['has_precipitation'],'temperature':j['temperature'],'downfall':j['downfall'],'effects':e,'spawners':sp,'spawn_costs':{},'carvers':{'air':j['carvers']} if j['carvers'] else {},'features':j['features']})
         elif k=='feature':
             ty=j.pop('type');c=j
             if 'trunk_provider' in j:
@@ -165,8 +166,9 @@ for q in sorted(glob.glob(O+'resourcepacks/*/')):
         if os.path.isfile(f):dato(f,q)
     w(D+'pack.mcmeta',{'pack':{'pack_format':48,'description':'Micosafio '+n}})
 D=R
+IDA=[]
 def eti(k,v):ETI[(R,'minecraft',k)]+=[{'id':x,'required':False} for x in v]
-eti('entity_type/can_breathe_under_water',['hombrosafio:leviatan','hombrosafio:leviatan_boss','hombrosafio:cube_drone','hombrosafio:cube_reactor'])
+eti('entity_type/can_breathe_under_water',['hombrosafio:leviatan','hombrosafio:leviatan_boss',*IDA])
 for k,v in ETI.items():
     if len(k)==4:continue
     w(k[0]+f'data/{k[1]}/tags/{k[2]}.json',{'replace':bool(ETI.get(k+('r',))),'values':v})

@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ExplosionDamageCalculator.class)
 public abstract class GlebaExplosionDamageMixin {
    @Inject(method = "getEntityDamageAmount", at = @At("RETURN"), cancellable = true)
-   private void gleba$blastFalloff(Explosion explosion, Entity victim, float exposure, CallbackInfoReturnable<Float> cir) {
+   private void gleba$blastFalloff(Explosion explosion, Entity victim, CallbackInfoReturnable<Float> cir) {
       if (explosion.getDirectSourceEntity() instanceof YellowCreeper) {
          float vanillaMaximum = 14.0F * explosion.radius() + 1.0F;
          cir.setReturnValue((Float)cir.getReturnValue() * Profile.FLUID_CREEPER.rawDamage() / vanillaMaximum);

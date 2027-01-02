@@ -15,11 +15,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ServerPlayer.class)
 public class LimboTravelAccessMixin {
    @Inject(
-      method = "teleport(Lnet/minecraft/world/level/portal/DimensionTransition;)Lnet/minecraft/server/level/ServerPlayer;",
+      method = "changeDimension(Lnet/minecraft/world/level/portal/DimensionTransition;)Lnet/minecraft/world/entity/Entity;",
       at = @At("HEAD"),
       cancellable = true
    )
-   private void limbo$gate(DimensionTransition t, CallbackInfoReturnable<ServerPlayer> cir) {
+   private void limbo$gate(DimensionTransition t, CallbackInfoReturnable<net.minecraft.world.entity.Entity> cir) {
       ServerPlayer player = (ServerPlayer)(Object)this;
       if (Limbo.is(t.newLevel()) && (!LimboAccess.allowed(player) || !SeasonGates.open(Feature.LIMBO, player)) && !AuthManager.getInstance().restoring(player)) {
          cir.setReturnValue(null);

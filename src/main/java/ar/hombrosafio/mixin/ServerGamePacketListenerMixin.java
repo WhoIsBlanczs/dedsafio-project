@@ -46,20 +46,6 @@ public abstract class ServerGamePacketListenerMixin {
          || ProtectedChests.BLOCK != null && state.is(ProtectedChests.BLOCK);
    }
 
-   @Redirect(
-      method = "handleUseItemOn",
-      at = @At(
-         value = "INVOKE",
-         target = "Lnet/minecraft/server/MinecraftServer;isUnderSpawnProtection(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;)Z"
-      )
-   )
-   private boolean hs$bypassSpawnProtectionOnUse(MinecraftServer server, ServerLevel level, BlockPos pos, Player player) {
-      if (player instanceof ServerPlayer sp && !AuthManager.getInstance().isAuthenticated(sp)) {
-         return true;
-      } else {
-         return hs$isInteractiveProtectedBlock(level, pos) ? false : server.isUnderSpawnProtection(level, pos, player);
-      }
-   }
 
    @Redirect(
       method = "handleUseItemOn",

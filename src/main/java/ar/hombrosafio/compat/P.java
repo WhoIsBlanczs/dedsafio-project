@@ -139,7 +139,7 @@ public final class P {
     public static final ColorCollection<Block> CONCRETE = bloques("concrete"), DYED_TERRACOTTA = bloques("terracotta"), WOOL = bloques("wool"), CARPET = bloques("carpet"), STAINED_GLASS = bloques("stained_glass"), STAINED_GLASS_PANE = bloques("stained_glass_pane"), GLAZED_TERRACOTTA = bloques("glazed_terracotta"), CONCRETE_POWDER = bloques("concrete_powder"), BED = bloques("bed"), BANNER = bloques("banner"), DYED_CANDLE = bloques("candle");
 
     // --- tercera tanda ---
-    public static <T extends ParticleOptions> int sendParticles(Level l, T t, double x, double y, double z, int n, double i, double j, double k, double v) { return ((ServerLevel) l).sendParticles(t, x, y, z, n, i, j, k, v); }
+    public static <T extends ParticleOptions> int sendParticles(Level l, T t, double x, double y, double z, int n, double i, double j, double k, double v) { return l instanceof ServerLevel s ? s.sendParticles(t, x, y, z, n, i, j, k, v) : 0; }
     public static Input getLastClientInput(ServerPlayer p) { net.minecraft.world.phys.Vec3 m = p.getKnownMovement(), f = net.minecraft.world.phys.Vec3.directionFromRotation(0.0F, p.getYRot()); double a = m.x * f.x + m.z * f.z, b = m.x * f.z - m.z * f.x; return new Input(a > 0.03, a < -0.03, b > 0.03, b < -0.03, !p.onGround() && m.y > 0.05, p.isShiftKeyDown(), p.isSprinting()); }
     public static void setLastClientInput(ServerPlayer p, Input i) { p.setPlayerInput(0.0F, 0.0F, i.jump(), i.shift()); }
     public static boolean isLocalInstanceAuthoritative(Player p) { return p.isControlledByLocalInstance(); }

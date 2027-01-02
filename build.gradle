@@ -14,7 +14,7 @@ loom {
     accessWidenerPath = file("src/main/resources/hombrosafio.accesswidener")
     mixin { useLegacyMixinAp = false }
     runs {
-        server { vmArg '-Dfabric-api.gametest'; vmArg '-Dhombro.prueba=true'; vmArg "-Dhombro.sal=${rootDir}/sal"; runDir 'run' }
+        server { vmArg '-Dhombro.prueba=true'; vmArg "-Dhombro.sal=${rootDir}/sal"; runDir 'run' }
         client { vmArg '-Dhombro.prueba=true'; vmArg "-Dhombro.sal=${rootDir}/sal"; runDir 'runc' }
     }
 }

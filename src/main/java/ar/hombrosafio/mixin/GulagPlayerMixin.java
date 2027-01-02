@@ -25,30 +25,30 @@ public abstract class GulagPlayerMixin {
       }
    }
 
-   @Inject(method = "drop(Z)V", at = @At("HEAD"), cancellable = true)
-   private void hs$keepEventKit(boolean entireStack, CallbackInfo ci) {
+   @Inject(method = "drop(Z)Z", at = @At("HEAD"), cancellable = true)
+   private void hs$keepEventKit(boolean entireStack, CallbackInfoReturnable<Boolean> ci) {
       if (Gulag.temporaryInventory((ServerPlayer)(Object)this)) {
-         ci.cancel();
+         ci.setReturnValue(false);
       }
    }
 
    @Inject(
-      method = "drop(Lnet/minecraft/world/item/ItemStack;ZLnet/minecraft/util/Prediction;)Lnet/minecraft/world/entity/item/ItemEntity;",
+      method = "drop(Lnet/minecraft/world/item/ItemStack;ZZ)Lnet/minecraft/world/entity/item/ItemEntity;",
       at = @At("HEAD"),
       cancellable = true
    )
-   private void hs$keepEventStack(ItemStack stack, boolean around, Prediction prediction, CallbackInfoReturnable<ItemEntity> ci) {
+   private void hs$keepEventStack(ItemStack stack, boolean around, boolean thrower, CallbackInfoReturnable<ItemEntity> ci) {
       if (Gulag.temporaryInventory((ServerPlayer)(Object)this)) {
          ci.setReturnValue(null);
       }
    }
 
    @Inject(
-      method = "teleport(Lnet/minecraft/world/level/portal/DimensionTransition;)Lnet/minecraft/server/level/ServerPlayer;",
+      method = "changeDimension(Lnet/minecraft/world/level/portal/DimensionTransition;)Lnet/minecraft/world/entity/Entity;",
       at = @At("HEAD"),
       cancellable = true
    )
-   private void hs$eventTravel(DimensionTransition t, CallbackInfoReturnable<ServerPlayer> result) {
+   private void hs$eventTravel(DimensionTransition t, CallbackInfoReturnable<net.minecraft.world.entity.Entity> result) {
       if (Gulag.preventsTravel((ServerPlayer)(Object)this, t.newLevel())) {
          result.setReturnValue(null);
       }

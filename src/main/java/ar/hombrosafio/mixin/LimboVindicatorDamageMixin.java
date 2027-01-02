@@ -17,13 +17,13 @@ public abstract class LimboVindicatorDamageMixin {
       method = "doHurtTarget",
       at = @At(
          value = "INVOKE",
-         target = "Lnet/minecraft/world/entity/Entity;hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+         target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
       )
    )
-   private boolean hs$balancedLimboVindicator(Entity target, ServerLevel level, DamageSource source, float amount, Operation<Boolean> original) {
+   private boolean hs$balancedLimboVindicator(Entity target, DamageSource source, float amount, Operation<Boolean> original) {
       Mob mob = (Mob)(Object)this;
-      return Limbo.is(level) && LimboEncounters.vindicator(mob)
-         ? (Boolean)original.call(new Object[]{target, level, mob.damageSources().source(LimboEncounters.VINDICATOR_DAMAGE, mob, mob), 55.555553F})
-         : (Boolean)original.call(new Object[]{target, level, source, amount});
+      return Limbo.is(mob.level()) && LimboEncounters.vindicator(mob)
+         ? (Boolean)original.call(new Object[]{target, mob.damageSources().source(LimboEncounters.VINDICATOR_DAMAGE, mob, mob), 55.555553F})
+         : (Boolean)original.call(new Object[]{target, source, amount});
    }
 }

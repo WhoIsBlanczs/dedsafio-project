@@ -19,10 +19,4 @@ public abstract class VineTrapPayloadGuardMixin {
       }
    }
 
-   @Inject(method = "handleCustomClickAction", at = @At("HEAD"), cancellable = true)
-   private void hs$blockVineCustomClick(CallbackInfo ci) {
-      if ((Object)this instanceof ServerGamePacketListenerImpl listener && VineTrapManager.isTrapped(listener.player)) {
-         ci.cancel();
-      }
-   }
 }

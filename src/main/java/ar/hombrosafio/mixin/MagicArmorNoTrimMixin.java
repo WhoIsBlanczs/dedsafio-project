@@ -11,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(SmithingTransformRecipe.class)
 public abstract class MagicArmorNoTrimMixin {
-   @Inject(method = "assemble(Lnet/minecraft/world/item/crafting/SmithingRecipeInput;)Lnet/minecraft/world/item/ItemStack;", at = @At("RETURN"))
-   private void hs$noTrimOnMagicArmor(SmithingRecipeInput input, CallbackInfoReturnable<ItemStack> result) {
+   @Inject(method = "assemble(Lnet/minecraft/world/item/crafting/SmithingRecipeInput;Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/world/item/ItemStack;", at = @At("RETURN"))
+   private void hs$noTrimOnMagicArmor(SmithingRecipeInput input, net.minecraft.core.HolderLookup.Provider lookup, CallbackInfoReturnable<ItemStack> result) {
       MagicTemplate.stripTrim((ItemStack)result.getReturnValue());
    }
 }

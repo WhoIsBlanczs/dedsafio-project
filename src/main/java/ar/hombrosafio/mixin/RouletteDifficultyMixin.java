@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(LivingEntity.class)
 public abstract class RouletteDifficultyMixin {
    @ModifyVariable(
-      method = "hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+      method = "hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
       at = @At("HEAD"),
       argsOnly = true,
       ordinal = 0

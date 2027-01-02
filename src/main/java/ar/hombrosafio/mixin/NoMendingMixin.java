@@ -20,7 +20,7 @@ public abstract class NoMendingMixin {
    private Object2IntOpenHashMap<Holder<Enchantment>> enchantments;
 
    @Inject(method = "<init>", at = @At("RETURN"))
-   private void hs$removeMending(Object2IntOpenHashMap<Holder<Enchantment>> entries, CallbackInfo ci) {
+   private void hs$removeMending(Object2IntOpenHashMap<Holder<Enchantment>> entries, boolean tooltip, CallbackInfo ci) {
       if (Feature.SIN_MENDING.on()) {
          this.enchantments.keySet().removeIf(enchantment -> enchantment.is(Enchantments.MENDING));
       }

@@ -22,7 +22,7 @@ public final class PrimitivePoisonEffect extends MobEffect {
          P.hurtServer(entity, level, entity.damageSources().magic(), Math.min(2.0F, entity.getHealth() - 1.0F));
       }
 
-      level.sendParticles(
+      ar.hombrosafio.compat.P.sendParticles(level, 
          ar.hombrosafio.compat.P.polvo(11292637, 0.65F),
          entity.getX(),
          entity.getY() + entity.getBbHeight() * 0.55,

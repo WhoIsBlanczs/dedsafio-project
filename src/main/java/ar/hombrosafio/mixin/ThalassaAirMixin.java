@@ -53,11 +53,4 @@ public abstract class ThalassaAirMixin {
       return !OxygenTanks.harsh(who) && (Boolean)original.call(new Object[]{who});
    }
 
-   @WrapOperation(
-      method = "baseTick",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/effect/MobEffectUtil;shouldEffectsRefillAirsupply(Lnet/minecraft/world/entity/LivingEntity;)Z")
-   )
-   private boolean hs$noEffectRefill(LivingEntity who, Operation<Boolean> original) {
-      return !OxygenTanks.harsh(who) && (Boolean)original.call(new Object[]{who});
-   }
 }

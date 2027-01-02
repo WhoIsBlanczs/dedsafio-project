@@ -24,7 +24,7 @@ public class LimboCraftAccessMixin {
    @Inject(method = "slotChangedCraftingGrid", at = @At("HEAD"), cancellable = true)
    private static void limbo$craft(
       AbstractContainerMenu menu,
-      ServerLevel level,
+      net.minecraft.world.level.Level level,
       Player player,
       CraftingContainer input,
       ResultContainer result,

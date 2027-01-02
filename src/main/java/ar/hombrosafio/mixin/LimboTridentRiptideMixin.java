@@ -49,16 +49,16 @@ public abstract class LimboTridentRiptideMixin {
    }
 
    @Inject(method = "use", at = @At("HEAD"), cancellable = true)
-   private void hs$startRiptide(Level level, Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
+   private void hs$startRiptide(Level level, Player player, InteractionHand hand, CallbackInfoReturnable<net.minecraft.world.InteractionResultHolder<ItemStack>> cir) {
       if (hs$limboBlocksRiptide(player.getItemInHand(hand), level, player)) {
-         cir.setReturnValue(InteractionResult.FAIL);
+         cir.setReturnValue(net.minecraft.world.InteractionResultHolder.fail(player.getItemInHand(hand)));
       }
    }
 
    @Inject(method = "releaseUsing", at = @At("HEAD"), cancellable = true)
-   private void hs$releaseRiptide(ItemStack stack, Level level, LivingEntity entity, int remaining, CallbackInfoReturnable<Boolean> cir) {
+   private void hs$releaseRiptide(ItemStack stack, Level level, LivingEntity entity, int remaining, org.spongepowered.asm.mixin.injection.callback.CallbackInfo cir) {
       if (entity instanceof Player player && hs$limboBlocksRiptide(stack, level, player)) {
-         cir.setReturnValue(false);
+         cir.cancel();
       }
    }
 }
