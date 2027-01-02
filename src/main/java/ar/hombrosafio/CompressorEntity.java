@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
 import ar.hombrosafio.jurasico.JurassicContent;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -22,8 +24,6 @@ import net.minecraft.world.item.crafting.RecipeManager.CachedCheck;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 public final class CompressorEntity extends BlockEntity {
    final NonNullList<ItemStack> items = NonNullList.withSize(3, ItemStack.EMPTY);

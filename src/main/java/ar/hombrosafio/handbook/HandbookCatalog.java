@@ -1,5 +1,7 @@
 package ar.hombrosafio.handbook;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.server.packs.resources.ResourceManager.Empty;
 import ar.hombrosafio.handbook.HandbookPayload.RecipeInfo;
 import ar.hombrosafio.limbo.LimboAccess;
 import java.util.ArrayList;
@@ -22,7 +24,6 @@ import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 import net.minecraft.world.item.crafting.display.SmithingRecipeDisplay;
 import net.minecraft.world.item.crafting.display.StonecutterRecipeDisplay;
-import net.minecraft.world.item.crafting.display.SlotDisplay.Empty;
 import net.minecraft.world.level.Level;
 
 public final class HandbookCatalog {
@@ -266,7 +267,7 @@ public final class HandbookCatalog {
             if (!previews.isEmpty()) {
                ResourceLocation key = ResourceLocation.tryParse(idx);
                if (key != null) {
-                  Item item = (Item)BuiltInRegistries.ITEM.getValue(key);
+                  Item item = (Item)P.getValue(BuiltInRegistries.ITEM, key);
                   if (item != null && !item.getDefaultInstance().isEmpty()) {
                      entries.add(
                         new HandbookCatalog.Entry(
@@ -279,8 +280,8 @@ public final class HandbookCatalog {
          }
       );
       entries.sort(
-         Comparator.comparingInt(entry -> rank(entry.id())[0])
-            .thenComparingInt(entry -> rank(entry.id())[1])
+         Comparator.comparingInt(entry -> rank(P.id(entry))[0])
+            .thenComparingInt(entry -> rank(P.id(entry))[1])
             .thenComparing(entry -> entry.item().getHoverName().getString(), String.CASE_INSENSITIVE_ORDER)
             .thenComparing(HandbookCatalog.Entry::id)
       );

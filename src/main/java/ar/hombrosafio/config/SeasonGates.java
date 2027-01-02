@@ -1,5 +1,6 @@
 package ar.hombrosafio.config;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.ModeratorAccess;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -16,7 +17,7 @@ public final class SeasonGates {
 
    public static void tellClosed(Player player, Feature feature) {
       if (player instanceof ServerPlayer p) {
-         p.sendOverlayMessage(Component.literal(feature.title + ": todavía no está disponible.").withStyle(ChatFormatting.RED));
+         P.sendOverlayMessage(p, Component.literal(feature.title + ": todavía no está disponible.").withStyle(ChatFormatting.RED));
       }
    }
 }

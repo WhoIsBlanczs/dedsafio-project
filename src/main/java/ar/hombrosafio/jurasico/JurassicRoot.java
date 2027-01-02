@@ -1,8 +1,11 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
+import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
@@ -19,8 +22,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 public final class JurassicRoot extends Entity implements GeoEntity {
    private static final EntityDataAccessor<Integer> AGE = SynchedEntityData.defineId(JurassicRoot.class, EntityDataSerializers.INT);
@@ -89,7 +90,7 @@ public final class JurassicRoot extends Entity implements GeoEntity {
             }
 
             for (Player p : l.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(0.65, 0.2, 0.65), px -> !px.isCreative() && !px.isSpectator())) {
-               p.hurtServer(l, this.damageSources().magic(), this.poison ? 3.0F : 9.0F);
+               P.hurtServer(p, l, this.damageSources().magic(), this.poison ? 3.0F : 9.0F);
                if (this.poison) {
                   p.addEffect(new MobEffectInstance(JurassicContent.POISON, 100));
                } else {
@@ -106,13 +107,13 @@ public final class JurassicRoot extends Entity implements GeoEntity {
       }
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag o$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag o$) {
       ValueOutput o = new ValueOutput(o$, this.registryAccess());
       o.putInt("Elapsed", this.elapsed);
       o.putBoolean("Poison", this.poison);
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag i$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag i$) {
       ValueInput i = new ValueInput(i$, this.registryAccess());
       this.elapsed = i.getIntOr("Elapsed", 0);
       this.poison = i.getBooleanOr("Poison", false);

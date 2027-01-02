@@ -29,7 +29,7 @@ public final class RouletteBreak {
    }
 
    public static void register() {
-      PayloadTypeRegistry.clientboundPlay().register(RouletteBreak.Payload.TYPE, RouletteBreak.Payload.CODEC);
+      PayloadTypeRegistry.playS2C().register(RouletteBreak.Payload.TYPE, RouletteBreak.Payload.CODEC);
       ServerPlayConnectionEvents.JOIN.register((Join)(handler, sender, server) -> {
          if (active()) {
             send(handler.player);

@@ -1,5 +1,6 @@
 package ar.hombrosafio.limbo;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.HeartItems;
 import ar.hombrosafio.Hombrosafio;
 import ar.hombrosafio.RouletteRevilMoment;
@@ -83,7 +84,7 @@ public final class LimboHearts {
          Reference<DamageType> type = p.registryAccess()
             .lookupOrThrow(Registries.DAMAGE_TYPE)
             .getOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, Limbo.id("revil_limbo_water")));
-         p.hurtServer(p.level(), new DamageSource(type), 6.0F);
+         P.hurtServer(p, p.level(), new DamageSource(type), 6.0F);
       } else {
          drain(p);
       }
@@ -96,7 +97,7 @@ public final class LimboHearts {
          if (!(delta <= 0.0)) {
             DamageSource source = p.damageSources().magic();
             float amount = Math.min(2.0F, Math.max(0.0F, p.getHealth() - 1.0F));
-            boolean hurt = amount > 0.0F && p.hurtServer(p.level(), source, amount);
+            boolean hurt = amount > 0.0F && P.hurtServer(p, p.level(), source, amount);
             if (!hurt) {
                p.level().broadcastDamageEvent(p, source);
                p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.PLAYER_HURT, SoundSource.PLAYERS, 0.6F, 1.0F);

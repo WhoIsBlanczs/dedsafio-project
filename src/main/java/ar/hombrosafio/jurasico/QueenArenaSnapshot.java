@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
 import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.CopyOption;
 import java.nio.file.Files;
@@ -34,7 +35,7 @@ public final class QueenArenaSnapshot {
          .getWorldPath(LevelResource.ROOT)
          .resolve("hombrosafio/queen-arena-snapshots")
          .resolve(id)
-         .resolve("c_" + chunk.x() + "_" + chunk.z() + ".nbt");
+         .resolve("c_" + chunk.x + "_" + chunk.z + ".nbt");
    }
 
    public static boolean exists(ServerLevel level, String id, ChunkPos chunk) {
@@ -71,9 +72,9 @@ public final class QueenArenaSnapshot {
          CompoundTag tag = new CompoundTag();
          tag.putInt("Version", 1);
          tag.putLong("Seed", level.getSeed());
-         tag.putString("Dimension", level.dimension().identifier().toString());
+         tag.putString("Dimension", level.dimension().location().toString());
          tag.putIntArray("Center", new int[]{center.getX(), center.getY(), center.getZ()});
-         tag.putIntArray("Chunk", new int[]{chunk.x(), chunk.z()});
+         tag.putIntArray("Chunk", new int[]{chunk.x, chunk.z});
          tag.putInt("MinY", min);
          ListTag list = new ListTag();
          palette.keySet().forEach(s -> list.add(NbtUtils.writeBlockState(s)));
@@ -100,13 +101,13 @@ public final class QueenArenaSnapshot {
    public static QueenArenaSnapshot.Contents read(ServerLevel level, BlockPos center, String id, ChunkPos chunk) {
       try {
          CompoundTag d = NbtIo.readCompressed(path(level, id, chunk), NbtAccounter.create(16777216L));
-         if (d.getIntOr("Version", 0) == 1
-            && d.getLongOr("Seed", 0L) == level.getSeed()
-            && d.getStringOr("Dimension", "").equals(level.dimension().identifier().toString())
+         if (P.getIntOr(d, "Version", 0) == 1
+            && P.getLongOr(d, "Seed", 0L) == level.getSeed()
+            && P.getStringOr(d, "Dimension", "").equals(level.dimension().location().toString())
             && Arrays.equals((int[])d.getIntArray("Center").orElseThrow(), new int[]{center.getX(), center.getY(), center.getZ()})
-            && Arrays.equals((int[])d.getIntArray("Chunk").orElseThrow(), new int[]{chunk.x(), chunk.z()})
-            && d.getIntOr("MinY", Integer.MIN_VALUE) == QueenArena.minY(center)) {
-            ListTag entries = d.getListOrEmpty("Palette");
+            && Arrays.equals((int[])d.getIntArray("Chunk").orElseThrow(), new int[]{chunk.x, chunk.z})
+            && P.getIntOr(d, "MinY", Integer.MIN_VALUE) == QueenArena.minY(center)) {
+            ListTag entries = P.getListOrEmpty(d, "Palette");
             BlockState[] palette = new BlockState[entries.size()];
             int n = 0;
 
@@ -115,7 +116,7 @@ public final class QueenArenaSnapshot {
                   throw new IllegalStateException("Paleta inválida");
                }
 
-               ResourceLocation name = ResourceLocation.parse(tag.getStringOr("id", ""));
+               ResourceLocation name = ResourceLocation.parse(P.getStringOr(tag, "id", ""));
                if (!BuiltInRegistries.BLOCK.containsKey(name)) {
                   throw new IllegalStateException("Falta el bloque " + name);
                }

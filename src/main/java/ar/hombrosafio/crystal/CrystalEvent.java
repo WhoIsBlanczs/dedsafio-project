@@ -1,5 +1,8 @@
 package ar.hombrosafio.crystal;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.world.entity.monster.Zombie;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.ModeratorAccess;
 import ar.hombrosafio.SpawnProtection;
 import ar.hombrosafio.config.Feature;
@@ -68,7 +71,6 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.BossEvent.BossBarOverlay;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -78,7 +80,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Vex;
-import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -168,8 +169,8 @@ public final class CrystalEvent {
          Zombie.createAttributes().add(Attributes.MAX_HEALTH, 58.0).add(Attributes.ATTACK_DAMAGE, limbo(5.0F)).add(Attributes.SPAWN_REINFORCEMENTS_CHANCE, 0.0)
       );
       GIANT = entity("crystal_giant", Builder.of(CrystalGiant::new, MobCategory.MISC).sized(7.0F, 20.0F).noSummon().fireImmune());
-      PayloadTypeRegistry.clientboundPlay().register(CrystalEvent.Sky.TYPE, CrystalEvent.Sky.CODEC);
-      PayloadTypeRegistry.clientboundPlay().register(CrystalEvent.Listed.TYPE, CrystalEvent.Listed.CODEC);
+      PayloadTypeRegistry.playS2C().register(CrystalEvent.Sky.TYPE, CrystalEvent.Sky.CODEC);
+      PayloadTypeRegistry.playS2C().register(CrystalEvent.Listed.TYPE, CrystalEvent.Listed.CODEC);
       ServerLifecycleEvents.SERVER_STARTED.register(CrystalEvent::clearLeftovers);
       ServerLifecycleEvents.SERVER_STOPPING.register((ServerStopping)server -> {
          if (color != null) {
@@ -278,7 +279,7 @@ public final class CrystalEvent {
 
    private static <T extends Entity> EntityType<T> entity(String name, Builder<T> builder) {
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id(name));
-      return (EntityType<T>)Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.clientTrackingRange(10).build(key));
+      return (EntityType<T>)P.build(Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.clientTrackingRange(10), key));
    }
 
    private static int say(CommandSourceStack source, String text) {
@@ -619,7 +620,7 @@ public final class CrystalEvent {
             CrystalGiant giant = (CrystalGiant)GIANT.create(level, EntitySpawnReason.EVENT);
             if (giant != null) {
                giant.setup(g.id, color, g.seed, g.lean, g.yaw);
-               giant.snapTo(g.x + 0.5, g.y, g.z + 0.5, g.yaw, 0.0F);
+               P.snapTo(giant, g.x + 0.5, g.y, g.z + 0.5, g.yaw, 0.0F);
                if (level.addFreshEntity(giant)) {
                   g.body = giant.getUUID();
                }
@@ -702,7 +703,7 @@ public final class CrystalEvent {
                      return;
                   }
 
-                  mob.snapTo(x + 0.5, y + (type != WISP && type != NAUTILUS ? 0 : 3), z + 0.5, random.nextFloat() * 360.0F, 0.0F);
+                  P.snapTo(mob, x + 0.5, y + (type != WISP && type != NAUTILUS ? 0 : 3), z + 0.5, random.nextFloat() * 360.0F, 0.0F);
                   if (level.noCollision(mob) || type == WISP) {
                      CrystalMob crystal = (CrystalMob)mob;
                      crystal.setColor(color.ordinal());

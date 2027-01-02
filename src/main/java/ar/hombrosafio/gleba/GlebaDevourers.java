@@ -1,5 +1,9 @@
 package ar.hombrosafio.gleba;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.TooltipDisplay;
+import ar.hombrosafio.compat.EntitySpawnReason;
+import ar.hombrosafio.compat.Permissions;
 import ar.hombrosafio.HombrosafioCommandAccess;
 import ar.hombrosafio.space.Spaceflight;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -24,8 +28,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.permissions.Permissions;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.EntityType.Builder;
@@ -37,7 +39,6 @@ import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -47,18 +48,18 @@ public final class GlebaDevourers {
    public static Item EGG;
 
    public static void register() {
-      PayloadTypeRegistry.clientboundPlay().register(DevourerGrabPayload.TYPE, DevourerGrabPayload.CODEC);
-      PayloadTypeRegistry.serverboundPlay().register(DevourerEscapePayload.TYPE, DevourerEscapePayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(DevourerGrabPayload.TYPE, DevourerGrabPayload.CODEC);
+      PayloadTypeRegistry.playC2S().register(DevourerEscapePayload.TYPE, DevourerEscapePayload.CODEC);
       ServerPlayNetworking.registerGlobalReceiver(DevourerEscapePayload.TYPE, (packet, context) -> context.server().execute(() -> {
          if (context.player().getVehicle() instanceof GlebaDevourer boss) {
             boss.pressEscape(context.player(), packet);
          }
       }));
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Spaceflight.id("gleba_devourer"));
-      TYPE = (EntityType<GlebaDevourer>)Registry.register(
+      TYPE = (EntityType<GlebaDevourer>)P.build(Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(GlebaDevourer::new, MobCategory.MONSTER).sized(3.6F, 3.7F).eyeHeight(3.15F).clientTrackingRange(12).updateInterval(2).build(key)
+         Builder.of(GlebaDevourer::new, MobCategory.MONSTER).sized(3.6F, 3.7F).eyeHeight(3.15F).clientTrackingRange(12).updateInterval(2), key)
       );
       FabricDefaultAttributeRegistry.register(TYPE, GlebaDevourer.attributes());
       ResourceKey<Item> core = ResourceKey.create(Registries.ITEM, Spaceflight.id("gleba_heart"));
@@ -86,7 +87,7 @@ public final class GlebaDevourers {
 
    private static LiteralArgumentBuilder<CommandSourceStack> command() {
       return (LiteralArgumentBuilder<CommandSourceStack>)((LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal("devorador_gleba")
-               .requires(s -> s.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)))
+               .requires(s -> P.permissions(s).hasPermission(Permissions.COMMANDS_GAMEMASTER)))
             .executes(
                c -> summon(
                   (CommandSourceStack)c.getSource(),
@@ -127,7 +128,7 @@ public final class GlebaDevourers {
       } else if (level.addFreshEntity(boss) && !boss.isRemoved()) {
          BlockPos p = BlockPos.containing(pos);
          MutableComponent message = Component.literal(
-               "¡El Devorador de Gleba ha despertado! X: " + p.getX() + " Y: " + p.getY() + " Z: " + p.getZ() + " [" + level.dimension().identifier() + "]."
+               "¡El Devorador de Gleba ha despertado! X: " + p.getX() + " Y: " + p.getY() + " Z: " + p.getZ() + " [" + level.dimension().location() + "]."
             )
             .withStyle(new ChatFormatting[]{ChatFormatting.DARK_RED, ChatFormatting.BOLD});
          level.getServer().getPlayerList().broadcastSystemMessage(message, false);

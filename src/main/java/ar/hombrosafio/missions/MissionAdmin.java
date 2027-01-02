@@ -1,5 +1,7 @@
 package ar.hombrosafio.missions;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.Util;
 import ar.hombrosafio.ModeratorAccess;
 import ar.hombrosafio.auction.AuctionMoney;
 import ar.hombrosafio.missions.DailyMissionData.Claim;
@@ -26,7 +28,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Util;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -342,8 +343,8 @@ public final class MissionAdmin {
    }
 
    static void register() {
-      PayloadTypeRegistry.clientboundPlay().register(MissionAdmin.Snapshot.TYPE, MissionAdmin.Snapshot.CODEC);
-      PayloadTypeRegistry.serverboundPlay().register(MissionAdmin.Action.TYPE, MissionAdmin.Action.CODEC);
+      PayloadTypeRegistry.playS2C().register(MissionAdmin.Snapshot.TYPE, MissionAdmin.Snapshot.CODEC);
+      PayloadTypeRegistry.playC2S().register(MissionAdmin.Action.TYPE, MissionAdmin.Action.CODEC);
       ServerPlayNetworking.registerGlobalReceiver(
          MissionAdmin.Action.TYPE, (payload, context) -> context.server().execute(() -> handle(context.player(), payload))
       );
@@ -365,12 +366,12 @@ public final class MissionAdmin {
 
    private static void handle(ServerPlayer player, MissionAdmin.Action a) {
       if (!allowed(player)) {
-         LOG.info("{} pidió '{}' en el menú de misiones sin permiso de admin", player.getGameProfile().name(), a.action());
+         P.name(LOG.info("{} pidió '{}' en el menú de misiones sin permiso de admin", player.getGameProfile()), a.action());
       } else {
          long now = Util.getMillis();
          Long last = (Long)LAST_ACTION.put(player.getUUID(), now);
          if (last != null && now - last < 100L && !a.action().equals("refresh")) {
-            LOG.info("{}: '{}' rechazada por clics muy seguidos", player.getGameProfile().name(), a.action());
+            P.name(LOG.info("{}: '{}' rechazada por clics muy seguidos", player.getGameProfile()), a.action());
             send(player, false, MissionAdmin.Result.fail("Más despacio."), 0);
          } else {
             MinecraftServer server = player.level().getServer();
@@ -454,7 +455,7 @@ public final class MissionAdmin {
                      MissionAdmin.Result var17 = MissionAdmin.Result.fail("Para editar premios necesitás OP y estar en creativo.");
                      yield var17;
                   } else if (MissionRewards.openEditor(player, null, m.id())) {
-                     LoggerFactory.getLogger("MissionAdmin").info("{} abrió los premios de la misión {}", player.getGameProfile().name(), m.day());
+                     LoggerFactory.getLogger("MissionAdmin").info("{} abrió los premios de la misión {}", player.getGameProfile()), m.day());
                      Object var18 = null;
                      yield var18;
                   } else {
@@ -469,13 +470,13 @@ public final class MissionAdmin {
             };
             if (result != null) {
                if (a.action().equals("open")) {
-                  LOG.info("{} abrió el menú de misiones", player.getGameProfile().name());
+                  P.name(LOG.info("{} abrió el menú de misiones", player.getGameProfile()));
                }
 
                if (result.ok() && !result.message().isEmpty()) {
-                  LOG.info("{}: {} (misión {})", new Object[]{player.getGameProfile().name(), a.action(), a.number()});
+                  P.name(LOG.info("{}: {} (misión {})", new Object[]{player.getGameProfile()), a.action(), a.number()});
                } else if (!result.ok()) {
-                  LOG.info("{}: '{}' no se pudo: {}", new Object[]{player.getGameProfile().name(), a.action(), result.message()});
+                  P.name(LOG.info("{}: '{}' no se pudo: {}", new Object[]{player.getGameProfile()), a.action(), result.message()});
                }
 
                send(player, a.action().equals("open"), result, focus);
@@ -635,4 +636,4 @@ public final class MissionAdmin {
          return TYPE;
       }
    }
-}
+}P.name(

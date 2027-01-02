@@ -1,13 +1,13 @@
 package ar.hombrosafio.limbo.leviatan;
 
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
 import net.minecraft.network.syncher.SynchedEntityData.Builder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 public final class LeviatanPart extends Entity {
    public static final float BONUS = 1.0F;
@@ -51,11 +51,11 @@ public final class LeviatanPart extends Entity {
    protected void defineSynchedData(Builder builder) {
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
       ValueOutput output = new ValueOutput(output$, this.registryAccess());
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
       ValueInput input = new ValueInput(input$, this.registryAccess());
    }
 }

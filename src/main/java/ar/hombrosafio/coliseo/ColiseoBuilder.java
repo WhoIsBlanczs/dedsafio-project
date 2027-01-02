@@ -1,5 +1,6 @@
 package ar.hombrosafio.coliseo;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.Hombrosafio;
 import ar.hombrosafio.ModeratorAccess;
 import ar.hombrosafio.Sanctuary.Data;
@@ -275,7 +276,7 @@ public final class ColiseoBuilder {
       }
 
       BlockPos f = plan.floor;
-      player.teleportTo(server == null ? player.level() : server.overworld(), f.getX() + 0.5, f.getY() + 1, f.getZ() + 30.5, Set.of(), 180.0F, 0.0F, true);
+      P.teleportTo(player, server == null ? player.level() : server.overworld(), f.getX() + 0.5, f.getY() + 1, f.getZ() + 30.5, Set.of(), 180.0F, 0.0F, true);
       player.fallDistance = 0.0;
       return "Coliseo.";
    }
@@ -317,7 +318,7 @@ public final class ColiseoBuilder {
                && b.getX() <= plan.shaftX
                && b.getZ() >= plan.shaftZ - 7
                && b.getZ() <= plan.shaftZ - 6) {
-               player.teleportTo(level, player.getX(), plan.roomFloor + 1, player.getZ(), Set.of(), player.getYRot(), player.getXRot(), true);
+               P.teleportTo(player, level, player.getX(), plan.roomFloor + 1, player.getZ(), Set.of(), player.getYRot(), player.getXRot(), true);
             }
          }
       }
@@ -420,9 +421,9 @@ public final class ColiseoBuilder {
       ServerLevel level = current.level;
       ChunkPos chunk = current.position();
       if (!current.loaded) {
-         level.getChunkSource().addTicketWithRadius(TICKET, chunk, 1);
+         level.getChunkSource(), TICKET, chunk, 1);
          current.loaded = true;
-         level.getChunk(chunk.x(), chunk.z());
+         level.getChunk(chunk.x, chunk.z);
          ColiseoBuilder.Snapshot.capture(level, plan, backup, chunk);
          if (current.mode == ColiseoBuilder.Mode.RESTORE) {
             current.restored = ColiseoBuilder.Snapshot.read(level, plan, backup, chunk);
@@ -550,7 +551,7 @@ public final class ColiseoBuilder {
 
    private static void release() {
       if (job != null && job.loaded) {
-         job.level.getChunkSource().removeTicketWithRadius(TICKET, job.position(), 1);
+         job.level.getChunkSource(), TICKET, job.position(), 1);
       }
    }
 
@@ -680,7 +681,7 @@ public final class ColiseoBuilder {
             .getWorldPath(LevelResource.ROOT)
             .resolve("hombrosafio/coliseo-snapshots")
             .resolve(id)
-            .resolve("c_" + chunk.x() + "_" + chunk.z() + ".nbt");
+            .resolve("c_" + chunk.x + "_" + chunk.z + ".nbt");
       }
 
       static void capture(ServerLevel level, ColiseoPlan plan, String id, ChunkPos chunk) {
@@ -719,7 +720,7 @@ public final class ColiseoBuilder {
             tag.putInt("Version", 1);
             tag.putLong("Seed", level.getSeed());
             tag.putIntArray("Plan", new int[]{plan.floor.getX(), plan.floor.getY(), plan.floor.getZ(), plan.roomFloor});
-            tag.putIntArray("Chunk", new int[]{chunk.x(), chunk.z()});
+            tag.putIntArray("Chunk", new int[]{chunk.x, chunk.z});
             ListTag list = new ListTag();
             palette.keySet().forEach(s -> list.add(NbtUtils.writeBlockState(s)));
             tag.put("Palette", list);
@@ -745,11 +746,11 @@ public final class ColiseoBuilder {
       static ColiseoBuilder.Snapshot read(ServerLevel level, ColiseoPlan plan, String id, ChunkPos chunk) {
          try {
             CompoundTag d = NbtIo.readCompressed(path(level, id, chunk), NbtAccounter.create(67108864L));
-            if (d.getIntOr("Version", 0) == 1
-               && d.getLongOr("Seed", 0L) == level.getSeed()
+            if (P.getIntOr(d, "Version", 0) == 1
+               && P.getLongOr(d, "Seed", 0L) == level.getSeed()
                && Arrays.equals((int[])d.getIntArray("Plan").orElseThrow(), new int[]{plan.floor.getX(), plan.floor.getY(), plan.floor.getZ(), plan.roomFloor})
-               && Arrays.equals((int[])d.getIntArray("Chunk").orElseThrow(), new int[]{chunk.x(), chunk.z()})) {
-               ListTag entries = d.getListOrEmpty("Palette");
+               && Arrays.equals((int[])d.getIntArray("Chunk").orElseThrow(), new int[]{chunk.x, chunk.z})) {
+               ListTag entries = P.getListOrEmpty(d, "Palette");
                BlockState[] palette = new BlockState[entries.size()];
                int n = 0;
 
@@ -771,9 +772,9 @@ public final class ColiseoBuilder {
 
                HashMap<Long, CompoundTag> entities = new HashMap();
 
-               for (Tag entry : d.getListOrEmpty("Entities")) {
+               for (Tag entry : P.getListOrEmpty(d, "Entities")) {
                   if (entry instanceof CompoundTag t) {
-                     entities.put(t.getLongOr("Pos", 0L), t.getCompoundOrEmpty("Data"));
+                     entities.put(P.getLongOr(t, "Pos", 0L), P.getCompoundOrEmpty(t, "Data"));
                   }
                }
 
@@ -808,7 +809,7 @@ public final class ColiseoBuilder {
       }
 
       static void emptyContainers(ServerLevel level, ColiseoPlan plan, ChunkPos chunk) {
-         for (BlockEntity entity : List.copyOf(level.getChunk(chunk.x(), chunk.z()).getBlockEntities().values())) {
+         for (BlockEntity entity : List.copyOf(level.getChunk(chunk.x, chunk.z).getBlockEntities().values())) {
             BlockPos pos = entity.getBlockPos();
             if (entity instanceof Container container && plan.contains(pos.getX(), pos.getY(), pos.getZ())) {
                container.clearContent();
@@ -816,4 +817,4 @@ public final class ColiseoBuilder {
          }
       }
    }
-}
+}P.removeTicketWithRadius(P.addTicketWithRadius(

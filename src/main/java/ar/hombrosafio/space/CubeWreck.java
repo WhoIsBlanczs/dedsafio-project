@@ -1,5 +1,7 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.Util;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectIterator;
@@ -50,7 +52,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Util;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -170,7 +171,7 @@ public final class CubeWreck {
       level.getChunk(x >> 4, z >> 4);
       int ground = ground(level, x, z);
       job = new CubeWreck.Job(level, x, z, ground, level.getRandom().nextLong(), source);
-      level.getChunkSource().addTicketWithRadius(TICKET, job.chunk(), 10);
+      level.getChunkSource(), TICKET, job.chunk(), 10);
       return "Un Cubo Phora caído se está estrellando en " + x + " " + ground + " " + z + ". Tarda unos segundos; avisa cuando termina.";
    }
 
@@ -181,7 +182,7 @@ public final class CubeWreck {
 
       level.getChunk(x >> 4, z >> 4);
       job = new CubeWreck.Job(level, x, z, ground(level, x, z), seed, null);
-      level.getChunkSource().addTicketWithRadius(TICKET, job.chunk(), 10);
+      level.getChunkSource(), TICKET, job.chunk(), 10);
       CubeWreck.Job current = job;
 
       while (job != null) {
@@ -209,7 +210,7 @@ public final class CubeWreck {
          return "No se pudo leer la copia del terreno: " + e.getMessage();
       }
 
-      level.getChunkSource().addTicketWithRadius(TICKET, undo.chunk, 10);
+      level.getChunkSource(), TICKET, undo.chunk, 10);
       return "Deshaciendo el Cubo Phora caído de " + undo.chunk.getMiddleBlockX() + " " + undo.chunk.getMiddleBlockZ() + ": vuelve el terreno de antes.";
    }
 
@@ -278,7 +279,7 @@ public final class CubeWreck {
                decor(j, plan);
                save(j);
                j.result = new CubeWreck.Result(j.center(), j.ground, plan.chests, j.before.size());
-               j.level.getChunkSource().removeTicketWithRadius(TICKET, j.chunk(), 10);
+               j.level.getChunkSource(), TICKET, j.chunk(), 10);
                job = null;
                BlockPos c = j.center();
 
@@ -305,7 +306,7 @@ public final class CubeWreck {
                }
          }
       } catch (RuntimeException e) {
-         j.level.getChunkSource().removeTicketWithRadius(TICKET, j.chunk(), 10);
+         j.level.getChunkSource(), TICKET, j.chunk(), 10);
          job = null;
 
          try {
@@ -329,7 +330,7 @@ public final class CubeWreck {
    static int ground(ServerLevel level, int x, int z) {
       MutableBlockPos p = new MutableBlockPos(x, level.getHeight(Types.WORLD_SURFACE, x, z) - 1, z);
 
-      while (p.getY() > level.getMinY()) {
+      while (p.getY() > P.getMinY(level)) {
          BlockState s = level.getBlockState(p);
          if (!s.isAir()
             && !s.is(BlockTags.LOGS)
@@ -373,7 +374,7 @@ public final class CubeWreck {
          double t = r < 0.8
             ? bowl + raise
             : (r < 1.0 ? (1.0 - smooth((r - 0.8) / 0.2)) * (bowl + raise) + smooth((r - 0.8) / 0.2) * (ground + raise) : ground + raise);
-         int target = Math.max(l.getMinY() + 4, (int)Math.round(t) + (r < 1.1 && (h & 7L) == 0L ? ((h >> 3 & 1L) == 0L ? 1 : -1) : 0));
+         int target = Math.max(P.getMinY(l) + 4, (int)Math.round(t) + (r < 1.1 && (h & 7L) == 0L ? ((h >> 3 & 1L) == 0L ? 1 : -1) : 0));
 
          for (int y = Math.min(target, ground) + 1; y <= Math.max(top, ground); y++) {
             if (y > target) {
@@ -753,7 +754,7 @@ public final class CubeWreck {
          for (int k = 0; k < 4; k++) {
             BlockPos top = topOf(l, x + r.nextInt(3) - 1, z + r.nextInt(3) - 1);
             BlockState s = l.getBlockState(top);
-            if (!isCube(s) && s.isSolidRender()) {
+            if (!isCube(s) && P.isSolidRender(s)) {
                set(j, top, Blocks.NETHERRACK.defaultBlockState());
                if (l.getBlockState(top.above()).isAir()) {
                   set(j, top.above(), Blocks.FIRE.defaultBlockState());
@@ -769,7 +770,7 @@ public final class CubeWreck {
          double a = r.nextDouble() * Math.PI * 2.0;
          double d = placed < 5 ? r.nextDouble() * 30.0 : 42.0 + r.nextDouble() * 16.0;
          BlockPos top = topOf(l, j.x + (int)Math.round(Math.cos(a) * d), j.z + (int)Math.round(Math.sin(a) * d));
-         if (l.getBlockState(top).isSolidRender() && l.getBlockState(top.above()).isAir()) {
+         if P.isSolidRender((l.getBlockState(top)) && l.getBlockState(top.above()).isAir()) {
             set(j, top.above(), smoke);
             placed++;
          }
@@ -791,7 +792,7 @@ public final class CubeWreck {
 
    private static void set(CubeWreck.Job j, BlockPos p, BlockState s) {
       ServerLevel l = j.level;
-      if (p.getY() >= l.getMinY() + 2 && p.getY() <= l.getMaxY()) {
+      if (p.getY() >= P.getMinY(l) + 2 && p.getY() <= P.getMaxY(l)) {
          BlockState old = l.getBlockState(p);
          if (old != s && !old.is(Blocks.BEDROCK)) {
             long key = p.asLong();
@@ -901,11 +902,11 @@ public final class CubeWreck {
 
    private static CubeWreck.Undo read(ServerLevel level, Path file) throws Exception {
       CompoundTag d = NbtIo.readCompressed(file, NbtAccounter.create(268435456L));
-      if (d.getIntOr("Version", 0) != 1) {
+      if (P.getIntOr(d, "Version", 0) != 1) {
          throw new IllegalStateException("versión desconocida");
       }
 
-      ListTag entries = d.getListOrEmpty("Palette");
+      ListTag entries = P.getListOrEmpty(d, "Palette");
       BlockState[] palette = new BlockState[entries.size()];
       int n = 0;
 
@@ -931,9 +932,9 @@ public final class CubeWreck {
 
       HashMap<Long, CompoundTag> entities = new HashMap();
 
-      for (Tag e : d.getListOrEmpty("Entities")) {
+      for (Tag e : P.getListOrEmpty(d, "Entities")) {
          if (e instanceof CompoundTag t) {
-            entities.put(t.getLongOr("Pos", 0L), t.getCompoundOrEmpty("Data"));
+            entities.put(P.getLongOr(t, "Pos", 0L), P.getCompoundOrEmpty(t, "Data"));
          }
       }
 
@@ -973,14 +974,14 @@ public final class CubeWreck {
       }
 
       if (u.index >= u.pos.length) {
-         l.getChunkSource().removeTicketWithRadius(TICKET, u.chunk, 10);
+         l.getChunkSource(), TICKET, u.chunk, 10);
          undo = null;
          AABB box = new AABB(
             u.chunk.getMiddleBlockX() - 130,
-            l.getMinY(),
+            P.getMinY(l),
             u.chunk.getMiddleBlockZ() - 130,
             u.chunk.getMiddleBlockX() + 130,
-            l.getMaxY(),
+            P.getMaxY(l),
             u.chunk.getMiddleBlockZ() + 130
          );
 
@@ -1128,4 +1129,4 @@ public final class CubeWreck {
          this.chunk = chunk;
       }
    }
-}
+}P.removeTicketWithRadius(P.removeTicketWithRadius(P.removeTicketWithRadius(P.addTicketWithRadius(P.addTicketWithRadius(P.addTicketWithRadius(

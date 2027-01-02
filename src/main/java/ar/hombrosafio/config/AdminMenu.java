@@ -51,8 +51,8 @@ public final class AdminMenu {
          ResourceLocation.fromNamespaceAndPath("hombrosafio", "admin_config"),
          new ExtendedScreenHandlerType(AdminConfigMenu::new, AdminMenu.Snapshot.CODEC)
       );
-      PayloadTypeRegistry.clientboundPlay().register(AdminMenu.SyncPayload.TYPE, AdminMenu.SyncPayload.CODEC);
-      PayloadTypeRegistry.serverboundPlay().register(AdminMenu.ActionPayload.TYPE, AdminMenu.ActionPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(AdminMenu.SyncPayload.TYPE, AdminMenu.SyncPayload.CODEC);
+      PayloadTypeRegistry.playC2S().register(AdminMenu.ActionPayload.TYPE, AdminMenu.ActionPayload.CODEC);
       ServerPlayNetworking.registerGlobalReceiver(
          AdminMenu.ActionPayload.TYPE, (payload, context) -> context.server().execute(() -> handle(context.player(), payload))
       );

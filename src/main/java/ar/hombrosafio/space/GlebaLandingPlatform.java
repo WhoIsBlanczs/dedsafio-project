@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.SavedDataType;
 import ar.hombrosafio.gleba.GlebaResources;
 import ar.hombrosafio.space.GlebaTerrain.Column;
 import com.mojang.serialization.Codec;
@@ -20,7 +21,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 

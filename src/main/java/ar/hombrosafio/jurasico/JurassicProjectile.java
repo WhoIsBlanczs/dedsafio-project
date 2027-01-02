@@ -1,8 +1,10 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
@@ -11,7 +13,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
@@ -26,7 +27,7 @@ public final class JurassicProjectile extends ThrowableItemProjectile implements
    }
 
    protected Item getDefaultItem() {
-      return JurassicContent.item(JurassicEntities.name(this));
+      return JurassicContent.item(P.name(this));
    }
 
    protected void onHitEntity(EntityHitResult hit) {
@@ -82,7 +83,7 @@ public final class JurassicProjectile extends ThrowableItemProjectile implements
 
    public void registerControllers(ControllerRegistrar controllers) {
       controllers.add(
-         new AnimationController("flight", 0, test -> test.setAndContinue(RawAnimation.begin().thenLoop("animation." + JurassicEntities.name(this) + ".fly")))
+         new AnimationController("flight", 0, test -> test.setAndContinue(RawAnimation.begin().thenLoop("animation." + P.name(this) + ".fly")))
       );
    }
 

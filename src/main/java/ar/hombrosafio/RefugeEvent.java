@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.auth.AuthManager;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -166,7 +167,7 @@ public final class RefugeEvent {
          ServerLevel level = source.getServer().overworld();
          int x = player.blockPosition().getX();
          int z = player.blockPosition().getZ() + 12;
-         int y = level.getMinY();
+         int y = P.getMinY(level);
 
          for (int dx = -44; dx <= 44; dx += 6) {
             for (int dz = -4; dz <= 114; dz += 6) {
@@ -174,7 +175,7 @@ public final class RefugeEvent {
             }
          }
 
-         if (y + 43 < level.getMaxY()
+         if (y + 43 < P.getMaxY(level)
             && level.getWorldBorder().isWithinBounds(new BlockPos(x + -44, y, z + -4))
             && level.getWorldBorder().isWithinBounds(new BlockPos(x + 44, y, z + 114))) {
             state.x = x;

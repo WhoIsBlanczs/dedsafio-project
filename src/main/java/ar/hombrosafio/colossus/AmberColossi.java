@@ -1,5 +1,8 @@
 package ar.hombrosafio.colossus;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.EntitySpawnReason;
+import ar.hombrosafio.compat.Permissions;
 import ar.hombrosafio.HombrosafioCommandAccess;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import java.util.LinkedHashMap;
@@ -26,12 +29,10 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Unit;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.MobCategory;
@@ -77,10 +78,10 @@ public final class AmberColossi implements ModInitializer {
       }
 
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id("amber_colossus"));
-      TYPE = (EntityType<AmberColossus>)Registry.register(
+      TYPE = (EntityType<AmberColossus>)P.build(Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(AmberColossus::new, MobCategory.MONSTER).sized(2.4F, 3.5F).eyeHeight(2.9F).clientTrackingRange(12).build(key)
+         Builder.of(AmberColossus::new, MobCategory.MONSTER).sized(2.4F, 3.5F).eyeHeight(2.9F).clientTrackingRange(12), key)
       );
       FabricDefaultAttributeRegistry.register(TYPE, AmberColossus.attributes());
       ResourceKey<EntityType<?>> shot = ResourceKey.create(Registries.ENTITY_TYPE, id("amber_shard"));
@@ -132,7 +133,7 @@ public final class AmberColossi implements ModInitializer {
 
    private static LiteralArgumentBuilder<CommandSourceStack> command(String name) {
       return (LiteralArgumentBuilder<CommandSourceStack>)((LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal(name)
-               .requires(s -> s.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)))
+               .requires(s -> P.permissions(s).hasPermission(Permissions.COMMANDS_GAMEMASTER)))
             .executes(c -> summon((CommandSourceStack)c.getSource(), defaultPosition((CommandSourceStack)c.getSource()))))
          .then(Commands.argument("pos", Vec3Argument.vec3()).executes(c -> summon((CommandSourceStack)c.getSource(), Vec3Argument.getVec3(c, "pos"))));
    }
@@ -181,7 +182,7 @@ public final class AmberColossi implements ModInitializer {
                      + " Z: "
                      + base.getZ()
                      + " ["
-                     + level.dimension().identifier()
+                     + level.dimension().location()
                      + "]."
                )
                .withStyle(ChatFormatting.GOLD);

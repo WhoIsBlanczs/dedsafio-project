@@ -1,5 +1,7 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.TooltipDisplay;
 import java.util.function.Consumer;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.ModifyEntries;
@@ -27,7 +29,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item.TooltipContext;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -96,7 +97,7 @@ public final class OxygenTanks {
       if (!tank.isEmpty() && oxygen(tank) > 0) {
          tank.setDamageValue(tank.getDamageValue() + 1);
          if (oxygen(tank) == 0 && who instanceof Player p) {
-            p.sendOverlayMessage(Component.literal("¡Tanque de oxígeno vacío!").withStyle(ChatFormatting.RED));
+            P.sendOverlayMessage(p, Component.literal("¡Tanque de oxígeno vacío!").withStyle(ChatFormatting.RED));
             p.level().playSound(null, p.blockPosition(), (SoundEvent)SoundEvents.ITEM_BREAK.value(), SoundSource.PLAYERS, 0.6F, 1.6F);
          }
 

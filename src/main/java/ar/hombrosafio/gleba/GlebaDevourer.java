@@ -1,5 +1,10 @@
 package ar.hombrosafio.gleba;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
+import net.minecraft.client.player.Input;
+import net.minecraft.world.entity.animal.IronGolem;
 import ar.hombrosafio.auth.AuthManager;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -36,14 +41,10 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -371,7 +372,7 @@ public final class GlebaDevourer extends PathfinderMob {
          && player.distanceToSqr(this) <= 14.44
          && this.hasLineOfSight(player)) {
          this.entityData.set(LIFT_BASE, (float)Math.max(0.0, player.getY() - this.getY()));
-         if (player.startRiding(this, true, true)) {
+         if (P.startRiding(player, this, true, true)) {
             this.entityData.set(HELD, player.getId());
             player.setLastClientInput(Input.EMPTY);
             player.setShiftKeyDown(false);
@@ -401,7 +402,7 @@ public final class GlebaDevourer extends PathfinderMob {
 
             player.resetFallDistance();
             if (this.elapsed >= 40 && (this.elapsed - 40) % 25 == 0) {
-               player.hurtServer(level, this.damageSources().mobAttack(this), 18.0F);
+               P.hurtServer(player, level, this.damageSources().mobAttack(this), 18.0F);
                this.playSound(GlebaSounds.of(this, "grab"), 1.1F, 1.0F);
                particles(level, player.position().add(0.0, 0.9, 0.0), 10953794, 16, 0.3);
                if (!player.isAlive()) {
@@ -571,7 +572,7 @@ public final class GlebaDevourer extends PathfinderMob {
    }
 
    private boolean strike(ServerLevel level, LivingEntity victim, float damage, double strength, double lift) {
-      if (!victim.hurtServer(level, this.damageSources().mobAttack(this), damage)) {
+      if (!P.hurtServer(victim, level, this.damageSources().mobAttack(this), damage)) {
          return false;
       }
 
@@ -660,7 +661,7 @@ public final class GlebaDevourer extends PathfinderMob {
       return false;
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
       ValueOutput out = new ValueOutput(out$, this.registryAccess());
       super.addAdditionalSaveData(out$);
       out.putBoolean("GlebaFury", this.enraged());
@@ -668,7 +669,7 @@ public final class GlebaDevourer extends PathfinderMob {
       out.putBoolean("GlebaDying", this.dying);
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
       ValueInput in = new ValueInput(in$, this.registryAccess());
       super.readAdditionalSaveData(in$);
       this.entityData.set(FURY, in.getBooleanOr("GlebaFury", false));

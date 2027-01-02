@@ -11,7 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 public final class RoulettePreview {
    public static void register() {
-      PayloadTypeRegistry.clientboundPlay().register(RoulettePreviewPayload.TYPE, RoulettePreviewPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(RoulettePreviewPayload.TYPE, RoulettePreviewPayload.CODEC);
    }
 
    public static LiteralArgumentBuilder<CommandSourceStack> command() {

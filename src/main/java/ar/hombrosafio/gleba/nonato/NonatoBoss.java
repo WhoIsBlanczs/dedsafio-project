@@ -1,15 +1,19 @@
 package ar.hombrosafio.gleba.nonato;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
+import ar.hombrosafio.compat.EntitySpawnReason;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
 import ar.hombrosafio.gleba.GlebaCombat;
 import ar.hombrosafio.gleba.nonato.NonatoLayout.Rib;
 import ar.hombrosafio.jurasico.QueenAttacks;
 import ar.hombrosafio.jurasico.QueenHitboxes;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -45,7 +49,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
@@ -54,8 +57,6 @@ import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 public final class NonatoBoss extends PathfinderMob implements GeoEntity {
@@ -198,7 +199,7 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
       if (this.invulnerableNow()) {
          return false;
       } else {
-         return source.getEntity() != null && source.getEntity().entityTags().contains(this.ownerTag()) ? false : super.hurt(source, amount);
+         return source.getEntity() != null && source.getEntity()).contains(this.ownerTag()) ? false : super.hurt(source, amount);
       }
    }
 
@@ -386,7 +387,7 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
    }
 
    private int minions(ServerLevel level) {
-      return level.getEntitiesOfClass(Mob.class, this.getBoundingBox().inflate(100.0), m -> m.entityTags().contains(this.ownerTag())).size();
+      return level.getEntitiesOfClass(Mob.class, this.getBoundingBox().inflate(100.0), m -> P.entityTags(m).contains(this.ownerTag())).size();
    }
 
    private int placentas(ServerLevel level) {
@@ -558,7 +559,7 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
    }
 
    private void hit(ServerLevel l, ServerPlayer p, float damage) {
-      p.hurtServer(l, GlebaCombat.source(this, true), this.raw(damage));
+      P.hurtServer(p, l, GlebaCombat.source(this, true), this.raw(damage));
    }
 
    private void screamNow(ServerLevel l, List<ServerPlayer> players) {
@@ -742,7 +743,7 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
 
          for (Entity e : new ArrayList(
             l.getEntitiesOfClass(
-               Entity.class, this.getBoundingBox().inflate(160.0), ex -> ex.entityTags().contains(this.ownerTag()) || ex instanceof NonatoPlacenta
+               Entity.class, this.getBoundingBox().inflate(160.0), ex -> P.entityTags(ex).contains(this.ownerTag()) || ex instanceof NonatoPlacenta
             )
          )) {
             e.discard();
@@ -804,7 +805,7 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
       return false;
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
       ValueOutput output = new ValueOutput(output$, this.registryAccess());
       super.addAdditionalSaveData(output$);
       Vec3 p = this.anchor == null ? this.position() : this.anchor;
@@ -814,7 +815,7 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
       output.putInt("NonatoPhase", this.phase());
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
       ValueInput input = new ValueInput(input$, this.registryAccess());
       super.readAdditionalSaveData(input$);
       this.anchor = new Vec3(input.getDoubleOr("AnchorX", this.getX()), input.getDoubleOr("AnchorY", this.getY()), input.getDoubleOr("AnchorZ", this.getZ()));
@@ -938,4 +939,4 @@ public final class NonatoBoss extends PathfinderMob implements GeoEntity {
          this.fx = fx;
       }
    }
-}
+}P.entityTags(

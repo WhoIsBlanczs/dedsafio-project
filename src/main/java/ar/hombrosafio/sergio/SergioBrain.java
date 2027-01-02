@@ -654,7 +654,7 @@ public final class SergioBrain {
          default -> "paseando por tu cuenta";
       };
       return "[DATOS DEL JUEGO]: Dimensión: "
-         + level.dimension().identifier().getPath()
+         + level.dimension().location().getPath()
          + ". Es "
          + moment
          + (level.isRaining() ? ", está lloviendo" : "")

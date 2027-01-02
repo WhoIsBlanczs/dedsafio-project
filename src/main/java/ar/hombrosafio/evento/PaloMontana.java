@@ -1,5 +1,6 @@
 package ar.hombrosafio.evento;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.Hombrosafio;
 import java.util.List;
 import java.util.Set;
@@ -81,7 +82,7 @@ public final class PaloMontana {
          level.sendParticles(ParticleTypes.SONIC_BOOM, originX, originY + 1.0, originZ, 1, 0.0, 0.0, 0.0, 0.0);
          level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, originX, originY + 1.0, originZ, 35, 0.5, 0.8, 0.5, 0.2);
          ServerLevel overworld = server.overworld();
-         victim.teleportTo(overworld, arrivalPos.getX() + 0.5, arrivalPos.getY(), arrivalPos.getZ() + 0.5, Set.of(), 180.0F, 0.0F, true);
+         P.teleportTo(victim, overworld, arrivalPos.getX() + 0.5, arrivalPos.getY(), arrivalPos.getZ() + 0.5, Set.of(), 180.0F, 0.0F, true);
          overworld.playSound(
             null, arrivalPos.getX() + 0.5, arrivalPos.getY(), arrivalPos.getZ() + 0.5, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 2.0F, 1.0F
          );
@@ -93,8 +94,8 @@ public final class PaloMontana {
          victim.connection.send(new ClientboundSetTitlesAnimationPacket(10, 50, 15));
          victim.connection.send(new ClientboundSetTitleTextPacket(Component.literal("§6§l¡ENVIADO A LA MONTAÑA!")));
          victim.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal("§7Teletransportado por §e" + attacker.getName().getString())));
-         victim.sendOverlayMessage(Component.literal("§c¡" + attacker.getName().getString() + " te envió a la Montaña con la Vara de Eventos!"));
-         attacker.sendOverlayMessage(Component.literal("§a¡Enviaste a §e" + victim.getName().getString() + " §aal spawn de la Montaña!"));
+         P.sendOverlayMessage(victim, Component.literal("§c¡" + attacker.getName().getString() + " te envió a la Montaña con la Vara de Eventos!"));
+         P.sendOverlayMessage(attacker, Component.literal("§a¡Enviaste a §e" + victim.getName().getString() + " §aal spawn de la Montaña!"));
          return InteractionResult.FAIL;
       } else {
          return InteractionResult.PASS;

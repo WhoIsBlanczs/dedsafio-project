@@ -1,5 +1,9 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -23,11 +27,8 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.joml.Vector3f;
@@ -177,7 +178,7 @@ public final class QueenHazard extends Entity {
                      this.explosion(l, 1.25F);
 
                      for (ServerPlayer p : this.targets(l, 4.0)) {
-                        p.hurtServer(l, this.source(l), SEED_DAMAGE);
+                        P.hurtServer(p, l, this.source(l), SEED_DAMAGE);
                      }
                   }
 
@@ -199,7 +200,7 @@ public final class QueenHazard extends Entity {
 
                   for (ServerPlayer p : this.targets(l, radius)) {
                      if (this.hit.add(p.getUUID())) {
-                        p.hurtServer(l, this.source(l), WAVE_DAMAGE);
+                        P.hurtServer(p, l, this.source(l), WAVE_DAMAGE);
                         Vec3 d = p.position().subtract(this.position()).multiply(1.0, 0.0, 1.0);
                         if (d.lengthSqr() < 0.001) {
                            d = new Vec3(1.0, 0.0, 0.0);
@@ -237,7 +238,7 @@ public final class QueenHazard extends Entity {
       l.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY() + 0.5, this.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag o$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag o$) {
       ValueOutput o = new ValueOutput(o$, this.registryAccess());
       if (this.target != null) {
          o.putString("Target", this.target.toString());
@@ -255,7 +256,7 @@ public final class QueenHazard extends Entity {
       o.putDouble("OZ", v.z);
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag i$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag i$) {
       ValueInput i = new ValueInput(i$, this.registryAccess());
       try {
          this.target = UUID.fromString(i.getStringOr("Target", ""));

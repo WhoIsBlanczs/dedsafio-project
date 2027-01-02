@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.Sanctuary.Data;
 import ar.hombrosafio.SlotMachineBlock.Part;
 import net.minecraft.core.BlockPos;
@@ -10,7 +12,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Brightness;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Display.BillboardConstraints;
 import net.minecraft.world.entity.Display.TextDisplay;
@@ -171,7 +172,7 @@ public final class MountainInterior {
    private static void label(ServerLevel l, BlockPos p, String text) {
       String tag = "hs_mountain_interior_label";
 
-      for (TextDisplay old : l.getEntitiesOfClass(TextDisplay.class, new AABB(p).inflate(2.0), e -> e.entityTags().contains(tag))) {
+      for (TextDisplay old : l.getEntitiesOfClass(TextDisplay.class, new AABB(p).inflate(2.0), e -> P.entityTags(e).contains(tag))) {
          old.discard();
       }
 
@@ -243,7 +244,7 @@ public final class MountainInterior {
       BlockPos c = new BlockPos(d.x, d.y + d.interiorHeight + 1, d.z);
       AABB area = new AABB(c).inflate(100.0, 25.0, 100.0);
 
-      for (TextDisplay old : l.getEntitiesOfClass(TextDisplay.class, area, e -> e.entityTags().contains("hs_mountain_interior_label"))) {
+      for (TextDisplay old : l.getEntitiesOfClass(TextDisplay.class, area, e -> P.entityTags(e).contains("hs_mountain_interior_label"))) {
          old.discard();
       }
 

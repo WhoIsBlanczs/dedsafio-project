@@ -1,6 +1,6 @@
 package ar.hombrosafio.mixin;
 
-import net.minecraft.world.item.ItemStackTemplate;
+import ar.hombrosafio.compat.ItemStackTemplate;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;

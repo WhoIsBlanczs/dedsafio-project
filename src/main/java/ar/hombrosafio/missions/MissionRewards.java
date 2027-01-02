@@ -1,5 +1,7 @@
 package ar.hombrosafio.missions;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.Permissions;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.gulag.Gulag;
 import ar.hombrosafio.missions.DailyMissionData.Claim;
@@ -15,7 +17,6 @@ import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -26,7 +27,7 @@ public final class MissionRewards {
    }
 
    public static boolean canEdit(ServerPlayer player) {
-      return player.isCreative() && player.createCommandSourceStack().permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+      return player.isCreative() && player.createCommandSourceStack()).hasPermission(Permissions.COMMANDS_GAMEMASTER);
    }
 
    public static boolean atPedestal(ServerPlayer player, BlockPos pos) {
@@ -59,7 +60,7 @@ public final class MissionRewards {
          if (mission != null && !mission.secondary()) {
             player.closeContainer();
             if (data.editors.putIfAbsent(mission.id(), player.getUUID()) != null) {
-               player.sendOverlayMessage(Component.literal("§eOtro admin está editando los premios de esta misión."));
+               P.sendOverlayMessage(player, Component.literal("§eOtro admin está editando los premios de esta misión."));
                return true;
             }
 
@@ -73,7 +74,7 @@ public final class MissionRewards {
             if (opened.isEmpty()) {
                data.editors.remove(mission.id(), player.getUUID());
             } else {
-               player.sendOverlayMessage(
+               P.sendOverlayMessage(player, 
                   Component.literal("§bEditá los 27 espacios. Al cerrar se guardan; cada jugador recibirá su copia al entregar la ficha.")
                );
             }
@@ -145,14 +146,14 @@ public final class MissionRewards {
             }
 
             if (!data.assignReward(claim)) {
-               player.sendOverlayMessage(Component.literal("§eLos premios todavía no están configurados. Avisale a un admin."));
+               P.sendOverlayMessage(player, Component.literal("§eLos premios todavía no están configurados. Avisale a un admin."));
                return true;
             }
 
             TokenHombro.loadWaiting(data, key, mission.id());
             int waiting = (Integer)data.tokenRounds.getOrDefault(key, 0);
             if (waiting > 0) {
-               player.sendOverlayMessage(
+               P.sendOverlayMessage(player, 
                   Component.literal("§6Te quedan " + waiting + (waiting == 1 ? " carga" : " cargas") + " del Token Micosafío: vaciá la caja y volvé a abrirla.")
                );
             }
@@ -190,4 +191,4 @@ public final class MissionRewards {
          }
       };
    }
-}
+}P.permissions(

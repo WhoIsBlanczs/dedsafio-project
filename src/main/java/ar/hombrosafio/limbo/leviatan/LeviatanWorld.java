@@ -1,5 +1,8 @@
 package ar.hombrosafio.limbo.leviatan;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.EntitySpawnReason;
+import ar.hombrosafio.compat.Prediction;
 import ar.hombrosafio.ModeratorAccess;
 import ar.hombrosafio.limbo.Limbo;
 import ar.hombrosafio.limbo.LimboAsh;
@@ -50,11 +53,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -884,7 +885,7 @@ public final class LeviatanWorld {
       ArrayList<LeviatanCanoe> list = new ArrayList();
 
       for (Entity e : level.getAllEntities()) {
-         if (e instanceof LeviatanCanoe canoe && canoe.entityTags().contains("leviatan_canoe")) {
+         if (e instanceof LeviatanCanoe canoe && P.entityTags(canoe).contains("leviatan_canoe")) {
             list.add(canoe);
          }
       }
@@ -926,7 +927,7 @@ public final class LeviatanWorld {
          return null;
       }
 
-      canoe.snapTo(x, y, z, yaw, 0.0F);
+      P.snapTo(canoe, x, y, z, yaw, 0.0F);
       canoe.addTag("leviatan_canoe");
       level.addFreshEntity(canoe);
       return canoe;
@@ -968,10 +969,10 @@ public final class LeviatanWorld {
          ServerLevel level = level(player.level().getServer());
          if (arena) {
             Vec3 c = center();
-            player.teleportTo(level, c.x, c.y + 4.2, c.z + 8.0, Set.of(), 180.0F, 10.0F, true);
+            P.teleportTo(player, level, c.x, c.y + 4.2, c.z + 8.0, Set.of(), 180.0F, 10.0F, true);
             return "Estás en la arena.";
          } else {
-            player.teleportTo(level, data.dockX + 0.5, 37.0, data.dockZ + 0.5, Set.of(), (float)Math.toDegrees(Math.atan2(-dx(), dz())), 0.0F, true);
+            P.teleportTo(player, level, data.dockX + 0.5, 37.0, data.dockZ + 0.5, Set.of(), (float)Math.toDegrees(Math.atan2(-dx(), dz())), 0.0F, true);
             return "Estás en el muelle.";
          }
       } else {
@@ -1087,7 +1088,7 @@ public final class LeviatanWorld {
       ArrayList<Entity> found = new ArrayList();
 
       for (Entity e : level.getAllEntities()) {
-         if (e != null && e.entityTags().contains("leviatan_dummy")) {
+         if (e != null && P.entityTags(e).contains("leviatan_dummy")) {
             found.add(e);
          }
       }
@@ -1103,12 +1104,12 @@ public final class LeviatanWorld {
 
    private static void registerDummies() {
       ServerLivingEntityEvents.AFTER_DAMAGE.register((AfterDamage)(e, source, base, taken, blocked) -> {
-         if (e.entityTags().contains("leviatan_dummy")) {
+         if (P.entityTags(e).contains("leviatan_dummy")) {
             dummyName(e);
          }
       });
       ServerLivingEntityEvents.ALLOW_DEATH.register((AllowDeath)(e, source, amount) -> {
-         if (!e.entityTags().contains("leviatan_dummy")) {
+         if (!P.entityTags(e).contains("leviatan_dummy")) {
             return true;
          }
 

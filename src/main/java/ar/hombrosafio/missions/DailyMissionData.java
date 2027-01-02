@@ -1,5 +1,6 @@
 package ar.hombrosafio.missions;
 
+import ar.hombrosafio.compat.SavedDataType;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -16,7 +17,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.saveddata.SavedDataType;
 
 public final class DailyMissionData extends ar.hombrosafio.compat.SavedData26 {
    public static final Codec<DailyMissionData> CODEC = RecordCodecBuilder.create(

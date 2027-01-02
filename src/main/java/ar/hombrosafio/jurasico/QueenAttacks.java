@@ -1,5 +1,7 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.Prediction;
 import ar.hombrosafio.ModeratorAccess;
 import ar.hombrosafio.auth.AuthManager;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -26,7 +28,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -54,8 +55,8 @@ public final class QueenAttacks {
          JurassicContent.ITEMS.put(attack.itemId(), item);
       }
 
-      PayloadTypeRegistry.clientboundPlay().register(QueenPullPayload.TYPE, QueenPullPayload.CODEC);
-      PayloadTypeRegistry.serverboundPlay().register(QueenEscapePayload.TYPE, QueenEscapePayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(QueenPullPayload.TYPE, QueenPullPayload.CODEC);
+      PayloadTypeRegistry.playC2S().register(QueenEscapePayload.TYPE, QueenEscapePayload.CODEC);
       ServerPlayNetworking.registerGlobalReceiver(QueenEscapePayload.TYPE, (p, c) -> c.server().execute(() -> press(c.player(), p)));
       ServerTickEvents.END_SERVER_TICK
          .register(
@@ -129,7 +130,7 @@ public final class QueenAttacks {
             queen.perform(attack);
             p.sendSystemMessage(Component.literal("Reina: " + attack.label), true);
             LoggerFactory.getLogger("QueenControls")
-               .info("{} activó {} con Reina {} en {}", new Object[]{p.getGameProfile().name(), attack.id, queen.getUUID(), p.level().dimension().identifier()});
+               .info("{} activó {} con Reina {} en {}", new Object[]{p.getGameProfile()), attack.id, queen.getUUID(), p.level().dimension().location()});
             return true;
          }
       }
@@ -283,4 +284,4 @@ public final class QueenAttacks {
          this.until = queen.level().getGameTime() + Math.max(600L, this.required * 40L);
       }
    }
-}
+}P.name(

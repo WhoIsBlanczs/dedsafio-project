@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import com.mojang.math.Transformation;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,7 +17,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Display.BlockDisplay;
 import net.minecraft.world.entity.monster.Phantom;
@@ -68,7 +69,7 @@ public final class PhantomTnt {
    static void arm(Phantom phantom) {
       if (phantom.level() instanceof ServerLevel level && !phantom.isRemoved()) {
          for (Entity passenger : phantom.getPassengers()) {
-            if (passenger.entityTags().contains("hs_phantom_tnt")) {
+            if (P.entityTags(passenger).contains("hs_phantom_tnt")) {
                return;
             }
          }
@@ -83,14 +84,14 @@ public final class PhantomTnt {
             tnt.addTag("hs_phantom_tnt");
             tnt.setPos(phantom.getX(), phantom.getY() + phantom.getBbHeight(), phantom.getZ());
             level.addFreshEntity(tnt);
-            tnt.startRiding(phantom, true, false);
+            P.startRiding(tnt, phantom, true, false);
          }
       }
    }
 
    static void disarm(Entity phantom) {
       for (Entity passenger : List.copyOf(phantom.getPassengers())) {
-         if (passenger.entityTags().contains("hs_phantom_tnt")) {
+         if (P.entityTags(passenger).contains("hs_phantom_tnt")) {
             passenger.discard();
          }
       }
@@ -125,7 +126,7 @@ public final class PhantomTnt {
 
       for (ServerLevel level : server.getAllLevels()) {
          for (Entity e : level.getAllEntities()) {
-            if (e instanceof BlockDisplay && e.entityTags().contains("hs_phantom_tnt")) {
+            if (e instanceof BlockDisplay && P.entityTags(e).contains("hs_phantom_tnt")) {
                tnt.add(e);
             }
          }
@@ -139,7 +140,7 @@ public final class PhantomTnt {
 
       for (ServerLevel level : server.getAllLevels()) {
          for (Entity e : level.getAllEntities()) {
-            if (e instanceof BlockDisplay && e.entityTags().contains("hs_phantom_tnt") && !(e.getVehicle() instanceof Phantom)) {
+            if (e instanceof BlockDisplay && P.entityTags(e).contains("hs_phantom_tnt") && !(e.getVehicle() instanceof Phantom)) {
                loose.add(e);
             }
          }

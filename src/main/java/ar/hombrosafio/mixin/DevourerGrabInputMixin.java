@@ -1,9 +1,9 @@
 package ar.hombrosafio.mixin;
 
+import net.minecraft.client.player.Input;
 import ar.hombrosafio.gleba.GlebaDevourer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
-import net.minecraft.world.entity.player.Input;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;

@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.world.level.GameRules;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,7 +42,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.gamerules.GameRules;
 
 public final class SulfurProgression {
    public static final String CHECKED = "hs_sulfur_checked";
@@ -84,7 +85,7 @@ public final class SulfurProgression {
          )
       );
       ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id("sulfur_ore"));
-      ORE_ITEM = (Item)Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(ORE, new Properties().useBlockDescriptionPrefix()));
+      ORE_ITEM = (Item)Registry.register(BuiltInRegistries.ITEM, itemKey, P.useBlockDescriptionPrefix(new BlockItem(ORE, new Properties())));
       FRAGMENT = item("sulfur_fragment");
       CORE = item("sulfur_core");
       ALLOY = item("sulfur_alloy");
@@ -115,7 +116,7 @@ public final class SulfurProgression {
          o.accept(TEMPLATE);
       });
       ServerEntityEvents.ENTITY_LOAD.register((Load)(entity, level) -> {
-         if (entity instanceof LivingEntity mob && mob.entityTags().contains("hs_sulfur")) {
+         if (entity instanceof LivingEntity mob && P.entityTags(mob).contains("hs_sulfur")) {
             TRACKED.put(mob.getUUID(), mob);
          }
       });
@@ -135,14 +136,14 @@ public final class SulfurProgression {
    }
 
    static void evaluate(LivingEntity mob, double roll) {
-      if (mob.entityTags().contains("hs_sulfur")) {
+      if (P.entityTags(mob).contains("hs_sulfur")) {
          TRACKED.put(mob.getUUID(), mob);
-      } else if (mob.level().dimension().equals(Level.NETHER) && !mob.entityTags().contains("hs_sulfur_checked")) {
+      } else if (mob.level().dimension().equals(Level.NETHER) && !P.entityTags(mob).contains("hs_sulfur_checked")) {
          boolean blaze = mob.getType() == EntityType.BLAZE;
          boolean skeleton = mob.getType() == EntityType.WITHER_SKELETON;
          if (blaze || skeleton) {
             mob.addTag("hs_sulfur_checked");
-            if (!mob.entityTags().contains("hs_variante") && !(roll >= (blaze ? 0.2 : 0.15))) {
+            if (!P.entityTags(mob).contains("hs_variante") && !(roll >= (blaze ? 0.2 : 0.15))) {
                mob.addTag("hs_sulfur");
                mob.addTag("hs_evaluado");
                mob.getAttribute(Attributes.MAX_HEALTH).setBaseValue(blaze ? 40.0 : 32.0);
@@ -160,8 +161,8 @@ public final class SulfurProgression {
    }
 
    static void reward(LivingEntity mob, DamageSource damage) {
-      if (mob.level() instanceof ServerLevel level && mob.entityTags().contains("hs_sulfur") && !mob.entityTags().contains("hs_sulfur_paid")) {
-         if (damage.getEntity() instanceof ServerPlayer || mob.getLastHurtByPlayerMemoryTime() > 0 && mob.getLastHurtByPlayer() instanceof ServerPlayer) {
+      if (mob.level() instanceof ServerLevel level && P.entityTags(mob).contains("hs_sulfur") && !P.entityTags(mob).contains("hs_sulfur_paid")) {
+         if (damage.getEntity() instanceof ServerPlayer || mob.getLastHurtByPlayerMemoryTime() > 0 && P.getLastHurtByPlayer(mob) instanceof ServerPlayer) {
             if ((Boolean)level.getGameRules().get(GameRules.MOB_DROPS)) {
                mob.addTag("hs_sulfur_paid");
                level.addFreshEntity(new ItemEntity(level, mob.getX(), mob.getY() + 0.5, mob.getZ(), new ItemStack(CORE)));

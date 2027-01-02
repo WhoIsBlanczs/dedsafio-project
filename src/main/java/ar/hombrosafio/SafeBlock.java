@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -94,7 +95,7 @@ public final class SafeBlock extends Block {
                BlockPos p = origin.offset(dx, dy, dz);
                if (!p.equals(pos) && !level.getBlockState(p).canBeReplaced(context)) {
                   if (context.getPlayer() != null && !level.isClientSide()) {
-                     context.getPlayer().sendOverlayMessage(Component.literal("No hay suficiente espacio: la Caja Fuerte requiere 4x4x4 bloques libres."));
+                     context.getPlayer(), Component.literal("No hay suficiente espacio: la Caja Fuerte requiere 4x4x4 bloques libres."));
                   }
 
                   return null;
@@ -201,4 +202,4 @@ public final class SafeBlock extends Block {
 
       super.affectNeighborsAfterRemoval(old, level, pos, moved);
    }
-}
+}P.sendOverlayMessage(

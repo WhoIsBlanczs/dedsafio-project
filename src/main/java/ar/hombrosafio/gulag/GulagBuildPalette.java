@@ -1,10 +1,11 @@
 package ar.hombrosafio.gulag;
 
+import ar.hombrosafio.compat.P;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
-import net.fabricmc.fabric.api.creativetab.v1.FabricItemGroup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -166,7 +167,7 @@ public final class GulagBuildPalette {
    }
 
    private static void add(Set<Item> result, String name) {
-      Item item = (Item)BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", name));
+      Item item = (Item)P.getValue(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath("minecraft", name));
       if (item instanceof BlockItem block && !(block.getBlock() instanceof EntityBlock)) {
          result.add(item);
       }

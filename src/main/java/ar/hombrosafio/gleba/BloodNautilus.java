@@ -1,5 +1,7 @@
 package ar.hombrosafio.gleba;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.space.RedPlanetWorld;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -9,7 +11,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SpawnGroupData;
@@ -85,7 +86,7 @@ public class BloodNautilus extends Monster {
             aim = this.quarry.getEyePosition().subtract(this.position().add(0.0, this.getBbHeight() * 0.5, 0.0));
             this.getLookControl().setLookAt(this.quarry);
             if (aim.lengthSqr() < 3.8 && this.attackDelay == 0 && this.getSensing().hasLineOfSight(this.quarry)) {
-               this.doHurtTarget(l, this.quarry);
+               P.doHurtTarget(this, l, this.quarry);
                this.attackDelay = 20;
             }
          } else {

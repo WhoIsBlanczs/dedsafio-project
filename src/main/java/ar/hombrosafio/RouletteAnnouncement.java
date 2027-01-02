@@ -1,9 +1,9 @@
 package ar.hombrosafio;
 
+import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TextColor;
-import net.minecraft.network.chat.FontDescription.Resource;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 

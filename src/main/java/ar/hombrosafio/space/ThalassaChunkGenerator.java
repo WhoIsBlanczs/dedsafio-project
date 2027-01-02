@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.jurasico.JurassicTerrain;
 import ar.hombrosafio.space.ThalassaTerrain.Column;
 import ar.hombrosafio.space.ThalassaTerrain.Palm;
@@ -96,7 +97,7 @@ public final class ThalassaChunkGenerator extends ChunkGenerator {
             Column c = ThalassaTerrain.column(seed, x, z);
 
             for (int y = 0; y <= Math.max(96, c.floor()); y++) {
-               chunk.setBlockState(pos.set(x, y, z), state(seed, x, y, z, c));
+               P.setBlockState(chunk, pos.set(x, y, z), state(seed, x, y, z, c));
             }
          }
       }
@@ -119,7 +120,7 @@ public final class ThalassaChunkGenerator extends ChunkGenerator {
          BlockPos p = new BlockPos(x, y, z);
          BlockState old = c.getBlockState(p);
          if (old.isAir() || old.is(Blocks.JUNGLE_LEAVES) && s.is(Blocks.JUNGLE_LOG)) {
-            c.setBlockState(p, s);
+            P.setBlockState(c, p, s);
          }
       }
    }

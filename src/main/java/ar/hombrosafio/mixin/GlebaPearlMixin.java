@@ -1,8 +1,8 @@
 package ar.hombrosafio.mixin;
 
+import net.minecraft.world.entity.projectile.ThrownEnderpearl;
 import ar.hombrosafio.space.RedPlanetWorld;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

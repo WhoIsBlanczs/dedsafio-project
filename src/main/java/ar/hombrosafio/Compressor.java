@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.auth.AuthManager;
 import java.util.HashMap;
 import java.util.List;
@@ -180,7 +181,7 @@ public final class Compressor {
          p.closeContainer();
          if (kit && !e.locked) {
             if (e.owner != null && !e.owner(p)) {
-               p.sendOverlayMessage(Component.literal("Solo quien colocó el compresor puede protegerlo."));
+               P.sendOverlayMessage(p, Component.literal("Solo quien colocó el compresor puede protegerlo."));
             } else {
                pending(p, e, hand, true);
             }

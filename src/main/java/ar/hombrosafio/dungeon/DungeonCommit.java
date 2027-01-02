@@ -1,5 +1,6 @@
 package ar.hombrosafio.dungeon;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.dungeon.DungeonData.Instance;
 import ar.hombrosafio.mixin.DungeonChunkSaveAccessor;
 import ar.hombrosafio.mixin.DungeonEntityManagerAccessor;
@@ -24,11 +25,11 @@ final class DungeonCommit {
       int total = width * i.chunksDeep();
       if (i.commitCursor < total) {
          ChunkPos pos = new ChunkPos((i.x >> 4) + i.commitCursor % width, (i.z >> 4) + i.commitCursor / width);
-         if (!entities.hs$queueDungeonEntities(pos.pack(), entity -> {})) {
+         if (!entities.hs$queueDungeonEntities(P.pack(pos), entity -> {})) {
             return false;
          }
 
-         ((DungeonChunkSaveAccessor)level.getChunkSource().chunkMap).hs$queueDungeonChunkSave(level.getChunk(pos.x(), pos.z()));
+         ((DungeonChunkSaveAccessor)level.getChunkSource().chunkMap).hs$queueDungeonChunkSave(level.getChunk(pos.x, pos.z));
          i.commitCursor++;
          return false;
       } else {

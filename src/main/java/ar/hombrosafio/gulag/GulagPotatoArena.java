@@ -1,5 +1,7 @@
 package ar.hombrosafio.gulag;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ColorCollection;
 import ar.hombrosafio.gulag.Gulag.Arena;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,7 +12,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -171,7 +172,7 @@ public final class GulagPotatoArena {
       for (int var4 : new int[]{96, 102, 108}) {
          for (byte var5 = -32; var5 <= 32; var5 += 4) {
             for (byte var6 = -32; var6 <= 32; var6 += 4) {
-               if (blueprint(var5, var4, var6).isSolidRender() && blueprint(var5, var4 + 1, var6).isAir() && blueprint(var5, var4 + 2, var6).isAir()) {
+               if P.isSolidRender((blueprint(var5, var4, var6)) && blueprint(var5, var4 + 1, var6).isAir() && blueprint(var5, var4 + 2, var6).isAir()) {
                   var0.add(new Vec3(9984 + var5 + 0.5, var4 + 1, 8192 + var6 + 0.5));
                }
             }

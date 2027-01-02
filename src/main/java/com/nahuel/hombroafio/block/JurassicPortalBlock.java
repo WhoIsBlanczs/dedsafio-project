@@ -1,5 +1,7 @@
 package com.nahuel.hombroafio.block;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.InsideBlockEffectApplier;
 import ar.hombrosafio.config.Feature;
 import ar.hombrosafio.config.SeasonGates;
 import com.nahuel.hombroafio.HombroafioMod;
@@ -12,7 +14,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -65,7 +66,7 @@ public class JurassicPortalBlock extends Block implements Portal {
    }
 
    public DimensionTransition getPortalDestination(ServerLevel level, Entity entity, BlockPos pos) {
-      ResourceKey<Level> targetDim = level.dimension().identifier().getPath().equals("jurassic")
+      ResourceKey<Level> targetDim = level.dimension().location().getPath().equals("jurassic")
          ? Level.OVERWORLD
          : ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("hombroafio", "jurassic"));
       if (!targetDim.equals(Level.OVERWORLD) && !SeasonGates.open(Feature.JURASICA_VIEJA, entity instanceof Player player ? player : null)) {
@@ -89,7 +90,7 @@ public class JurassicPortalBlock extends Block implements Portal {
             HombroafioMod.LOGGER.error("Failed to generate target chunk for portal teleport", e);
          }
 
-         int maxY = Math.min(targetLevel.getMaxY() - 10, 200);
+         int maxY = Math.min(P.getMaxY(targetLevel) - 10, 200);
          int surfaceY = -999;
          int spawnX = targetX;
          int spawnZ = targetZ;

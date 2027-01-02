@@ -1,5 +1,9 @@
 package ar.hombrosafio.gleba;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.space.RedPlanetWorld;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -15,7 +19,6 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -34,8 +37,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 public final class GlebaParasite extends Monster {
@@ -189,7 +190,7 @@ public final class GlebaParasite extends Monster {
                this.destination = null;
                this.setNoGravity(false);
                if (++this.dryTicks > 200 && this.dryTicks % 20 == 0) {
-                  this.hurtServer(level, this.damageSources().dryOut(), 1.0F);
+                  P.hurtServer(this, level, this.damageSources().dryOut(), 1.0F);
                }
 
                if (this.onGround() && this.tickCount % 20 == 0) {
@@ -226,7 +227,7 @@ public final class GlebaParasite extends Monster {
                   if (this.strike == 0
                      && this.getBoundingBox().inflate(0.6, 0.35, 0.6).intersects(target.getBoundingBox())
                      && this.getSensing().hasLineOfSight(target)) {
-                     this.doHurtTarget(level, target);
+                     P.doHurtTarget(this, level, target);
                   }
                } else {
                   if (this.destination == null || --this.patrolTicks <= 0 || this.position().distanceToSqr(this.destination) < 0.5) {
@@ -394,13 +395,13 @@ public final class GlebaParasite extends Monster {
       return this.flying() ? 160 : 200;
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
       ValueOutput out = new ValueOutput(out$, this.registryAccess());
       super.addAdditionalSaveData(out$);
       out.putInt("GlebaDryTicks", this.dryTicks);
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
       ValueInput in = new ValueInput(in$, this.registryAccess());
       super.readAdditionalSaveData(in$);
       this.dryTicks = Math.clamp(in.getIntOr("GlebaDryTicks", 0), 0, 10000);

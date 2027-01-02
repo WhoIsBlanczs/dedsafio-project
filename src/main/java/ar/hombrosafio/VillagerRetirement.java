@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.world.entity.npc.AbstractVillager;
 import ar.hombrosafio.config.Feature;
 import ar.hombrosafio.config.SeasonConfig;
 import java.util.ArrayList;
@@ -21,7 +23,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.item.Items;
 
 public final class VillagerRetirement {
@@ -56,7 +57,7 @@ public final class VillagerRetirement {
             }
 
             entity.setInvisible(true);
-            entity.setPermanentlyInvulnerable(true);
+            P.setPermanentlyInvulnerable(entity, true);
             PENDING.add(entity);
          }
       });
@@ -84,7 +85,7 @@ public final class VillagerRetirement {
 
          if (entity.getType() == EntityType.ZOMBIE_VILLAGER && player.getItemInHand(hand).is(Items.GOLDEN_APPLE)) {
             if (!level.isClientSide()) {
-               player.sendOverlayMessage(Component.translatable("message.hombrosafio.villagers_disabled"));
+               P.sendOverlayMessage(player, Component.translatable("message.hombrosafio.villagers_disabled"));
             }
 
             return InteractionResult.FAIL;

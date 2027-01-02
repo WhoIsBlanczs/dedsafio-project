@@ -1,5 +1,6 @@
 package ar.hombrosafio.mixin;
 
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.RouletteDifficultyChanges;
 import ar.hombrosafio.config.Feature;
 import ar.hombrosafio.config.Settings;
@@ -7,7 +8,6 @@ import ar.hombrosafio.jurasico.JurassicCreepers;
 import ar.hombrosafio.nuclear.NuclearCreepers;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntitySpawnRequest;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;

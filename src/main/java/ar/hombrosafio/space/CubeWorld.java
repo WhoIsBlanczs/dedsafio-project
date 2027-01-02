@@ -1,5 +1,7 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.SavedDataType;
 import ar.hombrosafio.ModeratorAccess;
 import ar.hombrosafio.config.Feature;
 import ar.hombrosafio.config.SeasonConfig;
@@ -53,7 +55,6 @@ import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -149,13 +150,13 @@ public final class CubeWorld {
    }
 
    public static void register() {
-      PayloadTypeRegistry.clientboundPlay().register(CubePayload.TYPE, CubePayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(CubePayload.TYPE, CubePayload.CODEC);
       ServerTickEvents.END_SERVER_TICK.register(CubeWorld::tick);
       SeasonConfig.onChange(Feature.CUBO, (server, on) -> sync(server, null));
       ServerPlayConnectionEvents.JOIN.register((Join)(handler, sender, server) -> sync(server, handler.player));
       PlayerBlockBreakEvents.BEFORE.register((Before)(level, player, pos, state, entity) -> {
          if (!player.isCreative() && protects(level, pos)) {
-            player.sendOverlayMessage(Component.literal("El casco del Cubo Phora no se puede romper.").withColor(16763238));
+            P.sendOverlayMessage(player, Component.literal("El casco del Cubo Phora no se puede romper.").withColor(16763238));
             return false;
          } else {
             return true;
@@ -358,7 +359,7 @@ public final class CubeWorld {
          }
 
          if (d.center == Long.MIN_VALUE) {
-            BlockPos spawn = server.overworld().getRespawnData().pos();
+            BlockPos spawn = server.overworld()).pos();
             d.center = new BlockPos(spawn.getX(), 1000, spawn.getZ() + 700).asLong();
          }
 
@@ -435,7 +436,7 @@ public final class CubeWorld {
       }
 
       CubeReactor reactor = new CubeReactor(Spaceflight.CUBE_REACTOR, level);
-      reactor.snapTo(c.getX() + 0.5, c.getY() - 2.5, c.getZ() + 0.5, 0.0F, 0.0F);
+      P.snapTo(reactor, c.getX() + 0.5, c.getY() - 2.5, c.getZ() + 0.5, 0.0F, 0.0F);
       level.addFreshEntity(reactor);
       forceChunks(server, level, false);
       build = null;
@@ -446,7 +447,7 @@ public final class CubeWorld {
 
    private static void spawnShip(ServerLevel level, CubeDrone ship, Vec3 at) {
       level.getChunk(BlockPos.containing(at));
-      ship.snapTo(at.x, at.y - ship.getBbHeight() * 0.5, at.z, level.getRandom().nextFloat() * 360.0F, 0.0F);
+      P.snapTo(ship, at.x, at.y - ship.getBbHeight() * 0.5, at.z, level.getRandom().nextFloat() * 360.0F, 0.0F);
       ship.setPersistenceRequired();
       level.addFreshEntity(ship);
    }
@@ -454,7 +455,7 @@ public final class CubeWorld {
    private static void spawnDrone(ServerLevel level, Vec3 at) {
       level.getChunk(BlockPos.containing(at));
       CubeDrone drone = new CubeDrone(Spaceflight.CUBE_DRONE, level);
-      drone.snapTo(at.x, at.y - 0.3, at.z, level.getRandom().nextFloat() * 360.0F, 0.0F);
+      P.snapTo(drone, at.x, at.y - 0.3, at.z, level.getRandom().nextFloat() * 360.0F, 0.0F);
       drone.setPersistenceRequired();
       level.addFreshEntity(drone);
    }
@@ -737,7 +738,7 @@ public final class CubeWorld {
          for (ServerPlayer p : inside(server, level, 6.0)) {
             Vec3 away = p.position().subtract(Vec3.atCenterOf(c));
             away = away.lengthSqr() < 0.01 ? new Vec3(0.0, 1.0, 0.0) : away.normalize();
-            p.hurtServer(level, level.damageSources().explosion(null, null), 30.0F);
+            P.hurtServer(p, level, level.damageSources().explosion(null, null), 30.0F);
             p.setDeltaMovement(away.scale(3.0));
             p.needsSync = true;
             p.sendSystemMessage(Component.literal("\ud83d\udca5 El Cubo Phora explotó con vos adentro.").withColor(16734810));
@@ -762,8 +763,8 @@ public final class CubeWorld {
                double x = c.getX() + (r.nextDouble() - 0.5) * 76.0;
                double y = c.getY() + (r.nextDouble() - 0.5) * 76.0;
                double z = c.getZ() + (r.nextDouble() - 0.5) * 76.0;
-               level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, true, true, x, y, z, 1, 0.0, 0.0, 0.0, 0.0);
-               level.sendParticles(ParticleTypes.END_ROD, true, true, x, y, z, 10, 2.0, 2.0, 2.0, 0.6);
+               P.sendParticles(level, ParticleTypes.EXPLOSION_EMITTER, true, true, x, y, z, 1, 0.0, 0.0, 0.0, 0.0);
+               P.sendParticles(level, ParticleTypes.END_ROD, true, true, x, y, z, 10, 2.0, 2.0, 2.0, 0.6);
             }
 
             if (blast % 10 == 0) {
@@ -926,4 +927,4 @@ public final class CubeWorld {
          this.setDirty();
       }
    }
-}
+}P.getRespawnData(

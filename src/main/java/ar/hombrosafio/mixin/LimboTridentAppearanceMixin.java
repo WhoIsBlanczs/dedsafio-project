@@ -1,12 +1,12 @@
 package ar.hombrosafio.mixin;
 
+import net.minecraft.world.entity.projectile.ThrownTrident;
 import ar.hombrosafio.limbo.LimboContent;
 import ar.hombrosafio.limbo.LimboTridentAppearance;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.SynchedEntityData.Builder;
-import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
 import net.minecraft.world.item.Item;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;

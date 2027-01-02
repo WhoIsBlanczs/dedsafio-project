@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.Sanctuary.Data;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.config.Feature;
@@ -212,14 +213,14 @@ public final class MountainPortal {
                               t.cooldown = 80;
                               t.leave = true;
                               p.stopRiding();
-                              p.teleportTo(level, dest.x(), dest.y(), dest.z(), Set.of(), dest.yaw(), dest.pitch(), true);
+                              P.teleportTo(p, level, dest.x(), dest.y(), dest.z(), Set.of(), dest.yaw(), dest.pitch(), true);
                               p.fallDistance = 0.0;
                               level.playSound(null, dest.blockPos(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.55F, 1.15F);
                            } else {
                               t.charge = 0;
                               t.cooldown = 20;
                               t.leave = true;
-                              p.sendOverlayMessage(
+                              P.sendOverlayMessage(p, 
                                  Component.literal("La salida del portal está incompleta o bloqueada. Revisá el portal y despejá su punto de llegada.")
                               );
                            }
@@ -254,8 +255,8 @@ public final class MountainPortal {
 
    static boolean safe(ServerLevel level, BlockPos pos) {
       return level.getWorldBorder().isWithinBounds(pos)
-         && pos.getY() > level.getMinY()
-         && pos.getY() + 1 < level.getMaxY()
+         && pos.getY() > P.getMinY(level)
+         && pos.getY() + 1 < P.getMaxY(level)
          && level.getBlockState(pos.below()).isSolid()
          && level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()
          && level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty()

@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.TooltipDisplay;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.gleba.GlebaResources.Heart;
 import java.util.ArrayList;
@@ -35,7 +37,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 public final class NetheriteHammer {
@@ -108,7 +109,7 @@ public final class NetheriteHammer {
                return InteractionResult.SUCCESS;
             } else if (!(player instanceof ServerPlayer user && AuthManager.getInstance().isAuthenticated(user.getUUID()))) {
                return InteractionResult.FAIL;
-            } else if (target == null || target instanceof ServerPlayer && user.isWithinEntityInteractionRange(target, 0.0)) {
+            } else if (target == null || target instanceof ServerPlayer && P.isWithinEntityInteractionRange(user, target, 0.0)) {
                List<ItemStack> pieces = new ArrayList(4);
                if (target == null) {
                   if (heldTarget.isDamaged()) {
@@ -124,7 +125,7 @@ public final class NetheriteHammer {
                }
 
                if (pieces.isEmpty()) {
-                  user.sendOverlayMessage(
+                  P.sendOverlayMessage(user, 
                      Component.translatable(target == null ? "message.hombrosafio.hammer.already_repaired" : "message.hombrosafio.hammer.no_damaged_armor")
                   );
                   return InteractionResult.SUCCESS;
@@ -132,7 +133,7 @@ public final class NetheriteHammer {
 
                int repaired = repair(user, pieces);
                if (repaired == 0) {
-                  user.sendOverlayMessage(Component.translatable("message.hombrosafio.hammer.no_xp").withStyle(ChatFormatting.RED));
+                  P.sendOverlayMessage(user, Component.translatable("message.hombrosafio.hammer.no_xp").withStyle(ChatFormatting.RED));
                   return InteractionResult.SUCCESS;
                }
 
@@ -143,7 +144,7 @@ public final class NetheriteHammer {
                   recipient.containerMenu.broadcastChanges();
                }
 
-               ServerLevel level = user.level();
+               ServerLevel level = user.level());
                level.sendParticles(
                   ParticleTypes.HAPPY_VILLAGER, recipient.getX(), recipient.getY() + 1.0, recipient.getZ(), target == null ? 12 : 24, 0.4, 0.65, 0.4, 0.05
                );
@@ -157,7 +158,7 @@ public final class NetheriteHammer {
                   0.65F,
                   0.95F + level.getRandom().nextFloat() * 0.1F
                );
-               user.sendOverlayMessage(
+               P.sendOverlayMessage(user, 
                   Component.translatable("message.hombrosafio.hammer.repaired", new Object[]{repaired, cost}).withStyle(ChatFormatting.GREEN)
                );
                return InteractionResult.SUCCESS;
@@ -232,4 +233,4 @@ public final class NetheriteHammer {
          tooltip.accept(Component.translatable("tooltip.hombrosafio.hammer.cost", new Object[]{20, 10}).withStyle(ChatFormatting.GREEN));
       }
    }
-}
+}((net.minecraft.server.level.ServerLevel)

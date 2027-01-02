@@ -1,5 +1,7 @@
 package ar.hombrosafio.coliseo;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.Casino;
 import ar.hombrosafio.EndAccess;
 import ar.hombrosafio.MountainPortal;
@@ -46,7 +48,6 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.level.GameType;
@@ -113,7 +114,7 @@ public final class MapacheAttacks {
             && p.isAlive()
             && !p.isSpectator()
             && p.gameMode.getGameModeForPlayer() != GameType.CREATIVE
-            && p.level().dimension().identifier().getNamespace().equals("minecraft")) {
+            && p.level().dimension().location().getNamespace().equals("minecraft")) {
             list.add(p);
          }
       }
@@ -143,7 +144,7 @@ public final class MapacheAttacks {
          return false;
       }
 
-      ServerLevel level = boss.level();
+      ServerLevel level = boss.level());
       waves.add(new MapacheAttacks.Wave(level, boss.position(), boss.getUUID()));
       level.playSound(null, boss.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 5.0F, 0.6F);
       level.playSound(null, boss.blockPosition(), (SoundEvent)SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 4.0F, 0.5F);
@@ -183,7 +184,7 @@ public final class MapacheAttacks {
             double d = Math.hypot(p.getX() - w.center.x, p.getZ() - w.center.z);
             if (!(d > r + 0.5) && !(d < r - 1.5) && !(p.getY() > w.center.y + 0.9) && !(p.getY() < w.center.y - 3.0)) {
                w.hit.add(p.getUUID());
-               p.hurtServer(w.level, boss == null ? w.level.damageSources().generic() : w.level.damageSources().mobAttack(boss), 124.0F);
+               P.hurtServer(p, w.level, boss == null ? w.level.damageSources().generic() : w.level.damageSources().mobAttack(boss), 124.0F);
                Vec3 away = new Vec3(p.getX() - w.center.x, 0.0, p.getZ() - w.center.z);
                if (away.lengthSqr() < 1.0E-4) {
                   away = new Vec3(1.0, 0.0, 0.0);
@@ -198,7 +199,7 @@ public final class MapacheAttacks {
    public static boolean spit(ServerPlayer boss) {
       List<ServerPlayer> targets = fighters(boss, 48.0);
       if (targets.isEmpty()) {
-         boss.sendOverlayMessage(Component.literal("§7No hay nadie a tiro."));
+         P.sendOverlayMessage(boss, Component.literal("§7No hay nadie a tiro."));
          return false;
       }
 
@@ -262,7 +263,7 @@ public final class MapacheAttacks {
                && !p.isSpectator()
                && !(Math.hypot(p.getX() - s.pos.x, p.getZ() - s.pos.z) > 3.5)
                && !(Math.abs(p.getY() - s.pos.y) > 3.0)) {
-               p.hurtServer(level, boss == null ? level.damageSources().generic() : level.damageSources().mobAttack(boss), 135.0F);
+               P.hurtServer(p, level, boss == null ? level.damageSources().generic() : level.damageSources().mobAttack(boss), 135.0F);
                p.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 1));
                p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 0));
             }
@@ -273,7 +274,7 @@ public final class MapacheAttacks {
    public static boolean storm(ServerPlayer boss) {
       List<ServerPlayer> targets = fighters(boss, 80.0);
       if (targets.isEmpty()) {
-         boss.sendOverlayMessage(Component.literal("§7No hay nadie a tiro."));
+         P.sendOverlayMessage(boss, Component.literal("§7No hay nadie a tiro."));
          return false;
       }
 
@@ -314,7 +315,7 @@ public final class MapacheAttacks {
                      level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.getX(), p.getY() + 1.0, p.getZ(), 20, 0.3, 1.0, 0.3, 0.2);
                   }
 
-                  p.hurtServer(level, boss == null ? level.damageSources().lightningBolt() : level.damageSources().mobAttack(boss), 147.0F);
+                  P.hurtServer(p, level, boss == null ? level.damageSources().lightningBolt() : level.damageSources().mobAttack(boss), 147.0F);
                   p.igniteForSeconds(2.0F);
                }
             }
@@ -418,7 +419,7 @@ public final class MapacheAttacks {
             );
       }
 
-      boss.level().sendParticles(ParticleTypes.REVERSE_PORTAL, boss.getX(), boss.getY() + 2.0, boss.getZ(), 30 + beat * 25, 2 + beat, 1.5, 2 + beat, 0.1);
+      boss.level(), ParticleTypes.REVERSE_PORTAL, boss.getX(), boss.getY() + 2.0, boss.getZ(), 30 + beat * 25, 2 + beat, 1.5, 2 + beat, 0.1);
    }
 
    private static void countdownTick(MinecraftServer server, UUID id, int t) {
@@ -470,7 +471,7 @@ public final class MapacheAttacks {
       }
 
       if (spot == null) {
-         boss.sendOverlayMessage(Component.literal("§7No hay lugares cargados para teletransportarse."));
+         P.sendOverlayMessage(boss, Component.literal("§7No hay lugares cargados para teletransportarse."));
          return false;
       }
 
@@ -482,7 +483,7 @@ public final class MapacheAttacks {
 
       List<ServerPlayer> travelers = travelers(boss);
       release(boss, false);
-      ServerLevel from = boss.level();
+      ServerLevel from = boss.level());
       from.playSound(null, boss.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 5.0F, 0.5F);
       from.sendParticles(ParticleTypes.REVERSE_PORTAL, boss.getX(), boss.getY() + 2.0, boss.getZ(), 80, 3.0, 2.0, 3.0, 0.2);
       ArrayList<ServerPlayer> all2 = new ArrayList(travelers);
@@ -490,7 +491,7 @@ public final class MapacheAttacks {
 
       for (ServerPlayer p : all2) {
          p.stopRiding();
-         p.teleportTo(level, spot.x(), y, spot.z(), Set.of(), spot.yaw(), spot.pitch(), true);
+         P.teleportTo(p, level, spot.x(), y, spot.z(), Set.of(), spot.yaw(), spot.pitch(), true);
          p.fallDistance = 0.0;
          p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0));
       }
@@ -528,7 +529,7 @@ public final class MapacheAttacks {
       }
 
       if (victim == null) {
-         boss.sendOverlayMessage(Component.literal("§7No hay nadie adelante para agarrar."));
+         P.sendOverlayMessage(boss, Component.literal("§7No hay nadie adelante para agarrar."));
          return false;
       } else {
          grabs.put(boss.getUUID(), new MapacheAttacks.Grab(victim.getUUID(), boss.getHealth()));
@@ -593,10 +594,10 @@ public final class MapacheAttacks {
                victim.setDeltaMovement(Vec3.ZERO);
                victim.fallDistance = 0.0;
                if (t % 10 == 0) {
-                  ServerLevel level = victim.level();
-                  victim.hurtServer(level, new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(SQUEEZE), boss, boss), 5.0F);
+                  ServerLevel level = victim.level());
+                  P.hurtServer(victim, level, new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(SQUEEZE), boss, boss), 5.0F);
                   victim.level().playSound(null, victim.blockPosition(), SoundEvents.SKELETON_HURT, SoundSource.HOSTILE, 1.5F, 0.5F);
-                  victim.level().sendParticles(ParticleTypes.DAMAGE_INDICATOR, victim.getX(), victim.getY() + 1.0, victim.getZ(), 4, 0.3, 0.4, 0.3, 0.1);
+                  victim.level(), ParticleTypes.DAMAGE_INDICATOR, victim.getX(), victim.getY() + 1.0, victim.getZ(), 4, 0.3, 0.4, 0.3, 0.1);
                }
             }
          }
@@ -697,7 +698,7 @@ public final class MapacheAttacks {
             double d = p.position().add(0.0, 1.0, 0.0).distanceTo(at);
             if (!(d > 11.0)) {
                float damage = (float)(160.0 * (1.0 - d / 11.0 * 0.7));
-               p.hurtServer(level, boss == null ? level.damageSources().generic() : level.damageSources().mobAttack(boss), damage);
+               P.hurtServer(p, level, boss == null ? level.damageSources().generic() : level.damageSources().mobAttack(boss), damage);
                p.igniteForSeconds(4.0F);
                Vec3 away = p.position().subtract(at);
                if (away.lengthSqr() < 1.0E-4) {
@@ -752,7 +753,7 @@ public final class MapacheAttacks {
       long now = boss.level().getGameTime();
       if (now - (Long)lastScratch.getOrDefault(boss.getUUID(), -100L) >= 6L && now - MapachePowers.lastUse(boss) >= 4L) {
          lastScratch.put(boss.getUUID(), now);
-         ServerLevel level = boss.level();
+         ServerLevel level = boss.level());
          Vec3 look = boss.getLookAngle();
          double r = 3.2 * boss.getScale();
          Vec3 chest = boss.position().add(0.0, boss.getBbHeight() * 0.55, 0.0);
@@ -778,7 +779,7 @@ public final class MapacheAttacks {
             if (p != boss && p.isAlive() && !p.isSpectator()) {
                Vec3 to = p.position().add(0.0, p.getBbHeight() * 0.5, 0.0).subtract(chest);
                if (!(to.length() > r) && !(to.dot(look) < 0.0)) {
-                  p.hurtServer(level, level.damageSources().mobAttack(boss), 108.0F);
+                  P.hurtServer(p, level, level.damageSources().mobAttack(boss), 108.0F);
                   if (p.isAlive()) {
                      MapacheBoss.wound(p);
                   }
@@ -931,4 +932,4 @@ public final class MapacheAttacks {
          this.boss = boss;
       }
    }
-}
+}((net.minecraft.server.level.ServerLevel)P.sendParticles(((net.minecraft.server.level.ServerLevel)((net.minecraft.server.level.ServerLevel)P.sendParticles(((net.minecraft.server.level.ServerLevel)

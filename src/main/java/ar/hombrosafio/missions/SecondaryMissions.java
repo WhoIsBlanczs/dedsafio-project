@@ -1,5 +1,6 @@
 package ar.hombrosafio.missions;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.BankRankings;
 import ar.hombrosafio.Hombrosafio;
 import ar.hombrosafio.SafeFunds;
@@ -77,7 +78,7 @@ public final class SecondaryMissions {
             try {
                after = before.credit(1L, mission.chips());
             } catch (IllegalArgumentException | ArithmeticException e) {
-               LOG.warn("No se pudo acreditar la misión {} a {}: {}", new Object[]{mission.day(), player.getGameProfile().name(), e.getMessage()});
+               P.name(LOG.warn("No se pudo acreditar la misión {} a {}: {}", new Object[]{mission.day(), player.getGameProfile()), e.getMessage()});
                return false;
             }
 
@@ -93,14 +94,14 @@ public final class SecondaryMissions {
                account.safeGreen = before.green();
                account.safeBlue = before.blue();
                account.missionChipReceipts.remove(receipt);
-               LOG.error("No se pudo guardar el pago de la misión {} a {}; queda pendiente", new Object[]{mission.day(), player.getGameProfile().name(), e});
+               P.name(LOG.error("No se pudo guardar el pago de la misión {} a {}; queda pendiente", new Object[]{mission.day(), player.getGameProfile()), e});
                return false;
             }
 
             paid = mission.chips();
-            LOG.info(
+            P.name(LOG.info(
                "Misión secundaria {} pagó {} a {} ({} → {})",
-               new Object[]{mission.day(), AuctionMoney.format(paid), player.getGameProfile().name(), before, after}
+               new Object[]{mission.day(), AuctionMoney.format(paid), player.getGameProfile()), before, after}
             );
          }
 
@@ -113,7 +114,7 @@ public final class SecondaryMissions {
                   "§6✔ Misión secundaria completada: §f" + mission.title() + "\n§7Se acreditaron §6" + AuctionMoney.format(paid) + "§7 en tu banco."
                )
             );
-            player.sendOverlayMessage(Component.literal("§6+" + AuctionMoney.format(paid) + " al banco · §f" + mission.title()));
+            P.sendOverlayMessage(player, Component.literal("§6+" + AuctionMoney.format(paid) + " al banco · §f" + mission.title()));
             player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.65F, 1.5F);
             player.level().playSound(null, player.blockPosition(), (SoundEvent)SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.PLAYERS, 0.9F, 1.1F);
          }

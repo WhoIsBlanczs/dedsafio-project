@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -76,8 +77,8 @@ public final class MerchantWorkshopPiece extends StructurePiece {
    public MerchantWorkshopPiece(CompoundTag tag) {
       super(MerchantWorkshop.PIECE_TYPE, tag);
       long fallback = mixSeed(this.boundingBox.minX(), this.boundingBox.minY(), this.boundingBox.minZ());
-      this.seed = tag.getLongOr("Seed", fallback);
-      this.merchantCount = Math.clamp(tag.getIntOr("Merchants", 2 + Math.floorMod(this.seed, 4)), 2, 5);
+      this.seed = P.getLongOr(tag, "Seed", fallback);
+      this.merchantCount = Math.clamp(P.getIntOr(tag, "Merchants", 2 + Math.floorMod(this.seed, 4)), 2, 5);
    }
 
    private static long mixSeed(int x, int y, int z) {
@@ -90,7 +91,7 @@ public final class MerchantWorkshopPiece extends StructurePiece {
       return this.merchantCount;
    }
 
-   protected void addAdditionalSaveData(StructurePieceSerializationContext context, CompoundTag tag) {
+   public void addAdditionalSaveData(StructurePieceSerializationContext context, CompoundTag tag) {
       tag.putInt("Merchants", this.merchantCount);
       tag.putLong("Seed", this.seed);
    }

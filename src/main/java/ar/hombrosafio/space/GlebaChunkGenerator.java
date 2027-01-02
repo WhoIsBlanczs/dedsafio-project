@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.gleba.GlebaResources;
 import ar.hombrosafio.jurasico.JurassicTerrain;
 import ar.hombrosafio.space.GlebaTerrain.Column;
@@ -85,7 +86,7 @@ public final class GlebaChunkGenerator extends ChunkGenerator {
             Column c = GlebaTerrain.column(seed, x, z);
 
             for (int y = 0; y <= Math.max(42, c.surface()); y++) {
-               chunk.setBlockState(pos.set(x, y, z), state(seed, x, y, z, c));
+               P.setBlockState(chunk, pos.set(x, y, z), state(seed, x, y, z, c));
             }
          }
       }
@@ -109,7 +110,7 @@ public final class GlebaChunkGenerator extends ChunkGenerator {
          BlockPos p = new BlockPos(x, y, z);
          BlockState old = c.getBlockState(p);
          if (old.isAir() || old.is(GlebaContent.GRASS) || wood && (old.is(GlebaContent.CANOPY) || old.is(GlebaContent.BUD))) {
-            c.setBlockState(p, s);
+            P.setBlockState(c, p, s);
          }
       }
    }
@@ -285,7 +286,7 @@ public final class GlebaChunkGenerator extends ChunkGenerator {
                         for (int dy = -5; dy <= 7; dy++) {
                            double q = dx * dx / 49.0 + dz * dz / 49.0 + dy * dy / 36.0;
                            if (q < 1.0 && inside(c, x + dx, y + dy, z + dz)) {
-                              c.setBlockState(new BlockPos(x + dx, y + dy, z + dz), Blocks.AIR.defaultBlockState());
+                              P.setBlockState(c, new BlockPos(x + dx, y + dy, z + dz), Blocks.AIR.defaultBlockState());
                            }
                         }
                      }
@@ -296,7 +297,7 @@ public final class GlebaChunkGenerator extends ChunkGenerator {
                         for (int dz = -2; dz <= 2; dz++) {
                            for (int dy = 0; dy < 6; dy++) {
                               if (dx * dx + dz * dz <= 5 && inside(c, x + side * 3 + dx, y + dy - 3, z + dz)) {
-                                 c.setBlockState(new BlockPos(x + side * 3 + dx, y + dy - 3, z + dz), GlebaResources.LUNG_MEMBRANE.defaultBlockState());
+                                 P.setBlockState(c, new BlockPos(x + side * 3 + dx, y + dy - 3, z + dz), GlebaResources.LUNG_MEMBRANE.defaultBlockState());
                               }
                            }
                         }
@@ -305,7 +306,7 @@ public final class GlebaChunkGenerator extends ChunkGenerator {
 
                   for (int side : new int[]{-1, 1}) {
                      if (inside(c, x + side * 3, y, z)) {
-                        c.setBlockState(new BlockPos(x + side * 3, y, z), GlebaResources.LUNG.defaultBlockState());
+                        P.setBlockState(c, new BlockPos(x + side * 3, y, z), GlebaResources.LUNG.defaultBlockState());
                      }
                   }
                }

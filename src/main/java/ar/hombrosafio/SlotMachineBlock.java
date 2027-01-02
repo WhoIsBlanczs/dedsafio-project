@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.config.Feature;
 import ar.hombrosafio.config.SeasonGates;
 import net.minecraft.core.BlockPos;
@@ -82,7 +83,7 @@ public final class SlotMachineBlock extends Block implements EntityBlock {
       if (!held.is(Casino.TOKEN)) {
          if (Casino.tierOf(held) != null) {
             if (player instanceof ServerPlayer sp) {
-               sp.sendOverlayMessage(Component.literal("La tragamonedas solo acepta fichas naranjas. Cambialas con el Cambista."));
+               P.sendOverlayMessage(sp, Component.literal("La tragamonedas solo acepta fichas naranjas. Cambialas con el Cambista."));
             }
 
             return InteractionResult.SUCCESS;
@@ -102,7 +103,7 @@ public final class SlotMachineBlock extends Block implements EntityBlock {
       if (level instanceof ServerLevel server) {
          Casino.ensureVisuals(server, base(pos, state), (Direction)state.getValue(FACING));
          if (player instanceof ServerPlayer sp) {
-            sp.sendOverlayMessage(Component.literal("Insertá una ficha naranja para jugar a la tragamonedas."));
+            P.sendOverlayMessage(sp, Component.literal("Insertá una ficha naranja para jugar a la tragamonedas."));
          }
       }
 

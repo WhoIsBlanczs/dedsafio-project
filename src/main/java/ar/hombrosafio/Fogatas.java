@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.Sanctuary.Data;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -232,7 +233,7 @@ public final class Fogatas implements ModInitializer {
          return "La fogata solo se puede poner en el mundo normal, como la del santuario.";
       }
 
-      if (var1.getY() - 1 >= var0.getMinY() && var1.getY() + 9 <= var0.getMaxY()) {
+      if (var1.getY() - 1 >= P.getMinY(var0) && var1.getY() + 9 <= P.getMaxY(var0)) {
          for (BlockPos var3 : List.copyOf(todas)) {
             if (junto(var3, var1)) {
                if (viva(var0, var3)) {
@@ -314,7 +315,7 @@ public final class Fogatas implements ModInitializer {
 
       for (Object var3 : var0.getEntitiesOfClass(Display.class, new AABB(var1).inflate(10.0))) {
          Display var4 = (Display)var3;
-         if (var4.entityTags().contains("hs_bonfire_model_v3")) {
+         if (P.entityTags(var4).contains("hs_bonfire_model_v3")) {
             var4.discard();
          }
       }
@@ -490,7 +491,7 @@ public final class Fogatas implements ModInitializer {
             if (parte(var4, var2)) {
                if (!SpawnProtection.isOp(var1)) {
                   if (var1 instanceof ServerPlayer var5) {
-                     var5.sendOverlayMessage(Component.literal("§cLa fogata está protegida."));
+                     P.sendOverlayMessage(var5, Component.literal("§cLa fogata está protegida."));
                   }
 
                   return false;
@@ -582,7 +583,7 @@ public final class Fogatas implements ModInitializer {
       ResourceKey var1 = ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("hombrosafio", "fogata_spawn_egg"));
       HUEVO = (Item)Registry.register(BuiltInRegistries.ITEM, var1, new Fogatas.Huevo(new Properties()));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register((ModifyEntries)var0 -> var0.accept(HUEVO));
-      PayloadTypeRegistry.clientboundPlay().register(FogatasPayload.TYPE, FogatasPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(FogatasPayload.TYPE, FogatasPayload.CODEC);
       ServerLifecycleEvents.SERVER_STARTED.register(Fogatas::lee);
       ServerTickEvents.END_SERVER_TICK.register(Fogatas::tick);
       ServerPlayConnectionEvents.JOIN.register((Join)(var0, var1x, var2) -> manda(var0.getPlayer()));

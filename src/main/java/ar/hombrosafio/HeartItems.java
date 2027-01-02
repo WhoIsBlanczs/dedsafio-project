@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.TooltipDisplay;
 import ar.hombrosafio.limbo.LimboHearts;
 import java.util.Locale;
 import java.util.function.Consumer;
@@ -33,7 +34,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.component.Consumable;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 
 public final class HeartItems {

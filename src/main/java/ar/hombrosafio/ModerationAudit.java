@@ -52,7 +52,7 @@ public final class ModerationAudit {
          row.addProperty("origen", AuthManager.isConsoleSource(source) ? "consola" : "otro");
       }
 
-      row.addProperty("dimension", source.getLevel().dimension().identifier().toString());
+      row.addProperty("dimension", source.getLevel().dimension().location().toString());
       row.addProperty("x", source.getPosition().x);
       row.addProperty("y", source.getPosition().y);
       row.addProperty("z", source.getPosition().z);

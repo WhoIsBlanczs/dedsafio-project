@@ -1,5 +1,6 @@
 package ar.hombrosafio.dungeon;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.dungeon.DungeonData.Instance;
 import ar.hombrosafio.dungeon.DungeonData.Stage;
 import com.mojang.brigadier.CommandDispatcher;
@@ -114,7 +115,7 @@ public final class DungeonCommands {
                   throw new IllegalArgumentException("Dimensión no disponible");
                }
 
-               p.teleportTo(level, i.x + 80.5, i.y + 1, i.z + 2.5, Set.of(), 0.0F, 0.0F, true);
+               P.teleportTo(p, level, i.x + 80.5, i.y + 1, i.z + 2.5, Set.of(), 0.0F, 0.0F, true);
                return "Entrada de la cripta " + i.id;
             }))))
       );

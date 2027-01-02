@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.SlotMachineBlock.Part;
 import ar.hombrosafio.config.Setting;
 import ar.hombrosafio.config.Settings;
@@ -162,7 +163,7 @@ public final class Casino {
             .register(
                (net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.Load)(entity, level) -> {
                   if (entity instanceof Display display) {
-                     for (String label : display.entityTags()) {
+                     for (String label : P.entityTags(display)) {
                         Matcher match = LEGACY_TAG.matcher(label);
                         if (match.matches()) {
                            BlockPos pos;
@@ -178,7 +179,7 @@ public final class Casino {
                            legacy.entities.add(display);
                            if (display instanceof ItemDisplay item) {
                               for (int reel = 0; reel < 3; reel++) {
-                                 if (display.entityTags().contains("hs_slot_symbol_" + reel + "_0")) {
+                                 if (P.entityTags(display).contains("hs_slot_symbol_" + reel + "_0")) {
                                     for (int symbol = 0; symbol < 30; symbol++) {
                                        if (item.getItemStack().is(symbolItem(symbol))
                                           || symbol == 3 && item.getItemStack().is(Items.POTION)
@@ -211,7 +212,7 @@ public final class Casino {
 
                if (tierOf(held) != null) {
                   if (player instanceof ServerPlayer sp) {
-                     sp.sendOverlayMessage(Component.literal("La tragamonedas solo acepta fichas naranjas. Cambialas con el Cambista."));
+                     P.sendOverlayMessage(sp, Component.literal("La tragamonedas solo acepta fichas naranjas. Cambialas con el Cambista."));
                   }
 
                   return InteractionResult.SUCCESS;
@@ -221,7 +222,7 @@ public final class Casino {
                   if (level instanceof ServerLevel server) {
                      ensureVisuals(server, SlotMachineBlock.base(hit.getBlockPos(), state), (Direction)state.getValue(SlotMachineBlock.FACING));
                      if (player instanceof ServerPlayer sp) {
-                        sp.sendOverlayMessage(Component.literal("Insertá una ficha naranja para jugar a la tragamonedas."));
+                        P.sendOverlayMessage(sp, Component.literal("Insertá una ficha naranja para jugar a la tragamonedas."));
                      }
                   }
 
@@ -265,7 +266,7 @@ public final class Casino {
    }
 
    private static String key(ServerLevel level, BlockPos pos) {
-      return level.dimension().identifier() + "@" + pos.asLong();
+      return level.dimension().location() + "@" + pos.asLong();
    }
 
    private static void migrateLegacyVisuals() {
@@ -312,7 +313,7 @@ public final class Casino {
 
       for (Entry<Casino.UpgradeKey, LevelChunk> entry : pending.entrySet()) {
          Casino.UpgradeKey key = (Casino.UpgradeKey)entry.getKey();
-         LevelChunk chunk = key.level.getChunkSource().getChunkNow(key.pos.x(), key.pos.z());
+         LevelChunk chunk = key.level.getChunkSource().getChunkNow(key.pos.x, key.pos.z);
          if (chunk == null) {
             UPGRADES.putIfAbsent(key, (LevelChunk)entry.getValue());
          } else if (chunk == entry.getValue()) {
@@ -328,7 +329,7 @@ public final class Casino {
       for (int sectionIndex = 0; sectionIndex < sections.length; sectionIndex++) {
          LevelChunkSection section = sections[sectionIndex];
          if (section.maybeHas(statex -> statex.is(MACHINE) && statex.getValue(SlotMachineBlock.PART) == Part.BASE)) {
-            int yBase = level.getMinY() + sectionIndex * 16;
+            int yBase = P.getMinY(level) + sectionIndex * 16;
 
             for (int x = 0; x < 16; x++) {
                for (int y = 0; y < 16; y++) {
@@ -399,9 +400,9 @@ public final class Casino {
          case 23 -> GlebaResources.item("glebanoid_helmet");
          case 24 -> GlebaResources.item("glebanoid_leggings");
          case 25 -> GlebaResources.item("glebanoid_boots");
-         case 26 -> (Item)BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath("hombrosafio", "limbo_trident"));
+         case 26 -> (Item)P.getValue(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath("hombrosafio", "limbo_trident"));
          case 27 -> HeartItems.PURPLE;
-         case 28 -> (Item)BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath("hombrosafio", "limbo_sword"));
+         case 28 -> (Item)P.getValue(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath("hombrosafio", "limbo_sword"));
          case 29 -> TOKEN;
       };
    }

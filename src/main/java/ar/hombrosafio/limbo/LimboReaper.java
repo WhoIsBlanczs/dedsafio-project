@@ -1,5 +1,8 @@
 package ar.hombrosafio.limbo;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
 import java.util.Comparator;
 import java.util.EnumSet;
 import net.minecraft.core.particles.ParticleTypes;
@@ -16,8 +19,6 @@ import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.Goal.Flag;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
 
 public final class LimboReaper extends PathfinderMob {
@@ -58,7 +59,7 @@ public final class LimboReaper extends PathfinderMob {
             l.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY() + 0.7, this.getZ(), 2, 0.22, 0.4, 0.22, 0.008);
          }
 
-         if (!this.isQuarry(this.getTargetUnchecked()) || this.tickCount % 20 == 0) {
+         if (!this.isQuarry(P.getTargetUnchecked(this)) || this.tickCount % 20 == 0) {
             double range = this.getAttributeValue(Attributes.FOLLOW_RANGE);
             ServerPlayer p = (ServerPlayer)l.players()
                .stream()
@@ -66,7 +67,7 @@ public final class LimboReaper extends PathfinderMob {
                .filter(o -> this.distanceToSqr(o) < range * range)
                .min(Comparator.comparingDouble(this::distanceToSqr))
                .orElse(null);
-            if (p != this.getTargetUnchecked()) {
+            if (p != P.getTargetUnchecked(this)) {
                this.setTarget(p);
             }
          }
@@ -102,13 +103,13 @@ public final class LimboReaper extends PathfinderMob {
       return LimboSounds.of("death");
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
       ValueOutput out = new ValueOutput(out$, this.registryAccess());
       super.addAdditionalSaveData(out$);
       out.putInt("LimboLifetime", this.lifetime);
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
       ValueInput in = new ValueInput(in$, this.registryAccess());
       super.readAdditionalSaveData(in$);
       this.lifetime = Math.clamp(in.getIntOr("LimboLifetime", 0), 0, 2400);
@@ -151,7 +152,7 @@ public final class LimboReaper extends PathfinderMob {
             if (this.cooldown > 0) {
                this.cooldown--;
             } else if (LimboReaper.this.isWithinMeleeAttackRange(p) && LimboReaper.this.level() instanceof ServerLevel l) {
-               LimboReaper.this.doHurtTarget(l, p);
+               P.doHurtTarget(LimboReaper.this, l, p);
                this.cooldown = 20;
             }
          }

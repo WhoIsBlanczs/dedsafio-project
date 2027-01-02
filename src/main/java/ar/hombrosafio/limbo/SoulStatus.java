@@ -59,7 +59,7 @@ public record SoulStatus(boolean available) implements CustomPacketPayload {
    }
 
    public static void register() {
-      PayloadTypeRegistry.clientboundPlay().register(TYPE, CODEC);
+      PayloadTypeRegistry.playS2C().register(TYPE, CODEC);
       ServerPlayConnectionEvents.JOIN.register((Join)(h, s, server) -> {
          sent.remove(h.player.getUUID());
          sync(h.player);

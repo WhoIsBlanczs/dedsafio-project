@@ -1,5 +1,6 @@
 package ar.hombrosafio.auction;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.auction.AuctionMenu.View;
 import ar.hombrosafio.auction.AuctionPriceMenu.Opening;
 import ar.hombrosafio.auction.AuctionStore.Listing;
@@ -55,7 +56,7 @@ public final class AuctionHouse implements ModInitializer {
    public void onInitialize() {
       ResourceLocation priceId = ResourceLocation.fromNamespaceAndPath("hombrosafio", "auction_price");
       PRICE_MENU = (MenuType<AuctionPriceMenu>)Registry.register(BuiltInRegistries.MENU, priceId, new ExtendedScreenHandlerType(AuctionPriceMenu::new, Opening.CODEC));
-      PayloadTypeRegistry.serverboundPlay().register(AuctionPricePayload.TYPE, AuctionPricePayload.CODEC);
+      PayloadTypeRegistry.playC2S().register(AuctionPricePayload.TYPE, AuctionPricePayload.CODEC);
       ServerPlayNetworking.registerGlobalReceiver(AuctionPricePayload.TYPE, (payload, context) -> context.server().execute(() -> {
          ServerPlayer p = context.player();
          if (eligible(p) && p.containerMenu instanceof AuctionPriceMenu menu) {
@@ -231,7 +232,7 @@ public final class AuctionHouse implements ModInitializer {
          }
 
          List<ItemStack> inventory = AuctionStore.inventory(p);
-         int slot = p.getInventory().getSelectedSlot();
+         int slot = p.getInventory());
          ItemStack item = (ItemStack)inventory.get(slot);
          if (item.isEmpty()) {
             throw new IllegalArgumentException("Tené en la mano el objeto que querés vender.");
@@ -343,4 +344,4 @@ public final class AuctionHouse implements ModInitializer {
       expire(p);
       p.openMenu(new SimpleMenuProvider((id, inv, player) -> new AuctionMenu(id, inv, view, page, selected), Component.literal("Mercado · " + view.label)));
    }
-}
+}P.getSelectedSlot(

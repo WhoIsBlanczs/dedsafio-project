@@ -1,5 +1,6 @@
 package ar.hombrosafio.missions;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.auction.AuctionMoney;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.gulag.Gulag;
@@ -85,7 +86,7 @@ public final class DailyMissions implements ModInitializer {
    private static final List<DailyMissions.PendingFinish> PENDING_FINISHES = new ArrayList();
 
    public void onInitialize() {
-      PayloadTypeRegistry.clientboundPlay().register(MissionPedestalAnimPayload.TYPE, MissionPedestalAnimPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(MissionPedestalAnimPayload.TYPE, MissionPedestalAnimPayload.CODEC);
       SELECTION_MENU = (MenuType<MissionSelectionMenu>)Registry.register(
          BuiltInRegistries.MENU, id("mission_selection"), new ExtendedScreenHandlerType(MissionSelectionMenu::new, Opening.CODEC)
       );
@@ -159,7 +160,7 @@ public final class DailyMissions implements ModInitializer {
       ServerEntityEvents.ENTITY_LOAD
          .register(
             (Load)(entity, level) -> {
-               if (entity.entityTags().contains("hs_daily_mission_label")
+               if (P.entityTags(entity).contains("hs_daily_mission_label")
                   && level.getChunkSource().getChunkNow(entity.blockPosition().getX() >> 4, entity.blockPosition().getZ() >> 4) != null
                   && !MissionPedestalBlock.isBase(level.getBlockState(entity.blockPosition().below(3)))
                   && !MissionPedestalBlock.isBase(level.getBlockState(entity.blockPosition().below(2)))) {
@@ -211,14 +212,14 @@ public final class DailyMissions implements ModInitializer {
 
    private static boolean refreshToken(ServerPlayer player, DailyMissionData data, ItemStack stack) {
       CompoundTag tag = ((CustomData)stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)).copyTag();
-      Mission mission = (Mission)data.missions.get(tag.getStringOr("hs_mission_date", ""));
+      Mission mission = (Mission)data.missions.get(P.getStringOr(tag, "hs_mission_date", ""));
       Claim claim = mission == null ? null : (Claim)data.claims.get(DailyMissionData.key(mission.date(), player.getUUID().toString()));
       if (claim != null
          && claim.issued()
          && claim.mission().equals(mission.id())
-         && claim.player().equals(tag.getStringOr("hs_mission_owner", ""))
-         && claim.mission().equals(tag.getStringOr("hs_mission_id", ""))
-         && claim.ticket().equals(tag.getStringOr("hs_mission_ticket", ""))) {
+         && claim.player().equals(P.getStringOr(tag, "hs_mission_owner", ""))
+         && claim.mission().equals(P.getStringOr(tag, "hs_mission_id", ""))
+         && claim.ticket().equals(P.getStringOr(tag, "hs_mission_ticket", ""))) {
          MutableComponent name = Component.literal("§bFicha de misión · " + mission.title());
          if (name.equals(stack.get(DataComponents.CUSTOM_NAME))) {
             return false;
@@ -270,7 +271,7 @@ public final class DailyMissions implements ModInitializer {
       DailyMissionData data = DailyMissionData.get(player.level().getServer());
       String key = DailyMissionData.key(mission.date(), player.getUUID().toString());
       if (kind == Kind.VISIT) {
-         if (player.level().dimension().identifier().toString().equals(goal.item())) {
+         if (player.level().dimension().location().toString().equals(goal.item())) {
             return 1;
          }
 
@@ -299,7 +300,7 @@ public final class DailyMissions implements ModInitializer {
    }
 
    public static int count(ServerPlayer player, Requirement goal) {
-      Item item = (Item)BuiltInRegistries.ITEM.getValue(ResourceLocation.parse(goal.item()));
+      Item item = (Item)P.getValue(BuiltInRegistries.ITEM, ResourceLocation.parse(goal.item()));
       if (item != null && item != Items.AIR) {
          if (Gulag.temporaryInventory(player)) {
             return Gulag.originalItemCount(player, item);
@@ -383,7 +384,7 @@ public final class DailyMissions implements ModInitializer {
                SecondaryMissions.pay(player, data, mission, current);
             } else if (player.getInventory().getFreeSlot() < 0) {
                if (SPACE_WARNINGS.add(player.getUUID())) {
-                  player.sendOverlayMessage(Component.literal("§b¡Objetivos conseguidos! Hacé espacio en tu inventario para recibir la ficha."));
+                  P.sendOverlayMessage(player, Component.literal("§b¡Objetivos conseguidos! Hacé espacio en tu inventario para recibir la ficha."));
                }
             } else {
                ItemStack stack = token(player, mission, claim);
@@ -391,7 +392,7 @@ public final class DailyMissions implements ModInitializer {
                   data.putClaim(key, claim.withIssued());
                   SPACE_WARNINGS.remove(player.getUUID());
                   player.containerMenu.broadcastChanges();
-                  player.sendOverlayMessage(
+                  P.sendOverlayMessage(player, 
                      Component.literal("§b¡Recibiste la ficha de " + mission.title() + "! Entregala en el pedestal. Conservás tus objetos.")
                   );
                   player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.65F, 1.3F);
@@ -438,15 +439,15 @@ public final class DailyMissions implements ModInitializer {
       }
 
       CompoundTag tag = ((CustomData)held.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)).copyTag();
-      String date = tag.getStringOr("hs_mission_date", "");
-      String owner = tag.getStringOr("hs_mission_owner", "");
+      String date = P.getStringOr(tag, "hs_mission_date", "");
+      String owner = P.getStringOr(tag, "hs_mission_owner", "");
       DailyMissionData data = DailyMissionData.get(player.level().getServer());
       Claim claim = (Claim)data.claims.get(DailyMissionData.key(date, player.getUUID().toString()));
       if (owner.equals(player.getUUID().toString())
          && claim != null
          && claim.issued()
-         && claim.ticket().equals(tag.getStringOr("hs_mission_ticket", ""))
-         && claim.mission().equals(tag.getStringOr("hs_mission_id", ""))) {
+         && claim.ticket().equals(P.getStringOr(tag, "hs_mission_ticket", ""))
+         && claim.mission().equals(P.getStringOr(tag, "hs_mission_id", ""))) {
          claim = TokenBlanczs.reabrir(player, data, claim, pos);
          if (claim.submitted()) {
             MissionRewards.openClaim(player, claim, pos);
@@ -458,17 +459,17 @@ public final class DailyMissions implements ModInitializer {
             int busyTicks = busyRemainingTicks(player.level().dimension(), pos);
             if (busyTicks > 0) {
                int seconds = Math.max(1, (int)Math.ceil(busyTicks / 20.0));
-               player.sendOverlayMessage(Component.literal("§eEl pedestal está en uso. Esperá " + seconds + " s para entregar tu ficha."));
+               P.sendOverlayMessage(player, Component.literal("§eEl pedestal está en uso. Esperá " + seconds + " s para entregar tu ficha."));
                return false;
             } else if (!data.assignReward(claim)) {
-               player.sendOverlayMessage(Component.literal("§eLos premios todavía no están configurados. Conservá tu ficha y avisale a un admin."));
+               P.sendOverlayMessage(player, Component.literal("§eLos premios todavía no están configurados. Conservá tu ficha y avisale a un admin."));
                return false;
             } else {
                Claim submitted = claim.withSubmitted();
                data.putClaim(DailyMissionData.key(date, owner), submitted);
                held.shrink(1);
                player.containerMenu.broadcastChanges();
-               player.sendOverlayMessage(Component.literal("§a✔ Ficha aceptada: §f" + mission.title()));
+               P.sendOverlayMessage(player, Component.literal("§a✔ Ficha aceptada: §f" + mission.title()));
                broadcastAnimation(player.level(), pos);
                PENDING_FINISHES.add(new DailyMissions.PendingFinish(player.getUUID(), submitted, mission.title(), pos, player.level().dimension(), 170));
                return true;
@@ -477,13 +478,13 @@ public final class DailyMissions implements ModInitializer {
             return false;
          }
       } else {
-         player.sendOverlayMessage(Component.literal("§cEsta ficha no corresponde a una misión que hayas conseguido."));
+         P.sendOverlayMessage(player, Component.literal("§cEsta ficha no corresponde a una misión que hayas conseguido."));
          return false;
       }
    }
 
    public static void broadcastAnimation(ServerLevel level, BlockPos pos) {
-      MissionPedestalAnimPayload payload = new MissionPedestalAnimPayload(pos.immutable(), level.dimension().identifier(), 170);
+      MissionPedestalAnimPayload payload = new MissionPedestalAnimPayload(pos.immutable(), level.dimension().location(), 170);
       Vec3 center = Vec3.atCenterOf(pos);
 
       for (ServerPlayer viewer : level.players()) {
@@ -543,7 +544,7 @@ public final class DailyMissions implements ModInitializer {
          double cx = pos.getX() + 0.5;
          double cy = pos.getY() + 2.38;
          double cz = pos.getZ() + 0.5;
-         level.sendParticles(ColorParticleOption.create(ParticleTypes.FLASH, -18192), cx, cy, cz, 1, 0.0, 0.0, 0.0, 0.0);
+         level.sendParticles(P.create(ParticleTypes.FLASH, -18192), cx, cy, cz, 1, 0.0, 0.0, 0.0, 0.0);
          level.sendParticles(ParticleTypes.END_ROD, cx, cy, cz, 38, 0.35, 0.35, 0.35, 0.14);
          level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, cx, cy, cz, 55, 0.45, 0.45, 0.45, 0.16);
       }
@@ -555,7 +556,7 @@ public final class DailyMissions implements ModInitializer {
          player.connection.send(new ClientboundSetTitlesAnimationPacket(8, 50, 15));
          player.connection.send(new ClientboundSetTitleTextPacket(Component.literal("§b§l¡MISIÓN COMPLETADA!")));
          player.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal("§f" + entry.title)));
-         player.sendOverlayMessage(Component.literal("§bEntregaste la misión: §f" + entry.title));
+         P.sendOverlayMessage(player, Component.literal("§bEntregaste la misión: §f" + entry.title));
          if (player.containerMenu == player.inventoryMenu && MissionRewards.atPedestal(player, entry.pos)) {
             MissionRewards.openClaim(player, entry.claim, entry.pos);
          }

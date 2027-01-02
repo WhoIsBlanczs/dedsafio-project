@@ -1,7 +1,7 @@
 package ar.hombrosafio.gleba;
 
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.space.RedPlanetWorld;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;

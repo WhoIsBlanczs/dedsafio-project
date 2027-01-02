@@ -1,5 +1,8 @@
 package ar.hombrosafio.gleba;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
 import ar.hombrosafio.config.SeasonDrops;
 import ar.hombrosafio.config.Settings;
 import ar.hombrosafio.space.Spaceflight;
@@ -56,8 +59,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -77,7 +78,7 @@ public final class GlebaChest {
       );
       ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Spaceflight.id("gleba_chest"));
       ITEM = (Item)Registry.register(
-         BuiltInRegistries.ITEM, itemKey, new BlockItem(BLOCK, new net.minecraft.world.item.Item.Properties().useBlockDescriptionPrefix())
+         BuiltInRegistries.ITEM, itemKey, P.useBlockDescriptionPrefix(new BlockItem(BLOCK, new net.minecraft.world.item.Item.Properties()))
       );
       TYPE = (BlockEntityType<GlebaChest.Entity>)Registry.register(
          BuiltInRegistries.BLOCK_ENTITY_TYPE, Spaceflight.id("gleba_chest"), new BlockEntityType(GlebaChest.Entity::new, Set.of(BLOCK))
@@ -123,7 +124,7 @@ public final class GlebaChest {
          add(out, "glebanoid_upgrade_template", 1);
       }
 
-      Item chips = (Item)BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath("hombrosafio", "casino_token_blue"));
+      Item chips = (Item)P.getValue(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath("hombrosafio", "casino_token_blue"));
       int count = boss ? range(random, 60, 100) : range(random, 6 + tier * 6, 14 + tier * 10);
 
       while (count > 0) {

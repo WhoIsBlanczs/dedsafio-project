@@ -1,5 +1,7 @@
 package ar.hombrosafio.gulag;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.Permissions;
 import ar.hombrosafio.auth.AuthManager;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.LongArgumentType;
@@ -15,12 +17,11 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 
 public final class ColiseoInicio implements ModInitializer {
    private static boolean admin(CommandSourceStack var0) {
       return var0.getEntity() instanceof ServerPlayer var1
-         ? var0.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER) && AuthManager.getInstance().isAuthenticated(var1)
+         ? P.permissions(var0).hasPermission(Permissions.COMMANDS_GAMEMASTER) && AuthManager.getInstance().isAuthenticated(var1)
          : AuthManager.isConsoleSource(var0);
    }
 

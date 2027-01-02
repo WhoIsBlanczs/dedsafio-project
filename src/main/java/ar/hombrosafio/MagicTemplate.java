@@ -1,5 +1,8 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ArmorType;
+import net.minecraft.world.item.ArmorMaterial;
 import ar.hombrosafio.gleba.GlebaResources.OrganicBow;
 import java.util.List;
 import java.util.Map;
@@ -43,8 +46,6 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.item.equipment.ArmorMaterial;
-import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 
 public final class MagicTemplate {
@@ -112,7 +113,7 @@ public final class MagicTemplate {
       LEGGINGS = armor(ArmorType.LEGGINGS);
       BOOTS = armor(ArmorType.BOOTS);
       SWORD = item("magic_sword", p -> new Item(p.rarity(Rarity.EPIC).fireResistant().sword(ToolMaterial.NETHERITE, 15.0F, -2.4F).durability(3600)));
-      BOW = item("magic_bow", p -> new MagicTemplate.MagicBow(p.durability(1500).enchantable(22).rarity(Rarity.EPIC)));
+      BOW = item("magic_bow", p -> P.enchantable(new MagicTemplate.MagicBow(p.durability(1500), 22).rarity(Rarity.EPIC)));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register((ModifyEntries)out -> {
          out.accept(CRYSTAL);
          out.accept(BLUE_CRYSTAL);

@@ -1,5 +1,6 @@
 package ar.hombrosafio.oil;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.dungeon.DungeonEdits;
 import java.util.Set;
@@ -128,7 +129,7 @@ public final class Distillation {
       if (!eligible(p, e) || !p.getItemInHand(hand).is(CANISTER)) {
          return false;
       } else if (e.gasoline < 5000) {
-         p.sendOverlayMessage(Component.literal("NecesitÃ¡s 5 medidas de gasolina para llenar el bidÃ³n."));
+         P.sendOverlayMessage(p, Component.literal("NecesitÃ¡s 5 medidas de gasolina para llenar el bidÃ³n."));
          return false;
       } else {
          e.gasoline -= 5000;

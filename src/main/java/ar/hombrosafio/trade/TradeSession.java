@@ -1,5 +1,6 @@
 package ar.hombrosafio.trade;
 
+import ar.hombrosafio.compat.Prediction;
 import ar.hombrosafio.Hombrosafio;
 import ar.hombrosafio.SafeFunds;
 import ar.hombrosafio.SafeManager;
@@ -12,7 +13,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 

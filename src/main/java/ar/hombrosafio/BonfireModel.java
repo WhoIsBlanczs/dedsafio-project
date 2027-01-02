@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import com.google.gson.Gson;
 import com.mojang.math.Transformation;
 import java.io.IOException;
@@ -12,7 +14,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Brightness;
 import net.minecraft.world.entity.Display;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Display.BillboardConstraints;
 import net.minecraft.world.entity.Display.BlockDisplay;
@@ -59,7 +60,7 @@ public final class BonfireModel {
    }
 
    public static void place(ServerLevel level, BlockPos center) {
-      for (Display old : level.getEntitiesOfClass(Display.class, new AABB(center).inflate(10.0), e -> e.entityTags().contains("hs_bonfire_model_v3"))) {
+      for (Display old : level.getEntitiesOfClass(Display.class, new AABB(center).inflate(10.0), e -> P.entityTags(e).contains("hs_bonfire_model_v3"))) {
          old.discard();
       }
 
@@ -87,7 +88,7 @@ public final class BonfireModel {
    public static void shopLabel(ServerLevel level, BlockPos center) {
       String tag = "hs_shop_label";
 
-      for (Display old : level.getEntitiesOfClass(Display.class, new AABB(center).inflate(3.0), e -> e.entityTags().contains(tag))) {
+      for (Display old : level.getEntitiesOfClass(Display.class, new AABB(center).inflate(3.0), e -> P.entityTags(e).contains(tag))) {
          old.discard();
       }
 

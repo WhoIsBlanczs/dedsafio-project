@@ -1,5 +1,6 @@
 package ar.hombrosafio.crystal;
 
+import net.minecraft.world.entity.monster.Zombie;
 import ar.hombrosafio.ClimbingNavigation;
 import ar.hombrosafio.gleba.BloodNautilus;
 import net.minecraft.core.BlockPos;
@@ -16,7 +17,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Vex;
-import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 

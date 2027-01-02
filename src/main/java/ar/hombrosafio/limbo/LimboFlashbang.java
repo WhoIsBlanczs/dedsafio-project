@@ -1,5 +1,7 @@
 package ar.hombrosafio.limbo;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import java.util.Comparator;
 import java.util.EnumSet;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -24,7 +26,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
@@ -60,10 +61,10 @@ public final class LimboFlashbang extends Monster {
 
    public static void register() {
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Limbo.id("limbo_flashbang"));
-      TYPE = (EntityType<LimboFlashbang>)Registry.register(
+      TYPE = (EntityType<LimboFlashbang>)P.build(Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(LimboFlashbang::new, MobCategory.MONSTER).sized(0.75F, 2.0F).eyeHeight(1.72F).clientTrackingRange(10).build(key)
+         Builder.of(LimboFlashbang::new, MobCategory.MONSTER).sized(0.75F, 2.0F).eyeHeight(1.72F).clientTrackingRange(10), key)
       );
       FabricDefaultAttributeRegistry.register(
          TYPE,
@@ -77,7 +78,7 @@ public final class LimboFlashbang extends Monster {
       RINGING = (SoundEvent)Registry.register(BuiltInRegistries.SOUND_EVENT, ringing, SoundEvent.createVariableRangeEvent(ringing));
       ResourceLocation bang = Limbo.id("limbo.flashbang.bang");
       BANG = (SoundEvent)Registry.register(BuiltInRegistries.SOUND_EVENT, bang, SoundEvent.createVariableRangeEvent(bang));
-      PayloadTypeRegistry.clientboundPlay().register(LimboFlashbang.Flash.TYPE, LimboFlashbang.Flash.CODEC);
+      PayloadTypeRegistry.playS2C().register(LimboFlashbang.Flash.TYPE, LimboFlashbang.Flash.CODEC);
    }
 
    private boolean prey(@Nullable Entity e) {
@@ -98,7 +99,7 @@ public final class LimboFlashbang extends Monster {
    public void tick() {
       super.tick();
       if (this.level() instanceof ServerLevel l && !this.popped) {
-         if (!this.prey(this.getTargetUnchecked()) || this.tickCount % 20 == 0) {
+         if (!this.prey(P.getTargetUnchecked(this)) || this.tickCount % 20 == 0) {
             double range = this.getAttributeValue(Attributes.FOLLOW_RANGE);
             ServerPlayer p = (ServerPlayer)l.players()
                .stream()
@@ -106,7 +107,7 @@ public final class LimboFlashbang extends Monster {
                .filter(o -> this.distanceToSqr(o) < range * range)
                .min(Comparator.comparingDouble(this::distanceToSqr))
                .orElse(null);
-            if (p != this.getTargetUnchecked()) {
+            if (p != P.getTargetUnchecked(this)) {
                this.setTarget(p);
             }
          }
@@ -122,7 +123,7 @@ public final class LimboFlashbang extends Monster {
       if (!this.popped) {
          this.popped = true;
          l.playSound(null, this.getX(), this.getY(), this.getZ(), BANG, SoundSource.HOSTILE, 2.5F, 1.0F);
-         l.sendParticles(ColorParticleOption.create(ParticleTypes.FLASH, -1), this.getX(), this.getY() + 1.2, this.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
+         l.sendParticles(P.create(ParticleTypes.FLASH, -1), this.getX(), this.getY() + 1.2, this.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
          l.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 1.0, this.getZ(), 2, 0.3, 0.4, 0.3, 0.0);
          l.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY() + 1.2, this.getZ(), 40, 0.2, 0.3, 0.2, 0.35);
          Vec3 eye = this.position().add(0.0, 1.5, 0.0);
@@ -131,7 +132,7 @@ public final class LimboFlashbang extends Monster {
             double d = p.getEyePosition().distanceTo(eye);
             if (!(d > 7.0)) {
                if (d <= 3.5) {
-                  p.hurtServer(l, this.damageSources().explosion(this, this), 49.0F * falloff(d));
+                  P.hurtServer(p, l, this.damageSources().explosion(this, this), 49.0F * falloff(d));
                }
 
                int ticks = (int)Math.round(50.0 * Math.clamp(1.15 - d / 7.0, 0.35, 1.0));
@@ -170,7 +171,7 @@ public final class LimboFlashbang extends Monster {
    }
 
    public static boolean trySpawn(ServerPlayer p) {
-      ServerLevel l = p.level();
+      ServerLevel l = p.level());
       if (Limbo.is(l)
          && Limbo.eligible(p)
          && LimboAccess.allowed(p)
@@ -201,9 +202,9 @@ public final class LimboFlashbang extends Monster {
             if (layout.walkable(LimboLayout.logicalX(x), z) && l.hasChunkAt(new BlockPos(x, p.blockPosition().getY(), z))) {
                for (int y = p.blockPosition().getY() + 4; y >= p.blockPosition().getY() - 6; y--) {
                   BlockPos pos = new BlockPos(x, y, z);
-                  if (l.getBlockState(pos).isAir()
+                  if P.isSolidRender((l.getBlockState(pos).isAir()
                      && l.getBlockState(pos.above()).isAir()
-                     && l.getBlockState(pos.below()).isSolidRender()
+                     && l.getBlockState(pos.below()))
                      && l.getFluidState(pos.below()).isEmpty()) {
                      LimboFlashbang mob = (LimboFlashbang)TYPE.create(l, EntitySpawnReason.NATURAL);
                      if (mob == null) {
@@ -273,4 +274,4 @@ public final class LimboFlashbang extends Monster {
          return TYPE;
       }
    }
-}
+}((net.minecraft.server.level.ServerLevel)

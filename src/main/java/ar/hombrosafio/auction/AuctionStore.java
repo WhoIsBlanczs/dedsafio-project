@@ -1,5 +1,6 @@
 package ar.hombrosafio.auction;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.Hombrosafio;
 import ar.hombrosafio.SafeFunds;
 import ar.hombrosafio.gulag.GulagBets;
@@ -113,7 +114,7 @@ public final class AuctionStore {
       }
 
       CompoundTag nbt = NbtIo.readCompressed(playerFile, NbtAccounter.unlimitedHeap());
-      return nbt.getListOrEmpty("Tags").stream().anyMatch(tag -> ((String)tag.asString().orElse("")).equals(marker));
+      return P.getListOrEmpty(nbt, "Tags").stream().anyMatch(tag -> ((String)tag.asString().orElse("")).equals(marker));
    }
 
    private void load() throws IOException {
@@ -281,7 +282,7 @@ public final class AuctionStore {
 
       HashSet<String> oldMarkers = new HashSet();
 
-      for (String tag : player.entityTags()) {
+      for (String tag : P.entityTags(player)) {
          if (tag.startsWith("hs_ah_tx_")) {
             oldMarkers.add(tag);
          }
@@ -289,8 +290,8 @@ public final class AuctionStore {
 
       try {
          apply(player, nextInventory);
-         player.entityTags().removeAll(oldMarkers);
-         player.entityTags().add(marker);
+         P.entityTags(player).removeAll(oldMarkers);
+         P.entityTags(player).add(marker);
          this.server.getPlayerList().save(player);
          if (!this.savedMarker(player.getUUID().toString(), marker)) {
             throw new IOException("Vanilla player save did not commit");
@@ -303,8 +304,8 @@ public final class AuctionStore {
             boolean committed = this.savedMarker(player.getUUID().toString(), marker);
             if (!committed) {
                apply(player, before);
-               player.entityTags().remove(marker);
-               player.entityTags().addAll(oldMarkers);
+               P.entityTags(player).remove(marker);
+               P.entityTags(player).addAll(oldMarkers);
             }
 
             this.load();

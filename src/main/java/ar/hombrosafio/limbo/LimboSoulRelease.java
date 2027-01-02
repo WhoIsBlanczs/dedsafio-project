@@ -1,5 +1,7 @@
 package ar.hombrosafio.limbo;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.Hombrosafio;
 import ar.hombrosafio.Hombrosafio.PlayerState;
 import java.util.HashMap;
@@ -18,7 +20,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
@@ -71,10 +72,10 @@ public final class LimboSoulRelease {
 
          String receipt = LimboContent.receipt(stack);
          pending.put(p.getUUID(), new LimboSoulRelease.Pending(collectorId(stack), receipt, 60));
-         ServerLevel l = p.level();
+         ServerLevel l = p.level());
          crack(p, 0.3F, 2.0F);
          l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.getX(), p.getY() + 1.0, p.getZ(), 12, 0.3, 0.3, 0.3, 0.01);
-         p.sendOverlayMessage(Component.literal("El Recolector de Almas se está quebrando...").withStyle(ChatFormatting.AQUA));
+         P.sendOverlayMessage(p, Component.literal("El Recolector de Almas se está quebrando...").withStyle(ChatFormatting.AQUA));
          return true;
       } else {
          return false;
@@ -89,13 +90,13 @@ public final class LimboSoulRelease {
       if (ticksLeft == 38) {
          crack(p, 0.45F, 1.85F);
          p.level()
-            .sendParticles(
+            , 
                new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GLASS.defaultBlockState()), p.getX(), p.getY() + 1.0, p.getZ(), 4, 0.15, 0.15, 0.15, 0.02
             );
       } else if (ticksLeft == 16) {
          crack(p, 0.65F, 1.65F);
          p.level()
-            .sendParticles(
+            , 
                new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GLASS.defaultBlockState()), p.getX(), p.getY() + 1.0, p.getZ(), 8, 0.2, 0.2, 0.2, 0.04
             );
       }
@@ -103,7 +104,7 @@ public final class LimboSoulRelease {
 
    private static String collectorId(ItemStack stack) {
       CustomData data = (CustomData)stack.get(DataComponents.CUSTOM_DATA);
-      return data == null ? "" : data.copyTag().getStringOr("LimboCollectorId", "");
+      return data == null ? "" : data.copyTag(), "LimboCollectorId", "");
    }
 
    private static void shatter(ServerPlayer p, LimboSoulRelease.Pending waiting) {
@@ -126,7 +127,7 @@ public final class LimboSoulRelease {
             inv.setItem(slot, ItemStack.EMPTY);
             inv.setChanged();
             p.containerMenu.broadcastChanges();
-            ServerLevel l = p.level();
+            ServerLevel l = p.level());
             PlayerState state = Hombrosafio.instance().getPlayerState(p);
             if (state.limboSoulToken == null || state.limboSoulToken.isEmpty()) {
                state.limboSoulToken = UUID.randomUUID().toString();
@@ -148,7 +149,7 @@ public final class LimboSoulRelease {
                soul.release(waiting.receipt(), p.position().add(0.0, 2.3, 0.0));
                soul.setPos(p.getX(), p.getY() + 2.3, p.getZ());
                l.addFreshEntity(soul);
-               p.sendOverlayMessage(Component.literal("¡Tu alma escapó! Alcanzala y hacé clic derecho para recuperarla.").withStyle(ChatFormatting.AQUA));
+               P.sendOverlayMessage(p, Component.literal("¡Tu alma escapó! Alcanzala y hacé clic derecho para recuperarla.").withStyle(ChatFormatting.AQUA));
             }
          }
       }
@@ -159,4 +160,4 @@ public final class LimboSoulRelease {
 
    private record Pending(String collectorId, String receipt, int ticks) {
    }
-}
+}((net.minecraft.server.level.ServerLevel)P.getStringOr(P.sendParticles(P.sendParticles(((net.minecraft.server.level.ServerLevel)

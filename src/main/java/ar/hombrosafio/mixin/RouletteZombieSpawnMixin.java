@@ -1,9 +1,9 @@
 package ar.hombrosafio.mixin;
 
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.RouletteDifficultyChanges;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Monster;

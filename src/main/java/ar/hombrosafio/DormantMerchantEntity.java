@@ -1,9 +1,12 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
+import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
 import ar.hombrosafio.auth.AuthManager;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,8 +27,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.PushReaction;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 public final class DormantMerchantEntity extends Entity implements GeoEntity {
@@ -39,11 +40,11 @@ public final class DormantMerchantEntity extends Entity implements GeoEntity {
    protected void defineSynchedData(Builder builder) {
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
       ValueOutput output = new ValueOutput(output$, this.registryAccess());
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
       ValueInput input = new ValueInput(input$, this.registryAccess());
       this.setNoGravity(true);
    }
@@ -68,7 +69,7 @@ public final class DormantMerchantEntity extends Entity implements GeoEntity {
                stack.set(DataComponents.CUSTOM_NAME, this.getCustomName());
             }
 
-            this.spawnAtLocation(server, stack);
+            P.spawnAtLocation(this, server, stack);
          }
 
          this.discard();
@@ -135,7 +136,7 @@ public final class DormantMerchantEntity extends Entity implements GeoEntity {
          }
 
          this.discard();
-         this.spawnAtLocation(level, item);
+         P.spawnAtLocation(this, level, item);
          level.playSound(null, this.getX(), this.getY(), this.getZ(), MerchantSounds.PICKUP, SoundSource.BLOCKS, 0.8F, 0.8F);
          return true;
       } else {

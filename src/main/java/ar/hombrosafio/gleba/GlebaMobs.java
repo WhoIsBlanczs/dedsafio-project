@@ -1,5 +1,6 @@
 package ar.hombrosafio.gleba;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.gleba.GlebaCombat.Profile;
 import ar.hombrosafio.space.GlebaContent;
 import ar.hombrosafio.space.RedPlanetWorld;
@@ -53,12 +54,12 @@ public final class GlebaMobs {
 
    public static void register() {
       GlebaSounds.register();
-      PayloadTypeRegistry.clientboundPlay().register(FluidHallucinationPayload.TYPE, FluidHallucinationPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(FluidHallucinationPayload.TYPE, FluidHallucinationPayload.CODEC);
       ResourceKey<EntityType<?>> n = ResourceKey.create(Registries.ENTITY_TYPE, Spaceflight.id("blood_nautilus"));
-      NAUTILUS = (EntityType<BloodNautilus>)Registry.register(
+      NAUTILUS = (EntityType<BloodNautilus>)P.build(Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          n,
-         Builder.of(BloodNautilus::new, MobCategory.MONSTER).sized(1.7F, 1.6F).clientTrackingRange(10).updateInterval(2).build(n)
+         Builder.of(BloodNautilus::new, MobCategory.MONSTER).sized(1.7F, 1.6F).clientTrackingRange(10).updateInterval(2), n)
       );
       FabricDefaultAttributeRegistry.register(
          NAUTILUS,
@@ -72,18 +73,18 @@ public final class GlebaMobs {
             .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
       );
       ResourceKey<EntityType<?>> c = ResourceKey.create(Registries.ENTITY_TYPE, Spaceflight.id("yellow_creeper"));
-      CREEPER = (EntityType<YellowCreeper>)Registry.register(
-         BuiltInRegistries.ENTITY_TYPE, c, Builder.of(YellowCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).clientTrackingRange(10).build(c)
+      CREEPER = (EntityType<YellowCreeper>)P.build(Registry.register(
+         BuiltInRegistries.ENTITY_TYPE, c, Builder.of(YellowCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).clientTrackingRange(10), c)
       );
       FabricDefaultAttributeRegistry.register(
          CREEPER,
          Creeper.createAttributes().add(Attributes.MAX_HEALTH, Profile.FLUID_CREEPER.health).add(Attributes.SCALE, 0.92).add(Attributes.MOVEMENT_SPEED, 0.34)
       );
       ResourceKey<EntityType<?>> h = ResourceKey.create(Registries.ENTITY_TYPE, Spaceflight.id("gleba_headcrab"));
-      HEADCRAB = (EntityType<GlebaHeadcrab>)Registry.register(
+      HEADCRAB = (EntityType<GlebaHeadcrab>)P.build(Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          h,
-         Builder.of(GlebaHeadcrab::new, MobCategory.MONSTER).sized(1.15F, 1.05F).clientTrackingRange(10).updateInterval(2).build(h)
+         Builder.of(GlebaHeadcrab::new, MobCategory.MONSTER).sized(1.15F, 1.05F).clientTrackingRange(10).updateInterval(2), h)
       );
       FabricDefaultAttributeRegistry.register(
          HEADCRAB,
@@ -94,10 +95,10 @@ public final class GlebaMobs {
             .add(Attributes.FOLLOW_RANGE, 24.0)
       );
       ResourceKey<EntityType<?>> red = ResourceKey.create(Registries.ENTITY_TYPE, Spaceflight.id("gleba_red_brain"));
-      RED_BRAIN = (EntityType<GlebaHeadcrab>)Registry.register(
+      RED_BRAIN = (EntityType<GlebaHeadcrab>)P.build(Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          red,
-         Builder.of(GlebaHeadcrab::new, MobCategory.MONSTER).sized(1.15F, 1.05F).clientTrackingRange(10).updateInterval(2).build(red)
+         Builder.of(GlebaHeadcrab::new, MobCategory.MONSTER).sized(1.15F, 1.05F).clientTrackingRange(10).updateInterval(2), red)
       );
       FabricDefaultAttributeRegistry.register(
          RED_BRAIN,
@@ -186,10 +187,10 @@ public final class GlebaMobs {
 
    private static EntityType<GlebaParasite> parasite(String name, float w, float h, Profile stats, double speed) {
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Spaceflight.id(name));
-      EntityType<GlebaParasite> type = (EntityType<GlebaParasite>)Registry.register(
+      EntityType<GlebaParasite> type = (EntityType<GlebaParasite>)P.build(Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(GlebaParasite::new, MobCategory.MONSTER).sized(w, h).clientTrackingRange(8).updateInterval(2).build(key)
+         Builder.of(GlebaParasite::new, MobCategory.MONSTER).sized(w, h).clientTrackingRange(8).updateInterval(2), key)
       );
       FabricDefaultAttributeRegistry.register(
          type,

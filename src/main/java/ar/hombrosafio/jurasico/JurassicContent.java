@@ -1,12 +1,15 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ArmorType;
+import net.minecraft.world.item.ArmorMaterial;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.creativetab.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.Join;
 import net.minecraft.core.Holder;
@@ -26,8 +29,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SmithingTemplateItem;
 import net.minecraft.world.item.ToolMaterial;
-import net.minecraft.world.item.equipment.ArmorMaterial;
-import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
@@ -61,7 +62,7 @@ public final class JurassicContent implements ModInitializer {
       Block value = (Block)Registry.register(BuiltInRegistries.BLOCK, key, (Block)factory.apply(Properties.of().strength(strength).sound(sound)));
       BLOCKS.put(name, value);
       if (inventory) {
-         registerItem(name, p -> new BlockItem(value, p.useBlockDescriptionPrefix()));
+         registerItem(name, p -> new BlockItem(value, P.useBlockDescriptionPrefix(p)));
       }
 
       return value;

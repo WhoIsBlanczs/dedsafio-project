@@ -1,5 +1,7 @@
 package ar.hombrosafio.oil;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.Permissions;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.jurasico.JurassicContent;
 import ar.hombrosafio.jurasico.JurassicWorld;
@@ -36,7 +38,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.LevelResource;
@@ -59,7 +60,7 @@ public final class OilFields {
       return AuthManager.isConsoleSource(s)
          || s.getEntity() instanceof ServerPlayer p
             && AuthManager.getInstance().isAuthenticated(p)
-            && s.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+            && P.permissions(s).hasPermission(Permissions.COMMANDS_GAMEMASTER);
    }
 
    public static void register() {
@@ -262,7 +263,7 @@ public final class OilFields {
 
                      f.cursor++;
                      if (f.contains(x, z)) {
-                        for (int y = Math.min(level.getMaxY() - 2, f.y + 8); y >= Math.max(level.getMinY() + 1, f.y - 32); y--) {
+                        for (int y = Math.min(P.getMaxY(level) - 2, f.y + 8); y >= Math.max(P.getMinY(level) + 1, f.y - 32); y--) {
                            BlockPos p = new BlockPos(x, y, z);
                            BlockState old = level.getBlockState(p);
                            if (soil(old) && level.getBlockState(p.above()).canBeReplaced()) {

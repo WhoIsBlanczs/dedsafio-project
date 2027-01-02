@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico;
 
+import net.minecraft.client.player.Input;
 import ar.hombrosafio.auth.AuthManager;
 import java.util.List;
 import java.util.Map;
@@ -15,15 +16,14 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.Disconne
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.phys.Vec3;
 
 public final class VineTrapManager {
    private static final Map<UUID, VineTrapManager.Trap> TRAPS = new ConcurrentHashMap();
 
    public static void register() {
-      PayloadTypeRegistry.clientboundPlay().register(VineTrapPayload.TYPE, VineTrapPayload.CODEC);
-      PayloadTypeRegistry.serverboundPlay().register(VineKeyPayload.TYPE, VineKeyPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(VineTrapPayload.TYPE, VineTrapPayload.CODEC);
+      PayloadTypeRegistry.playC2S().register(VineKeyPayload.TYPE, VineKeyPayload.CODEC);
       ServerPlayNetworking.registerGlobalReceiver(VineKeyPayload.TYPE, (payload, context) -> context.server().execute(() -> {
          if (AuthManager.getInstance().isAuthenticated(context.player())) {
             press(context.player(), payload);

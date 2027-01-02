@@ -1,5 +1,8 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.Prediction;
+import ar.hombrosafio.compat.Permissions;
 import ar.hombrosafio.ModerationTravel.ReturnPoint;
 import ar.hombrosafio.Sanctuary.Data;
 import ar.hombrosafio.ViewSnapshot.Fallen;
@@ -91,9 +94,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -317,17 +318,17 @@ public final class Hombrosafio implements ModInitializer {
       ShipAudit.register();
       RouletteManager.register();
       RouletteBreak.register();
-      PayloadTypeRegistry.clientboundPlay().register(ViewSnapshot.TYPE, ViewSnapshot.CODEC);
-      PayloadTypeRegistry.clientboundPlay().register(BonfireViewPayload.TYPE, BonfireViewPayload.CODEC);
-      PayloadTypeRegistry.clientboundPlay().register(OpenScreenPayload.TYPE, OpenScreenPayload.CODEC);
-      PayloadTypeRegistry.clientboundPlay().register(DeathAnimationPayload.TYPE, DeathAnimationPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(ViewSnapshot.TYPE, ViewSnapshot.CODEC);
+      PayloadTypeRegistry.playS2C().register(BonfireViewPayload.TYPE, BonfireViewPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(OpenScreenPayload.TYPE, OpenScreenPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(DeathAnimationPayload.TYPE, DeathAnimationPayload.CODEC);
       Gulag.register();
       Dungeons.register();
       SpawnProtection.register();
       WardenHeart.register();
       EndAccess.register();
       TradeManager.register();
-      PayloadTypeRegistry.serverboundPlay().register(SanctuaryActionPayload.TYPE, SanctuaryActionPayload.CODEC);
+      PayloadTypeRegistry.playC2S().register(SanctuaryActionPayload.TYPE, SanctuaryActionPayload.CODEC);
       ServerPlayNetworking.registerGlobalReceiver(SanctuaryActionPayload.TYPE, (payload, context) -> {
          ServerPlayer player = context.player();
          if (AuthManager.getInstance().isAuthenticated(player)) {
@@ -936,7 +937,7 @@ public final class Hombrosafio implements ModInitializer {
    }
 
    private void restorePlayer(ServerPlayer target, BlockPos pos) {
-      target.teleportTo(this.server.overworld(), pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, Set.of(), 180.0F, 0.0F, true);
+      P.teleportTo(target, this.server.overworld(), pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, Set.of(), 180.0F, 0.0F, true);
       ((Hombrosafio.PlayerState)this.state.players.get(id(target))).eliminated = false;
       ((Hombrosafio.PlayerState)this.state.players.get(id(target))).redDisconnectDeath = false;
       target.setGameMode(GameType.SURVIVAL);
@@ -1119,14 +1120,14 @@ public final class Hombrosafio implements ModInitializer {
          return this.feedback(p.createCommandSourceStack(), "El santuario todavía no está listo. /micosafio admin santuario aqui");
       }
 
-      if (!p.isSpectator()
+      if P.permissions((!p.isSpectator()
          && (this.server == null || !this.server.isSingleplayer())
-         && !p.createCommandSourceStack().permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
+         && !p.createCommandSourceStack()).hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
          return this.feedback(p.createCommandSourceStack(), "Solo los participantes eliminados en espectador o administradores pueden usar este comando.");
       }
 
       BlockPos pos = Fogatas.llegada(this.sanctuary);
-      p.teleportTo(this.server.overworld(), pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, Set.of(), 180.0F, -20.0F, true);
+      P.teleportTo(p, this.server.overworld(), pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, Set.of(), 180.0F, -20.0F, true);
       return 1;
    }
 
@@ -1335,7 +1336,7 @@ public final class Hombrosafio implements ModInitializer {
 
    private int feedback(CommandSourceStack source, String s) {
       if (source.getEntity() instanceof ServerPlayer player) {
-         player.sendOverlayMessage(Component.literal(s));
+         P.sendOverlayMessage(player, Component.literal(s));
       } else {
          source.sendSuccess(() -> Component.literal(s), false);
       }

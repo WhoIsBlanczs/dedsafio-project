@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.gulag.Gulag;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -212,9 +213,9 @@ public final class PhoraBlaster extends Item {
          Spaceflight.id("blaster_magazine"),
          DataComponentType.builder().persistent(PhoraBlaster.Magazine.CODEC).networkSynchronized(PhoraBlaster.Magazine.STREAM).build()
       );
-      PayloadTypeRegistry.serverboundPlay().register(PhoraBlaster.Fire.TYPE, PhoraBlaster.Fire.CODEC);
-      PayloadTypeRegistry.serverboundPlay().register(PhoraBlaster.Reload.TYPE, PhoraBlaster.Reload.CODEC);
-      PayloadTypeRegistry.clientboundPlay().register(PhoraBlaster.Hit.TYPE, PhoraBlaster.Hit.CODEC);
+      PayloadTypeRegistry.playC2S().register(PhoraBlaster.Fire.TYPE, PhoraBlaster.Fire.CODEC);
+      PayloadTypeRegistry.playC2S().register(PhoraBlaster.Reload.TYPE, PhoraBlaster.Reload.CODEC);
+      PayloadTypeRegistry.playS2C().register(PhoraBlaster.Hit.TYPE, PhoraBlaster.Hit.CODEC);
       ServerPlayNetworking.registerGlobalReceiver(PhoraBlaster.Fire.TYPE, (v, c) -> c.server().execute(() -> trigger(c.player(), v.aiming())));
       ServerPlayNetworking.registerGlobalReceiver(PhoraBlaster.Reload.TYPE, (v, c) -> c.server().execute(() -> reload(c.player())));
       ServerPlayConnectionEvents.DISCONNECT.register((Disconnect)(h, s) -> LAST_SHOT.remove(h.player.getUUID()));
@@ -235,7 +236,7 @@ public final class PhoraBlaster extends Item {
       PhoraBlaster gun = weaponOf(stack);
       if (gun != null && !p.isSpectator() && !Gulag.blocksBlaster(p)) {
          PhoraBlaster.Spec s = gun.spec();
-         ServerLevel l = p.level();
+         ServerLevel l = p.level());
          long now = l.getGameTime();
          Long last = (Long)LAST_SHOT.get(p.getUUID());
          if (last != null && now - last < s.fireInterval() - 1 && now >= last) {
@@ -253,7 +254,7 @@ public final class PhoraBlaster extends Item {
                LAST_SHOT.put(p.getUUID(), now);
                stack.set(MAGAZINE_DATA, new PhoraBlaster.Magazine(m.ammo() - 1, 0L));
                LivingEntity victim = fire(l, p, InteractionHand.MAIN_HAND, aiming ? s.adsSpread() : s.hipSpread());
-               stack.hurtAndBreak(1, p, InteractionHand.MAIN_HAND);
+               P.hurtAndBreak(stack, 1, p, InteractionHand.MAIN_HAND);
                return victim != null;
             }
          }
@@ -269,7 +270,7 @@ public final class PhoraBlaster extends Item {
          PhoraBlaster.Spec s = gun.spec();
          PhoraBlaster.Magazine m = magazine(stack);
          if (!m.reloading() && m.ammo() < s.magazine()) {
-            ServerLevel l = p.level();
+            ServerLevel l = p.level());
             stack.set(MAGAZINE_DATA, new PhoraBlaster.Magazine(m.ammo(), l.getGameTime() + s.reloadTicks()));
             l.playSound(null, p.blockPosition(), SOUND_RELOAD_START, SoundSource.PLAYERS, 0.65F, 1.0F);
          }
@@ -313,7 +314,7 @@ public final class PhoraBlaster extends Item {
          float dmg = headshot ? s.damage() * s.headshotMult() : s.damage();
          int prevCooldown = target.damageCooldownTime;
          target.damageCooldownTime = 0;
-         boolean hurt = target.hurtServer(l, l.damageSources().playerAttack(p), dmg);
+         boolean hurt = P.hurtServer(target, l, l.damageSources().playerAttack(p), dmg);
          if (!hurt) {
             target.damageCooldownTime = prevCooldown;
          } else {
@@ -420,4 +421,4 @@ public final class PhoraBlaster extends Item {
       float adsTz
    ) {
    }
-}
+}((net.minecraft.server.level.ServerLevel)((net.minecraft.server.level.ServerLevel)

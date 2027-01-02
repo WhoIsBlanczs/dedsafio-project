@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.jurasico.JurassicTerrain.Column;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -271,7 +272,7 @@ public final class JurassicZiggurat {
                   && other.getZ() >= this.minZ
                   && other.getZ() <= this.maxZ
                   && this.chunk.getBlockState(other).is(old.getBlock())) {
-                  this.chunk.setBlockState(other, Blocks.AIR.defaultBlockState());
+                  P.setBlockState(this.chunk, other, Blocks.AIR.defaultBlockState());
                }
             }
 
@@ -279,7 +280,7 @@ public final class JurassicZiggurat {
                this.chunk.removeBlockEntity(pos);
             }
 
-            this.chunk.setBlockState(pos, state);
+            P.setBlockState(this.chunk, pos, state);
          }
       }
 

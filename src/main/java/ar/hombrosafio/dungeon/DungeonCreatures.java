@@ -1,5 +1,11 @@
 package ar.hombrosafio.dungeon;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueInput;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.Husk;
+import net.minecraft.world.entity.monster.CaveSpider;
+import net.minecraft.world.entity.monster.Pillager;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -16,13 +22,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.EntityType.Builder;
-import net.minecraft.world.entity.monster.illager.Pillager;
-import net.minecraft.world.entity.monster.spider.CaveSpider;
-import net.minecraft.world.entity.monster.zombie.Husk;
-import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
 
 public final class DungeonCreatures {
    public static EntityType<DungeonCreatures.Reptile> GUARD;
@@ -59,7 +60,7 @@ public final class DungeonCreatures {
 
    private static <T extends Mob> EntityType<T> register(String name, Builder<T> builder) {
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id(name));
-      return (EntityType<T>)Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.clientTrackingRange(10).build(key));
+      return (EntityType<T>)P.build(Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.clientTrackingRange(10), key));
    }
 
    public static final class Archer extends Pillager {
@@ -148,7 +149,7 @@ public final class DungeonCreatures {
          super(type, level);
       }
 
-      protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+      public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
       ValueInput input = new ValueInput(input$, this.registryAccess());
          super.readAdditionalSaveData(input$);
          this.refreshDimensions();

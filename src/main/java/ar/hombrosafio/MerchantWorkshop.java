@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.ModifyEntries;
 import net.minecraft.core.Registry;
@@ -37,7 +38,7 @@ public final class MerchantWorkshop {
       DILITIO_BLOCK_ITEM = (Item)Registry.register(
          BuiltInRegistries.ITEM,
          itemKey,
-         new BlockItem(DILITIO_BLOCK, new net.minecraft.world.item.Item.Properties().useBlockDescriptionPrefix())
+         P.useBlockDescriptionPrefix(new BlockItem(DILITIO_BLOCK, new net.minecraft.world.item.Item.Properties()))
       );
       ((BlockItem)DILITIO_BLOCK_ITEM).registerBlocks(Item.BY_BLOCK, DILITIO_BLOCK_ITEM);
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register((ModifyEntries)output -> output.accept(DILITIO_BLOCK_ITEM));

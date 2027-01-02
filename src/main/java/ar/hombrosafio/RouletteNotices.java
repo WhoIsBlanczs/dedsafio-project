@@ -1,5 +1,8 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.SavedDataType;
+import net.minecraft.Util;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -25,10 +28,8 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Util;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.saveddata.SavedDataType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -133,8 +134,8 @@ public final class RouletteNotices {
    }
 
    static void register() {
-      PayloadTypeRegistry.clientboundPlay().register(RouletteNotices.Snapshot.TYPE, RouletteNotices.Snapshot.CODEC);
-      PayloadTypeRegistry.serverboundPlay().register(RouletteNotices.Action.TYPE, RouletteNotices.Action.CODEC);
+      PayloadTypeRegistry.playS2C().register(RouletteNotices.Snapshot.TYPE, RouletteNotices.Snapshot.CODEC);
+      PayloadTypeRegistry.playC2S().register(RouletteNotices.Action.TYPE, RouletteNotices.Action.CODEC);
       ServerPlayNetworking.registerGlobalReceiver(
          RouletteNotices.Action.TYPE, (payload, context) -> context.server().execute(() -> handle(context.player(), payload))
       );
@@ -176,7 +177,7 @@ public final class RouletteNotices {
 
    public static boolean open(ServerPlayer player) {
       if (allowed(player) && ServerPlayNetworking.canSend(player, RouletteNotices.Snapshot.TYPE)) {
-         LOG.info("{} abrió el menú de anuncios de ruleta", player.getGameProfile().name());
+         P.name(LOG.info("{} abrió el menú de anuncios de ruleta", player.getGameProfile()));
          send(player, true, RouletteNotices.Result.ok(""));
          return true;
       } else {
@@ -186,7 +187,7 @@ public final class RouletteNotices {
 
    static void handle(ServerPlayer player, RouletteNotices.Action a) {
       if (!allowed(player)) {
-         LOG.info("{} pidió '{}' en el menú de anuncios sin permiso de admin", player.getGameProfile().name(), a.action());
+         P.name(LOG.info("{} pidió '{}' en el menú de anuncios sin permiso de admin", player.getGameProfile()), a.action());
       } else {
          long now = Util.getMillis();
          Long last = (Long)LAST_ACTION.put(player.getUUID(), now);
@@ -204,7 +205,7 @@ public final class RouletteNotices {
                default -> RouletteNotices.Result.fail("Acción desconocida.");
             };
             if (!result.message().isEmpty()) {
-               LOG.info("{}: {} → {}", new Object[]{player.getGameProfile().name(), a.action(), result.message()});
+               P.name(LOG.info("{}: {} → {}", new Object[]{player.getGameProfile()), a.action(), result.message()});
             }
 
             send(player, false, result);

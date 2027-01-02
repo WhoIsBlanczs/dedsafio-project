@@ -1,12 +1,16 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
+import ar.hombrosafio.compat.EntitySpawnReason;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
 import ar.hombrosafio.jurasico.QueenAttacks.Attack;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +30,6 @@ import net.minecraft.world.BossEvent.BossBarColor;
 import net.minecraft.world.BossEvent.BossBarOverlay;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.PathfinderMob;
@@ -34,8 +37,6 @@ import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 public final class CarnivorousQueen extends PathfinderMob implements GeoEntity {
@@ -237,7 +238,7 @@ public final class CarnivorousQueen extends PathfinderMob implements GeoEntity {
          ArrayList<Entity> owned = new ArrayList();
 
          for (Entity e : world.getAllEntities()) {
-            if (e.entityTags().contains(this.ownerTag())) {
+            if (P.entityTags(e).contains(this.ownerTag())) {
                owned.add(e);
             }
          }
@@ -295,7 +296,7 @@ public final class CarnivorousQueen extends PathfinderMob implements GeoEntity {
       return false;
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag o$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag o$) {
       ValueOutput o = new ValueOutput(o$, this.registryAccess());
       super.addAdditionalSaveData(o$);
       Vec3 p = this.anchor == null ? this.position() : this.anchor;
@@ -306,7 +307,7 @@ public final class CarnivorousQueen extends PathfinderMob implements GeoEntity {
       o.putBoolean("FixedQueenHealth", true);
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag i$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag i$) {
       ValueInput i = new ValueInput(i$, this.registryAccess());
       super.readAdditionalSaveData(i$);
       this.anchor = new Vec3(i.getDoubleOr("AnchorX", this.getX()), i.getDoubleOr("AnchorY", this.getY()), i.getDoubleOr("AnchorZ", this.getZ()));

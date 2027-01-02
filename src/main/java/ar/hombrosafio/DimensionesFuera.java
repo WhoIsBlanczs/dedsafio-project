@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import java.util.List;
 import java.util.Set;
 import net.fabricmc.api.ModInitializer;
@@ -19,7 +20,7 @@ public final class DimensionesFuera implements ModInitializer {
    );
 
    public static boolean fuera(ResourceKey<Level> var0) {
-      return var0 != null && FUERA.contains(var0.identifier().toString());
+      return var0 != null && FUERA.contains(var0.location().toString());
    }
 
    public static ServerLevel nivel(MinecraftServer var0, ResourceKey<Level> var1) {
@@ -40,9 +41,9 @@ public final class DimensionesFuera implements ModInitializer {
 
    private static void sacar(MinecraftServer var0, ServerPlayer var1) {
       ServerLevel var2 = var0.overworld();
-      BlockPos var3 = var1.adjustSpawnLocation(var2, var2.getRespawnData().pos());
+      BlockPos var3 = var1.adjustSpawnLocation(var2, P.getRespawnData(var2).pos());
       var1.stopRiding();
-      var1.teleportTo(var2, var3.getX() + 0.5, var3.getY(), var3.getZ() + 0.5, Set.of(), var1.getYRot(), var1.getXRot(), true);
+      P.teleportTo(var1, var2, var3.getX() + 0.5, var3.getY(), var3.getZ() + 0.5, Set.of(), var1.getYRot(), var1.getXRot(), true);
       var1.fallDistance = 0.0;
       var1.sendSystemMessage(Component.literal("§eEsa dimensión ya no existe. Volviste al spawn."));
    }

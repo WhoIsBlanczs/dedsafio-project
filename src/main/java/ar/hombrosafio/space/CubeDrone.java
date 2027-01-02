@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.P;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -328,7 +329,7 @@ public class CubeDrone extends Monster {
       if (hit != null) {
          to = hit.getLocation();
          LivingEntity victim = (LivingEntity)hit.getEntity();
-         victim.hurtServer(l, this.damageSources().mobAttack(this), this.damage());
+         P.hurtServer(victim, l, this.damageSources().mobAttack(this), this.damage());
          l.playSound(null, victim.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.HOSTILE, 0.6F, 1.8F);
       }
 
@@ -362,13 +363,13 @@ public class CubeDrone extends Monster {
 
    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean killedByPlayer) {
       super.dropCustomDeathLoot(level, source, killedByPlayer);
-      this.spawnAtLocation(level, new ItemStack(Items.IRON_NUGGET, 2 + this.random.nextInt(4)));
+      P.spawnAtLocation(this, level, new ItemStack(Items.IRON_NUGGET, 2 + this.random.nextInt(4)));
       if (this.random.nextInt(2) == 0) {
-         this.spawnAtLocation(level, new ItemStack(Items.REDSTONE, 1 + this.random.nextInt(3)));
+         P.spawnAtLocation(this, level, new ItemStack(Items.REDSTONE, 1 + this.random.nextInt(3)));
       }
 
       if (this.random.nextInt(5) == 0) {
-         this.spawnAtLocation(level, new ItemStack(Spaceflight.STEEL_PLATE));
+         P.spawnAtLocation(this, level, new ItemStack(Spaceflight.STEEL_PLATE));
       }
    }
 

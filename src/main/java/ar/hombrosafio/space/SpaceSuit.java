@@ -1,5 +1,8 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.ArmorType;
+import net.minecraft.world.item.ArmorMaterial;
+import ar.hombrosafio.compat.TooltipDisplay;
 import ar.hombrosafio.config.Settings;
 import ar.hombrosafio.space.OxygenTanks.Tank;
 import java.util.Map;
@@ -25,9 +28,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
-import net.minecraft.world.item.component.TooltipDisplay;
-import net.minecraft.world.item.equipment.ArmorMaterial;
-import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.item.equipment.Equippable;

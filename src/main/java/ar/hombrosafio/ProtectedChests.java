@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.ModerationTools.PinEditorStorage;
 import ar.hombrosafio.auth.AuthManager;
 import java.util.ArrayList;
@@ -111,8 +112,8 @@ public final class ProtectedChests {
             new MenuType((id, inv) -> new PinChestMenu(id, inv, 6), FeatureFlagSet.of())
          );
          ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register((ModifyEntries)output -> output.accept(KIT));
-         PayloadTypeRegistry.clientboundPlay().register(PinChestPayload.TYPE, PinChestPayload.CODEC);
-         PayloadTypeRegistry.serverboundPlay().register(PinChestSubmitPayload.TYPE, PinChestSubmitPayload.CODEC);
+         PayloadTypeRegistry.playS2C().register(PinChestPayload.TYPE, PinChestPayload.CODEC);
+         PayloadTypeRegistry.playC2S().register(PinChestSubmitPayload.TYPE, PinChestSubmitPayload.CODEC);
          ServerPlayNetworking.registerGlobalReceiver(PinChestSubmitPayload.TYPE, (payload, context) -> context.server().execute(() -> {
             if (AuthManager.getInstance().isAuthenticated(context.player())) {
                submit(context.player(), payload);
@@ -153,7 +154,7 @@ public final class ProtectedChests {
                BlockPos other = null;
                BlockEntity otherOriginal = null;
                if (state.getValue(ChestBlock.TYPE) != ChestType.SINGLE) {
-                  other = ChestBlock.getConnectedBlockPos(pos, state);
+                  other = P.getConnectedBlockPos(pos, state);
                   if (!level.hasChunkAt(other)
                      || !level.getBlockState(other).is(state.getBlock())
                      || !(level.getBlockEntity(other) instanceof ChestBlockEntity chest)
@@ -179,7 +180,7 @@ public final class ProtectedChests {
       if (player.level() instanceof ServerLevel level && eligible(player, level, pos) && level.getBlockEntity(pos) instanceof PinChestEntity chest) {
          List<PinChestEntity> pair = pair(level, chest);
          if (pair.isEmpty()) {
-            player.sendOverlayMessage(Component.literal("El cofre protegido está incompleto o no está cargado."));
+            P.sendOverlayMessage(player, Component.literal("El cofre protegido está incompleto o no está cargado."));
          } else {
             player.closeContainer();
             PENDING.remove(player.getUUID());
@@ -269,7 +270,7 @@ public final class ProtectedChests {
                }
             } else {
                PENDING.remove(player.getUUID());
-               player.sendOverlayMessage(Component.literal("La solicitud venció o el cofre cambió. Volvé a acercarte."));
+               P.sendOverlayMessage(player, Component.literal("La solicitud venció o el cofre cambió. Volvé a acercarte."));
             }
          }
       }
@@ -303,13 +304,13 @@ public final class ProtectedChests {
          return false;
       } else if (state.getValue(ChestBlock.TYPE) == ChestType.SINGLE) {
          return pending.other == null;
-      } else if (pending.other != null && ChestBlock.getConnectedBlockPos(pending.pos, state).equals(pending.other)) {
+      } else if (pending.other != null && P.getConnectedBlockPos(pending.pos, state).equals(pending.other)) {
          BlockState other = pending.level.getBlockState(pending.other);
          return other.is(state.getBlock())
             && other.getValue(ChestBlock.TYPE) != ChestType.SINGLE
             && other.getValue(ChestBlock.TYPE) != state.getValue(ChestBlock.TYPE)
             && other.getValue(ChestBlock.FACING) == state.getValue(ChestBlock.FACING)
-            && ChestBlock.getConnectedBlockPos(pending.other, other).equals(pending.pos);
+            && P.getConnectedBlockPos(pending.other, other).equals(pending.pos);
       } else {
          return false;
       }
@@ -510,7 +511,7 @@ public final class ProtectedChests {
                }
             }
 
-            player.sendOverlayMessage(Component.literal("No se pudo retirar la protección. Los objetos se conservaron."));
+            P.sendOverlayMessage(player, Component.literal("No se pudo retirar la protección. Los objetos se conservaron."));
             return false;
          } finally {
             EDIT.remove();

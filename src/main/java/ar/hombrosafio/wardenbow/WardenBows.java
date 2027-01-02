@@ -1,5 +1,6 @@
 package ar.hombrosafio.wardenbow;
 
+import ar.hombrosafio.compat.P;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.ModifyEntries;
@@ -35,8 +36,8 @@ public final class WardenBows implements ModInitializer {
       BOW = (WardenBowItem)Registry.register(
          BuiltInRegistries.ITEM,
          itemKey,
-         new WardenBowItem(
-            new Properties().durability(999).rarity(Rarity.EPIC).enchantable(15).delayedComponent(DataComponents.ENCHANTMENTS, context -> {
+         P.enchantable(new WardenBowItem(
+            new Properties().durability(999).rarity(Rarity.EPIC), 15).delayedComponent(DataComponents.ENCHANTMENTS, context -> {
                Mutable enchantments = new Mutable(ItemEnchantments.EMPTY);
                enchantments.set(context.getOrThrow(Enchantments.POWER), 6);
                enchantments.set(context.getOrThrow(Enchantments.INFINITY), 1);

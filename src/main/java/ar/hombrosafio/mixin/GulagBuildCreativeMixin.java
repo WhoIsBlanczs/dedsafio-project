@@ -1,5 +1,6 @@
 package ar.hombrosafio.mixin;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.gulag.Gulag;
 import ar.hombrosafio.gulag.GulagBuildPalette;
 import net.minecraft.network.chat.Component;
@@ -30,7 +31,7 @@ public abstract class GulagBuildCreativeMixin {
       if (this.player.level().getServer().isSameThread() && Gulag.buildBattleManaged(this.player)) {
          if (!Gulag.buildInteractive(this.player) || packet.slotNum() < 0 || !GulagBuildPalette.allowed(packet.itemStack())) {
             this.player.inventoryMenu.sendAllDataToRemote();
-            this.player.sendOverlayMessage(Component.literal("Build Battle: elegí bloques de la pestaña Materiales."));
+            P.sendOverlayMessage(this.player, Component.literal("Build Battle: elegí bloques de la pestaña Materiales."));
             ci.cancel();
          }
       }

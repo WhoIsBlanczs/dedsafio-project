@@ -1,5 +1,8 @@
 package ar.hombrosafio.nuclear;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.EntitySpawnReason;
+import ar.hombrosafio.compat.Permissions;
 import ar.hombrosafio.HombrosafioCommandAccess;
 import ar.hombrosafio.auth.AuthManager;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -25,12 +28,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.EntityType.Builder;
@@ -68,10 +69,10 @@ public final class NuclearCreepers implements ModInitializer {
 
    public void onInitialize() {
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id("nuclear_creeper"));
-      TYPE = (EntityType<NuclearCreeper>)Registry.register(
+      TYPE = (EntityType<NuclearCreeper>)P.build(Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(NuclearCreeper::new, MobCategory.MONSTER).sized(0.7F, 1.9F).eyeHeight(1.6F).fireImmune().clientTrackingRange(12).build(key)
+         Builder.of(NuclearCreeper::new, MobCategory.MONSTER).sized(0.7F, 1.9F).eyeHeight(1.6F).fireImmune().clientTrackingRange(12), key)
       );
       FabricDefaultAttributeRegistry.register(TYPE, NuclearCreeper.createAttributes());
       ResourceKey<Item> eggKey = ResourceKey.create(Registries.ITEM, id("nuclear_creeper_spawn_egg"));
@@ -146,7 +147,7 @@ public final class NuclearCreepers implements ModInitializer {
       if (server == null || !server.isSingleplayer() && AuthManager.requiresAuthentication(server)) {
          return source.getEntity() instanceof ServerPlayer player && player.isCreative()
             ? true
-            : source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+            : P.permissions(source).hasPermission(Permissions.COMMANDS_GAMEMASTER);
       } else {
          return true;
       }
@@ -216,8 +217,8 @@ public final class NuclearCreepers implements ModInitializer {
    }
 
    private static int findImpactSurfaceY(ServerLevel level, BlockPos origin) {
-      int minAllowed = level.getMinY() + 4;
-      int maxAllowed = level.getMaxY() - 8;
+      int minAllowed = P.getMinY(level) + 4;
+      int maxAllowed = P.getMaxY(level) - 8;
       if (!level.getBlockState(origin.below()).isAir()) {
          return Math.clamp(origin.getY() - 1, minAllowed, maxAllowed);
       }
@@ -272,7 +273,7 @@ public final class NuclearCreepers implements ModInitializer {
    }
 
    private static void setCraterBlock(ServerLevel level, BlockPos pos, BlockState state) {
-      if (level.isInWorldBounds(pos) && pos.getY() > level.getMinY()) {
+      if (level.isInWorldBounds(pos) && pos.getY() > P.getMinY(level)) {
          level.setBlock(pos, state, 3);
       }
    }

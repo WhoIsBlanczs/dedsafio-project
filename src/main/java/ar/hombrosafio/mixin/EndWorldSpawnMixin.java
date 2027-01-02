@@ -1,9 +1,9 @@
 package ar.hombrosafio.mixin;
 
+import ar.hombrosafio.compat.RespawnData;
 import ar.hombrosafio.EndAccess;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.LevelData.RespawnData;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

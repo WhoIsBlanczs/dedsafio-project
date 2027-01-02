@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
@@ -82,7 +83,7 @@ public final class MerchantTradeCatalog {
       );
 
       public Item item() {
-         return (Item)BuiltInRegistries.ITEM.getValue(ResourceLocation.parse(this.resource));
+         return (Item)P.getValue(BuiltInRegistries.ITEM, ResourceLocation.parse(this.resource));
       }
    }
 

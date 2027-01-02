@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.MountainPortal.Arrival;
 import ar.hombrosafio.MountainPortal.Configuration;
 import ar.hombrosafio.MountainPortal.Endpoint;
@@ -71,7 +72,7 @@ final class MountainPortalCommands {
          return unavailable(source);
       }
 
-      ServerLevel level = player.level();
+      ServerLevel level = player.level());
       BlockPos pos = player.blockPosition();
       Direction facing = player.getDirection();
       BlockPos drop = pos.relative(facing, 2);
@@ -87,7 +88,7 @@ final class MountainPortalCommands {
 
          while (y < 3) {
             BlockPos tile = endpoint.tile(x, y);
-            if (tile.getY() >= level.getMinY() && tile.getY() < level.getMaxY() && level.getWorldBorder().isWithinBounds(tile)) {
+            if (tile.getY() >= P.getMinY(level) && tile.getY() < P.getMaxY(level) && level.getWorldBorder().isWithinBounds(tile)) {
                if (other != null) {
                   for (int ox = 0; ox < 3; ox++) {
                      for (int oy = 0; oy < 3; oy++) {
@@ -253,4 +254,4 @@ final class MountainPortalCommands {
 
    private MountainPortalCommands() {
    }
-}
+}((net.minecraft.server.level.ServerLevel)

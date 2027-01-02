@@ -1,5 +1,7 @@
 package ar.hombrosafio.missions;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.TooltipDisplay;
 import ar.hombrosafio.Hombrosafio;
 import ar.hombrosafio.Hombrosafio.PlayerState;
 import ar.hombrosafio.auth.AuthManager;
@@ -24,7 +26,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 
 public final class TokenBlanczs extends Item {
@@ -229,7 +230,7 @@ public final class TokenBlanczs extends Item {
          if (!puede(var4)) {
             return InteractionResult.FAIL;
          } else if (!hayAlgo(var4)) {
-            var4.sendOverlayMessage(Component.literal("§eNo hay misiones para repetir ni completar. Guardá tu Token Blanczs."));
+            P.sendOverlayMessage(var4, Component.literal("§eNo hay misiones para repetir ni completar. Guardá tu Token Blanczs."));
             return InteractionResult.FAIL;
          } else {
             var2.getItemInHand(var3).shrink(1);

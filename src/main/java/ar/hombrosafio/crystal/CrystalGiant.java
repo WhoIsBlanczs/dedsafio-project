@@ -1,5 +1,7 @@
 package ar.hombrosafio.crystal;
 
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -9,8 +11,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 public final class CrystalGiant extends Entity {
    private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(CrystalGiant.class, EntityDataSerializers.INT);
@@ -85,11 +85,11 @@ public final class CrystalGiant extends Entity {
       b.define(LEAN, 0.0F);
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
       ValueOutput output = new ValueOutput(output$, this.registryAccess());
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
       ValueInput input = new ValueInput(input$, this.registryAccess());
    }
 }

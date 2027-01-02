@@ -15,8 +15,8 @@ public final class Dedsafio4Remake implements ModInitializer {
    public static final String MODID = "dedsafio4remake";
 
    public void onInitialize() {
-      PayloadTypeRegistry.clientboundPlay().register(RiftStylePayload.TYPE, RiftStylePayload.CODEC);
-      PayloadTypeRegistry.clientboundPlay().register(RiftSyncPayload.TYPE, RiftSyncPayload.STREAM_CODEC);
+      PayloadTypeRegistry.playS2C().register(RiftStylePayload.TYPE, RiftStylePayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(RiftSyncPayload.TYPE, RiftSyncPayload.STREAM_CODEC);
       CommandRegistrationCallback.EVENT.register((CommandRegistrationCallback)(dispatcher, access, environment) -> RiftEvent.register(dispatcher));
       ServerPlayConnectionEvents.JOIN.register((Join)(handler, sender, server) -> RiftEvent.syncTo(handler.player));
       ServerLifecycleEvents.SERVER_STOPPED.register((ServerStopped)server -> RiftEvent.clear());

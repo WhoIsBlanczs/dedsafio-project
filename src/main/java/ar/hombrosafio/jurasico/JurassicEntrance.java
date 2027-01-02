@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction.Axis;
@@ -28,12 +29,12 @@ public final class JurassicEntrance implements Feature {
    }
 
    public static int bottomY(LevelHeightAccessor level) {
-      return level.getMinY() + 2;
+      return P.getMinY(level) + 2;
    }
 
    public static int surfaceY(WorldGenLevel level, int x, int z) {
       int y;
-      for (y = level.getHeight(level instanceof ServerLevel ? Types.WORLD_SURFACE : Types.WORLD_SURFACE_WG, x, z) - 1; y > level.getMinY(); y--) {
+      for (y = level.getHeight(level instanceof ServerLevel ? Types.WORLD_SURFACE : Types.WORLD_SURFACE_WG, x, z) - 1; y > P.getMinY(level); y--) {
          BlockPos pos = new BlockPos(x, y, z);
          BlockState state = level.getBlockState(pos);
          if (!level.getFluidState(pos).isEmpty()
@@ -77,7 +78,7 @@ public final class JurassicEntrance implements Feature {
                }
 
                if (bottom == bottomY(l)) {
-                  l.setBlock(new BlockPos(x + dx, l.getMinY(), z + dz), Blocks.BEDROCK.defaultBlockState(), 2);
+                  l.setBlock(new BlockPos(x + dx, P.getMinY(l), z + dz), Blocks.BEDROCK.defaultBlockState(), 2);
                   l.setBlock(new BlockPos(x + dx, bottom - 1, z + dz), Blocks.BEDROCK.defaultBlockState(), 2);
                } else {
                   l.setBlock(new BlockPos(x + dx, bottom - 1, z + dz), JurassicContent.block("ancestral_rock").defaultBlockState(), 2);

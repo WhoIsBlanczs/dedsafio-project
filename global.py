@@ -46,7 +46,7 @@ def hace(s,mix):
     s=defi(s,'isInvulnerableTo',['ServerLevel','DamageSource'],lambda m,n:f'{m[1]}isInvulnerableTo(DamageSource {n[1]}) {{');s=re.sub(r'super\.isInvulnerableTo\(\s*[^,()]+,\s*','super.isInvulnerableTo(',s)
     be='extends BlockEntity' in s or 'BlockEntity ' in s and 'loadAdditional' in s
     for a,T in(('addAdditionalSaveData','ValueOutput'),('readAdditionalSaveData','ValueInput')):
-        s=defi(s,a,[T],lambda m,n:f'{m[1]}{a}(net.minecraft.nbt.CompoundTag {n[0]}$) {{\n      {T} {n[0]} = new {T}({n[0]}$, this.registryAccess());');s=re.sub(r'super\.'+a+r'\((\w+)\)',r'super.'+a+r'(\1$)',s)
+        s=defi(s,a,[T],lambda m,n:f'{m[1].replace('protected','public')}{a}(net.minecraft.nbt.CompoundTag {n[0]}$) {{\n      {T} {n[0]} = new {T}({n[0]}$, this.registryAccess());');s=re.sub(r'super\.'+a+r'\((\w+)\)',r'super.'+a+r'(\1$)',s)
     for a,T in(('saveAdditional','ValueOutput'),('loadAdditional','ValueInput')):
         s=defi(s,a,[T],lambda m,n:f'{m[1]}{a}(net.minecraft.nbt.CompoundTag {n[0]}$, net.minecraft.core.HolderLookup.Provider r$) {{\n      {T} {n[0]} = new {T}({n[0]}$, r$);');s=re.sub(r'super\.'+a+r'\((\w+)\)',r'super.'+a+r'(\1$, r$)',s)
     s=defi(s,'appendHoverText',['ItemStack','TooltipContext','TooltipDisplay','Consumer<Component>','TooltipFlag'],lambda m,n:f'{m[1]}appendHoverText(ItemStack {n[0]}, TooltipContext {n[1]}, java.util.List<Component> {n[3]}$, TooltipFlag {n[4]}) {{\n      Consumer<Component> {n[3]} = {n[3]}$::add;');s=re.sub(r'super\.appendHoverText\((\w+), (\w+), \w+, (\w+), (\w+)\)',r'super.appendHoverText(\1, \2, \3$, \4)',s)

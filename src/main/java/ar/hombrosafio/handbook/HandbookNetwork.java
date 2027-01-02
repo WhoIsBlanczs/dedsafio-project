@@ -1,5 +1,6 @@
 package ar.hombrosafio.handbook;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.Compressor;
 import ar.hombrosafio.CompressorRecipe;
 import ar.hombrosafio.DisabledNetheriteArmor;
@@ -57,8 +58,8 @@ public final class HandbookNetwork {
 
    public static void register() {
       HandbookWorlds.register();
-      PayloadTypeRegistry.clientboundPlay().register(HandbookPayload.TYPE, HandbookPayload.CODEC);
-      PayloadTypeRegistry.serverboundPlay().register(HandbookRequestPayload.TYPE, HandbookRequestPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(HandbookPayload.TYPE, HandbookPayload.CODEC);
+      PayloadTypeRegistry.playC2S().register(HandbookRequestPayload.TYPE, HandbookRequestPayload.CODEC);
       ServerPlayNetworking.registerGlobalReceiver(
          HandbookRequestPayload.TYPE, (payload, context) -> context.server().execute(() -> send(context.player(), false, payload.catalog()))
       );
@@ -165,8 +166,8 @@ public final class HandbookNetwork {
       ContextMap context = SlotDisplayContext.fromLevel(player.level());
       ArrayList<RecipeInfo> recipes = new ArrayList();
 
-      for (RecipeHolder<?> holder : manager.getRecipes().stream().sorted(Comparator.comparing(r -> r.id().identifier().toString())).toList()) {
-         if (NAMESPACES.contains(holder.id().identifier().getNamespace()) && !LimboAccess.hiddenRecipe(holder.id().identifier())) {
+      for (RecipeHolder<?> holder : manager.getRecipes().stream().sorted(Comparator.comparing(r -> r.id().location().toString())).toList()) {
+         if (NAMESPACES.contains(holder.id().location().getNamespace()) && !LimboAccess.hiddenRecipe(holder.id().location())) {
             CompressorRecipe compression = holder.value() instanceof CompressorRecipe recipe ? recipe : null;
 
             for (RecipeDisplay display : compression == null
@@ -174,7 +175,7 @@ public final class HandbookNetwork {
                : List.of(
                   new FurnaceRecipeDisplay(
                      compression.input().display(),
-                     new ItemSlotDisplay((Item)BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath("hombrosafio", "amber"))),
+                     new ItemSlotDisplay((Item)P.getValue(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath("hombrosafio", "amber"))),
                      new ItemStackSlotDisplay(compression.result()),
                      new ItemSlotDisplay(Compressor.ITEM),
                      compression.durationTicks(),
@@ -192,7 +193,7 @@ public final class HandbookNetwork {
                   if (!results.isEmpty()) {
                      recipes.add(
                         new RecipeInfo(
-                           holder.id().identifier().toString(),
+                           holder.id().location().toString(),
                            display,
                            compression == null ? 0 : compression.inputCount(),
                            compression == null ? 0 : compression.amberCost()

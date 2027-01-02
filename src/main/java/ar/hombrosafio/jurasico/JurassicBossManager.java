@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -68,7 +69,7 @@ public final class JurassicBossManager {
             if (ACTIVE.add(uuid)) {
                save();
             }
-         } else if (entity.entityTags().stream().anyMatch(t -> t.startsWith("queen_") && CANCELLED.contains(t.substring(6)))) {
+         } else if (P.entityTags(entity).stream().anyMatch(t -> t.startsWith("queen_") && CANCELLED.contains(t.substring(6)))) {
             entity.discard();
          }
       });
@@ -106,7 +107,7 @@ public final class JurassicBossManager {
       for (Entity e : snapshot) {
          if (e instanceof CarnivorousQueen q) {
             q.cancel();
-         } else if (e.entityTags().stream().anyMatch(t -> t.startsWith("queen_") && CANCELLED.contains(t.substring(6)))) {
+         } else if (P.entityTags(e).stream().anyMatch(t -> t.startsWith("queen_") && CANCELLED.contains(t.substring(6)))) {
             e.discard();
          }
       }

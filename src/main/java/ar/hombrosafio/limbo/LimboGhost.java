@@ -1,5 +1,8 @@
 package ar.hombrosafio.limbo;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
 import ar.hombrosafio.Hombrosafio;
 import ar.hombrosafio.Hombrosafio.PlayerState;
 import ar.hombrosafio.mixin.LimboTotemAccess;
@@ -31,8 +34,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ClipContext.Block;
 import net.minecraft.world.level.ClipContext.Fluid;
 import net.minecraft.world.level.pathfinder.Path;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.HitResult.Type;
 
@@ -294,7 +295,7 @@ public final class LimboGhost extends PathfinderMob {
 
                      if (this.popTotem(p)) {
                         continueAttackFeedback(p);
-                     } else if (p.hurtServer(l, this.damageSources().mobAttack(this), damage) && this.color().equals("black")) {
+                     } else if (P.hurtServer(p, l, this.damageSources().mobAttack(this), damage) && this.color().equals("black")) {
                         FantasmasMico.quitar(p);
                      }
                   }
@@ -554,11 +555,11 @@ public final class LimboGhost extends PathfinderMob {
    public static void disarm(ServerPlayer p) {
       p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
       if (p.getMainHandItem().is(Items.SHIELD)) {
-         p.getCooldowns().addCooldown(p.getMainHandItem(), 100);
+         p.getCooldowns(), p.getMainHandItem(), 100);
       }
 
       if (p.getOffhandItem().is(Items.SHIELD)) {
-         p.getCooldowns().addCooldown(p.getOffhandItem(), 100);
+         p.getCooldowns(), p.getOffhandItem(), 100);
       }
 
       p.stopUsingItem();
@@ -617,7 +618,7 @@ public final class LimboGhost extends PathfinderMob {
             return InteractionResult.SUCCESS;
          } else if (this.ownedBy(p, state.limboSoulToken) && state.soulSpent && Hombrosafio.instance().recoverLimboSoul(p, this.token, this.releaseReceipt)) {
             p.level().playSound(null, this.getX(), this.getY() + 1.0, this.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.4F, 1.2F);
-            p.level().sendParticles(ParticleTypes.SOUL, this.getX(), this.getY() + 1.0, this.getZ(), 30, 0.3, 0.5, 0.3, 0.05);
+            p.level(), ParticleTypes.SOUL, this.getX(), this.getY() + 1.0, this.getZ(), 30, 0.3, 0.5, 0.3, 0.05);
             this.discard();
             SoulStatus.announceRecovery(p.level().getServer(), p.getName().getString());
             return InteractionResult.SUCCESS;
@@ -629,7 +630,7 @@ public final class LimboGhost extends PathfinderMob {
       }
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
       ValueOutput out = new ValueOutput(out$, this.registryAccess());
       super.addAdditionalSaveData(out$);
       out.putInt("LimboPhase", this.phaseTicks);
@@ -648,7 +649,7 @@ public final class LimboGhost extends PathfinderMob {
       out.putInt("LimboFlight", this.flightTicks);
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
       ValueInput in = new ValueInput(in$, this.registryAccess());
       super.readAdditionalSaveData(in$);
       this.phaseTicks = in.getIntOr("LimboPhase", 0);
@@ -673,4 +674,4 @@ public final class LimboGhost extends PathfinderMob {
       LUNGE,
       RETREAT;
    }
-}
+}P.sendParticles(P.addCooldown(P.addCooldown(

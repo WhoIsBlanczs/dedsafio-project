@@ -1,12 +1,20 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
+import ar.hombrosafio.compat.TagValueOutput;
+import ar.hombrosafio.compat.TagValueInput;
+import net.minecraft.world.entity.npc.AbstractVillager;
+import ar.hombrosafio.compat.EntitySpawnReason;
+import ar.hombrosafio.compat.Prediction;
+import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
 import ar.hombrosafio.MerchantTradeCatalog.Buy;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.config.Feature;
 import ar.hombrosafio.config.SeasonGates;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
@@ -27,20 +35,17 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Prediction;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder;
-import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -51,10 +56,6 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.storage.TagValueInput;
-import net.minecraft.world.level.storage.TagValueOutput;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 public final class GreenMerchantEntity extends AbstractVillager implements GeoEntity {
    static final String REBOOT_PENDING_TAG = "HombrosafioMerchantRebootPending";
@@ -97,7 +98,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
             return InteractionResult.FAIL;
          }
 
-         if (this.entityTags().contains("hs_cambista")) {
+         if (P.entityTags(this).contains("hs_cambista")) {
             return InteractionResult.PASS;
          }
 
@@ -140,7 +141,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
       return this.buyCatalog;
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
       ValueOutput output = new ValueOutput(output$, this.registryAccess());
       super.addAdditionalSaveData(output$);
       this.writeMerchantState(output);
@@ -160,7 +161,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
       output.store("HombrosafioMerchantCustomers", CUSTOMER_CODEC, this.customerTrades);
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
       ValueInput input = new ValueInput(input$, this.registryAccess());
       super.readAdditionalSaveData(input$);
       this.readMerchantState(input);
@@ -254,7 +255,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
    }
 
    protected void rewardTradeXp(MerchantOffer offer) {
-      if (!this.entityTags().contains("hs_cambista") && offer.shouldRewardExp() && this.level() instanceof ServerLevel serverLevel) {
+      if (!P.entityTags(this).contains("hs_cambista") && offer.shouldRewardExp() && this.level() instanceof ServerLevel serverLevel) {
          ExperienceOrb.award(serverLevel, this.position().add(0.0, 0.5, 0.0), 2 * (3 + this.getRandom().nextInt(4)));
       }
    }
@@ -264,7 +265,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
    }
 
    public void overrideXp(int xp) {
-      if (!this.entityTags().contains("hs_cambista")) {
+      if (!P.entityTags(this).contains("hs_cambista")) {
          this.merchantXp = Math.clamp(xp, 0, 30);
          GreenMerchants.updateAvailability(this.getOffers(), this.merchantXp, this.dailyUses);
          this.syncTradingMenu();
@@ -274,7 +275,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
    public MerchantOffers getOffers() {
       this.restockForNewDay();
       MerchantOffers current = super.getOffers();
-      if (!this.entityTags().contains("hs_cambista")) {
+      if (!P.entityTags(this).contains("hs_cambista")) {
          this.applyCustomerDiscount(current, this.getTradingPlayer());
       }
 
@@ -283,7 +284,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
 
    public void setTradingPlayer(Player player) {
       super.setTradingPlayer(player);
-      if (this.offers != null && !this.entityTags().contains("hs_cambista")) {
+      if (this.offers != null && !P.entityTags(this).contains("hs_cambista")) {
          this.applyCustomerDiscount(this.offers, player);
       }
    }
@@ -309,7 +310,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
    }
 
    private void restockForNewDay() {
-      if (this.level() instanceof ServerLevel && !this.entityTags().contains("hs_cambista")) {
+      if (this.level() instanceof ServerLevel && !P.entityTags(this).contains("hs_cambista")) {
          long day = Math.floorDiv(this.level().getOverworldClockTime(), 24000L);
          if (this.lastRestockDay == Long.MIN_VALUE) {
             this.lastRestockDay = day;
@@ -335,11 +336,11 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
    }
 
    public boolean showProgressBar() {
-      return !this.entityTags().contains("hs_cambista");
+      return !P.entityTags(this).contains("hs_cambista");
    }
 
    public boolean canRestock() {
-      return !this.entityTags().contains("hs_cambista");
+      return !P.entityTags(this).contains("hs_cambista");
    }
 
    public boolean stillValid(Player player) {
@@ -423,7 +424,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
          this.ownerName = placer.getName().getString();
       }
 
-      if (this.isOwner(placer) && data != null && data.copyTag().getBooleanOr("HombrosafioMerchantRebootPending", false)) {
+      if P.getBooleanOr((this.isOwner(placer) && data != null && data.copyTag(), "HombrosafioMerchantRebootPending", false)) {
          this.kind = this.kind.another(this.getRandom());
          this.merchantXp = 0;
          this.buyCatalog = MerchantTradeCatalog.roll(this.getRandom());
@@ -433,7 +434,7 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
    }
 
    private boolean canManage(ServerPlayer player) {
-      return !this.entityTags().contains("hs_cambista")
+      return !P.entityTags(this).contains("hs_cambista")
          && this.isOwner(player)
          && this.stillValid(player)
          && player.containerMenu instanceof ManagedMerchantMenu menu
@@ -469,10 +470,10 @@ public final class GreenMerchantEntity extends AbstractVillager implements GeoEn
             && GreenMerchants.DORMANT_BLOCK.placeFigure(server, this.blockPosition(), Direction.fromYRot(this.getYRot()), item)) {
             this.discard();
             this.level().playSound(null, this.getX(), this.getY(), this.getZ(), MerchantSounds.SHUTDOWN, SoundSource.BLOCKS, 0.8F, 0.8F);
-            player.sendOverlayMessage(Component.translatable("message.hombrosafio.merchant.reboot_pickup"));
+            P.sendOverlayMessage(player, Component.translatable("message.hombrosafio.merchant.reboot_pickup"));
             return true;
          } else {
-            player.sendOverlayMessage(Component.translatable("message.hombrosafio.merchant.reboot_space"));
+            P.sendOverlayMessage(player, Component.translatable("message.hombrosafio.merchant.reboot_space"));
             return false;
          }
       }

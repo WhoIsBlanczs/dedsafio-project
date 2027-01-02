@@ -1,5 +1,6 @@
 package ar.hombrosafio.limbo;
 
+import ar.hombrosafio.compat.P;
 import java.util.List;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.ChatFormatting;
@@ -26,7 +27,7 @@ public final class TridentesLimbo {
          return false;
       }
 
-      var2.sendOverlayMessage(
+      P.sendOverlayMessage(var2, 
          Component.literal(Limbo.is(var1) ? "§cEn el Limbo solo funciona el Tridente del Limbo" : "§cEl Tridente del Limbo solo funciona en el Limbo")
       );
       return true;

@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.P;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -114,7 +115,7 @@ public class CubeReactor extends Monster {
                      if (p.distanceToSqr(c) < 144.0) {
                         Vec3 away = p.position().subtract(c);
                         away = away.lengthSqr() < 0.01 ? new Vec3(0.0, 1.0, 0.0) : away.normalize();
-                        p.hurtServer(l, this.damageSources().indirectMagic(this, this), 6.0F);
+                        P.hurtServer(p, l, this.damageSources().indirectMagic(this, this), 6.0F);
                         p.setDeltaMovement(away.scale(1.6));
                         p.needsSync = true;
                      }
@@ -127,7 +128,7 @@ public class CubeReactor extends Monster {
                   if (++this.calls % 2 == 0 && defending < 8) {
                      CubeGunship g = new CubeGunship(Spaceflight.CUBE_GUNSHIP, l);
                      Vec3 dir = new Vec3(this.random.nextDouble() - 0.5, this.random.nextDouble() - 0.5, this.random.nextDouble() - 0.5).normalize();
-                     g.snapTo(c.add(dir.scale(8.0)));
+                     P.snapTo(g, c.add(dir.scale(8.0)));
                      g.setPersistenceRequired();
                      l.addFreshEntity(g);
                      l.sendParticles(ParticleTypes.PORTAL, g.getX(), g.getY(), g.getZ(), 40, 1.0, 0.5, 1.0, 0.3);
@@ -135,7 +136,7 @@ public class CubeReactor extends Monster {
                      for (int i = 0; i < 2 && defending + i < 8; i++) {
                         CubeDrone d = new CubeDrone(Spaceflight.CUBE_DRONE, l);
                         Vec3 dir = new Vec3(this.random.nextDouble() - 0.5, this.random.nextDouble() - 0.5, this.random.nextDouble() - 0.5).normalize();
-                        d.snapTo(c.add(dir.scale(6.0)));
+                        P.snapTo(d, c.add(dir.scale(6.0)));
                         d.setPersistenceRequired();
                         l.addFreshEntity(d);
                         l.sendParticles(ParticleTypes.PORTAL, d.getX(), d.getY(), d.getZ(), 20, 0.4, 0.4, 0.4, 0.3);
@@ -150,7 +151,7 @@ public class CubeReactor extends Monster {
    public boolean hurt(DamageSource source, float amount) {
       if (!(this.level() instanceof net.minecraft.server.level.ServerLevel level)) return false;
       if (CubeWorld.sealed(level.getServer()) && source.getEntity() instanceof Player p) {
-         p.sendOverlayMessage(Component.literal("El núcleo está sellado: hacen falta los cuatro generadores.").withColor(16763238));
+         P.sendOverlayMessage(p, Component.literal("El núcleo está sellado: hacen falta los cuatro generadores.").withColor(16763238));
          return false;
       }
 

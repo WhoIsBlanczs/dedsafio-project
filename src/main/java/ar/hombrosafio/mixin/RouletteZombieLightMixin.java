@@ -1,7 +1,7 @@
 package ar.hombrosafio.mixin;
 
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.RouletteDifficultyChanges;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.level.LevelAccessor;

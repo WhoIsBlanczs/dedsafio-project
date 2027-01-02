@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.ModeratorAccess;
 import ar.hombrosafio.jurasico.QueenArenaSnapshot.Contents;
 import com.google.gson.Gson;
@@ -73,7 +74,7 @@ public final class QueenArena {
    }
 
    public static void register() {
-      PayloadTypeRegistry.clientboundPlay().register(QueenArenaInfo.TYPE, QueenArenaInfo.CODEC);
+      PayloadTypeRegistry.playS2C().register(QueenArenaInfo.TYPE, QueenArenaInfo.CODEC);
       ServerPlayConnectionEvents.JOIN.register((Join)(h, sender, s) -> sync(h.player));
       ServerLifecycleEvents.SERVER_STARTED.register(QueenArena::load);
       ServerLifecycleEvents.SERVER_STOPPED.register((ServerStopped)s -> {
@@ -116,7 +117,7 @@ public final class QueenArena {
       if (Files.exists(path(), new LinkOption[0])) {
          try {
             JsonObject d = JsonParser.parseString(Files.readString(path())).getAsJsonObject();
-            dimension = ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(string(d, "dimension", JurassicWorld.DIMENSION.identifier().toString())));
+            dimension = ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(string(d, "dimension", JurassicWorld.DIMENSION.location().toString())));
             ServerLevel level = s.getLevel(dimension);
             if (level == null) {
                throw new IllegalArgumentException("La dimensión de la arena no está disponible");
@@ -204,7 +205,7 @@ public final class QueenArena {
    public static boolean protectedAt(Level level, BlockPos pos) {
       if (level.isClientSide()) {
          QueenArenaInfo info = clientInfo;
-         return info != null && info.protectedArea() && info.dimension().equals(level.dimension().identifier()) && inside(info.center(), pos);
+         return info != null && info.protectedArea() && info.dimension().equals(level.dimension().location()) && inside(info.center(), pos);
       } else {
          return exists && (ready || job != null || snapshotComplete) && center != null && dimension.equals(level.dimension()) && inside(center, pos);
       }
@@ -232,7 +233,7 @@ public final class QueenArena {
          return status();
       } else {
          if (exists && !dimension.equals(level.dimension())) {
-            throw new IllegalArgumentException("La arena actual está en " + dimension.identifier());
+            throw new IllegalArgumentException("La arena actual está en " + dimension.location());
          }
 
          if (ready && !rebuild) {
@@ -289,7 +290,7 @@ public final class QueenArena {
          throw new IllegalArgumentException("Cancelá el encuentro de la Reina antes de editar su arena.");
       }
 
-      if (minY(location) >= level.getMinY() && maxY(location) <= level.getMaxY()) {
+      if (minY(location) >= P.getMinY(level) && maxY(location) <= P.getMaxY(level)) {
          if (Math.abs(location.getX()) + 90L <= 29999984L && Math.abs(location.getZ()) + 90L <= 29999984L) {
             for (ServerPlayer p : level.players()) {
                if (!p.isSpectator()
@@ -303,7 +304,7 @@ public final class QueenArena {
             throw new IllegalArgumentException("La arena excede el límite del mundo.");
          }
       } else {
-         throw new IllegalArgumentException("No cabe a esa altura. Elegí una Y entre " + (level.getMinY() + 35) + " y " + (level.getMaxY() - 102) + ".");
+         throw new IllegalArgumentException("No cabe a esa altura. Elegí una Y entre " + (P.getMinY(level) + 35) + " y " + (P.getMaxY(level) - 102) + ".");
       }
    }
 
@@ -389,7 +390,7 @@ public final class QueenArena {
 
    private static void teleport(ServerPlayer p, ServerLevel level) {
       BlockPos c = center(level);
-      p.teleportTo(level, c.getX() + 27.5, c.getY(), c.getZ() + 0.5, Set.of(), 90.0F, 0.0F, true);
+      P.teleportTo(p, level, c.getX() + 27.5, c.getY(), c.getZ() + 0.5, Set.of(), 90.0F, 0.0F, true);
       p.fallDistance = 0.0;
    }
 
@@ -411,7 +412,7 @@ public final class QueenArena {
 
    private static void release() {
       if (job != null && job.loaded) {
-         job.level.getChunkSource().removeTicketWithRadius(BUILD_TICKET, job.position(), 1);
+         job.level.getChunkSource(), BUILD_TICKET, job.position(), 1);
       }
    }
 
@@ -443,9 +444,9 @@ public final class QueenArena {
       check(level, current.center);
       ChunkPos chunk = current.position();
       if (!current.loaded) {
-         level.getChunkSource().addTicketWithRadius(BUILD_TICKET, chunk, 1);
+         level.getChunkSource(), BUILD_TICKET, chunk, 1);
          current.loaded = true;
-         LevelChunk loaded = level.getChunk(chunk.x(), chunk.z());
+         LevelChunk loaded = level.getChunk(chunk.x, chunk.z);
 
          for (BlockEntity tile : loaded.getBlockEntities().values()) {
             if (inside(center, tile.getBlockPos())) {
@@ -472,7 +473,7 @@ public final class QueenArena {
          }
       } else {
          if (current.ticks++ % 20 == 0) {
-            level.getChunkSource().addTicketWithRadius(BUILD_TICKET, chunk, 1);
+            level.getChunkSource(), BUILD_TICKET, chunk, 1);
          }
 
          int scanned = 0;
@@ -576,7 +577,7 @@ public final class QueenArena {
          ServerLevel level = level(server);
          if (level != null) {
             ServerPlayNetworking.send(
-               player, new QueenArenaInfo(center(level), ready, dimension.identifier(), exists && (ready || job != null || snapshotComplete))
+               player, new QueenArenaInfo(center(level), ready, dimension.location(), exists && (ready || job != null || snapshotComplete))
             );
          }
       }
@@ -608,7 +609,7 @@ public final class QueenArena {
             d.addProperty("revision", 1);
             d.addProperty("seed", level.getSeed());
             d.addProperty("status", status);
-            d.addProperty("dimension", dimension.identifier().toString());
+            d.addProperty("dimension", dimension.location().toString());
             d.addProperty("x", center.getX());
             d.addProperty("y", center.getY());
             d.addProperty("z", center.getZ());
@@ -681,4 +682,4 @@ public final class QueenArena {
       NATURAL,
       UNDO;
    }
-}
+}P.addTicketWithRadius(P.addTicketWithRadius(P.removeTicketWithRadius(

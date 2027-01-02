@@ -1,8 +1,9 @@
 package ar.hombrosafio.nuclear;
 
+import ar.hombrosafio.compat.P;
+import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
@@ -105,7 +106,7 @@ public final class NuclearCreeper extends Creeper implements GeoEntity {
    public void dropRadioactiveSphere(ServerLevel level) {
       if (!this.sphereDropped && NuclearCreepers.ESFERA_RADIACTIVA != null) {
          this.sphereDropped = true;
-         this.spawnAtLocation(level, new ItemStack(NuclearCreepers.ESFERA_RADIACTIVA));
+         P.spawnAtLocation(this, level, new ItemStack(NuclearCreepers.ESFERA_RADIACTIVA));
       }
    }
 
@@ -142,19 +143,19 @@ public final class NuclearCreeper extends Creeper implements GeoEntity {
                double dist = target.position().distanceTo(this.position());
                if (dist <= 16.0) {
                   float rawDamage = (float)(600.0 - dist / 16.0 * 180.0);
-                  target.setInvulnerableTime(0);
-                  target.hurtServer(level, blastSource, Math.max(420.0F, rawDamage));
+                  P.setInvulnerableTime(target, 0);
+                  P.hurtServer(target, level, blastSource, Math.max(420.0F, rawDamage));
                } else if (dist <= 22.0) {
                   float t = (float)((dist - 16.0) / 6.0);
                   float rawDamage = 35.0F + (1.0F - t) * 245.0F;
-                  target.setInvulnerableTime(0);
-                  target.hurtServer(level, blastSource, rawDamage);
+                  P.setInvulnerableTime(target, 0);
+                  P.hurtServer(target, level, blastSource, rawDamage);
                } else if (dist <= 35.0) {
                   float u = (float)((35.0 - dist) / 13.0);
                   float rawDamage = 3.0F + u * 32.0F;
                   if (rawDamage > 0.0F) {
-                     target.setInvulnerableTime(0);
-                     target.hurtServer(level, blastSource, rawDamage);
+                     P.setInvulnerableTime(target, 0);
+                     P.hurtServer(target, level, blastSource, rawDamage);
                   }
                }
             }

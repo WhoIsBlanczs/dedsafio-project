@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.gleba.GlebaMobs;
 import ar.hombrosafio.gleba.GlebaResources;
 import ar.hombrosafio.space.GlebaWater.Flowing;
@@ -116,7 +117,7 @@ public final class GlebaContent {
       Registry.register(BuiltInRegistries.BLOCK, key, block);
       ResourceKey<Item> item = ResourceKey.create(Registries.ITEM, Spaceflight.id(name));
       BlockItem bi = (BlockItem)Registry.register(
-         BuiltInRegistries.ITEM, item, new BlockItem(block, new net.minecraft.world.item.Item.Properties().useBlockDescriptionPrefix())
+         BuiltInRegistries.ITEM, item, P.useBlockDescriptionPrefix(new BlockItem(block, new net.minecraft.world.item.Item.Properties()))
       );
       bi.registerBlocks(Item.BY_BLOCK, bi);
       return block;

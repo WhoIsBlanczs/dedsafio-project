@@ -1,13 +1,16 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
 import ar.hombrosafio.dungeon.DungeonMobs;
 import ar.hombrosafio.jurasico.DinosaurDimensions.Profile;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.object.PlayState;
 import software.bernie.geckolib.constant.dataticket.DataTicket;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.ArrayList;
@@ -49,16 +52,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class JurassicDinosaur extends PathfinderMob implements GeoEntity, RangedAttackMob {
    public static final float MINION_DAMAGE = QueenHazard.ancestralDamage(6.0F);
    private static final EntityDataAccessor<Boolean> CHASING = SynchedEntityData.defineId(JurassicDinosaur.class, EntityDataSerializers.BOOLEAN);
-   public static final DataTicket<Boolean> CHASING_ANIMATION = DataTicket.create("hombrosafio_dinosaur_chasing", Boolean.class);
-   public static final DataTicket<Float> MOTION_RATE_ANIMATION = DataTicket.create("hombrosafio_dinosaur_motion_rate", Float.class);
+   public static final DataTicket<Boolean> CHASING_ANIMATION = P.create("hombrosafio_dinosaur_chasing", Boolean.class);
+   public static final DataTicket<Float> MOTION_RATE_ANIMATION = P.create("hombrosafio_dinosaur_motion_rate", Float.class);
    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
    private int poopTimer;
    private int queuedDung;
@@ -215,7 +216,7 @@ public class JurassicDinosaur extends PathfinderMob implements GeoEntity, Ranged
                }
 
                if (!placed) {
-                  this.spawnAtLocation(l, new ItemStack(JurassicContent.block("ancestral_dung")));
+                  P.spawnAtLocation(this, l, new ItemStack(JurassicContent.block("ancestral_dung")));
                }
 
                this.triggerAnim("action", "poop");
@@ -306,7 +307,7 @@ public class JurassicDinosaur extends PathfinderMob implements GeoEntity, Ranged
       if (this.species().equals("plant_minion") && target instanceof Player player) {
          float raw = (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
          raw = DungeonMobs.beforeDifficulty(l, raw);
-         hit = player.hurtServer(l, this.damageSources().mobAttack(this), raw);
+         hit = P.hurtServer(player, l, this.damageSources().mobAttack(this), raw);
          if (hit) {
             this.setLastHurtMob(player);
          }
@@ -447,21 +448,21 @@ public class JurassicDinosaur extends PathfinderMob implements GeoEntity, Ranged
    }
 
    public boolean removeWhenFarAway(double d) {
-      return !this.species().equals("titanodon") && !this.entityTags().stream().anyMatch(t -> t.startsWith("queen_"));
+      return !this.species().equals("titanodon") && !P.entityTags(this).stream().anyMatch(t -> t.startsWith("queen_"));
    }
 
    public int getMaxSpawnClusterSize() {
       return this.species().equals("titanodon") ? 5 : super.getMaxSpawnClusterSize();
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag o$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag o$) {
       ValueOutput o = new ValueOutput(o$, this.registryAccess());
       super.addAdditionalSaveData(o$);
       o.putInt("PoopTimer", this.poopTimer);
       o.putInt("QueuedDung", this.queuedDung);
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag i$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag i$) {
       ValueInput i = new ValueInput(i$, this.registryAccess());
       super.readAdditionalSaveData(i$);
       this.poopTimer = Math.max(0, i.getIntOr("PoopTimer", 0));

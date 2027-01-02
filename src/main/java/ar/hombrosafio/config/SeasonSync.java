@@ -19,7 +19,7 @@ public final class SeasonSync {
    }
 
    public static void register() {
-      PayloadTypeRegistry.clientboundPlay().register(SeasonSync.FlagsPayload.TYPE, SeasonSync.FlagsPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(SeasonSync.FlagsPayload.TYPE, SeasonSync.FlagsPayload.CODEC);
       ServerPlayConnectionEvents.JOIN.register((Join)(handler, sender, server) -> send(handler.player));
       SeasonConfig.onAnyChange(SeasonSync::sendAll);
    }

@@ -1,5 +1,6 @@
 package ar.hombrosafio.missions;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.missions.DailyMissionData.Claim;
 import ar.hombrosafio.missions.DailyMissionData.RewardContents;
 import net.minecraft.core.BlockPos;
@@ -33,7 +34,7 @@ public final class MissionRewardMenu extends AbstractContainerMenu {
       super(DailyMissions.REWARD_MENU, id);
       this.client = false;
       this.owner = (ServerPlayer)inventory.player;
-      this.level = this.owner.level();
+      this.level = this.owner.level());
       this.data = data;
       this.storageKey = storageKey;
       this.pos = pos == null ? null : pos.immutable();
@@ -168,9 +169,9 @@ public final class MissionRewardMenu extends AbstractContainerMenu {
                && this.owner.getUUID().equals(this.data.editors.get(this.storageKey))
                && this.data.hasMission(this.storageKey)) {
                this.data.putTemplate(this.storageKey, this.storage.getItems());
-               this.owner.sendOverlayMessage(Component.literal("§aPremios guardados. Las recompensas ya asignadas a jugadores conservan su contenido."));
+               P.sendOverlayMessage(this.owner, Component.literal("§aPremios guardados. Las recompensas ya asignadas a jugadores conservan su contenido."));
             } else {
-               this.owner.sendOverlayMessage(Component.literal("§eLa edición se cerró sin guardar: la misión o tus permisos cambiaron."));
+               P.sendOverlayMessage(this.owner, Component.literal("§eLa edición se cerró sin guardar: la misión o tus permisos cambiaron."));
             }
 
             this.data.editors.remove(this.storageKey, this.owner.getUUID());
@@ -217,4 +218,4 @@ public final class MissionRewardMenu extends AbstractContainerMenu {
          }
       }
    }
-}
+}((net.minecraft.server.level.ServerLevel)

@@ -1,5 +1,6 @@
 package ar.hombrosafio.missions;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.handbook.HandbookWorlds;
 import ar.hombrosafio.handbook.HandbookWorlds.World;
 import ar.hombrosafio.missions.DailyMissionData.Requirement;
@@ -94,7 +95,7 @@ public final class MissionGoals {
       map.put("hombrosafio:space", "el Espacio");
 
       for (World w : HandbookWorlds.ALL) {
-         String var10001 = w.dimension().identifier().toString();
+         String var10001 = w.dimension().location().toString();
 
          map.put(var10001, switch (w.id()) {
             case "selva" -> "la Selva Ancestral";
@@ -272,7 +273,7 @@ public final class MissionGoals {
       }
 
       if (!q.isEmpty()) {
-         first.sort(Comparator.comparingInt(e -> ((String)e.getValue()).length()).thenComparing(Entry::getValue));
+         first.sort(Comparator.comparingInt(e -> ((String)P.getValue(e)).length()).thenComparing(Entry::getValue));
       }
 
       ArrayList<String> all = new ArrayList();

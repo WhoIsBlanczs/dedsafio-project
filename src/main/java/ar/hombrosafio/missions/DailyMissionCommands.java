@@ -40,7 +40,7 @@ import net.minecraft.world.item.Item;
 
 public final class DailyMissionCommands {
    static void register() {
-      CommandRegistrationCallback.EVENT
+      ((net.minecraft.server.level.ServerLevel)CommandRegistrationCallback.EVENT
          .register(
             (CommandRegistrationCallback)(dispatcher, registry, environment) -> {
                LiteralArgumentBuilder<CommandSourceStack> create = (LiteralArgumentBuilder<CommandSourceStack>)Commands.literal("crear")
@@ -398,7 +398,7 @@ public final class DailyMissionCommands {
                         .executes(
                            c -> {
                               ServerPlayer player = ((CommandSourceStack)c.getSource()).getPlayerOrException();
-                              ServerLevel level = player.level();
+                              ServerLevel level = player.level());
                               BlockPos center = player.blockPosition();
                               BlockPos best = null;
                               double bestDist = Double.MAX_VALUE;
@@ -455,7 +455,7 @@ public final class DailyMissionCommands {
          Commands.literal("matar")
             .then(
                Commands.argument("mob", ResourceArgument.resource(registry, Registries.ENTITY_TYPE))
-                  .then(amount(Kind.KILL, c -> ResourceArgument.getResource(c, "mob", Registries.ENTITY_TYPE).key().identifier().toString()))
+                  .then(amount(Kind.KILL, c -> ResourceArgument.getResource(c, "mob", Registries.ENTITY_TYPE).key().location().toString()))
             )
       );
       n.then(Commands.literal("matar_cualquiera").then(amount(Kind.KILL, c -> "*")));
@@ -463,7 +463,7 @@ public final class DailyMissionCommands {
          Commands.literal("minar")
             .then(
                Commands.argument("bloque", ResourceArgument.resource(registry, Registries.BLOCK))
-                  .then(amount(Kind.MINE, c -> ResourceArgument.getResource(c, "bloque", Registries.BLOCK).key().identifier().toString()))
+                  .then(amount(Kind.MINE, c -> ResourceArgument.getResource(c, "bloque", Registries.BLOCK).key().location().toString()))
             )
       );
       n.then(Commands.literal("craftear").then(Commands.argument("item", ItemArgument.item(registry)).then(amount(Kind.CRAFT, c -> itemId(c)))));
@@ -480,7 +480,7 @@ public final class DailyMissionCommands {
                            ((CommandSourceStack)c.getSource()).getServer(),
                            mission(c),
                            Kind.VISIT,
-                           DimensionArgument.getDimension(c, "mundo").dimension().identifier().toString(),
+                           DimensionArgument.getDimension(c, "mundo").dimension().location().toString(),
                            1
                         )
                      )

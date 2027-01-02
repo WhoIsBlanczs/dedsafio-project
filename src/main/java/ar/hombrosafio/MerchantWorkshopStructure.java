@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.config.Feature;
 import com.mojang.serialization.MapCodec;
 import java.util.Optional;
@@ -60,7 +61,7 @@ public final class MerchantWorkshopStructure extends Structure {
          }
       }
 
-      if (highest - lowest <= 10 && highest + 26 - 1 <= context.heightAccessor().getMaxY()) {
+      if P.getMaxY((highest - lowest <= 10 && highest + 26 - 1 <= context.heightAccessor())) {
          int floor = highest;
          int merchants = 2 + random.nextInt(4);
          long seed = random.nextLong();

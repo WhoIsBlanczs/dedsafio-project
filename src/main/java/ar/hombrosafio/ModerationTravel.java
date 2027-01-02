@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.Hombrosafio.PlayerState;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.gulag.Gulag;
@@ -186,7 +187,7 @@ public final class ModerationTravel {
          }
 
          if (!ModeratorAccess.admin(actor.createCommandSourceStack())) {
-            ModeratorAccess.protectTarget(actor.createCommandSourceStack(), target.nameAndId());
+            ModeratorAccess.protectTarget(actor.createCommandSourceStack(), P.nameAndId(target));
          }
       } else {
          throw new IllegalStateException("El jugador debe estar conectado y autenticado.");
@@ -204,7 +205,7 @@ public final class ModerationTravel {
       }
 
       Vec3 landing = actor.position();
-      ServerLevel destinationLevel = actor.level();
+      ServerLevel destinationLevel = actor.level());
       BlockPos feet = BlockPos.containing(landing);
       if (destinationLevel.getWorldBorder().isWithinBounds(feet)
          && destinationLevel.noCollision(target, target.getBoundingBox().move(landing.subtract(target.position())))) {
@@ -331,7 +332,7 @@ public final class ModerationTravel {
 
    public static boolean isStick(ItemStack stack) {
       CustomData data = (CustomData)stack.get(DataComponents.CUSTOM_DATA);
-      return stack.is(Items.STICK) && data != null && data.copyTag().getBooleanOr("HombrosafioModeratorReturn", false);
+      return stack.is(Items.STICK) && data != null && data.copyTag(), "HombrosafioModeratorReturn", false);
    }
 
    public static void giveStick(ServerPlayer p) {
@@ -417,7 +418,7 @@ public final class ModerationTravel {
                for (int z = -radius; z <= radius; z++) {
                   if (Math.max(Math.abs(x), Math.abs(z)) == radius) {
                      BlockPos pos = center.offset(x, dy, z);
-                     if (pos.getY() >= l.getMinY() + 1 && !(pos.getY() + p.getBbHeight() > l.getMaxY() + 1) && l.getWorldBorder().isWithinBounds(pos)) {
+                     if (pos.getY() >= P.getMinY(l) + 1 && !(pos.getY() + p.getBbHeight() > P.getMaxY(l) + 1) && l.getWorldBorder().isWithinBounds(pos)) {
                         l.getChunkAt(pos);
                         Vec3 candidate = Vec3.atBottomCenterOf(pos);
                         if (Limbo.safe(l, pos) && clearReturn(p, l, candidate)) {
@@ -435,7 +436,7 @@ public final class ModerationTravel {
 
    private static boolean clearReturn(ServerPlayer p, ServerLevel l, Vec3 destination) {
       BlockPos pos = BlockPos.containing(destination);
-      if (l.getWorldBorder().isWithinBounds(pos) && !(destination.y < l.getMinY()) && !(destination.y + p.getBbHeight() > l.getMaxY() + 1)) {
+      if (l.getWorldBorder().isWithinBounds(pos) && !(destination.y < P.getMinY(l)) && !(destination.y + p.getBbHeight() > P.getMaxY(l) + 1)) {
          l.getChunkAt(pos);
          return l.getFluidState(pos).isEmpty()
             && l.getFluidState(pos.above()).isEmpty()
@@ -457,7 +458,7 @@ public final class ModerationTravel {
       p.closeContainer();
       p.stopRiding();
       p.setCamera(p);
-      if (!p.teleportTo(level, destination.x, destination.y, destination.z, Set.of(), yaw, pitch, true)) {
+      if (!P.teleportTo(p, level, destination.x, destination.y, destination.z, Set.of(), yaw, pitch, true)) {
          throw new IllegalStateException("No se pudo completar el teletransporte.");
       }
 
@@ -468,11 +469,11 @@ public final class ModerationTravel {
 
    public record ReturnPoint(String dimension, double x, double y, double z, float yaw, float pitch) {
       static ModerationTravel.ReturnPoint of(ServerPlayer p) {
-         return new ModerationTravel.ReturnPoint(p.level().dimension().identifier().toString(), p.getX(), p.getY(), p.getZ(), p.getYRot(), p.getXRot());
+         return new ModerationTravel.ReturnPoint(p.level().dimension().location().toString(), p.getX(), p.getY(), p.getZ(), p.getYRot(), p.getXRot());
       }
 
       boolean finite() {
          return Double.isFinite(this.x) && Double.isFinite(this.y) && Double.isFinite(this.z) && Float.isFinite(this.yaw) && Float.isFinite(this.pitch);
       }
    }
-}
+}P.getBooleanOr(((net.minecraft.server.level.ServerLevel)

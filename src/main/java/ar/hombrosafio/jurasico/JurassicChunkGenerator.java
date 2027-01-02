@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.jurasico.JurassicTerrain.CaveKind;
 import ar.hombrosafio.jurasico.JurassicTerrain.Caves;
 import ar.hombrosafio.jurasico.JurassicTerrain.Column;
@@ -166,7 +167,7 @@ public final class JurassicChunkGenerator extends ChunkGenerator {
             for (int y = 0; y < 320; y++) {
                BlockState s = state(seed, wx, y, wz, column, caves, palette);
                if (!s.isAir()) {
-                  chunk.setBlockState(pos.set(wx, y, wz), s);
+                  P.setBlockState(chunk, pos.set(wx, y, wz), s);
                }
             }
          }
@@ -195,7 +196,7 @@ public final class JurassicChunkGenerator extends ChunkGenerator {
          && z <= c.getPos().getMaxBlockZ()
          && y > 3
          && y < 280) {
-         c.setBlockState(new BlockPos(x, y, z), s);
+         P.setBlockState(c, new BlockPos(x, y, z), s);
       }
    }
 

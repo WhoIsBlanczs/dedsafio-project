@@ -1,5 +1,6 @@
 package ar.hombrosafio.coliseo;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.RouletteColor;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -144,7 +145,7 @@ public final class MapachePowers {
 
             return InteractionResult.SUCCESS;
          } else {
-            boss.sendOverlayMessage(Component.literal("§7Solo el Mapache puede usar esto."));
+            P.sendOverlayMessage(boss, Component.literal("§7Solo el Mapache puede usar esto."));
             return InteractionResult.FAIL;
          }
       } else {
@@ -197,7 +198,7 @@ public final class MapachePowers {
          return null;
       }
 
-      String name = data.copyTag().getStringOr("hs_mapache_power", "");
+      String name = data.copyTag(), "hs_mapache_power", "");
 
       for (MapachePowers.Power p : MapachePowers.Power.values()) {
          if (p.name().equals(name)) {
@@ -216,13 +217,13 @@ public final class MapachePowers {
          int slot = power.ordinal();
          ItemStack old = inventory.getItem(slot);
          if (!old.isEmpty() && !inventory.add(old.copy())) {
-            boss.spawnAtLocation(boss.level(), old.copy());
+            P.spawnAtLocation(boss, boss.level(), old.copy());
          }
 
          inventory.setItem(slot, stack);
       }
 
-      inventory.setSelectedSlot(0);
+      P.setSelectedSlot(inventory, 0);
       boss.inventoryMenu.broadcastChanges();
    }
 
@@ -249,10 +250,10 @@ public final class MapachePowers {
 
       picked.put(boss.getUUID(), next);
       if (next < 0) {
-         boss.sendOverlayMessage(Component.literal("Ruleta: color al azar").withStyle(s -> s.withColor(15249482)));
+         P.sendOverlayMessage(boss, Component.literal("Ruleta: color al azar").withStyle(s -> s.withColor(15249482)));
       } else {
          RouletteColor color = RouletteColor.values()[next];
-         boss.sendOverlayMessage(Component.literal("Ruleta: " + color.command).withStyle(s -> s.withColor(color.argb & 16777215).withBold(true)));
+         P.sendOverlayMessage(boss, Component.literal("Ruleta: " + color.command).withStyle(s -> s.withColor(color.argb & 16777215).withBold(true)));
       }
 
       boss.level().playSound(null, boss.blockPosition(), (SoundEvent)SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.6F, 1.4F);
@@ -340,7 +341,7 @@ public final class MapachePowers {
 
          for (ServerPlayer p : onArena(level)) {
             if (onWedge(p.position(), color)) {
-               p.hurtServer(level, boss == null ? level.damageSources().explosion(null, null) : level.damageSources().mobAttack(boss), 140.0F);
+               P.hurtServer(p, level, boss == null ? level.damageSources().explosion(null, null) : level.damageSources().mobAttack(boss), 140.0F);
                p.igniteForSeconds(5.0F);
             }
          }
@@ -349,7 +350,7 @@ public final class MapachePowers {
       if (!warning && t % 20 == 0) {
          for (ServerPlayer p : onArena(level)) {
             if (onWedge(p.position(), color)) {
-               p.hurtServer(level, level.damageSources().inFire(), 20.0F);
+               P.hurtServer(p, level, level.damageSources().inFire(), 20.0F);
                p.igniteForSeconds(3.0F);
             }
          }
@@ -370,7 +371,7 @@ public final class MapachePowers {
 
    public static void slam(ServerPlayer boss) {
       leaping.remove(boss.getUUID());
-      ServerLevel level = boss.level();
+      ServerLevel level = boss.level());
       Vec3 center = boss.position();
       level.playSound(null, boss.blockPosition(), (SoundEvent)SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 4.0F, 0.5F);
       level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, center.x, center.y + 0.3, center.z, 1, 0.0, 0.0, 0.0, 0.0);
@@ -387,7 +388,7 @@ public final class MapachePowers {
             double d = p.position().distanceTo(center);
             if (!(d > 8.0)) {
                float damage = (float)(135.0 * (1.0 - d / 8.0 * 0.6));
-               p.hurtServer(level, level.damageSources().mobAttack(boss), damage);
+               P.hurtServer(p, level, level.damageSources().mobAttack(boss), damage);
                Vec3 away = p.position().subtract(center).multiply(1.0, 0.0, 1.0);
                if (away.lengthSqr() < 1.0E-4) {
                   away = new Vec3(1.0, 0.0, 0.0);
@@ -402,7 +403,7 @@ public final class MapachePowers {
    }
 
    public static void roar(ServerPlayer boss) {
-      ServerLevel level = boss.level();
+      ServerLevel level = boss.level());
       level.playSound(null, boss.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 5.0F, 0.5F);
       level.sendParticles(ParticleTypes.SONIC_BOOM, boss.getX(), boss.getEyeY(), boss.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
 
@@ -472,4 +473,4 @@ public final class MapachePowers {
 
    private record Wedge(ServerLevel level, RouletteColor color, int[] ticks) {
    }
-}
+}((net.minecraft.server.level.ServerLevel)((net.minecraft.server.level.ServerLevel)P.getStringOr(

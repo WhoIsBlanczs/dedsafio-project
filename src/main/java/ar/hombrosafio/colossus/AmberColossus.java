@@ -1,12 +1,18 @@
 package ar.hombrosafio.colossus;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.animal.IronGolem;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
 import ar.hombrosafio.dungeon.Dungeons;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.object.PlayState;
 import software.bernie.geckolib.constant.dataticket.DataTicket;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.HashSet;
@@ -39,14 +45,9 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.gamerules.GameRules;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -57,8 +58,8 @@ public final class AmberColossus extends PathfinderMob implements GeoEntity {
    public static final float SHARD_DAMAGE = 26.0F;
    private static final EntityDataAccessor<Boolean> FURY = SynchedEntityData.defineId(AmberColossus.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Integer> ACTION = SynchedEntityData.defineId(AmberColossus.class, EntityDataSerializers.INT);
-   public static final DataTicket<Boolean> FURY_TICKET = DataTicket.create("hombrosafio_colossus_fury", Boolean.class);
-   public static final DataTicket<Integer> ACTION_TICKET = DataTicket.create("hombrosafio_colossus_action", Integer.class);
+   public static final DataTicket<Boolean> FURY_TICKET = P.create("hombrosafio_colossus_fury", Boolean.class);
+   public static final DataTicket<Integer> ACTION_TICKET = P.create("hombrosafio_colossus_action", Integer.class);
    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
    private final Set<UUID> hit = new HashSet();
    private Vec3 committed = Vec3.ZERO;
@@ -429,7 +430,7 @@ public final class AmberColossus extends PathfinderMob implements GeoEntity {
       return entity != this
          && entity.isAlive()
          && !(entity instanceof AmberColossus)
-         && (!Dungeons.guardian(this) || !entity.entityTags().contains("hs_crypt_member"))
+         && (!Dungeons.guardian(this) || !P.entityTags(entity).contains("hs_crypt_member"))
          && EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(entity);
    }
 
@@ -470,7 +471,7 @@ public final class AmberColossus extends PathfinderMob implements GeoEntity {
          }
       }
 
-      return victim.hurtServer(level, source, raw);
+      return P.hurtServer(victim, level, source, raw);
    }
 
    public boolean hurt(DamageSource source, float amount) {
@@ -564,7 +565,7 @@ public final class AmberColossus extends PathfinderMob implements GeoEntity {
       return false;
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
       ValueOutput out = new ValueOutput(out$, this.registryAccess());
       super.addAdditionalSaveData(out$);
       out.putBoolean("AmberFury", this.enraged());
@@ -572,7 +573,7 @@ public final class AmberColossus extends PathfinderMob implements GeoEntity {
       out.putBoolean("AmberDeath", this.deathStarted);
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
       ValueInput in = new ValueInput(in$, this.registryAccess());
       super.readAdditionalSaveData(in$);
       this.entityData.set(FURY, in.getBooleanOr("AmberFury", false));

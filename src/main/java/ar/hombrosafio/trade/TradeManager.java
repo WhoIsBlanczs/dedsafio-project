@@ -51,8 +51,8 @@ public final class TradeManager {
       if (TRADE_MENU == null) {
          ResourceKey<MenuType<?>> menuKey = ResourceKey.create(Registries.MENU, TRADE_MENU_ID);
          TRADE_MENU = (MenuType<TradeMenu>)Registry.register(BuiltInRegistries.MENU, menuKey, new MenuType(TradeMenu::new, FeatureFlagSet.of()));
-         PayloadTypeRegistry.clientboundPlay().register(TradeSyncPayload.TYPE, TradeSyncPayload.CODEC);
-         PayloadTypeRegistry.serverboundPlay().register(TradeActionPayload.TYPE, TradeActionPayload.CODEC);
+         PayloadTypeRegistry.playS2C().register(TradeSyncPayload.TYPE, TradeSyncPayload.CODEC);
+         PayloadTypeRegistry.playC2S().register(TradeActionPayload.TYPE, TradeActionPayload.CODEC);
          ServerPlayNetworking.registerGlobalReceiver(TradeActionPayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
             if (AuthManager.getInstance().isAuthenticated(player)) {

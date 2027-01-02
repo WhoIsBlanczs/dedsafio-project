@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.TagValueInput;
 import ar.hombrosafio.Sanctuary.Data;
 import java.io.DataInputStream;
 import java.io.IOException;
@@ -31,7 +33,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
-import net.minecraft.world.level.storage.TagValueInput;
 
 public final class ImportedMountain {
    public static final int REVISION = 8;
@@ -157,10 +158,10 @@ public final class ImportedMountain {
 
                CompoundTag saved = NbtIo.readCompressed(var22, NbtAccounter.create(32000000L));
 
-               for (Tag tag : saved.getListOrEmpty("tiles")) {
+               for (Tag tag : P.getListOrEmpty(saved, "tiles")) {
                   CompoundTag tile = (CompoundTag)tag;
-                  int x = tile.getIntOr("x", Integer.MIN_VALUE) - this.minX;
-                  int z = tile.getIntOr("z", Integer.MIN_VALUE) - this.minZ;
+                  int x = P.getIntOr(tile, "x", Integer.MIN_VALUE) - this.minX;
+                  int z = P.getIntOr(tile, "z", Integer.MIN_VALUE) - this.minZ;
                   if (x < 0 || x >= this.width || z < 0 || z >= this.depth) {
                      throw new IOException("Tile outside mountain bounds");
                   }
@@ -297,7 +298,7 @@ public final class ImportedMountain {
          int ground = level.getHeight(Types.OCEAN_FLOOR, x, z) - 1;
          int oldTop = level.getHeight(Types.MOTION_BLOCKING, x, z) + 2;
 
-         for (int y = Math.max(level.getMinY(), Math.min(ground, data.y)); y < data.y; y++) {
+         for (int y = Math.max(P.getMinY(level), Math.min(ground, data.y)); y < data.y; y++) {
             pos.setY(y);
             if (!level.getBlockState(pos).is(Blocks.BEDROCK)) {
                put(level, pos, Blocks.STONE.defaultBlockState());
@@ -317,7 +318,7 @@ public final class ImportedMountain {
             }
          }
 
-         for (; y <= Math.min(level.getMaxY() - 1, oldTop); y++) {
+         for (; y <= Math.min(P.getMaxY(level) - 1, oldTop); y++) {
             pos.setY(y);
             if (!level.getBlockState(pos).is(Blocks.BEDROCK)) {
                put(level, pos, Blocks.AIR.defaultBlockState());
@@ -325,7 +326,7 @@ public final class ImportedMountain {
          }
 
          for (CompoundTag saved : (List)this.tiles.getOrDefault(cursor, List.of())) {
-            pos.setY(data.y + saved.getIntOr("y", 0));
+            pos.setY(data.y + P.getIntOr(saved, "y", 0));
             BlockEntity entity = level.getBlockEntity(pos);
             if (entity != null) {
                CompoundTag tag = saved.copy();
@@ -403,7 +404,7 @@ public final class ImportedMountain {
             return chunk.getNoiseBiome(qx, qy, qz);
          }
       });
-      chunk.markUnsaved();
+      P.markUnsaved(chunk);
       level.getChunkSource().chunkMap.resendBiomesForChunks(List.of(chunk));
    }
 }

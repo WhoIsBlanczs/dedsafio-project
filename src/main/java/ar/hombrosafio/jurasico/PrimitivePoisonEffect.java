@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
@@ -17,7 +18,7 @@ public final class PrimitivePoisonEffect extends MobEffect {
 
    public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
       if (entity.getHealth() > 1.0F) {
-         entity.hurtServer(level, entity.damageSources().magic(), Math.min(2.0F, entity.getHealth() - 1.0F));
+         P.hurtServer(entity, level, entity.damageSources().magic(), Math.min(2.0F, entity.getHealth() - 1.0F));
       }
 
       level.sendParticles(

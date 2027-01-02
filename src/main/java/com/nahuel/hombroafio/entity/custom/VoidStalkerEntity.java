@@ -1,8 +1,9 @@
 package com.nahuel.hombroafio.entity.custom;
 
+import ar.hombrosafio.compat.P;
+import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
@@ -53,7 +54,7 @@ public class VoidStalkerEntity extends Monster implements GeoEntity {
             "controller",
             4,
             event -> {
-               if (this.isSwinging()) {
+               if (P.isSwinging(this)) {
                   return event.setAndContinue(RawAnimation.begin().thenPlay("animation.void_stalker.attack"));
                } else {
                   return event.isMoving()

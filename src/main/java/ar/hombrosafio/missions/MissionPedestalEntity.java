@@ -1,5 +1,9 @@
 package ar.hombrosafio.missions;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import com.mojang.math.Transformation;
 import java.util.List;
 import java.util.UUID;
@@ -7,14 +11,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Brightness;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Display.BillboardConstraints;
 import net.minecraft.world.entity.Display.TextDisplay;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -35,7 +36,7 @@ public final class MissionPedestalEntity extends BlockEntity {
       if (++this.ticks % 20 == 0) {
          DailyMissions.PEDESTAL.ensureUpper(level, this.worldPosition);
          TextDisplay text = (this.label == null ? null : level.getEntity(this.label)) instanceof TextDisplay d
-               && d.entityTags().contains(tag(this.worldPosition))
+               && P.entityTags(d).contains(tag(this.worldPosition))
             ? d
             : null;
          if (text == null) {
@@ -44,7 +45,7 @@ public final class MissionPedestalEntity extends BlockEntity {
             }
 
             List<TextDisplay> existing = level.getEntitiesOfClass(
-               TextDisplay.class, new AABB(this.worldPosition).inflate(3.0), e -> e.entityTags().contains(tag(this.worldPosition))
+               TextDisplay.class, new AABB(this.worldPosition).inflate(3.0), e -> P.entityTags(e).contains(tag(this.worldPosition))
             );
             if (!existing.isEmpty()) {
                text = (TextDisplay)existing.getFirst();
@@ -87,7 +88,7 @@ public final class MissionPedestalEntity extends BlockEntity {
             UUID keep = text.getUUID();
 
             for (TextDisplay extra : level.getEntitiesOfClass(
-               TextDisplay.class, new AABB(this.worldPosition).inflate(3.0), e -> e.entityTags().contains(tag(this.worldPosition)) && !e.getUUID().equals(keep)
+               TextDisplay.class, new AABB(this.worldPosition).inflate(3.0), e -> P.entityTags(e).contains(tag(this.worldPosition)) && !e.getUUID().equals(keep)
             )) {
                extra.discard();
             }
@@ -96,7 +97,7 @@ public final class MissionPedestalEntity extends BlockEntity {
    }
 
    public static void removeLabel(ServerLevel level, BlockPos pos) {
-      for (TextDisplay text : level.getEntitiesOfClass(TextDisplay.class, new AABB(pos).inflate(3.0), e -> e.entityTags().contains(tag(pos)))) {
+      for (TextDisplay text : level.getEntitiesOfClass(TextDisplay.class, new AABB(pos).inflate(3.0), e -> P.entityTags(e).contains(tag(pos)))) {
          text.discard();
       }
    }

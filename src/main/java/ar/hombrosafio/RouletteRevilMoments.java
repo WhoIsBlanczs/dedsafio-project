@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.gulag.ColiseoGulag;
 import com.google.gson.Gson;
@@ -46,7 +48,6 @@ import net.minecraft.world.BossEvent.BossBarColor;
 import net.minecraft.world.BossEvent.BossBarOverlay;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.monster.Creeper;
@@ -357,7 +358,7 @@ public final class RouletteRevilMoments {
             if (remaining == 0) {
                String zone = moment == RouletteRevilMoment.TOXIC_GAS_BELOW_250 ? "por debajo de Y=250" : "por encima de Y=-10";
                MutableComponent notice = Component.literal("¡El gas tóxico ya causa daño " + zone + "!").withStyle(ChatFormatting.RED);
-               server.getPlayerList().getPlayers().forEach(player -> player.sendOverlayMessage(notice));
+               server.getPlayerList().getPlayers().forEach(player -> P.sendOverlayMessage(player, notice));
             }
          }
       }
@@ -441,7 +442,7 @@ public final class RouletteRevilMoments {
             ServerPlayer player = (ServerPlayer)players.get(i);
             RouletteRevilMoments.Destination target = (RouletteRevilMoments.Destination)destinations.get(i);
             player.stopRiding();
-            player.teleportTo(target.level(), target.x(), target.y(), target.z(), Set.of(), target.yaw(), target.pitch(), true);
+            P.teleportTo(player, target.level(), target.x(), target.y(), target.z(), Set.of(), target.yaw(), target.pitch(), true);
             player.fallDistance = 0.0;
          }
       }
@@ -463,9 +464,9 @@ public final class RouletteRevilMoments {
          double bz = second.getZ();
          float byaw = second.getYRot();
          float bpitch = second.getXRot();
-         ServerLevel level = first.level();
-         first.teleportTo(level, bx, by, bz, Set.of(), byaw, bpitch, true);
-         second.teleportTo(level, ax, ay, az, Set.of(), ayaw, apitch, true);
+         ServerLevel level = first.level());
+         P.teleportTo(first, level, bx, by, bz, Set.of(), byaw, bpitch, true);
+         P.teleportTo(second, level, ax, ay, az, Set.of(), ayaw, apitch, true);
          first.fallDistance = 0.0;
          second.fallDistance = 0.0;
       }
@@ -478,7 +479,7 @@ public final class RouletteRevilMoments {
             || gasDamagesNow(RouletteRevilMoment.TOXIC_GAS_ABOVE_MINUS_10) && y > -10.0;
          if (inGas && participates(player)) {
             DamageSource damage = new DamageSource(player.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(TOXIC_GAS_DAMAGE));
-            player.hurtServer(player.level(), damage, 2.0F);
+            P.hurtServer(player, player.level(), damage, 2.0F);
          }
       }
    }
@@ -529,4 +530,4 @@ public final class RouletteRevilMoments {
       String[] active = new String[0];
       Map<String, Integer> gasWarmups = new LinkedHashMap();
    }
-}
+}((net.minecraft.server.level.ServerLevel)

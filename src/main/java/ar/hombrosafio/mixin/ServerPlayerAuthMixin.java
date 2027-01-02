@@ -1,9 +1,9 @@
 package ar.hombrosafio.mixin;
 
+import ar.hombrosafio.compat.Prediction;
 import ar.hombrosafio.auth.AuthManager;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionSet;
-import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;

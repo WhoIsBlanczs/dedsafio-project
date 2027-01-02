@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.MerchantTradeCatalog.Buy;
 import ar.hombrosafio.config.Settings;
 import java.util.List;
@@ -70,10 +71,10 @@ public final class GreenMerchants {
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register((ModifyEntries)output -> output.accept(SPAWN_EGG));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register((ModifyEntries)output -> output.accept(CRYSTAL));
       ResourceKey<EntityType<?>> dormantKey = ResourceKey.create(Registries.ENTITY_TYPE, id("comerciante_apagado"));
-      DORMANT_TYPE = (EntityType<DormantMerchantEntity>)Registry.register(
+      DORMANT_TYPE = (EntityType<DormantMerchantEntity>)P.noLootTable(Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          dormantKey,
-         Builder.of(DormantMerchantEntity::new, MobCategory.MISC).sized(1.3F, 1.82F).clientTrackingRange(8).fireImmune().noLootTable().build(dormantKey)
+         Builder.of(DormantMerchantEntity::new, MobCategory.MISC).sized(1.3F, 1.82F).clientTrackingRange(8).fireImmune()).build(dormantKey)
       );
       ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id("comerciante_apagado"));
       DORMANT_BLOCK = (DormantMerchantBlock)Registry.register(

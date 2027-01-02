@@ -1,5 +1,6 @@
 package ar.hombrosafio.dungeon;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.config.SeasonDrops;
 import ar.hombrosafio.config.Settings;
 import ar.hombrosafio.jurasico.JurassicContent;
@@ -36,7 +37,7 @@ public final class DungeonLoot {
       add(out, Items.GOLDEN_APPLE, range(random, boss ? 8 : 1 + tier, boss ? 12 : 3 + tier));
       add(out, Items.GOLD_INGOT, range(random, boss ? 32 : 8 + tier * 4, boss ? 48 : 16 + tier * 8));
       add(out, Items.DIAMOND, range(random, boss ? 10 : 1 + tier, boss ? 16 : 3 + tier * 2));
-      Item chips = (Item)BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath("hombrosafio", "casino_token_blue"));
+      Item chips = (Item)P.getValue(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath("hombrosafio", "casino_token_blue"));
       add(out, chips, range(random, boss ? 80 : 8 + tier * 10, boss ? 128 : 20 + tier * 16));
       if (boss || random.nextInt(100) < 20 + tier * 20) {
          add(out, Items.NETHERITE_SCRAP, boss ? range(random, 4, 8) : range(random, 1, tier == 2 ? 2 : 1));
@@ -54,7 +55,7 @@ public final class DungeonLoot {
          List<Reference<Enchantment>> enchantments = level.registryAccess()
             .lookupOrThrow(Registries.ENCHANTMENT)
             .listElements()
-            .filter(e -> !e.key().identifier().getPath().equals("mending") && !e.key().identifier().getPath().contains("curse"))
+            .filter(e -> !e.key().location().getPath().equals("mending") && !e.key().location().getPath().contains("curse"))
             .toList();
 
          for (int i = 0; i < (boss ? 3 : 1) && !enchantments.isEmpty(); i++) {

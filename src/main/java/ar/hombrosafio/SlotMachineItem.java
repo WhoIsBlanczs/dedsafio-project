@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
@@ -17,7 +18,7 @@ public final class SlotMachineItem extends BlockItem {
 
       for (int i = 1; i <= 2; i++) {
          BlockPos upper = base.above(i);
-         if (upper.getY() >= context.getLevel().getMaxY() || !context.getLevel().getBlockState(upper).canBeReplaced()) {
+         if P.getMaxY((upper.getY() >= context.getLevel()) || !context.getLevel().getBlockState(upper).canBeReplaced()) {
             return InteractionResult.FAIL;
          }
       }

@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.RedDisasters;
 import ar.hombrosafio.config.Feature;
 import ar.hombrosafio.config.SeasonGates;
@@ -187,7 +188,7 @@ public final class JurassicTravel {
                   } else if (Math.abs(link.oy - pos.getY()) < 3) {
                      ServerLevel destination = server.getLevel(JurassicWorld.DIMENSION);
                      if (destination == null) {
-                        p.sendOverlayMessage(Component.literal("No se cargó la dimensión Selva Ancestral."));
+                        P.sendOverlayMessage(p, Component.literal("No se cargó la dimensión Selva Ancestral."));
                      } else if (link.prepared) {
                         transfer(p, destination, link.jx + 0.5, 288.0, link.jz + 0.5);
                      } else {
@@ -195,7 +196,7 @@ public final class JurassicTravel {
                         p.setDeltaMovement(Vec3.ZERO);
                         WAITING.put(p.getUUID(), link);
                         JOBS.computeIfAbsent(link, qx -> new JurassicTravel.Preparation(destination, qx));
-                        p.sendOverlayMessage(Component.literal("La entrada a la Selva Ancestral se está abriendo…"));
+                        P.sendOverlayMessage(p, Component.literal("La entrada a la Selva Ancestral se está abriendo…"));
                      }
                   }
                }
@@ -216,7 +217,7 @@ public final class JurassicTravel {
          COOLDOWN.put(p.getUUID(), server.getTickCount() + 100L);
          p.fallDistance = 0.0;
          p.setDeltaMovement(Vec3.ZERO);
-         p.teleportTo(destination, x, y, z, Set.of(), p.getYRot(), p.getXRot(), true);
+         P.teleportTo(p, destination, x, y, z, Set.of(), p.getYRot(), p.getXRot(), true);
          p.fallDistance = 0.0;
       }
    }
@@ -421,7 +422,7 @@ public final class JurassicTravel {
       level.getChunk(bottom.getX() - 14 >> 4, bottom.getZ() >> 4);
       level.getChunk(bottom.getX() + 14 >> 4, bottom.getZ() >> 4);
 
-      for (int y = level.getMaxY(); y > bottom.getY() + 5; y--) {
+      for (int y = P.getMaxY(level); y > bottom.getY() + 5; y--) {
          for (int sign : new int[]{-1, 1}) {
             BlockPos p = new BlockPos(bottom.getX() + sign * 14, y, bottom.getZ());
             BlockState state = level.getBlockState(p);
@@ -472,7 +473,7 @@ public final class JurassicTravel {
          this.level = level;
          this.link = link;
          this.bottom = JurassicEntrance.bottomY(level);
-         this.minY = level.getMinY();
+         this.minY = P.getMinY(level);
          this.height = link.oy - this.minY + 2;
          this.count = 1369 * this.height;
       }

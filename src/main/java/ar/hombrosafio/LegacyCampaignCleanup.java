@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import java.util.Set;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -11,8 +12,8 @@ import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
 
 final class LegacyCampaignCleanup {
    static void cleanMob(LivingEntity mob) {
-      if (!mob.entityTags().contains("hs_sulfur")) {
-         Set<String> tags = Set.copyOf(mob.entityTags());
+      if (!P.entityTags(mob).contains("hs_sulfur")) {
+         Set<String> tags = Set.copyOf(P.entityTags(mob));
          boolean variant = tags.contains("hs_variante");
          boolean marked = variant || tags.contains("hs_evaluado") || tags.contains("hs_veneno") || tags.stream().anyMatch(t -> t.startsWith("hs_rule_"));
          if (marked) {

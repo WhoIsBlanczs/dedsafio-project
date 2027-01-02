@@ -1,8 +1,8 @@
 package ar.hombrosafio.mixin;
 
+import ar.hombrosafio.compat.Prediction;
 import ar.hombrosafio.gulag.Gulag;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;

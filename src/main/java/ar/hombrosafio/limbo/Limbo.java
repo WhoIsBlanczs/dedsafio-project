@@ -1,5 +1,7 @@
 package ar.hombrosafio.limbo;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.Hombrosafio;
 import ar.hombrosafio.HombrosafioCommandAccess;
 import ar.hombrosafio.RefugeBlocks;
@@ -49,7 +51,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.EntityType.Builder;
@@ -104,8 +105,8 @@ public final class Limbo {
       );
       Registry.register(BuiltInRegistries.CHUNK_GENERATOR, id("limbo"), LimboChunkGenerator.CODEC);
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id("limbo_reaper"));
-      REAPER = (EntityType<LimboReaper>)Registry.register(
-         BuiltInRegistries.ENTITY_TYPE, key, Builder.of(LimboReaper::new, MobCategory.MISC).sized(0.6F, 1.5F).clientTrackingRange(12).build(key)
+      REAPER = (EntityType<LimboReaper>)P.build(Registry.register(
+         BuiltInRegistries.ENTITY_TYPE, key, Builder.of(LimboReaper::new, MobCategory.MISC).sized(0.6F, 1.5F).clientTrackingRange(12), key)
       );
       FabricDefaultAttributeRegistry.register(
          REAPER,
@@ -144,7 +145,7 @@ public final class Limbo {
                      move(p, level, new BlockPos(8192, 65, -251), 0.0F);
                   } else if (!data.open() && LimboLayout.logicalX(p.blockPosition().getX()) > 240) {
                      move(p, level, new BlockPos(8428, 65, -143), 90.0F);
-                     p.sendOverlayMessage(Component.literal("Las puertas del Limbo siguen cerradas.").withStyle(ChatFormatting.LIGHT_PURPLE));
+                     P.sendOverlayMessage(p, Component.literal("Las puertas del Limbo siguen cerradas.").withStyle(ChatFormatting.LIGHT_PURPLE));
                   }
                }
             }
@@ -158,7 +159,7 @@ public final class Limbo {
       PlayerBlockBreakEvents.BEFORE.register((Before)(level, p, pos, state, be) -> {
          if (is(level) && !p.isCreative() && state.getBlock() instanceof ChestBlock) {
             if (p instanceof ServerPlayer sp) {
-               sp.sendOverlayMessage(Component.literal("Los cofres del Limbo no se pueden romper.").withStyle(ChatFormatting.RED));
+               P.sendOverlayMessage(sp, Component.literal("Los cofres del Limbo no se pueden romper.").withStyle(ChatFormatting.RED));
             }
 
             return false;
@@ -191,7 +192,7 @@ public final class Limbo {
       UseItemCallback.EVENT.register((UseItemCallback)(p, level, hand) -> {
          if (is(level) && !p.isCreative() && p.getItemInHand(hand).is(Items.ENDER_PEARL)) {
             if (p instanceof ServerPlayer sp) {
-               sp.sendOverlayMessage(Component.literal("Las ender pearls no funcionan en el Limbo.").withStyle(ChatFormatting.RED));
+               P.sendOverlayMessage(sp, Component.literal("Las ender pearls no funcionan en el Limbo.").withStyle(ChatFormatting.RED));
             }
 
             return InteractionResult.FAIL;
@@ -397,7 +398,7 @@ public final class Limbo {
 
    private static void deny(Player p) {
       if (p instanceof ServerPlayer sp) {
-         sp.sendOverlayMessage(Component.literal("No se pueden romper ni poner bloques dentro del laberinto.").withStyle(ChatFormatting.RED));
+         P.sendOverlayMessage(sp, Component.literal("No se pueden romper ni poner bloques dentro del laberinto.").withStyle(ChatFormatting.RED));
       }
    }
 
@@ -476,7 +477,7 @@ public final class Limbo {
          }
 
          if (preferred == null) {
-            player.sendOverlayMessage(
+            P.sendOverlayMessage(player, 
                Component.literal("Falta configurar la salida en la montaña: /micosafio admin limbo fijar_salida").withStyle(ChatFormatting.RED)
             );
             move(player, player.level(), new BlockPos(8016, 47, -143), 90.0F);
@@ -499,7 +500,7 @@ public final class Limbo {
             }
          }
 
-         player.sendOverlayMessage(Component.literal("La llegada a la montaña está obstruida. Avisale a un administrador.").withStyle(ChatFormatting.RED));
+         P.sendOverlayMessage(player, Component.literal("La llegada a la montaña está obstruida. Avisale a un administrador.").withStyle(ChatFormatting.RED));
          move(player, player.level(), new BlockPos(8016, 47, -143), 90.0F);
          return false;
       } else {
@@ -523,7 +524,7 @@ public final class Limbo {
    private static boolean move(ServerPlayer p, ServerLevel level, BlockPos pos, float yaw) {
       p.closeContainer();
       p.setCamera(p);
-      p.teleportTo(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, Set.of(), yaw, 0.0F, true);
+      P.teleportTo(p, level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, Set.of(), yaw, 0.0F, true);
       boolean moved = p.level() == level && p.position().distanceToSqr(Vec3.atBottomCenterOf(pos)) < 4.0;
       if (moved) {
          p.setDeltaMovement(Vec3.ZERO);

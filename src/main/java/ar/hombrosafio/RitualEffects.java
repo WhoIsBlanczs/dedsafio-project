@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
@@ -37,7 +38,7 @@ public final class RitualEffects {
 
    public static void finish(ServerLevel level, BlockPos pos) {
       level.sendParticles(
-         ColorParticleOption.create(ParticleTypes.FLASH, -6291482), pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 1, 0.0, 0.0, 0.0, 0.0
+         P.create(ParticleTypes.FLASH, -6291482), pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 1, 0.0, 0.0, 0.0, 0.0
       );
       level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 90, 0.6, 1.0, 0.6, 0.12);
       ring(level, ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 0.25, pos.getZ() + 0.5, 3.0, 20);

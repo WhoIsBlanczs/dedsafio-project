@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import net.minecraft.world.entity.npc.AbstractVillager;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.config.Feature;
 import ar.hombrosafio.config.SeasonGates;
@@ -28,7 +29,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
@@ -219,7 +219,7 @@ public final class CasinoExchange {
       ExchangeMerchant(ServerPlayer player, BlockPos base) {
          super(GreenMerchants.TYPE, player.level());
          this.owner = player;
-         this.sourceLevel = player.level();
+         this.sourceLevel = player.level());
          this.base = base.immutable();
          this.setPos(base.getX() + 0.5, base.getY() + 1, base.getZ() + 0.5);
          this.setTradingPlayer(player);
@@ -262,4 +262,4 @@ public final class CasinoExchange {
          return player == this.owner && this.getTradingPlayer() == this.owner && CasinoExchange.atPedestal(this.owner, this.sourceLevel, this.base);
       }
    }
-}
+}((net.minecraft.server.level.ServerLevel)

@@ -1,5 +1,7 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.ModifyEntries;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -7,7 +9,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
@@ -31,10 +32,10 @@ public final class JurassicCreepers {
 
    public static void register() {
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, JurassicContent.id("jurassic_creeper"));
-      TYPE = (EntityType<JurassicCreeper>)Registry.register(
+      TYPE = (EntityType<JurassicCreeper>)P.build(Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(JurassicCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).eyeHeight(1.45F).clientTrackingRange(10).build(key)
+         Builder.of(JurassicCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).eyeHeight(1.45F).clientTrackingRange(10), key)
       );
       FabricDefaultAttributeRegistry.register(TYPE, JurassicCreeper.createAttributes());
       SpawnPlacements.register(TYPE, SpawnPlacementTypes.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);

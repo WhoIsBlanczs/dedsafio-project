@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.jurasico.JurassicTerrain.CaveKind;
 import ar.hombrosafio.jurasico.JurassicTerrain.Caves;
 import ar.hombrosafio.jurasico.JurassicTerrain.Column;
@@ -47,11 +48,11 @@ public final class JurassicLandmarks {
          if (old.getBlock() instanceof DoublePlantBlock) {
             BlockPos other = old.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.LOWER ? pos.above() : pos.below();
             if (inside(c, other.getX(), other.getY(), other.getZ()) && c.getBlockState(other).is(old.getBlock())) {
-               c.setBlockState(other, Blocks.AIR.defaultBlockState());
+               P.setBlockState(c, other, Blocks.AIR.defaultBlockState());
             }
          }
 
-         c.setBlockState(pos, state);
+         P.setBlockState(c, pos, state);
       }
    }
 

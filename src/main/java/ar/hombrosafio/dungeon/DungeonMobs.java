@@ -1,5 +1,8 @@
 package ar.hombrosafio.dungeon;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.world.entity.monster.Zombie;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.colossus.AmberColossi;
 import ar.hombrosafio.dungeon.CryptLayout.Spawn;
 import ar.hombrosafio.dungeon.DungeonData.Instance;
@@ -17,7 +20,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
@@ -26,7 +28,6 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -159,7 +160,7 @@ public final class DungeonMobs {
          replacement.setDeltaMovement(old.getDeltaMovement());
          replacement.setNoAi(old.isNoAi());
 
-         for (String tag : old.entityTags()) {
+         for (String tag : P.entityTags(old)) {
             replacement.addTag(tag);
          }
 
@@ -205,8 +206,8 @@ public final class DungeonMobs {
          }
 
          BlockPos home = mob.blockPosition();
-         if (mob.hasHome()) {
-            mob.clearHome();
+         if (P.hasHome(mob)) {
+            P.clearHome(mob);
          }
 
          CryptArmaments.equip(mob, plan.role());
@@ -259,7 +260,7 @@ public final class DungeonMobs {
                   }
 
                   for (Mob ally : level.getEntitiesOfClass(
-                     Mob.class, mob.getBoundingBox().inflate(12.0, 5.0, 12.0), m -> m.entityTags().contains("hs_crypt_instance_" + instance.id)
+                     Mob.class, mob.getBoundingBox().inflate(12.0, 5.0, 12.0), m -> P.entityTags(m).contains("hs_crypt_instance_" + instance.id)
                   )) {
                      ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0, false, false));
                   }

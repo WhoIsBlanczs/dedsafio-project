@@ -1,5 +1,11 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.entity.monster.ZombifiedPiglin;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.Spider;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.crystal.CrystalMobs.Golem;
 import ar.hombrosafio.gulag.ColiseoGulag;
@@ -64,15 +70,11 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
-import net.minecraft.world.entity.monster.spider.Spider;
-import net.minecraft.world.entity.monster.zombie.Zombie;
-import net.minecraft.world.entity.monster.zombie.ZombifiedPiglin;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -85,7 +87,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -142,7 +143,7 @@ public final class RouletteDifficultyChanges {
       ServerLifecycleEvents.SERVER_STARTED.register((ServerStarted)server -> load(server));
       ServerLifecycleEvents.SERVER_STOPPING.register((ServerStopping)server -> save());
       ServerLifecycleEvents.SERVER_STOPPED.register((ServerStopped)server -> RouletteDifficultyChanges.server = null);
-      PayloadTypeRegistry.clientboundPlay().register(ActiveChangesPayload.TYPE, ActiveChangesPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(ActiveChangesPayload.TYPE, ActiveChangesPayload.CODEC);
       ServerPlayConnectionEvents.JOIN.register((Join)(handler, sender, s) -> sync(handler.player));
       ServerEntityEvents.ENTITY_LOAD.register((Load)(entity, level) -> {
          if (entity instanceof Spider spider) {
@@ -545,9 +546,9 @@ public final class RouletteDifficultyChanges {
          if (level.hasChunkAt(new BlockPos(x, p.getBlockY(), z))) {
             for (int y = p.getBlockY() + 8; y >= p.getBlockY() - 8; y--) {
                BlockPos pos = new BlockPos(x, y, z);
-               if (level.getBlockState(pos).isAir()
+               if P.isSolidRender((level.getBlockState(pos).isAir()
                   && level.getBlockState(pos.above()).isAir()
-                  && level.getBlockState(pos.below()).isSolidRender()
+                  && level.getBlockState(pos.below()))
                   && level.getFluidState(pos.below()).isEmpty()) {
                   LimboFlashbang mob = (LimboFlashbang)LimboFlashbang.TYPE.create(level, EntitySpawnReason.NATURAL);
                   if (mob == null) {
@@ -595,7 +596,7 @@ public final class RouletteDifficultyChanges {
                   && !(p.getLookAngle().dot(moon) < MOON_GAZE)
                   && moonVisible(level, p.getEyePosition(), moon)) {
                   if (moonKills()) {
-                     p.hurtServer(level, new DamageSource(type), Float.MAX_VALUE);
+                     P.hurtServer(p, level, new DamageSource(type), Float.MAX_VALUE);
                   } else {
                      Limbo.enter(p);
                   }
@@ -612,7 +613,7 @@ public final class RouletteDifficultyChanges {
          double x = eye.x + moon.x * d;
          double y = eye.y + moon.y * d;
          double z = eye.z + moon.z * d;
-         if (y > level.getMaxY()) {
+         if (y > P.getMaxY(level)) {
             return true;
          }
 
@@ -622,7 +623,7 @@ public final class RouletteDifficultyChanges {
          }
 
          BlockState state = level.getBlockState(at);
-         if (!state.isAir() && !state.propagatesSkylightDown()) {
+         if (!state.isAir() && !P.propagatesSkylightDown(state)) {
             return false;
          }
       }

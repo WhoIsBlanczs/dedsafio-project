@@ -1,5 +1,8 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -26,8 +29,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -133,7 +134,7 @@ public final class TornadoEntity extends Entity {
          BlockPos nextCol = BlockPos.containing(nextX, this.getY(), nextZ);
          if (serverLevel.hasChunkAt(nextCol) && serverLevel.getWorldBorder().isWithinBounds(nextCol)) {
             if (SpawnProtection.isSpawnArea(serverLevel, nextCol)) {
-               BlockPos spawn = serverLevel.getRespawnData().pos();
+               BlockPos spawn = P.getRespawnData(serverLevel).pos();
                this.moveAngle = Math.atan2(this.getZ() - spawn.getZ(), this.getX() - spawn.getX());
                nextX = this.getX() + Math.cos(this.moveAngle) * speed;
                nextZ = this.getZ() + Math.sin(this.moveAngle) * speed;
@@ -142,7 +143,7 @@ public final class TornadoEntity extends Entity {
 
             if (serverLevel.hasChunkAt(nextCol) && serverLevel.getWorldBorder().isWithinBounds(nextCol)) {
                int groundY = Math.clamp(
-                  serverLevel.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, nextCol.getX(), nextCol.getZ()), serverLevel.getMinY() + 1, serverLevel.getMaxY() - 2
+                  serverLevel.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, nextCol.getX(), nextCol.getZ()), P.getMinY(serverLevel) + 1, P.getMaxY(serverLevel) - 2
                );
                double nextY = Mth.lerp(0.25, this.getY(), groundY);
                this.setPos(nextX, nextY, nextZ);
@@ -246,7 +247,7 @@ public final class TornadoEntity extends Entity {
                }
 
                if (doCoreDamage && entity instanceof LivingEntity living && dist < coreR && dy <= 34.0) {
-                  living.hurtServer(level, tornadoDamage, 3.5F);
+                  P.hurtServer(living, level, tornadoDamage, 3.5F);
                }
             }
          }
@@ -312,11 +313,11 @@ public final class TornadoEntity extends Entity {
       return false;
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
       ValueInput input = new ValueInput(input$, this.registryAccess());
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
       ValueOutput output = new ValueOutput(output$, this.registryAccess());
    }
 }

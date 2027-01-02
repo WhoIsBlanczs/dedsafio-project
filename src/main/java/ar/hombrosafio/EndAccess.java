@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.RespawnData;
 import ar.hombrosafio.config.Feature;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -13,7 +15,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.portal.DimensionTransition;
-import net.minecraft.world.level.storage.LevelData.RespawnData;
 import net.minecraft.world.phys.Vec3;
 
 public final class EndAccess {
@@ -29,9 +30,9 @@ public final class EndAccess {
    }
 
    public static CompoundTag redirectSavedPlayer(CompoundTag original) {
-      if (closed() && ((String)original.getString("Dimension").orElse("")).equals(Level.END.identifier().toString())) {
+      if (closed() && ((String)original.getString("Dimension").orElse("")).equals(Level.END.location().toString())) {
          CompoundTag redirected = original.copy();
-         redirected.putString("Dimension", Level.OVERWORLD.identifier().toString());
+         redirected.putString("Dimension", Level.OVERWORLD.location().toString());
          redirected.remove("Pos");
          redirected.remove("Rotation");
          return redirected;
@@ -42,7 +43,7 @@ public final class EndAccess {
 
    public static DimensionTransition exit(ServerPlayer player) {
       ServerLevel overworld = player.level().getServer().overworld();
-      RespawnData spawn = overworld.getRespawnData();
+      RespawnData spawn = P.getRespawnData(overworld);
       BlockPos safe = player.adjustSpawnLocation(overworld, spawn.pos());
       return new DimensionTransition(overworld, Vec3.atBottomCenterOf(safe), Vec3.ZERO, spawn.yaw(), spawn.pitch(), DimensionTransition.DO_NOTHING);
    }
@@ -58,8 +59,8 @@ public final class EndAccess {
    }
 
    public static void register() {
-      ServerLifecycleEvents.SERVER_STARTED.register((ServerStarted)server -> {
-         RespawnData spawn = server.overworld().getRespawnData();
+      P.getRespawnData(ServerLifecycleEvents.SERVER_STARTED.register((ServerStarted)server -> {
+         RespawnData spawn = server.overworld());
          if (closed() && Level.END.equals(spawn.dimension())) {
             server.setRespawnData(RespawnData.of(Level.OVERWORLD, spawn.pos(), spawn.yaw(), spawn.pitch()));
          }

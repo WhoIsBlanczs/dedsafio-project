@@ -1,8 +1,12 @@
 package ar.hombrosafio.wardenbow;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
+import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -12,11 +16,8 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
@@ -58,7 +59,7 @@ public final class WardenEcho extends ThrowableItemProjectile implements GeoEnti
       if (!(hit.getEntity() instanceof Player)) {
          super.onHitEntity(hit);
          if (this.level() instanceof ServerLevel server && hit.getEntity() instanceof LivingEntity victim) {
-            victim.hurtServer(server, this.echoDamageSource(), this.shotDamage);
+            P.hurtServer(victim, server, this.echoDamageSource(), this.shotDamage);
          }
       }
    }
@@ -80,14 +81,14 @@ public final class WardenEcho extends ThrowableItemProjectile implements GeoEnti
       }
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
       ValueOutput output = new ValueOutput(output$, this.registryAccess());
       super.addAdditionalSaveData(output$);
       output.putFloat("EchoDamage", this.shotDamage);
       output.putInt("EchoAge", this.lifetime);
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
       ValueInput input = new ValueInput(input$, this.registryAccess());
       super.readAdditionalSaveData(input$);
       this.setShotDamage(input.getFloatOr("EchoDamage", 17.0F));

@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.auth.AuthManager;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
@@ -89,7 +90,7 @@ public final class PrimitiveBagMenu extends AbstractContainerMenu {
          && this.inventory.getItem(this.bagSlot).getItem() instanceof PrimitiveBagItem item
          && item.capacity == this.capacity
          && this.inventory.getItem(this.bagSlot).getCount() == 1
-         && (this.bagSlot == 40 || this.inventory.getSelectedSlot() == this.bagSlot)
+         && (this.bagSlot == 40 || P.getSelectedSlot(this.inventory) == this.bagSlot)
          && (this.backing == null || this.inventory.getItem(this.bagSlot) == this.backing)
          && (!(player instanceof ServerPlayer) || AuthManager.getInstance().isAuthenticated(player.getUUID()));
    }

@@ -1,5 +1,6 @@
 package ar.hombrosafio.missions;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.ModeratorAccess;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.missions.DailyMissionData.Claim;
@@ -128,7 +129,7 @@ public final class EventMissions {
                Component.literal("§bMisión de evento otorgada: §f" + mission.title() + "§7. Entregá tu ficha en el pedestal para reclamar el premio.")
             );
             LoggerFactory.getLogger("EventMissions")
-               .info("{} otorgó misión {} a {}", new Object[]{source.getTextName(), mission.day(), p.getGameProfile().name()});
+               .info("{} otorgó misión {} a {}", new Object[]{source.getTextName(), mission.day(), p.getGameProfile())});
             return true;
          } else {
             return false;
@@ -142,4 +143,4 @@ public final class EventMissions {
       s.sendSuccess(() -> Component.literal(text), false);
       return 1;
    }
-}
+}P.name(

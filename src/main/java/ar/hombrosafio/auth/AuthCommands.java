@@ -1,5 +1,7 @@
 package ar.hombrosafio.auth;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.Permissions;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -7,7 +9,6 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 
 public final class AuthCommands {
    private AuthCommands() {
@@ -63,7 +64,7 @@ public final class AuthCommands {
       );
       dispatcher.register(
          (LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal("auth")
-                     .requires(s -> s.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER) || s.getServer() != null && s.getServer().isSingleplayer()))
+                     .requires(s -> P.permissions(s).hasPermission(Permissions.COMMANDS_GAMEMASTER) || s.getServer() != null && s.getServer().isSingleplayer()))
                   .then(
                      ((LiteralArgumentBuilder)Commands.literal("setpassword").requires(AuthManager::isConsoleSource))
                         .then(

@@ -1,5 +1,8 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.world.entity.npc.AbstractVillager;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.config.Feature;
 import ar.hombrosafio.config.SeasonGates;
@@ -12,8 +15,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.ItemCost;
@@ -29,7 +30,7 @@ public final class Cambista {
 
    public static void register() {
       UseEntityCallback.EVENT.register((UseEntityCallback)(player, level, hand, entity, hit) -> {
-         if (!level.isClientSide() && entity instanceof GreenMerchantEntity villager && villager.entityTags().contains("hs_cambista")) {
+         if (!level.isClientSide() && entity instanceof GreenMerchantEntity villager && P.entityTags(villager).contains("hs_cambista")) {
             if (hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer sp && !sp.isSpectator()) {
                if (!AuthManager.getInstance().isAuthenticated(sp.getUUID())) {
                   return InteractionResult.FAIL;
@@ -57,13 +58,13 @@ public final class Cambista {
          return false;
       }
 
-      villager.snapTo(x, y, z, yaw, 0.0F);
+      P.snapTo(villager, x, y, z, yaw, 0.0F);
       villager.setYHeadRot(yaw);
       villager.setYBodyRot(yaw);
       villager.addTag("hs_cambista");
       villager.setNoAi(true);
       villager.setPersistenceRequired();
-      villager.setPermanentlyInvulnerable(true);
+      P.setPermanentlyInvulnerable(villager, true);
       villager.setCustomName(Component.literal("Cambista del Casino"));
       villager.setCustomNameVisible(true);
       return level.addFreshEntity(villager);

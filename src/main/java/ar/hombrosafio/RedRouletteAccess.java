@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.NameAndId;
 import ar.hombrosafio.Hombrosafio.PlayerState;
 import ar.hombrosafio.auth.AuthManager;
 import com.google.gson.Gson;
@@ -32,7 +34,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.players.NameAndId;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.storage.LevelResource;
 
@@ -65,7 +66,7 @@ public final class RedRouletteAccess {
    }
 
    public static void register() {
-      PayloadTypeRegistry.clientboundPlay().register(RedRouletteLockPayload.TYPE, RedRouletteLockPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(RedRouletteLockPayload.TYPE, RedRouletteLockPayload.CODEC);
       ServerLifecycleEvents.SERVER_STARTED.register(RedRouletteAccess::load);
       ServerLifecycleEvents.SERVER_STOPPING.register(RedRouletteAccess::stop);
       ServerLifecycleEvents.SERVER_STOPPED.register((ServerStopped)s -> {
@@ -128,7 +129,7 @@ public final class RedRouletteAccess {
          server.getPlayerList().broadcastSystemMessage(warning, false);
 
          for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            p.sendOverlayMessage(Component.literal("⚠ RULETA ROJA: no te desconectes").withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.BOLD}));
+            P.sendOverlayMessage(p, Component.literal("⚠ RULETA ROJA: no te desconectes").withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.BOLD}));
          }
       }
    }

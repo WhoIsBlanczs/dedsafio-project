@@ -1,21 +1,22 @@
 package com.nahuel.hombroafio.entity.custom;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.world.entity.monster.Skeleton;
+import ar.hombrosafio.compat.EntitySpawnReason;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder;
-import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -66,7 +67,7 @@ public class DappledSkeletonEntity extends Skeleton implements GeoEntity {
          new AnimationController(
             "attack",
             4,
-            event -> !this.isAggressive() && !this.isUsingItem() && !this.isSwinging()
+            event -> !this.isAggressive() && !this.isUsingItem() && !P.isSwinging(this)
                ? PlayState.STOP
                : event.setAndContinue(RawAnimation.begin().thenLoop("animation.dappled_skeleton.attack"))
          )

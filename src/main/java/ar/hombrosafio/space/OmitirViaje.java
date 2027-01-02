@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.P;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -15,7 +16,7 @@ final class OmitirViaje {
       } else {
          var0.held = false;
          var0.skipArmed = false;
-         var1.sendOverlayMessage(Component.literal("§cPara omitir el viaje necesitás 20% de combustible. Tenés " + var0.fuel() + "%."));
+         P.sendOverlayMessage(var1, Component.literal("§cPara omitir el viaje necesitás 20% de combustible. Tenés " + var0.fuel() + "%."));
       }
    }
 

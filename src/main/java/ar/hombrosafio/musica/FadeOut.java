@@ -25,7 +25,7 @@ public final class FadeOut {
    }
 
    public static void register() {
-      PayloadTypeRegistry.clientboundPlay().register(FadePayload.TYPE, FadePayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(FadePayload.TYPE, FadePayload.CODEC);
       CommandRegistrationCallback.EVENT
          .register(
             (CommandRegistrationCallback)(dispatcher, registries, selection) -> dispatcher.register(

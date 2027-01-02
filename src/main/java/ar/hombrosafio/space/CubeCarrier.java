@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.P;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -105,7 +106,7 @@ public class CubeCarrier extends CubeDrone {
          for (int s = -1; s <= 1 && escort < 6; escort++) {
             Vec3 at = this.position().add(0.0, this.getBbHeight() * 0.5, 0.0).add(side.scale(s * 3.4));
             CubeDrone d = new CubeDrone(Spaceflight.CUBE_DRONE, level);
-            d.snapTo(at.x, at.y, at.z, this.getYRot(), 0.0F);
+            P.snapTo(d, at.x, at.y, at.z, this.getYRot(), 0.0F);
             d.setPersistenceRequired();
             d.setDeltaMovement(side.scale(s * 0.5));
             level.addFreshEntity(d);
@@ -146,14 +147,14 @@ public class CubeCarrier extends CubeDrone {
    }
 
    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean killedByPlayer) {
-      this.spawnAtLocation(level, new ItemStack(Items.DIAMOND, 2 + this.random.nextInt(3)));
-      this.spawnAtLocation(level, new ItemStack(Spaceflight.STEEL_PLATE, 6 + this.random.nextInt(6)));
-      this.spawnAtLocation(level, new ItemStack(Items.GOLD_INGOT, 4 + this.random.nextInt(5)));
+      P.spawnAtLocation(this, level, new ItemStack(Items.DIAMOND, 2 + this.random.nextInt(3)));
+      P.spawnAtLocation(this, level, new ItemStack(Spaceflight.STEEL_PLATE, 6 + this.random.nextInt(6)));
+      P.spawnAtLocation(this, level, new ItemStack(Items.GOLD_INGOT, 4 + this.random.nextInt(5)));
       if (this.random.nextInt(4) == 0) {
-         this.spawnAtLocation(level, new ItemStack(Items.NETHERITE_SCRAP));
+         P.spawnAtLocation(this, level, new ItemStack(Items.NETHERITE_SCRAP));
       }
 
-      this.spawnAtLocation(level, new ItemStack(this.random.nextInt(2) == 0 ? OxygenTanks.LARGE : OxygenTanks.MEDIUM));
+      P.spawnAtLocation(this, level, new ItemStack(this.random.nextInt(2) == 0 ? OxygenTanks.LARGE : OxygenTanks.MEDIUM));
    }
 
    public void die(DamageSource source) {

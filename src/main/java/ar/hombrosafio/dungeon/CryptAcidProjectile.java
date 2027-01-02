@@ -1,5 +1,7 @@
 package ar.hombrosafio.dungeon;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.world.entity.projectile.Snowball;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -7,7 +9,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
@@ -20,7 +21,7 @@ public final class CryptAcidProjectile extends Snowball {
    }
 
    protected boolean canHitEntity(Entity target) {
-      return !target.entityTags().contains("hs_crypt_member") && super.canHitEntity(target);
+      return !P.entityTags(target).contains("hs_crypt_member") && super.canHitEntity(target);
    }
 
    protected void onHitEntity(EntityHitResult hit) {

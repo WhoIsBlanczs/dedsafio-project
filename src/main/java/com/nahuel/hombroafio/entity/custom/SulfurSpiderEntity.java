@@ -1,15 +1,16 @@
 package com.nahuel.hombroafio.entity.custom;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.world.entity.monster.Spider;
+import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder;
-import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.level.Level;
 
 public class SulfurSpiderEntity extends Spider implements GeoEntity {
@@ -30,7 +31,7 @@ public class SulfurSpiderEntity extends Spider implements GeoEntity {
             "controller",
             4,
             event -> {
-               if (this.isSwinging()) {
+               if (P.isSwinging(this)) {
                   return event.setAndContinue(RawAnimation.begin().thenPlay("animation.sulfur_spider.attack"));
                } else {
                   return event.isMoving()

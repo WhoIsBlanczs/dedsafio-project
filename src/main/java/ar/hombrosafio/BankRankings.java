@@ -141,7 +141,7 @@ public record BankRankings(List<BankRankings.Row> players, List<BankRankings.Row
    }
 
    public static void register() {
-      PayloadTypeRegistry.clientboundPlay().register(TYPE, CODEC);
+      PayloadTypeRegistry.playS2C().register(TYPE, CODEC);
       ServerPlayConnectionEvents.DISCONNECT.register((Disconnect)(h, s) -> sent.remove(h.player.getUUID()));
       ServerPlayConnectionEvents.JOIN.register((Join)(h, s, server) -> sent.remove(h.player.getUUID()));
       ServerLifecycleEvents.SERVER_STOPPED.register((ServerStopped)s -> sent.clear());

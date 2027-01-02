@@ -1,5 +1,7 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.ArmorType;
+import net.minecraft.world.item.ArmorMaterial;
 import java.util.Map;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -7,8 +9,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ToolMaterial;
-import net.minecraft.world.item.equipment.ArmorMaterial;
-import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 
 public final class AncestralEquipment {

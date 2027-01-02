@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.gulag.Gulag;
 import ar.hombrosafio.jurasico.JurassicWorld;
@@ -158,7 +159,7 @@ public final class RedDisasters {
          BuiltInRegistries.MENU, id("disaster_bomb"), new MenuType(DisasterBombMenu::new, FeatureFlagSet.of())
       );
       ACID_DROP = (SimpleParticleType)Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("acid_drop"), FabricParticleTypes.simple());
-      PayloadTypeRegistry.clientboundPlay().register(AcidRainPayload.TYPE, AcidRainPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(AcidRainPayload.TYPE, AcidRainPayload.CODEC);
       ServerLifecycleEvents.SERVER_STARTED.register(RedDisasters::load);
       ServerLifecycleEvents.SERVER_STOPPING.register((ServerStopping)s -> {
          refreshTimers(System.nanoTime());
@@ -351,7 +352,7 @@ public final class RedDisasters {
       }
 
       if (anchors.isEmpty()) {
-         anchors.add(level.getRespawnData().pos());
+         anchors.add(P.getRespawnData(level).pos());
       }
 
       ArrayList<RedDisasters.Bomb> result = new ArrayList();
@@ -498,7 +499,7 @@ public final class RedDisasters {
    }
 
    static void hurt(ServerPlayer p, String type, float amount) {
-      p.hurtServer(p.level(), new DamageSource(p.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(damageKey(type))), amount);
+      P.hurtServer(p, p.level(), new DamageSource(p.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(damageKey(type))), amount);
    }
 
    static boolean inRadius(ServerPlayer p, RedDisasters.Bomb b) {
@@ -592,7 +593,7 @@ public final class RedDisasters {
          RedDisasters.Bomb b = (RedDisasters.Bomb)state.bombs.stream().filter(bomb -> bomb.pos().equals(pos)).findFirst().orElse(null);
          if (validBomb(p, b)) {
             if (b.viewer != null && !b.viewer.equals(p.getUUID())) {
-               p.sendOverlayMessage(Component.literal("Otra persona está desactivando esta bomba.").withStyle(ChatFormatting.RED));
+               P.sendOverlayMessage(p, Component.literal("Otra persona está desactivando esta bomba.").withStyle(ChatFormatting.RED));
             } else {
                p.closeContainer();
                b.viewer = p.getUUID();
@@ -652,7 +653,7 @@ public final class RedDisasters {
          long now = System.currentTimeMillis();
          if (now >= (Long)noticeAfter.getOrDefault(p, 0L)) {
             noticeAfter.put(p, now + 2000L);
-            p.sendOverlayMessage(
+            P.sendOverlayMessage(p, 
                Component.literal("Las otras dimensiones están cerradas mientras haya bombas nucleares o lluvia ácida activas.").withStyle(ChatFormatting.RED)
             );
          }

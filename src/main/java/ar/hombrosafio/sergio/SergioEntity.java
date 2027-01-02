@@ -1,12 +1,15 @@
 package ar.hombrosafio.sergio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
 import ar.hombrosafio.auth.AuthManager;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.EnumSet;
 import java.util.UUID;
@@ -40,8 +43,6 @@ import net.minecraft.world.entity.npc.InventoryCarrier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 public final class SergioEntity extends PathfinderMob implements GeoEntity, InventoryCarrier {
    private static final EntityDataAccessor<Integer> TALKING = SynchedEntityData.defineId(SergioEntity.class, EntityDataSerializers.INT);
@@ -216,13 +217,13 @@ public final class SergioEntity extends PathfinderMob implements GeoEntity, Inve
       }
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
       ValueOutput output = new ValueOutput(output$, this.registryAccess());
       super.addAdditionalSaveData(output$);
       this.writeInventoryToTag(output);
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
       ValueInput input = new ValueInput(input$, this.registryAccess());
       super.readAdditionalSaveData(input$);
       this.readInventoryFromTag(input);
@@ -233,7 +234,7 @@ public final class SergioEntity extends PathfinderMob implements GeoEntity, Inve
       super.dropCustomDeathLoot(level, source, killedByPlayer);
 
       for (ItemStack stack : this.inventory.removeAllItems()) {
-         this.spawnAtLocation(level, stack);
+         P.spawnAtLocation(this, level, stack);
       }
    }
 

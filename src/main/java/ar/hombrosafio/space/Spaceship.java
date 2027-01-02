@@ -1,5 +1,8 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
 import ar.hombrosafio.Hombrosafio;
 import ar.hombrosafio.Hombrosafio.PlayerState;
 import ar.hombrosafio.config.Feature;
@@ -54,8 +57,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ClipContext.Block;
 import net.minecraft.world.level.ClipContext.Fluid;
 import net.minecraft.world.level.portal.DimensionTransition;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -449,13 +450,13 @@ public final class Spaceship extends Entity {
 
       Spaceship ship = level != null && site != null
          ? this.moveTo(
-            level, new Vec3(site.getX() + 0.5, Math.min(level.getMaxY() - 16, site.getY() + 160), site.getZ() + 0.5), target, new Vec3(0.0, -0.4, 0.0)
+            level, new Vec3(site.getX() + 0.5, Math.min(P.getMaxY(level) - 16, site.getY() + 160), site.getZ() + 0.5), target, new Vec3(0.0, -0.4, 0.0)
          )
          : null;
       if (ship == null) {
          this.entityData.set(SKIP_HOLD, 0);
          this.held = false;
-         pilot.sendOverlayMessage(Component.literal("No se pudo omitir: no hay un aterrizaje seguro disponible."));
+         P.sendOverlayMessage(pilot, Component.literal("No se pudo omitir: no hay un aterrizaje seguro disponible."));
       } else {
          if (from.away() && from != target) {
             ServerLevel left = server.getLevel(from.key());
@@ -523,8 +524,8 @@ public final class Spaceship extends Entity {
          CompoundTag tag = data.copyTag();
 
          try {
-            this.owner = UUID.fromString(tag.getStringOr("ShipOwner", ""));
-            this.ownerName = tag.getStringOr("ShipOwnerName", "");
+            this.owner = UUID.fromString(P.getStringOr(tag, "ShipOwner", ""));
+            this.ownerName = P.getStringOr(tag, "ShipOwnerName", "");
          } catch (IllegalArgumentException var6) {
          }
       }
@@ -637,18 +638,18 @@ public final class Spaceship extends Entity {
                ShipAudit.record(p, this, "pickup", portable);
                this.discard();
                if (!p.getInventory().add(portable)) {
-                  this.spawnAtLocation((ServerLevel)this.level(), portable);
+                  P.spawnAtLocation(this, (ServerLevel)this.level(), portable);
                }
 
                return InteractionResult.SUCCESS;
             } else {
                if (this.phase() == 0 || this.phase() == 1 || this.phase() == 8) {
                   if (this.getPassengers().isEmpty() && !this.owned(p)) {
-                     p.sendOverlayMessage(Component.literal("Esperá al dueño para subir como acompañante."));
+                     P.sendOverlayMessage(p, Component.literal("Esperá al dueño para subir como acompañante."));
                      return InteractionResult.FAIL;
                   }
 
-                  if (p.startRiding(this, false, false)) {
+                  if (P.startRiding(p, this, false, false)) {
                      p.setYRot(this.getYRot() + 180.0F);
                      p.setXRot(0.0F);
                      p.setYHeadRot(this.getYRot() + 180.0F);
@@ -657,12 +658,12 @@ public final class Spaceship extends Entity {
                   }
                }
 
-               return (InteractionResult)(this.dockable() && this.getPassengers().size() < 2 && p.startRiding(this, false, false)
+               return (InteractionResult)(this.dockable() && this.getPassengers().size() < 2 && P.startRiding(p, this, false, false)
                   ? InteractionResult.SUCCESS
                   : InteractionResult.FAIL);
             }
          } else if (this.fuel() >= 100) {
-            p.sendOverlayMessage(Component.literal("El tanque está lleno: 100%."));
+            P.sendOverlayMessage(p, Component.literal("El tanque está lleno: 100%."));
             return InteractionResult.SUCCESS;
          } else {
             int lo = Math.min(Settings.NAVE_RECARGA_MIN.getInt(), Settings.NAVE_RECARGA_MAX.getInt());
@@ -679,7 +680,7 @@ public final class Spaceship extends Entity {
 
    public boolean clearLaunch() {
       if (LaunchPad.intact(this.level(), this.home) && !(this.getY() > 350.0) && this.level().dimension().equals(Level.OVERWORLD)) {
-         for (int y = this.home.getY() + 1; y < this.level().getMaxY(); y++) {
+         for P.getMaxY((int y = this.home.getY() + 1; y < this.level()); y++) {
             if (!this.level().noCollision(this, new AABB(this.getX() - 2.55, y, this.getZ() - 2.55, this.getX() + 2.55, y + 1, this.getZ() + 2.55))) {
                return false;
             }
@@ -786,10 +787,10 @@ public final class Spaceship extends Entity {
                               SeasonGates.tellClosed(pilot, Feature.GLEBA);
                               this.held = false;
                            } else if (!this.fueled()) {
-                              pilot.sendOverlayMessage(Component.literal("Necesitás al menos " + tripFuel() + "% de gasolina para viajar."));
+                              P.sendOverlayMessage(pilot, Component.literal("Necesitás al menos " + tripFuel() + "% de gasolina para viajar."));
                               this.held = false;
                            } else if (!this.clearLaunch()) {
-                              pilot.sendOverlayMessage(Component.literal("Necesitás una plataforma completa, en el mundo normal y con el cielo despejado."));
+                              P.sendOverlayMessage(pilot, Component.literal("Necesitás una plataforma completa, en el mundo normal y con el cielo despejado."));
                               this.held = false;
                            } else {
                               this.state(1, 1);
@@ -818,17 +819,17 @@ public final class Spaceship extends Entity {
                         if (left <= 1) {
                            if (!this.clearLaunch()) {
                               this.state(0, 0);
-                              pilot.sendOverlayMessage(Component.literal("Despegue cancelado: hay un obstáculo sobre la nave."));
+                              P.sendOverlayMessage(pilot, Component.literal("Despegue cancelado: hay un obstáculo sobre la nave."));
                            } else if (!this.fueled()) {
                               this.state(0, 0);
-                              pilot.sendOverlayMessage(Component.literal("Necesitás al menos " + tripFuel() + "% de gasolina para viajar."));
+                              P.sendOverlayMessage(pilot, Component.literal("Necesitás al menos " + tripFuel() + "% de gasolina para viajar."));
                            } else {
                               this.entityData.set(DESTINATION, Planet.GLEBA.ordinal());
                               this.state(3, 0);
                               this.sound(ShipSounds.LIFTOFF, 2.5F, 1.0F);
                               MutableComponent text = Component.literal("\ud83d\ude80 ")
                                  .withColor(15230309)
-                                 .append(Component.literal(pilot.getGameProfile().name()).withColor(16719904).withStyle(ChatFormatting.BOLD))
+                                 .append(P.name(Component.literal(pilot.getGameProfile())).withColor(16719904).withStyle(ChatFormatting.BOLD))
                                  .append(Component.literal(" despegó en una nave").withColor(15230309));
                               if (this.getPassengers().size() > 1) {
                                  text.append(Component.literal(" junto a ").withColor(15230309))
@@ -894,7 +895,7 @@ public final class Spaceship extends Entity {
 
                            for (Entity rider : this.getPassengers()) {
                               if (rider instanceof ServerPlayer player) {
-                                 player.sendOverlayMessage(
+                                 P.sendOverlayMessage(player, 
                                     Component.literal("Salto cancelado: no se encontró un aterrizaje seguro. La nave vuelve a su plataforma.")
                                  );
                               }
@@ -932,7 +933,7 @@ public final class Spaceship extends Entity {
                            this.entityData.set(PROGRESS, this.returnHold);
                            if (this.returnHold >= 40) {
                               if (!this.fueled()) {
-                                 pilot.sendOverlayMessage(Component.literal("Necesitás al menos " + tripFuel() + "% de gasolina para regresar."));
+                                 P.sendOverlayMessage(pilot, Component.literal("Necesitás al menos " + tripFuel() + "% de gasolina para regresar."));
                                  this.held = false;
                                  this.returnHold = 0;
                                  this.entityData.set(PROGRESS, 0);
@@ -1034,7 +1035,7 @@ public final class Spaceship extends Entity {
             if (this.burn(burn)) {
                v = v.add(this.noseDirection().scale(max * 0.045));
             } else if (this.tickCount % 40 == 0) {
-               pilot.sendOverlayMessage(
+               P.sendOverlayMessage(pilot, 
                   Component.literal("Sin combustible: apuntá abajo y mantené CTRL para volver a casa con el piloto automático.").withColor(16747098)
                );
             }
@@ -1049,7 +1050,7 @@ public final class Spaceship extends Entity {
          }
 
          double floor = this.inSpace() ? -1.0E9 : 640.0;
-         double ceiling = this.inSpace() ? 6000.0 : Math.min(this.level().getMaxY() + 400, 960.0);
+         double ceiling = this.inSpace() ? 6000.0 : P.getMaxY(Math.min(this.level()) + 400, 960.0);
          if (this.getY() < floor) {
             v = new Vec3(v.x, Math.max(v.y, (floor - this.getY()) * 0.05), v.z);
          }
@@ -1066,14 +1067,14 @@ public final class Spaceship extends Entity {
          if (!this.inSpace() && r > limit) {
             v = v.add(-dx / r * 0.06, 0.0, -dz / r * 0.06);
             if (this.tickCount % 20 == 0) {
-               pilot.sendOverlayMessage(Component.literal("Límite de la órbita: volvé hacia tu plataforma.").withColor(16763238));
+               P.sendOverlayMessage(pilot, Component.literal("Límite de la órbita: volvé hacia tu plataforma.").withColor(16763238));
             }
          }
 
          if (this.inSpace() && r > limit && this.getY() + v.y < 568.0) {
             v = new Vec3(v.x, Math.max(v.y, (568.0 - this.getY()) * 0.2), v.z);
             if (this.tickCount % 40 == 0) {
-               pilot.sendOverlayMessage(
+               P.sendOverlayMessage(pilot, 
                   Component.literal("Muy lejos de tu plataforma para bajar: apuntá abajo y mantené CTRL para volver con el piloto automático.")
                      .withColor(16763238)
                );
@@ -1107,7 +1108,7 @@ public final class Spaceship extends Entity {
 
    private void beginJump(ServerPlayer pilot, boolean returning, Planet to) {
       if (this.fuel() < 10) {
-         pilot.sendOverlayMessage(Component.literal("Necesitás al menos 10% de gasolina para saltar.").withColor(16747098));
+         P.sendOverlayMessage(pilot, Component.literal("Necesitás al menos 10% de gasolina para saltar.").withColor(16747098));
       } else if (!returning && to == Planet.THALASSA && !SeasonGates.open(Feature.THALASSA, pilot)) {
          SeasonGates.tellClosed(pilot, Feature.THALASSA);
       } else {
@@ -1292,15 +1293,15 @@ public final class Spaceship extends Entity {
 
    private void forceChunk(ServerLevel l) {
       ChunkPos chunk = this.chunkPosition();
-      if (!this.hasForced || this.forcedX != chunk.x() || this.forcedZ != chunk.z() || this.tickCount % 100 == 0) {
-         if (this.hasForced && (this.forcedX != chunk.x() || this.forcedZ != chunk.z())) {
+      if (!this.hasForced || this.forcedX != chunk.x || this.forcedZ != chunk.z || this.tickCount % 100 == 0) {
+         if (this.hasForced && (this.forcedX != chunk.x || this.forcedZ != chunk.z)) {
             this.unforce();
          }
 
-         l.setChunkForced(chunk.x(), chunk.z(), true);
+         l.setChunkForced(chunk.x, chunk.z, true);
          this.hasForced = true;
-         this.forcedX = chunk.x();
-         this.forcedZ = chunk.z();
+         this.forcedX = chunk.x;
+         this.forcedZ = chunk.z;
       }
    }
 
@@ -1501,7 +1502,7 @@ public final class Spaceship extends Entity {
       }
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
       ValueOutput out = new ValueOutput(out$, this.registryAccess());
       out.putInt("Color", this.color());
       out.putInt("Phase", this.phase());
@@ -1525,7 +1526,7 @@ public final class Spaceship extends Entity {
       }
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
       ValueInput in = new ValueInput(in$, this.registryAccess());
       this.color(in.getIntOr("Color", 15330793));
       this.fuel(savedFuel(in.getIntOr("Fuel", in.getBooleanOr("Fueled", false) ? 1 : 0), in.getIntOr("FuelVersion", 0)));

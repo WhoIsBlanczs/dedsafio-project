@@ -1,5 +1,6 @@
 package ar.hombrosafio.auth;
 
+import ar.hombrosafio.compat.NameAndId;
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
@@ -8,7 +9,6 @@ import java.util.List;
 import net.minecraft.commands.arguments.GameProfileArgument;
 import net.minecraft.commands.arguments.GameProfileArgument.Result;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.players.NameAndId;
 
 public final class OfflineWhitelistArgument extends GameProfileArgument {
    private final boolean removing;

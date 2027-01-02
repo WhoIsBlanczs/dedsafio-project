@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.auth.AuthManager;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -188,7 +189,7 @@ public final class Zombification {
       Reference<DamageType> type = p.registryAccess()
          .lookupOrThrow(Registries.DAMAGE_TYPE)
          .getOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("hombrosafio", "roulette_zombification")));
-      p.hurtServer(p.level(), new DamageSource(type), Float.MAX_VALUE);
+      P.hurtServer(p, p.level(), new DamageSource(type), Float.MAX_VALUE);
       if (p.isAlive()) {
          show(p);
          p.sendSystemMessage(Component.literal("Un tótem frenó la Zombificación. Tenés 3 minutos para tomar una píldora.").withStyle(ChatFormatting.RED));
@@ -246,13 +247,13 @@ public final class Zombification {
 
       public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
          if (!level.isClientSide() && entity instanceof ServerPlayer p && !Zombification.infected(p)) {
-            p.sendOverlayMessage(Component.literal("No tenés Zombificación: la píldora no hace nada.").withStyle(ChatFormatting.GRAY));
+            P.sendOverlayMessage(p, Component.literal("No tenés Zombificación: la píldora no hace nada.").withStyle(ChatFormatting.GRAY));
             return stack;
          } else {
             ItemStack result = super.finishUsingItem(stack, level, entity);
             if (!level.isClientSide() && entity instanceof ServerPlayer p) {
                Zombification.setRemaining(p, Zombification.remaining(p) + 288000);
-               p.sendOverlayMessage(
+               P.sendOverlayMessage(p, 
                   Component.literal("Zombificación frenada: " + Zombification.clock(Zombification.remaining(p))).withStyle(ChatFormatting.GREEN)
                );
             }

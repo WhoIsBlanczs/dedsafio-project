@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -12,12 +13,12 @@ public record QueenArenaInfo(BlockPos center, boolean ready, ResourceLocation di
    public static final StreamCodec<RegistryFriendlyByteBuf, QueenArenaInfo> CODEC = StreamCodec.of((b, v) -> {
       b.writeBlockPos(v.center);
       b.writeBoolean(v.ready);
-      b.writeIdentifier(v.dimension);
+      P.writeIdentifier(b, v.dimension);
       b.writeBoolean(v.protectedArea);
-   }, b -> new QueenArenaInfo(b.readBlockPos(), b.readBoolean(), b.readIdentifier(), b.readBoolean()));
+   }, b -> new QueenArenaInfo(b.readBlockPos(), b.readBoolean(), P.readIdentifier(b), b.readBoolean()));
 
    public QueenArenaInfo(BlockPos center, boolean ready) {
-      this(center, ready, JurassicWorld.DIMENSION.identifier(), ready);
+      this(center, ready, JurassicWorld.DIMENSION.location(), ready);
    }
 
    public Type<? extends CustomPacketPayload> type() {

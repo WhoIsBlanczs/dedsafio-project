@@ -1,5 +1,8 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.NameAndId;
+import ar.hombrosafio.compat.Permissions;
 import ar.hombrosafio.auth.AuthManager;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -26,8 +29,6 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
-import net.minecraft.server.players.NameAndId;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.storage.LevelResource;
 
@@ -88,7 +89,7 @@ public final class ModeratorAccess {
             return hasAdminRank(sp) ? true : SpawnProtection.isOp(sp);
          }
       } else {
-         return player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+         return P.permissions(player).hasPermission(Permissions.COMMANDS_GAMEMASTER);
       }
    }
 
@@ -96,7 +97,7 @@ public final class ModeratorAccess {
       return AuthManager.isConsoleSource(source)
          || source.getEntity() instanceof ServerPlayer p
             && AuthManager.getInstance().isAuthenticated(p)
-            && (source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER) || hasAdminRank(p));
+            && (P.permissions(source).hasPermission(Permissions.COMMANDS_GAMEMASTER) || hasAdminRank(p));
    }
 
    public static boolean moderator(ServerPlayer p) {
@@ -327,7 +328,7 @@ public final class ModeratorAccess {
       }
 
       ModeratorAccess.Mute mute = (ModeratorAccess.Mute)state.mutes.get(p.getUUID().toString());
-      p.sendOverlayMessage(
+      P.sendOverlayMessage(p, 
          Component.literal("Chat silenciado · quedan " + Math.max(1L, (mute.until - System.currentTimeMillis() + 999L) / 1000L) + " s · " + mute.reason)
       );
       return false;

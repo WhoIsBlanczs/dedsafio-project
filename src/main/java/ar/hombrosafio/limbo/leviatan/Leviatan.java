@@ -1,5 +1,6 @@
 package ar.hombrosafio.limbo.leviatan;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.ModeratorAccess;
 import ar.hombrosafio.limbo.Limbo;
 import ar.hombrosafio.limbo.leviatan.LeviatanBoss.Attack;
@@ -41,7 +42,7 @@ public final class Leviatan {
 
    private static <T extends Entity> EntityType<T> type(String name, Builder<T> builder) {
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Limbo.id(name));
-      return (EntityType<T>)Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
+      return (EntityType<T>)Registry.register(BuiltInRegistries.ENTITY_TYPE, key, P.build(builder, key));
    }
 
    public static void register() {
@@ -79,16 +80,16 @@ public final class Leviatan {
    public InteractionResult use26(Level level, Player player, InteractionHand hand) {
          if (player instanceof ServerPlayer p) {
             if (!ModeratorAccess.isAdmin(p)) {
-               p.sendOverlayMessage(Component.literal("Solo un administrador puede controlar a Nyxaroth."));
+               P.sendOverlayMessage(p, Component.literal("Solo un administrador puede controlar a Nyxaroth."));
                return InteractionResult.FAIL;
             } else {
                List<LeviatanBoss> bosses = LeviatanWorld.bosses(p.level().getServer());
                if (bosses.isEmpty()) {
-                  p.sendOverlayMessage(Component.literal("No hay un Nyxaroth activo."));
+                  P.sendOverlayMessage(p, Component.literal("No hay un Nyxaroth activo."));
                   return InteractionResult.FAIL;
                } else {
                   ((LeviatanBoss)bosses.getFirst()).perform(this.attack);
-                  p.sendOverlayMessage(Component.literal("Nyxaroth: " + this.attack.label));
+                  P.sendOverlayMessage(p, Component.literal("Nyxaroth: " + this.attack.label));
                   return InteractionResult.SUCCESS;
                }
             }

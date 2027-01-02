@@ -1,5 +1,7 @@
 package ar.hombrosafio.auction;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.Permissions;
 import ar.hombrosafio.DeditasAdmin;
 import ar.hombrosafio.Hombrosafio;
 import ar.hombrosafio.SafeFunds;
@@ -22,7 +24,6 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 
 public final class AdminAuctions {
    private AdminAuctions() {
@@ -97,7 +98,7 @@ public final class AdminAuctions {
    public static boolean canAdmin(CommandSourceStack source) {
       return AuthManager.isConsoleSource(source)
          || source.getEntity() instanceof ServerPlayer p
-            && source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)
+            && P.permissions(source).hasPermission(Permissions.COMMANDS_GAMEMASTER)
             && AuthManager.getInstance().isAuthenticated(p);
    }
 

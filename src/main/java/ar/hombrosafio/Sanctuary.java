@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.RespawnData;
 import ar.hombrosafio.MountainPortal.Configuration;
 import ar.hombrosafio.MountainShape.TreePosition;
 import java.util.HashMap;
@@ -18,7 +20,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
-import net.minecraft.world.level.storage.LevelData.RespawnData;
 
 public final class Sanctuary {
    public static final int RADIUS = 145;
@@ -144,7 +145,7 @@ public final class Sanctuary {
       if (!this.busy() && (!this.data.ready || !(Math.hypot(x - this.data.x, z - this.data.z) < 199 + this.radius() + 10))) {
          ImportedMountain template = ImportedMountain.get();
          int y = level.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
-         if (y + template.height < level.getMaxY()
+         if (y + template.height < P.getMaxY(level)
             && level.getWorldBorder().isWithinBounds(new BlockPos(x - 199, y, z - 199))
             && level.getWorldBorder().isWithinBounds(new BlockPos(x + 199, y, z + 199))) {
             Sanctuary.Data prior = null;
@@ -184,7 +185,7 @@ public final class Sanctuary {
       }
 
       int y = level.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
-      if (y + 175 + 18 < level.getMaxY()
+      if (y + 175 + 18 < P.getMaxY(level)
          && level.getWorldBorder().isWithinBounds(new BlockPos(x - 145, y, z - 145))
          && level.getWorldBorder().isWithinBounds(new BlockPos(x + 145, y, z + 145))) {
          Sanctuary.Data prior = null;
@@ -292,7 +293,7 @@ public final class Sanctuary {
                   && p.getY() < this.data.y + this.data.interiorHeight + 20
                   && MountainInterior.column(p.blockPosition().getX() - this.data.x, p.blockPosition().getZ() - this.data.z)) {
                   BlockPos safe = this.arrival();
-                  p.teleportTo(level, safe.getX() + 0.5, safe.getY(), safe.getZ() + 0.5, Set.of(), 180.0F, 0.0F, true);
+                  P.teleportTo(p, level, safe.getX() + 0.5, safe.getY(), safe.getZ() + 0.5, Set.of(), 180.0F, 0.0F, true);
                }
             }
 
@@ -359,8 +360,8 @@ public final class Sanctuary {
                if (dx * dx + dz * dz <= radius * radius) {
                   int h = surface(dx, dz, this.data.revision);
                   int top = this.data.y + h;
-                  int low = Math.max(level.getMinY(), Math.min(this.data.y - 8, level.getHeight(Types.OCEAN_FLOOR, this.data.x + dx, this.data.z + dz) - 1));
-                  int high = Math.min(level.getMaxY() - 1, Math.max(top + 16, level.getHeight(Types.MOTION_BLOCKING, this.data.x + dx, this.data.z + dz) + 2));
+                  int low = Math.max(P.getMinY(level), Math.min(this.data.y - 8, level.getHeight(Types.OCEAN_FLOOR, this.data.x + dx, this.data.z + dz) - 1));
+                  int high = Math.min(P.getMaxY(level) - 1, Math.max(top + 16, level.getHeight(Types.MOTION_BLOCKING, this.data.x + dx, this.data.z + dz) + 2));
 
                   for (int y = low; y <= high; y++) {
                      BlockPos pos = new BlockPos(this.data.x + dx, y, this.data.z + dz);
@@ -426,7 +427,7 @@ public final class Sanctuary {
             String mode = (String)this.data.builders.remove(p.getUUID().toString());
             if (mode != null) {
                BlockPos pos = this.arrival();
-               p.teleportTo(server.overworld(), pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, Set.of(), 180.0F, 0.0F, true);
+               P.teleportTo(p, server.overworld(), pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, Set.of(), 180.0F, 0.0F, true);
                p.setGameMode(GameType.byName(mode));
                changed = true;
             }

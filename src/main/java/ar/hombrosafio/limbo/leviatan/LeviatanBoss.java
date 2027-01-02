@@ -1,5 +1,9 @@
 package ar.hombrosafio.limbo.leviatan;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.gleba.GlebaCombat;
 import ar.hombrosafio.gleba.nonato.NonatoCuePayload;
 import ar.hombrosafio.limbo.LimboContent;
@@ -39,7 +43,6 @@ import net.minecraft.world.BossEvent.BossBarColor;
 import net.minecraft.world.BossEvent.BossBarOverlay;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -49,8 +52,6 @@ import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -262,7 +263,7 @@ public final class LeviatanBoss extends PathfinderMob {
 
    private void hit(ServerLevel l, LivingEntity p, float hearts) {
       if (this.hitThisTick.add(p.getUUID())) {
-         p.hurtServer(l, GlebaCombat.source(this, false), this.raw(hearts));
+         P.hurtServer(p, l, GlebaCombat.source(this, false), this.raw(hearts));
       }
    }
 
@@ -277,7 +278,7 @@ public final class LeviatanBoss extends PathfinderMob {
       if (this.invulnerableNow()) {
          return false;
       } else {
-         return source.getEntity() != null && source.getEntity().entityTags().contains(this.ownerTag())
+         return source.getEntity() != null && source.getEntity()).contains(this.ownerTag())
             ? false
             : this.landed(super.hurt(source, amount));
       }
@@ -292,7 +293,7 @@ public final class LeviatanBoss extends PathfinderMob {
       if (this.invulnerableNow()) {
          return false;
       } else {
-         return source.getEntity() != null && source.getEntity().entityTags().contains(this.ownerTag())
+         return source.getEntity() != null && source.getEntity()).contains(this.ownerTag())
             ? false
             : this.landed(super.hurt(source, amount));
       }
@@ -324,7 +325,7 @@ public final class LeviatanBoss extends PathfinderMob {
             l.getEntitiesOfClass(
                LivingEntity.class,
                new AABB(c.x - r, c.y - 40.0, c.z - r, c.x + r, c.y + 40.0, c.z + r),
-               e -> e.isAlive() && e.entityTags().contains("leviatan_dummy")
+               e -> e.isAlive() && P.entityTags(e).contains("leviatan_dummy")
             )
          );
          return var6;
@@ -799,7 +800,7 @@ public final class LeviatanBoss extends PathfinderMob {
    }
 
    void summonGhosts(ServerLevel l, int crowd) {
-      int alive = l.getEntitiesOfClass(Mob.class, this.getBoundingBox().inflate(120.0), m -> m.entityTags().contains(this.ownerTag())).size();
+      int alive = l.getEntitiesOfClass(Mob.class, this.getBoundingBox().inflate(120.0), m -> P.entityTags(m).contains(this.ownerTag())).size();
       int count = Math.min(16 - alive, Math.min(12, 2 * Math.max(1, (int)Math.ceil(crowd / 10.0))));
       List<EntityType<LimboGhost>> types = LimboContent.GHOSTS;
       if (!types.isEmpty()) {
@@ -847,7 +848,7 @@ public final class LeviatanBoss extends PathfinderMob {
          if (p.isAlive() && !p.isRemoved() && p.level() == l) {
             Vec3 mouth = this.mouth();
             if (p instanceof ServerPlayer sp) {
-               sp.teleportTo(l, mouth.x, mouth.y - 1.0, mouth.z, Set.of(), p.getYRot(), p.getXRot(), false);
+               P.teleportTo(sp, l, mouth.x, mouth.y - 1.0, mouth.z, Set.of(), p.getYRot(), p.getXRot(), false);
             } else {
                p.teleportTo(mouth.x, mouth.y - 1.0, mouth.z);
             }
@@ -1003,7 +1004,7 @@ public final class LeviatanBoss extends PathfinderMob {
          this.tides.clear();
 
          for (Entity e : new ArrayList(
-            l.getEntitiesOfClass(Entity.class, this.getBoundingBox().inflate(160.0), ex -> ex.entityTags().contains(this.ownerTag()))
+            l.getEntitiesOfClass(Entity.class, this.getBoundingBox().inflate(160.0), ex -> P.entityTags(ex).contains(this.ownerTag()))
          )) {
             e.discard();
          }
@@ -1073,7 +1074,7 @@ public final class LeviatanBoss extends PathfinderMob {
       return distance < 67600.0;
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
       ValueOutput output = new ValueOutput(output$, this.registryAccess());
       super.addAdditionalSaveData(output$);
       Vec3 c = this.center();
@@ -1083,7 +1084,7 @@ public final class LeviatanBoss extends PathfinderMob {
       output.putInt("LeviatanPhase", this.phase());
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
       ValueInput input = new ValueInput(input$, this.registryAccess());
       super.readAdditionalSaveData(input$);
       this.center = new Vec3(input.getDoubleOr("CenterX", this.getX()), input.getDoubleOr("CenterY", this.getY()), input.getDoubleOr("CenterZ", this.getZ()));
@@ -1153,4 +1154,4 @@ public final class LeviatanBoss extends PathfinderMob {
          this.angle = angle;
       }
    }
-}
+}P.entityTags(P.entityTags(

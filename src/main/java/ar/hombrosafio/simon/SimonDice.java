@@ -1,5 +1,7 @@
 package ar.hombrosafio.simon;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.client.player.Input;
 import ar.hombrosafio.auth.AuthManager;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -49,7 +51,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -74,7 +75,7 @@ public final class SimonDice {
    }
 
    public static void register() {
-      PayloadTypeRegistry.clientboundPlay().register(SimonGlowPayload.TYPE, SimonGlowPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(SimonGlowPayload.TYPE, SimonGlowPayload.CODEC);
       CommandRegistrationCallback.EVENT
          .register(
             (CommandRegistrationCallback)(dispatcher, registries, selection) -> dispatcher.register(
@@ -331,7 +332,7 @@ public final class SimonDice {
             int left = window - ticks++;
             if (left % 20 == 0 && left > 0) {
                for (ServerPlayer p : participants()) {
-                  p.sendOverlayMessage(Component.literal(orderLine() + "  ⏳ " + left / 20).withStyle(st -> st.withColor(16777215)));
+                  P.sendOverlayMessage(p, Component.literal(orderLine() + "  ⏳ " + left / 20).withStyle(st -> st.withColor(16777215)));
                }
             }
 
@@ -354,7 +355,7 @@ public final class SimonDice {
       for (ServerPlayer p : participants()) {
          dropsAtStart.put(p.getUUID(), p.getStats().getValue(Stats.CUSTOM.get(Stats.DROP)));
          p.sendSystemMessage(Component.literal("▶ " + orderLine()).withStyle(st -> st.withColor(16777215)));
-         p.sendOverlayMessage(Component.literal(orderLine() + "  ⏳ " + window / 20).withStyle(st -> st.withColor(16777215)));
+         P.sendOverlayMessage(p, Component.literal(orderLine() + "  ⏳ " + window / 20).withStyle(st -> st.withColor(16777215)));
          p.level().playSound(null, p.blockPosition(), (SoundEvent)SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1.0F, 1.2F);
       }
    }
@@ -420,7 +421,7 @@ public final class SimonDice {
 
          if (losers.isEmpty()) {
             for (ServerPlayer p : all) {
-               p.sendOverlayMessage(Component.literal("✔ Bien").withStyle(st -> st.withColor(5824323).withBold(true)));
+               P.sendOverlayMessage(p, Component.literal("✔ Bien").withStyle(st -> st.withColor(5824323).withBold(true)));
             }
          }
 

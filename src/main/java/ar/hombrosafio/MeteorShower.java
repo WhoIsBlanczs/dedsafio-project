@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.dungeon.Dungeons;
 import ar.hombrosafio.gulag.Gulag;
@@ -66,7 +67,7 @@ public final class MeteorShower {
 
          for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (eligible(player)) {
-               ServerLevel level = player.level();
+               ServerLevel level = player.level());
                if (!level.dimensionType().hasCeiling() && !Gulag.inMap(level) && !SpaceWorld.is(level)) {
                   UUID id = player.getUUID();
                   int remaining = (Integer)COOLDOWNS.getOrDefault(id, level.getRandom().nextIntBetweenInclusive(35, 75)) - 1;
@@ -125,7 +126,7 @@ public final class MeteorShower {
    }
 
    public static MeteorEntity spawnNear(ServerPlayer player) {
-      ServerLevel level = player.level();
+      ServerLevel level = player.level());
       RandomSource random = level.getRandom();
 
       for (int attempt = 0; attempt < 8; attempt++) {
@@ -136,7 +137,7 @@ public final class MeteorShower {
          int tz = Mth.floor(player.getZ() + Math.sin(angle) * distance);
          BlockPos column = new BlockPos(tx, player.blockPosition().getY(), tz);
          if (level.hasChunkAt(column) && level.getWorldBorder().isWithinBounds(column)) {
-            int targetY = Math.clamp(level.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, tx, tz), level.getMinY() + 1, level.getMaxY() - 2);
+            int targetY = Math.clamp(level.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, tx, tz), P.getMinY(level) + 1, P.getMaxY(level) - 2);
             BlockPos targetPos = new BlockPos(tx, targetY, tz);
             if (!SpawnProtection.isSpawnArea(level, targetPos) && !Dungeons.building(level, targetPos)) {
                double stormAngle = 0.65 + (random.nextDouble() - 0.5) * 0.56;
@@ -171,4 +172,4 @@ public final class MeteorShower {
          }
       }
    }
-}
+}((net.minecraft.server.level.ServerLevel)((net.minecraft.server.level.ServerLevel)

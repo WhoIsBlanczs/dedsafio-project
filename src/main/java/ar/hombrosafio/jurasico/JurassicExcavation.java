@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -501,8 +502,8 @@ public final class JurassicExcavation {
             BlockPos p = (BlockPos)e.getKey();
             BlockState old = this.level.getBlockState(p);
             BlockState desired = (BlockState)e.getValue();
-            if (p.getY() >= this.level.getMinY()
-               && p.getY() <= this.level.getMaxY()
+            if (p.getY() >= P.getMinY(this.level)
+               && p.getY() <= P.getMaxY(this.level)
                && !old.equals(desired)
                && JurassicExcavation.canReplace(this.level, p, old)
                && !old.is(JurassicContent.block("rope"))

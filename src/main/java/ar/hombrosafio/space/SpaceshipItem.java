@@ -1,5 +1,7 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.TooltipDisplay;
 import ar.hombrosafio.SpawnProtection;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
@@ -19,7 +21,6 @@ import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.component.ItemLore;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -32,7 +33,7 @@ public final class SpaceshipItem extends Item {
 
    public static Component ownerDescription(ItemStack stack) {
       CustomData data = (CustomData)stack.get(DataComponents.CUSTOM_DATA);
-      String name = data == null ? "" : data.copyTag().getStringOr("ShipOwnerName", "");
+      String name = data == null ? "" : data.copyTag(), "ShipOwnerName", "");
       return Component.literal("Dueño original: " + (name.isBlank() ? "desconocido" : name))
          .withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false));
    }
@@ -41,7 +42,7 @@ public final class SpaceshipItem extends Item {
       Consumer<Component> tooltip = tooltip$::add;
       super.appendHoverText(stack, context, tooltip$, flag);
       CustomData data = (CustomData)stack.get(DataComponents.CUSTOM_DATA);
-      if (data != null && !data.copyTag().getStringOr("ShipOwnerName", "").isBlank()) {
+      if P.getStringOr((data != null && !data.copyTag(), "ShipOwnerName", "").isBlank()) {
          ItemLore lore = (ItemLore)stack.getOrDefault(DataComponents.LORE, ItemLore.EMPTY);
          if (lore.lines().stream().noneMatch(line -> line.getString().startsWith("Dueño original: "))) {
             tooltip.accept(ownerDescription(stack));
@@ -72,7 +73,7 @@ public final class SpaceshipItem extends Item {
             && (!SpawnProtection.isSpawnArea(l, base) || SpawnProtection.canBuildAtSpawn(p))) {
             AABB clearance = new AABB(base.getX() - 2.05, base.getY() + 0.13, base.getZ() - 2.05, base.getX() + 3.05, base.getY() + 5.7, base.getZ() + 3.05);
             if (!l.noCollision(clearance)) {
-               p.sendOverlayMessage(Component.literal("Dejá libre el espacio sobre la plataforma."));
+               P.sendOverlayMessage(p, Component.literal("Dejá libre el espacio sobre la plataforma."));
                return InteractionResult.FAIL;
             }
 
@@ -85,7 +86,7 @@ public final class SpaceshipItem extends Item {
             CustomData data = (CustomData)c.getItemInHand().get(DataComponents.CUSTOM_DATA);
             if (data != null) {
                CompoundTag tag = data.copyTag();
-               ship.fuel(Spaceship.savedFuel(tag.getIntOr("Fuel", tag.getBooleanOr("Fueled", false) ? 1 : 0), tag.getIntOr("FuelVersion", 0)));
+               ship.fuel(Spaceship.savedFuel(P.getIntOr(tag, "Fuel", P.getBooleanOr(tag, "Fueled", false) ? 1 : 0), P.getIntOr(tag, "FuelVersion", 0)));
             }
 
             if (!l.addFreshEntity(ship)) {
@@ -118,7 +119,7 @@ public final class SpaceshipItem extends Item {
             CustomData data = (CustomData)c.getItemInHand().get(DataComponents.CUSTOM_DATA);
             CompoundTag tag = data == null ? new CompoundTag() : data.copyTag();
             if (!tag.contains("ReturnHome")) {
-               p.sendOverlayMessage(Component.literal("Esta nave no tiene guardada una plataforma de regreso al Overworld."));
+               P.sendOverlayMessage(p, Component.literal("Esta nave no tiene guardada una plataforma de regreso al Overworld."));
                return InteractionResult.FAIL;
             }
 
@@ -127,15 +128,15 @@ public final class SpaceshipItem extends Item {
             GlebaLandingPlatform platform = GlebaLandingPlatform.get(level);
             BlockPos site = platform.reserveAt(level, ship.getUUID(), c.getClickedPos());
             if (site == null) {
-               p.sendOverlayMessage(Component.literal("Elegí una bahía metálica libre y con espacio para la nave."));
+               P.sendOverlayMessage(p, Component.literal("Elegí una bahía metálica libre y con espacio para la nave."));
                return InteractionResult.FAIL;
             }
 
-            ship.placeOnGleba(BlockPos.of(tag.getLongOr("ReturnHome", 0L)), site);
+            ship.placeOnGleba(BlockPos.of(P.getLongOr(tag, "ReturnHome", 0L)), site);
             ship.provenance(p, c.getItemInHand());
             ship.setYRot(p.getYRot());
             ship.color(((DyedItemColor)c.getItemInHand().getOrDefault(DataComponents.DYED_COLOR, new DyedItemColor(15330793))).rgb());
-            ship.fuel(Spaceship.savedFuel(tag.getIntOr("Fuel", tag.getBooleanOr("Fueled", false) ? 1 : 0), tag.getIntOr("FuelVersion", 0)));
+            ship.fuel(Spaceship.savedFuel(P.getIntOr(tag, "Fuel", P.getBooleanOr(tag, "Fueled", false) ? 1 : 0), P.getIntOr(tag, "FuelVersion", 0)));
             if (!l.addFreshEntity(ship)) {
                platform.release(ship.getUUID());
                return InteractionResult.FAIL;
@@ -154,4 +155,4 @@ public final class SpaceshipItem extends Item {
          return InteractionResult.FAIL;
       }
    }
-}
+}P.getStringOr(

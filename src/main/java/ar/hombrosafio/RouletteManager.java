@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import com.alvaro842.remake.server.RiftEvent;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -53,8 +54,8 @@ public final class RouletteManager {
       RedRouletteAccess.register();
       MeteorShower.register();
       TornadoEvent.register();
-      PayloadTypeRegistry.clientboundPlay().register(RoulettePayload.TYPE, RoulettePayload.CODEC);
-      PayloadTypeRegistry.clientboundPlay().register(RevilMomentPayload.TYPE, RevilMomentPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(RoulettePayload.TYPE, RoulettePayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(RevilMomentPayload.TYPE, RevilMomentPayload.CODEC);
       CommandRegistrationCallback.EVENT
          .register(
             (CommandRegistrationCallback)(dispatcher, access, environment) -> {
@@ -427,7 +428,7 @@ public final class RouletteManager {
 
    private static int reply(CommandSourceStack source, String text) {
       if (source.getEntity() instanceof ServerPlayer player) {
-         player.sendOverlayMessage(Component.literal(text));
+         P.sendOverlayMessage(player, Component.literal(text));
       } else {
          source.sendSuccess(() -> Component.literal(text), false);
       }

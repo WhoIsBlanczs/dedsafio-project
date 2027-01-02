@@ -1,5 +1,6 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
@@ -27,7 +28,7 @@ public final class QueenArenaProtection {
                   || item == Items.BONE_MEAL;
                if (edit && (QueenArena.protectedAt(level, hit.getBlockPos()) || QueenArena.protectedAt(level, hit.getBlockPos().relative(hit.getDirection())))) {
                   if (player instanceof ServerPlayer p) {
-                     p.sendOverlayMessage(Component.literal("La arena de la Reina está protegida."));
+                     P.sendOverlayMessage(p, Component.literal("La arena de la Reina está protegida."));
                   }
 
                   return InteractionResult.FAIL;

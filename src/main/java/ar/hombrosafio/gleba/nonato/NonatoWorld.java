@@ -1,5 +1,9 @@
 package ar.hombrosafio.gleba.nonato;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.EntitySpawnReason;
+import net.minecraft.Util;
+import ar.hombrosafio.compat.Prediction;
 import ar.hombrosafio.ModeratorAccess;
 import ar.hombrosafio.dungeon.DungeonLoot;
 import ar.hombrosafio.gleba.GlebaChest;
@@ -63,13 +67,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.Util;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -135,7 +136,7 @@ public final class NonatoWorld {
       });
       ServerTickEvents.END_SERVER_TICK.register(NonatoWorld::tick);
       ServerLivingEntityEvents.AFTER_DEATH.register((AfterDeath)(entity, source) -> {
-         if (entity.entityTags().contains("nonato_keeper") && entity.level() instanceof ServerLevel level) {
+         if (P.entityTags(entity).contains("nonato_keeper") && entity.level() instanceof ServerLevel level) {
             level.addFreshEntity(new ItemEntity(level, entity.getX(), entity.getY() + 0.5, entity.getZ(), new ItemStack(Nonato.KEY)));
             announce(level.getServer(), "El Guardián de la Matriz cayó. La Llave de Carne quedó en el suelo.");
          }
@@ -148,7 +149,7 @@ public final class NonatoWorld {
                if (level.getBlockState(hit.getBlockPos()).is(Nonato.GATE)) {
                   if (!level.isClientSide() && level instanceof ServerLevel server && player instanceof ServerPlayer p) {
                      if (!stack.is(Nonato.KEY)) {
-                        p.sendOverlayMessage(Component.literal("El sello palpita. Hace falta la Llave de Carne.").withStyle(ChatFormatting.RED));
+                        P.sendOverlayMessage(p, Component.literal("El sello palpita. Hace falta la Llave de Carne.").withStyle(ChatFormatting.RED));
                         return InteractionResult.FAIL;
                      }
 
@@ -354,7 +355,7 @@ public final class NonatoWorld {
    }
 
    public static String prepare(ServerPlayer player, boolean force) {
-      ServerLevel level = player.level();
+      ServerLevel level = player.level());
       if (!RedPlanetWorld.is(level)) {
          return "Hay que estar en Gleba: la Herida se abre cerca tuyo.";
       }
@@ -390,7 +391,7 @@ public final class NonatoWorld {
 
          for (int cx = (int)(c.x() - r) >> 4; cx <= (int)(c.x() + r) >> 4; cx++) {
             for (int cz = (int)(c.z() - r) >> 4; cz <= (int)(c.z() + r) >> 4; cz++) {
-               chunks.add(ChunkPos.pack(cx, cz));
+               chunks.add(P.pack(cx, cz));
             }
          }
       }
@@ -427,7 +428,7 @@ public final class NonatoWorld {
       BlockPos pos = hit instanceof BlockHitResult block && hit.getType() == Type.BLOCK
          ? block.getBlockPos().relative(block.getDirection())
          : player.blockPosition();
-      ServerLevel world = player.level();
+      ServerLevel world = player.level());
       if (!world.getBlockState(pos).canBeReplaced()) {
          return "Ahí no hay lugar para el saco.";
       }
@@ -471,7 +472,7 @@ public final class NonatoWorld {
 
       ServerLevel level = level(player.level().getServer());
       int[] entry = NonatoLayout.entrance(data.centerX, data.centerZ);
-      player.teleportTo(level, entry[0] + 0.5, data.entrySurface + 8, entry[1] + 0.5, Set.of(), 0.0F, 30.0F, true);
+      P.teleportTo(player, level, entry[0] + 0.5, data.entrySurface + 8, entry[1] + 0.5, Set.of(), 0.0F, 30.0F, true);
       return "Estás sobre la Herida.";
    }
 
@@ -528,7 +529,7 @@ public final class NonatoWorld {
             level.getEntitiesOfClass(
                Entity.class,
                new AABB(data.centerX - 280, 0.0, data.centerZ - 280, data.centerX + 280, 320.0, data.centerZ + 280),
-               ex -> ex.entityTags().contains("nonato_mob")
+               ex -> P.entityTags(ex).contains("nonato_mob")
             )
          )) {
             e.discard();
@@ -809,7 +810,7 @@ public final class NonatoWorld {
             }
 
             old.clearContent();
-            Direction facing = Direction.getApproximateNearest(data.centerX - pos.getX(), 0.0F, data.centerZ - pos.getZ());
+            Direction facing = P.getApproximateNearest(data.centerX - pos.getX(), 0.0F, data.centerZ - pos.getZ());
             level.setBlock(pos, (BlockState)GlebaChest.BLOCK.defaultBlockState().setValue(ChestBlock.FACING, facing), 2);
             if (level.getBlockEntity(pos) instanceof ar.hombrosafio.gleba.GlebaChest.Entity sac) {
                for (int i = 0; i < kept.size(); i++) {
@@ -865,7 +866,7 @@ public final class NonatoWorld {
          level.setBlock(support, wall(1, 2, 3), 2);
       }
 
-      sac(level, pos, seed, tier, boss, Direction.getApproximateNearest(data.centerX - pos.getX(), 0.0F, data.centerZ - pos.getZ()));
+      sac(level, pos, seed, tier, boss, P.getApproximateNearest(data.centerX - pos.getX(), 0.0F, data.centerZ - pos.getZ()));
    }
 
    public static void sac(ServerLevel level, BlockPos pos, long seed, int tier, boolean boss, Direction facing) {
@@ -1053,7 +1054,7 @@ public final class NonatoWorld {
          if (Files.exists(path, new LinkOption[0])) {
             try {
                CompoundTag tag = NbtIo.readCompressed(path, NbtAccounter.create(67108864L));
-               ListTag entries = tag.getListOrEmpty("Palette");
+               ListTag entries = P.getListOrEmpty(tag, "Palette");
                BlockState[] palette = new BlockState[entries.size()];
                int n = 0;
 
@@ -1138,4 +1139,4 @@ public final class NonatoWorld {
       public Set<Integer> triggered = new HashSet();
       public List<long[]> chunks = new ArrayList();
    }
-}
+}((net.minecraft.server.level.ServerLevel)((net.minecraft.server.level.ServerLevel)

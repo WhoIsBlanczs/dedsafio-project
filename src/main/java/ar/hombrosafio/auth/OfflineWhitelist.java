@@ -1,5 +1,7 @@
 package ar.hombrosafio.auth;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.NameAndId;
 import ar.hombrosafio.Hombrosafio;
 import ar.hombrosafio.ModerationAudit;
 import ar.hombrosafio.ModeratorAccess;
@@ -34,7 +36,6 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.players.NameAndId;
 import net.minecraft.server.players.UserWhiteList;
 import net.minecraft.server.players.UserWhiteListEntry;
 
@@ -98,13 +99,13 @@ public final class OfflineWhitelist {
          if (registered.isPresent()) {
             UUID id = (UUID)registered.get();
             ServerPlayer online = server.getPlayerList().getPlayer(id);
-            return Optional.of(new NameAndId(id, online != null ? online.getGameProfile().name() : (String)saved.getOrDefault(id, name)));
+            return Optional.of(P.name(new NameAndId(id, online != null ? online.getGameProfile()) : (String)saved.getOrDefault(id, name)));
          } else {
-            List<ServerPlayer> online = server.getPlayerList().getPlayers().stream().filter(p -> p.getGameProfile().name().equalsIgnoreCase(name)).toList();
+            List<ServerPlayer> online = server.getPlayerList().getPlayers().stream().filter(p -> p.getGameProfile()).equalsIgnoreCase(name)).toList();
             if (online.size() > 1) {
                throw new IllegalStateException("Hay identidades ambiguas para " + name);
             } else if (online.size() == 1) {
-               return Optional.of(((ServerPlayer)online.getFirst()).nameAndId());
+               return P.nameAndId(Optional.of(((ServerPlayer)online.getFirst())));
             } else {
                List<Entry<UUID, String>> matches = saved.entrySet().stream().filter(e -> ((String)e.getValue()).equalsIgnoreCase(name)).toList();
                if (matches.size() > 1) {
@@ -130,7 +131,7 @@ public final class OfflineWhitelist {
          .stream()
          .map(e -> (NameAndId)e.getUser())
          .filter(Objects::nonNull)
-         .filter(p -> p.name().equalsIgnoreCase(name))
+         .filter(p -> P.name(p).equalsIgnoreCase(name))
          .toList();
       return matches.isEmpty() ? List.of(resolve(server, name)) : matches;
    }
@@ -271,4 +272,4 @@ public final class OfflineWhitelist {
          return "Whitelist: " + changed + " entradas por corregir; " + unknown + " sin identidad confirmada (se conservan).";
       }
    }
-}
+}P.name(

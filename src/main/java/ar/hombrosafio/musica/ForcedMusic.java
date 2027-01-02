@@ -18,7 +18,7 @@ public final class ForcedMusic {
    }
 
    public static void register() {
-      PayloadTypeRegistry.clientboundPlay().register(ForcedMusicPayload.TYPE, ForcedMusicPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(ForcedMusicPayload.TYPE, ForcedMusicPayload.CODEC);
       CommandRegistrationCallback.EVENT
          .register(
             (CommandRegistrationCallback)(dispatcher, registries, selection) -> {

@@ -1,5 +1,8 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.dungeon.Dungeons;
 import java.util.ArrayList;
@@ -40,8 +43,6 @@ import net.minecraft.world.level.Level.ExplosionInteraction;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -294,7 +295,7 @@ public final class MeteorEntity extends Entity {
                      rawDamage = 18.0F - u * 14.0F;
                   }
 
-                  target.hurtServer(level, meteorDamage, rawDamage);
+                  P.hurtServer(target, level, meteorDamage, rawDamage);
                   target.igniteForSeconds(dist <= rMid ? 5.0F : 2.5F);
                   Vec3 away = target.position().subtract(hit);
                   Vec3 horiz = new Vec3(away.x, 0.0, away.z);
@@ -331,7 +332,7 @@ public final class MeteorEntity extends Entity {
                   if (level.hasChunkAt(pos)) {
                      BlockState state = level.getBlockState(pos);
                      if (!state.isAir()
-                        && state.isSolidRender()
+                        && P.isSolidRender(state)
                         && !state.hasBlockEntity()
                         && level.getBlockState(pos.above()).isAir()
                         && !state.is(Blocks.MAGMA_BLOCK)
@@ -406,11 +407,11 @@ public final class MeteorEntity extends Entity {
       return false;
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
       ValueInput input = new ValueInput(input$, this.registryAccess());
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
       ValueOutput output = new ValueOutput(output$, this.registryAccess());
    }
 }

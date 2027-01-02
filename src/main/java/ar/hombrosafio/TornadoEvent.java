@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.dungeon.Dungeons;
 import ar.hombrosafio.gulag.Gulag;
@@ -153,7 +154,7 @@ public final class TornadoEvent {
    }
 
    private static int groundY(ServerLevel level, int x, int z) {
-      return Math.clamp(level.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, x, z), level.getMinY() + 1, level.getMaxY() - 2);
+      return Math.clamp(level.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, x, z), P.getMinY(level) + 1, P.getMaxY(level) - 2);
    }
 
    static void tick(MinecraftServer server) {
@@ -163,7 +164,7 @@ public final class TornadoEvent {
 
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                if (eligible(player)) {
-                  ServerLevel level = player.level();
+                  ServerLevel level = player.level());
                   if (!level.dimensionType().hasCeiling() && !Gulag.inMap(level) && !SpaceWorld.is(level)) {
                      List<TornadoEntity> active = (List<TornadoEntity>)activeByLevel.computeIfAbsent(
                         level, l -> new ArrayList(l.getEntities(TYPE, Entity::isAlive))
@@ -214,7 +215,7 @@ public final class TornadoEvent {
    }
 
    public static TornadoEntity spawnNear(ServerPlayer player) {
-      ServerLevel level = player.level();
+      ServerLevel level = player.level());
       RandomSource random = level.getRandom();
 
       for (int attempt = 0; attempt < 10; attempt++) {
@@ -259,4 +260,4 @@ public final class TornadoEvent {
    public static void clear(MinecraftServer server) {
       clearCount(server);
    }
-}
+}((net.minecraft.server.level.ServerLevel)((net.minecraft.server.level.ServerLevel)

@@ -1,5 +1,9 @@
 package ar.hombrosafio.dungeon;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.world.entity.projectile.AbstractArrow.Pickup;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import ar.hombrosafio.compat.Permissions;
 import ar.hombrosafio.ModerationAudit;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.dungeon.CryptLayout.Room;
@@ -51,14 +55,11 @@ import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.BossEvent.BossBarColor;
 import net.minecraft.world.BossEvent.BossBarOverlay;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
-import net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
@@ -92,7 +93,7 @@ public final class Dungeons {
       return AuthManager.isConsoleSource(source)
          || source.getEntity() instanceof ServerPlayer p
             && AuthManager.getInstance().isAuthenticated(p)
-            && source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+            && P.permissions(source).hasPermission(Permissions.COMMANDS_GAMEMASTER);
    }
 
    public static DungeonData data() {
@@ -124,8 +125,8 @@ public final class Dungeons {
       });
       ServerTickEvents.END_SERVER_TICK.register(Dungeons::tick);
       ServerEntityEvents.ENTITY_LOAD.register((Load)(entity, level) -> {
-         if (entity.entityTags().contains("hs_crypt_member")) {
-            for (String tag : entity.entityTags()) {
+         if (P.entityTags(entity).contains("hs_crypt_member")) {
+            for (String tag : P.entityTags(entity)) {
                if (tag.startsWith("hs_crypt_instance_")) {
                   Instance owner = (Instance)data.instances.get(tag.substring("hs_crypt_instance_".length()));
                   if (owner != null && (owner.stage == Stage.CANCELLED || owner.stage == Stage.RETIRED || owner.dead.contains(entity.getUUID().toString()))) {
@@ -272,7 +273,7 @@ public final class Dungeons {
             && level.getWorldBorder().isWithinBounds(origin)
             && level.getWorldBorder().isWithinBounds(max)) {
             for (Instance previous : data.instances.values()) {
-               if (previous.dimension.equals(level.dimension().identifier().toString())
+               if (previous.dimension.equals(level.dimension().location().toString())
                   && previous.stage != Stage.RETIRED
                   && previous.stage != Stage.CANCELLED
                   && origin.getX() < previous.x + 161
@@ -296,7 +297,7 @@ public final class Dungeons {
             i.z = origin.getZ();
             i.seed = seed;
             i.layoutVersion = 2;
-            i.dimension = level.dimension().identifier().toString();
+            i.dimension = level.dimension().location().toString();
             i.creator = source.getTextName();
             if (!i.layout().connected()) {
                throw new IllegalStateException("El plano no está conectado");
@@ -327,11 +328,11 @@ public final class Dungeons {
    }
 
    public static boolean guardian(Entity entity) {
-      return entity != null && entity.entityTags().contains("hs_crypt_guardian");
+      return entity != null && P.entityTags(entity).contains("hs_crypt_guardian");
    }
 
    public static boolean building(Level level, BlockPos pos) {
-      return data.instances.values().stream().anyMatch(i -> i.generating() && i.dimension.equals(level.dimension().identifier().toString()) && i.contains(pos));
+      return data.instances.values().stream().anyMatch(i -> i.generating() && i.dimension.equals(level.dimension().location().toString()) && i.contains(pos));
    }
 
    public static Instance instance(String id) {
@@ -492,9 +493,9 @@ public final class Dungeons {
             int z = i.z - 5;
             level.getChunk(x >> 4, z >> 4);
             int y = level.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-            y = Math.clamp(y + 1, level.getMinY() + 2, level.getMaxY() - 3);
-            p.teleportTo(level, x + 0.5, y, z + 0.5, Set.of(), p.getYRot(), p.getXRot(), true);
-            p.sendOverlayMessage(Component.literal("§6Zona en obras: esperá a que termine la cripta."));
+            y = Math.clamp(y + 1, P.getMinY(level) + 2, P.getMaxY(level) - 3);
+            P.teleportTo(p, level, x + 0.5, y, z + 0.5, Set.of(), p.getYRot(), p.getXRot(), true);
+            P.sendOverlayMessage(p, Component.literal("§6Zona en obras: esperá a que termine la cripta."));
          }
       }
    }
@@ -504,14 +505,14 @@ public final class Dungeons {
       int total = wide * i.chunksDeep();
       if (clock % 20 == 0) {
          for (int n = 0; n < i.chunkCursor; n++) {
-            level.getChunkSource().addTicketWithRadius(BUILD_TICKET, new ChunkPos((i.x >> 4) + n % wide, (i.z >> 4) + n / wide), 1);
+            level.getChunkSource(), BUILD_TICKET, new ChunkPos((i.x >> 4) + n % wide, (i.z >> 4) + n / wide), 1);
          }
       }
 
       if (i.chunkCursor < total) {
          ChunkPos pos = new ChunkPos((i.x >> 4) + i.chunkCursor % wide, (i.z >> 4) + i.chunkCursor / wide);
-         level.getChunkSource().addTicketWithRadius(BUILD_TICKET, pos, 1);
-         level.getChunk(pos.x(), pos.z());
+         level.getChunkSource(), BUILD_TICKET, pos, 1);
+         level.getChunk(pos.x, pos.z);
          i.chunkCursor++;
          return false;
       } else {
@@ -633,7 +634,7 @@ public final class Dungeons {
          int width = i.chunksWide();
 
          for (int n = 0; n < i.chunkCursor; n++) {
-            level.getChunkSource().removeTicketWithRadius(BUILD_TICKET, new ChunkPos((i.x >> 4) + n % width, (i.z >> 4) + n / width), 1);
+            level.getChunkSource(), BUILD_TICKET, new ChunkPos((i.x >> 4) + n % width, (i.z >> 4) + n / width), 1);
          }
 
          i.chunkCursor = 0;
@@ -716,4 +717,4 @@ public final class Dungeons {
 
    private record MobRef(Instance instance, Spawn spawn) {
    }
-}
+}P.removeTicketWithRadius(P.addTicketWithRadius(P.addTicketWithRadius(

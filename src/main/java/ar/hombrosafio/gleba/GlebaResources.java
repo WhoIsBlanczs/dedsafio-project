@@ -1,5 +1,11 @@
 package ar.hombrosafio.gleba;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ArmorType;
+import net.minecraft.world.item.ArmorMaterial;
+import ar.hombrosafio.compat.TooltipDisplay;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.PrimitiveBagItem;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.mixin.GlebaArrowAccessor;
@@ -40,7 +46,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -52,7 +57,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.food.FoodProperties.Builder;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BowItem;
@@ -66,10 +70,7 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.ItemContainerContents;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
-import net.minecraft.world.item.equipment.ArmorMaterial;
-import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -114,7 +115,7 @@ public final class GlebaResources {
          key,
          (Block)factory.apply(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(hardness).sound(SoundType.SLIME_BLOCK))
       );
-      BlockItem item = (BlockItem)add(name, p -> new BlockItem(block, p.useBlockDescriptionPrefix()));
+      BlockItem item = (BlockItem)add(name, p -> new BlockItem(block, P.useBlockDescriptionPrefix(p)));
       item.registerBlocks(Item.BY_BLOCK, item);
       return block;
    }
@@ -177,7 +178,7 @@ public final class GlebaResources {
       GlebanoidBagRecipe.register();
       add("glebanoid_heart", p -> new GlebaResources.Heart(p.durability(100).rarity(Rarity.EPIC)));
       add("glebanoid_sword", p -> new Item(p.sword(ToolMaterial.DIAMOND, 7.0F, -2.4F)));
-      add("glebanoid_bow", p -> new GlebaResources.OrganicBow(p.durability(1500).enchantable(22).rarity(Rarity.EPIC)));
+      add("glebanoid_bow", p -> P.enchantable(new GlebaResources.OrganicBow(p.durability(1500), 22).rarity(Rarity.EPIC)));
       ArmorMaterial material = new ArmorMaterial(
          110,
          Map.of(ArmorType.HELMET, 5, ArmorType.CHESTPLATE, 11, ArmorType.LEGGINGS, 9, ArmorType.BOOTS, 5),
@@ -262,7 +263,7 @@ public final class GlebaResources {
          if (contact) {
             player.removeEffect(MobEffects.LEVITATION);
             if (player.level().getGameTime() % 10L == 0L) {
-               player.hurtServer(player.level(), player.damageSources().drown(), 1.0F);
+               P.hurtServer(player, player.level(), player.damageSources().drown(), 1.0F);
             }
          }
       }
@@ -277,7 +278,7 @@ public final class GlebaResources {
             if (chunk != null) {
                for (LevelChunkSection section : chunk.getSections()) {
                   if (section.maybeHas(s -> s.is(TORCH))) {
-                     int sy = chunk.getMinSectionY() + Arrays.asList(chunk.getSections()).indexOf(section);
+                     int sy = P.getMinSectionY(chunk) + Arrays.asList(chunk.getSections()).indexOf(section);
                      if (sy << 4 <= pos.getY() + r && (sy << 4) + 15 >= pos.getY() - r) {
                         for (int x = 0; x < 16; x++) {
                            for (int y = 0; y < 16; y++) {
@@ -318,7 +319,7 @@ public final class GlebaResources {
             mob.setDeltaMovement(away.normalize().scale(0.7).add(0.0, 0.15, 0.0));
          }
 
-         mob.hurtServer(level, level.damageSources().magic(), 2.0F);
+         P.hurtServer(mob, level, level.damageSources().magic(), 2.0F);
       }
    }
 
@@ -365,7 +366,7 @@ public final class GlebaResources {
             }
 
             if (GlebaResources.availableXp(player) < 300) {
-               player.sendOverlayMessage(Component.translatable("message.hombrosafio.gleba.heart_xp"));
+               P.sendOverlayMessage(player, Component.translatable("message.hombrosafio.gleba.heart_xp"));
                return InteractionResult.FAIL;
             }
 
@@ -373,10 +374,10 @@ public final class GlebaResources {
 
             for (Mob mob : server.level()
                .getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(8.0), e -> e.isAlive() && e.distanceToSqr(player) <= 64.0)) {
-               mob.hurtServer(server.level(), player.damageSources().playerAttack(player), 60.0F);
+               P.hurtServer(mob, server.level(), player.damageSources().playerAttack(player), 60.0F);
             }
 
-            server.level().sendParticles(ParticleTypes.HEART, player.getX(), player.getY() + 1.0, player.getZ(), 32, 3.0, 1.0, 3.0, 0.1);
+            server.level(), ParticleTypes.HEART, player.getX(), player.getY() + 1.0, player.getZ(), 32, 3.0, 1.0, 3.0, 0.1);
             server.level().playSound(null, player.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 2.0F, 0.7F);
             player.getItemInHand(hand).hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             return InteractionResult.SUCCESS;
@@ -444,4 +445,4 @@ public final class GlebaResources {
          return InteractionResult.SUCCESS;
       }
    }
-}
+}P.sendParticles(

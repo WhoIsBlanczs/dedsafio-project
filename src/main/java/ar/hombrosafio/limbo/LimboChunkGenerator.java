@@ -1,5 +1,6 @@
 package ar.hombrosafio.limbo;
 
+import ar.hombrosafio.compat.P;
 import com.mojang.serialization.MapCodec;
 import java.util.List;
 import java.util.Set;
@@ -62,7 +63,7 @@ public final class LimboChunkGenerator extends ChunkGenerator {
             for (int y = 0; y < 160; y++) {
                BlockState s = layout.state(x, y, z);
                if (!s.isAir()) {
-                  chunk.setBlockState(pos.set(x, y, z), s);
+                  P.setBlockState(chunk, pos.set(x, y, z), s);
                }
             }
          }

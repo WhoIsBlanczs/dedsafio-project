@@ -1,5 +1,7 @@
 package ar.hombrosafio.gulag;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.world.level.GameRules;
 import ar.hombrosafio.gulag.Gulag.Arena;
 import ar.hombrosafio.gulag.GulagData.Entrant;
 import ar.hombrosafio.gulag.GulagPillarsRound.Elimination;
@@ -30,7 +32,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -295,7 +296,7 @@ public final class ColiseoGulag {
          var0.setItem(4, pila("lava_bucket", 1));
          var0.setItem(5, pila("water_bucket", 1));
          var0.setItem(6, pila("cobweb", 8));
-         var0.setSelectedSlot(0);
+         P.setSelectedSlot(var0, 0);
          var3.getFoodData().setFoodLevel(20);
          var3.getFoodData().setSaturation(5.0F);
          regeneracion(var3.level());
@@ -305,7 +306,7 @@ public final class ColiseoGulag {
    }
 
    private static ItemStack pila(String var0, int var1) {
-      return new ItemStack((Item)BuiltInRegistries.ITEM.getValue(ResourceLocation.parse("minecraft:" + var0)), var1);
+      return new ItemStack((Item)P.getValue(BuiltInRegistries.ITEM, ResourceLocation.parse("minecraft:" + var0)), var1);
    }
 
    private static void regeneracion(ServerLevel var0) {

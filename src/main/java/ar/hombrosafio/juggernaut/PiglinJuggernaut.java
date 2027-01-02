@@ -1,11 +1,16 @@
 package ar.hombrosafio.juggernaut;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.animal.IronGolem;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.object.PlayState;
 import software.bernie.geckolib.constant.dataticket.DataTicket;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.List;
@@ -39,15 +44,11 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -66,8 +67,8 @@ public final class PiglinJuggernaut extends PathfinderMob implements GeoEntity {
    public static final int ROAR_DURATION_TICKS = 36;
    private static final EntityDataAccessor<Boolean> ENRAGED = SynchedEntityData.defineId(PiglinJuggernaut.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Boolean> CHARGING = SynchedEntityData.defineId(PiglinJuggernaut.class, EntityDataSerializers.BOOLEAN);
-   public static final DataTicket<Boolean> ENRAGED_TICKET = DataTicket.create("hombrosafio_juggernaut_enraged", Boolean.class);
-   public static final DataTicket<Boolean> CHARGING_TICKET = DataTicket.create("hombrosafio_juggernaut_charging", Boolean.class);
+   public static final DataTicket<Boolean> ENRAGED_TICKET = P.create("hombrosafio_juggernaut_enraged", Boolean.class);
+   public static final DataTicket<Boolean> CHARGING_TICKET = P.create("hombrosafio_juggernaut_charging", Boolean.class);
    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
    private PiglinJuggernaut.AttackType activeAttack = PiglinJuggernaut.AttackType.NONE;
    private int attackTicks;
@@ -491,7 +492,7 @@ public final class PiglinJuggernaut extends PathfinderMob implements GeoEntity {
          }
       }
 
-      return target.hurtServer(level, source, amount);
+      return P.hurtServer(target, level, source, amount);
    }
 
    public boolean doHurtTarget(Entity target) {
@@ -602,7 +603,7 @@ public final class PiglinJuggernaut extends PathfinderMob implements GeoEntity {
             )
             .isEmpty();
          if (!alreadySpawned) {
-            this.spawnAtLocation(serverLevel, new ItemStack(PiglinJuggernauts.CINTURON_DORADO));
+            P.spawnAtLocation(this, serverLevel, new ItemStack(PiglinJuggernauts.CINTURON_DORADO));
          }
       }
    }
@@ -615,14 +616,14 @@ public final class PiglinJuggernaut extends PathfinderMob implements GeoEntity {
       return false;
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output$) {
       ValueOutput output = new ValueOutput(output$, this.registryAccess());
       super.addAdditionalSaveData(output$);
       output.putBoolean("Enraged", this.isEnraged());
       output.putInt("AttackCycle", this.attackCycle);
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input$) {
       ValueInput input = new ValueInput(input$, this.registryAccess());
       super.readAdditionalSaveData(input$);
       this.entityData.set(ENRAGED, input.getBooleanOr("Enraged", false));

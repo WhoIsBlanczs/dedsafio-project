@@ -1,5 +1,7 @@
 package ar.hombrosafio.juggernaut;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import java.util.ArrayDeque;
 import java.util.List;
 import net.fabricmc.api.ModInitializer;
@@ -18,7 +20,6 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
@@ -48,7 +49,7 @@ public final class InfernalExtras implements ModInitializer {
 
    private static Item item(String var0) {
       try {
-         Item var1 = (Item)BuiltInRegistries.ITEM.getValue(ResourceLocation.parse(var0));
+         Item var1 = (Item)P.getValue(BuiltInRegistries.ITEM, ResourceLocation.parse(var0));
          return var1 != null && var1 != Items.AIR ? var1 : null;
       } catch (Throwable var2) {
          return null;
@@ -227,7 +228,7 @@ public final class InfernalExtras implements ModInitializer {
             return true;
          }
 
-         if (var0.entityTags().contains("mico_bastion_revisado")) {
+         if (P.entityTags(var0).contains("mico_bastion_revisado")) {
             return true;
          }
 

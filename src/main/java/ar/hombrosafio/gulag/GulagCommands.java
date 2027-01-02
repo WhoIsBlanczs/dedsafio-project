@@ -1,5 +1,7 @@
 package ar.hombrosafio.gulag;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.Permissions;
 import ar.hombrosafio.auth.AuthManager;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -12,7 +14,6 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 
 public final class GulagCommands {
    private static int run(CommandSourceStack s, GulagCommands.Action action) {
@@ -28,7 +29,7 @@ public final class GulagCommands {
 
    private static boolean admin(CommandSourceStack s) {
       return s.getEntity() instanceof ServerPlayer p
-         ? s.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER) && AuthManager.getInstance().isAuthenticated(p)
+         ? P.permissions(s).hasPermission(Permissions.COMMANDS_GAMEMASTER) && AuthManager.getInstance().isAuthenticated(p)
          : AuthManager.isConsoleSource(s);
    }
 

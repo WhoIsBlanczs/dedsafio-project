@@ -1,5 +1,8 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.world.entity.animal.WaterAnimal;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -23,13 +26,11 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.EntityType.Builder;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -117,7 +118,7 @@ public final class ThalassaAnimals {
                         break;
                      }
 
-                     beast.snapTo(
+                     P.snapTo(beast, 
                         at.getX() + 0.5 + r.nextDouble() * 2.0 - 1.0,
                         at.getY() + 0.2 + r.nextDouble(),
                         at.getZ() + 0.5 + r.nextDouble() * 2.0 - 1.0,

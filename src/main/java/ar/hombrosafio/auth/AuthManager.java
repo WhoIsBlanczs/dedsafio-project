@@ -1,5 +1,7 @@
 package ar.hombrosafio.auth;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.NameAndId;
 import ar.hombrosafio.RedRouletteAccess;
 import ar.hombrosafio.mixin.CommandSourceStackAccessor;
 import ar.hombrosafio.mixin.EntityAirAccessor;
@@ -40,7 +42,6 @@ import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionLevel;
-import net.minecraft.server.players.NameAndId;
 import net.minecraft.server.rcon.RconConsoleSource;
 import net.minecraft.world.phys.Vec3;
 
@@ -193,12 +194,12 @@ public final class AuthManager {
    }
 
    public void prompt(ServerPlayer player) {
-      player.sendOverlayMessage(Component.literal("Iniciá sesión con /login o /register antes de jugar.").withStyle(ChatFormatting.RED));
+      P.sendOverlayMessage(player, Component.literal("Iniciá sesión con /login o /register antes de jugar.").withStyle(ChatFormatting.RED));
    }
 
    private boolean protectedOperatorName(ServerPlayer player) {
       MinecraftServer srv = player.level().getServer();
-      return srv.getPlayerList().isOp(player.nameAndId())
+      return srv.getPlayerList().isOp(P.nameAndId(player))
          || srv.getPlayerList()
             .getOps()
             .getEntries()
@@ -230,7 +231,7 @@ public final class AuthManager {
 
    private void syncClientPermissions(ServerPlayer player) {
       MinecraftServer srv = player.level().getServer();
-      PermissionLevel level = this.isAuthenticated(player) ? srv.getProfilePermissions(player.nameAndId()).level() : PermissionLevel.ALL;
+      PermissionLevel level = this.isAuthenticated(player) ? srv.getProfilePermissions(P.nameAndId(player)).level() : PermissionLevel.ALL;
 
       byte event = switch (level) {
          case ALL -> 24;
@@ -314,7 +315,7 @@ public final class AuthManager {
                      this.restoring = player;
 
                      try {
-                        player.teleportTo(spot.level(), spot.pos().x, spot.pos().y, spot.pos().z, Set.of(), spot.yaw(), spot.pitch(), true);
+                        P.teleportTo(player, spot.level(), spot.pos().x, spot.pos().y, spot.pos().z, Set.of(), spot.yaw(), spot.pitch(), true);
                      } finally {
                         this.restoring = null;
                      }
@@ -330,9 +331,9 @@ public final class AuthManager {
                if (ticks % 100 == 0) {
                   boolean reg = this.isRegistered(player.getName().getString());
                   if (reg) {
-                     player.sendOverlayMessage(Component.literal("Iniciá sesión con /login <contraseña>.").withStyle(ChatFormatting.YELLOW));
+                     P.sendOverlayMessage(player, Component.literal("Iniciá sesión con /login <contraseña>.").withStyle(ChatFormatting.YELLOW));
                   } else {
-                     player.sendOverlayMessage(Component.literal("Registrate con /register <contraseña> <repetir>.").withStyle(ChatFormatting.YELLOW));
+                     P.sendOverlayMessage(player, Component.literal("Registrate con /register <contraseña> <repetir>.").withStyle(ChatFormatting.YELLOW));
                   }
                }
 
@@ -373,7 +374,7 @@ public final class AuthManager {
          this.accounts.put(username, account);
          this.save();
          this.authenticated(player);
-         player.sendOverlayMessage(Component.literal("Cuenta registrada. Ya podés jugar.").withStyle(ChatFormatting.GREEN));
+         P.sendOverlayMessage(player, Component.literal("Cuenta registrada. Ya podés jugar.").withStyle(ChatFormatting.GREEN));
       } else {
          throw new IllegalArgumentException("La contraseña debe tener entre 4 y 32 caracteres.");
       }
@@ -402,7 +403,7 @@ public final class AuthManager {
          account.lastLogin = System.currentTimeMillis();
          this.save();
          this.authenticated(player);
-         player.sendOverlayMessage(Component.literal("Sesión iniciada.").withStyle(ChatFormatting.GREEN));
+         P.sendOverlayMessage(player, Component.literal("Sesión iniciada.").withStyle(ChatFormatting.GREEN));
       } else {
          int attempts = (Integer)this.failedAttempts.merge(uuid, 1, Integer::sum);
          if (attempts < 3) {
@@ -435,7 +436,7 @@ public final class AuthManager {
          account.salt = generateSalt();
          account.passwordHash = hashPassword(newPass, account.salt);
          this.save();
-         player.sendOverlayMessage(Component.literal("Contraseña actualizada.").withStyle(ChatFormatting.GREEN));
+         P.sendOverlayMessage(player, Component.literal("Contraseña actualizada.").withStyle(ChatFormatting.GREEN));
       } else {
          throw new IllegalArgumentException("La nueva contraseña debe tener entre 4 y 32 caracteres.");
       }
@@ -459,7 +460,7 @@ public final class AuthManager {
             .getEntries()
             .stream()
             .map(entry -> (NameAndId)entry.getUser())
-            .filter(user -> user != null && user.name().equalsIgnoreCase(username))
+            .filter(user -> user != null && P.name(user).equalsIgnoreCase(username))
             .findFirst();
          ServerPlayer online = this.server.getPlayerList().getPlayerByName(username);
          String key = username.toLowerCase(Locale.ROOT);

@@ -1,5 +1,6 @@
 package ar.hombrosafio.limbo;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.mixin.LimboTotemAccess;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
@@ -88,7 +89,7 @@ public final class FantasmasMico {
          int var8 = var3.getRandom().nextInt(100);
          String var5 = var8 < 18 ? "black" : (var8 < 25 ? "yellow" : null);
          if (var5 != null && LimboContent.ITEMS.get("limbo_essence_" + var5) instanceof Item var6) {
-            var2.spawnAtLocation(var3, new ItemStack(var6));
+            P.spawnAtLocation(var2, var3, new ItemStack(var6));
          }
       }
    }

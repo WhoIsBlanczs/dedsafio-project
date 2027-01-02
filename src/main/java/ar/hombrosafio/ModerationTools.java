@@ -1,5 +1,8 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.NameAndId;
+import ar.hombrosafio.compat.Permissions;
 import ar.hombrosafio.Hombrosafio.PlayerState;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.auth.OfflineWhitelist;
@@ -28,8 +31,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
-import net.minecraft.server.players.NameAndId;
 import net.minecraft.server.players.UserBanListEntry;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -153,7 +154,7 @@ public final class ModerationTools implements ModInitializer {
 
    public static void inspectBlock(ServerPlayer admin, BlockPos requested) {
       require(admin);
-      ServerLevel level = admin.level();
+      ServerLevel level = admin.level());
       BlockPos pos = requested.immutable();
       if (!level.hasChunkAt(pos)) {
          throw new IllegalStateException("Ese bloque no está cargado.");
@@ -185,7 +186,7 @@ public final class ModerationTools implements ModInitializer {
          }
 
          BlockPos other = state.getBlock() instanceof ChestBlock && state.getValue(ChestBlock.TYPE) != ChestType.SINGLE
-            ? ChestBlock.getConnectedBlockPos(pos, state)
+            ? P.getConnectedBlockPos(pos, state)
             : pos;
          BlockEntity otherEntity = level.getBlockEntity(other);
          open(
@@ -202,7 +203,7 @@ public final class ModerationTools implements ModInitializer {
          );
       }
 
-      audit(admin, "cofre " + level.dimension().identifier() + " " + pos.toShortString());
+      audit(admin, "cofre " + level.dimension().location() + " " + pos.toShortString());
    }
 
    public static void info(ServerPlayer admin, ServerPlayer target) {
@@ -214,7 +215,7 @@ public final class ModerationTools implements ModInitializer {
                + " · UUID: "
                + target.getUUID()
                + "\n"
-               + target.level().dimension().identifier()
+               + target.level().dimension().location()
                + " · "
                + target.blockPosition().toShortString()
                + "\nVida: "
@@ -251,7 +252,7 @@ public final class ModerationTools implements ModInitializer {
    }
 
    private static ItemStack label(String text) {
-      ItemStack stack = new ItemStack((ItemLike)BuiltInRegistries.ITEM.getValue(ResourceLocation.withDefaultNamespace("gray_stained_glass_pane")));
+      ItemStack stack = new ItemStack((ItemLike)P.getValue(BuiltInRegistries.ITEM, ResourceLocation.withDefaultNamespace("gray_stained_glass_pane")));
       stack.set(DataComponents.CUSTOM_NAME, Component.literal(text));
       return stack;
    }
@@ -401,13 +402,13 @@ public final class ModerationTools implements ModInitializer {
 
                               if (!Gulag.inMap(target.level()) && !Gulag.inMap(p.level())) {
                                  if (bring && !ModeratorAccess.admin((CommandSourceStack)c.getSource())) {
-                                    ModeratorAccess.protectTarget((CommandSourceStack)c.getSource(), target.nameAndId());
+                                    ModeratorAccess.protectTarget((CommandSourceStack)c.getSource(), P.nameAndId(target));
                                  }
 
                                  ServerPlayer who = bring ? target : p;
                                  ServerPlayer destination = bring ? p : target;
                                  who.stopRiding();
-                                 who.teleportTo(
+                                 P.teleportTo(who, 
                                     destination.level(),
                                     destination.getX(),
                                     destination.getY(),
@@ -515,10 +516,10 @@ public final class ModerationTools implements ModInitializer {
 
    private static boolean mayEdit(ServerPlayer admin, ServerPlayer target) {
       return connected(target)
-         && (
+         && P.permissions((
             ModeratorAccess.admin(admin.createCommandSourceStack())
                || admin == target
-               || !ModeratorAccess.moderator(target) && !target.createCommandSourceStack().permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)
+               || !ModeratorAccess.moderator(target) && !target.createCommandSourceStack()).hasPermission(Permissions.COMMANDS_GAMEMASTER)
          );
    }
 
@@ -539,7 +540,7 @@ public final class ModerationTools implements ModInitializer {
 
    public static void editBlock(ServerPlayer admin, BlockPos requested) {
       require(admin);
-      ServerLevel level = admin.level();
+      ServerLevel level = admin.level());
       BlockPos pos = requested.immutable();
       if (!level.hasChunkAt(pos)) {
          throw new IllegalStateException("Bloque no cargado.");
@@ -566,7 +567,7 @@ public final class ModerationTools implements ModInitializer {
       }
 
       BlockPos partner = state.getBlock() instanceof ChestBlock && state.getValue(ChestBlock.TYPE) != ChestType.SINGLE
-         ? ChestBlock.getConnectedBlockPos(pos, state)
+         ? P.getConnectedBlockPos(pos, state)
          : pos;
       BlockEntity other = level.getBlockEntity(partner);
       openEditor(
@@ -581,7 +582,7 @@ public final class ModerationTools implements ModInitializer {
             && level.getBlockState(pos).equals(state),
          false
       );
-      audit(admin, "editar cofre " + level.dimension().identifier() + " " + pos.toShortString());
+      audit(admin, "editar cofre " + level.dimension().location() + " " + pos.toShortString());
    }
 
    private static void openEditor(ServerPlayer admin, String title, Container source, BooleanSupplier valid, boolean equipment) {
@@ -824,4 +825,4 @@ public final class ModerationTools implements ModInitializer {
          return ((PinChestEntity)this.pair.get(slot / 27)).getBlockPos();
       }
    }
-}
+}((net.minecraft.server.level.ServerLevel)((net.minecraft.server.level.ServerLevel)

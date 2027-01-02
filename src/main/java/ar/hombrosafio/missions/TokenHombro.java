@@ -1,5 +1,7 @@
 package ar.hombrosafio.missions;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.TooltipDisplay;
 import ar.hombrosafio.RouletteAnnouncement;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.gulag.Gulag;
@@ -31,7 +33,6 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 
 public final class TokenHombro extends Item {
@@ -177,7 +178,7 @@ public final class TokenHombro extends Item {
                .values()
                .stream()
                .noneMatch(m -> DailyMissionData.get(server.level().getServer()).hasRewards(m.id()))) {
-               server.sendOverlayMessage(Component.literal("§eTodavía no hay misiones con premios para reclamar. Guardá tu Token Micosafío."));
+               P.sendOverlayMessage(server, Component.literal("§eTodavía no hay misiones con premios para reclamar. Guardá tu Token Micosafío."));
                return InteractionResult.FAIL;
             }
 
@@ -188,7 +189,7 @@ public final class TokenHombro extends Item {
 
             server.containerMenu.broadcastChanges();
             server.level().getServer().getPlayerList().broadcastSystemMessage(announcement(server, missions), false);
-            server.sendOverlayMessage(Component.literal("§6Andá al pedestal de misiones para retirar tus premios."));
+            P.sendOverlayMessage(server, Component.literal("§6Andá al pedestal de misiones para retirar tus premios."));
             server.level().playSound(null, server.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.0F, 1.2F);
             return InteractionResult.SUCCESS;
          } else {

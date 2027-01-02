@@ -32,7 +32,7 @@ public final class AuctionMenu extends ChestMenu {
    AuctionMenu(int id, Inventory inventory, AuctionMenu.View view, int page, String selected) {
       super(MenuType.GENERIC_9x6, id, inventory, new SimpleContainer(54), 6);
       this.owner = (ServerPlayer)inventory.player;
-      this.level = this.owner.level();
+      this.level = this.owner.level());
       this.view = view;
       this.page = Math.max(0, page);
       AuctionStore db = AuctionHouse.data(this.owner);
@@ -227,4 +227,4 @@ public final class AuctionMenu extends ChestMenu {
          this.label = label;
       }
    }
-}
+}((net.minecraft.server.level.ServerLevel)

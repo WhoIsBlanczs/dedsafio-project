@@ -1,5 +1,6 @@
 package ar.hombrosafio.gulag;
 
+import ar.hombrosafio.compat.P;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -39,7 +40,7 @@ public final class GulagPillarsLoot {
    public static void give(ServerPlayer player) {
       ItemStack item = roll(player.getRandom());
       if (!player.getInventory().add(item)) {
-         player.sendOverlayMessage(Component.literal("Inventario lleno: no entró el objeto de esta entrega."));
+         P.sendOverlayMessage(player, Component.literal("Inventario lleno: no entró el objeto de esta entrega."));
       }
 
       player.getInventory().setChanged();

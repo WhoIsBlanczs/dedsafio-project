@@ -1,5 +1,6 @@
 package ar.hombrosafio.gulag;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.gulag.Gulag.Arena;
 import java.util.ArrayList;
 import java.util.List;
@@ -186,7 +187,7 @@ public final class GulagPillarsArena {
       if (ColiseoGulag.activo()) {
          ColiseoGulag.cleanup(world);
       } else {
-         AABB area = new AABB(9419.0, world.getMinY(), 8139.0, 9526.0, world.getMaxY(), 8246.0);
+         AABB area = new AABB(9419.0, P.getMinY(world), 8139.0, 9526.0, P.getMaxY(world), 8246.0);
 
          for (Entity entity : new ArrayList(world.getEntities((Entity)null, area, e -> !(e instanceof Player)))) {
             entity.discard();

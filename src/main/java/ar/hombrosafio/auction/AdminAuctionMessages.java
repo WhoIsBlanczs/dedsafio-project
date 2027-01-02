@@ -1,8 +1,8 @@
 package ar.hombrosafio.auction;
 
+import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.FontDescription.Resource;
 import net.minecraft.resources.ResourceLocation;
 
 public final class AdminAuctionMessages {

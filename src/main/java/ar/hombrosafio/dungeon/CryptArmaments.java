@@ -1,5 +1,6 @@
 package ar.hombrosafio.dungeon;
 
+import ar.hombrosafio.compat.P;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -24,7 +25,7 @@ public final class CryptArmaments {
    }
 
    public static void equip(Mob mob, String role) {
-      if (!mob.entityTags().contains("hs_crypt_arms_v2") && !role.equals("guardian")) {
+      if (!P.entityTags(mob).contains("hs_crypt_arms_v2") && !role.equals("guardian")) {
          switch (role) {
             case "guard":
                ItemStack blade = new ItemStack(Items.IRON_SWORD);

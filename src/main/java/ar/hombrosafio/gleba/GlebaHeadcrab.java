@@ -1,5 +1,9 @@
 package ar.hombrosafio.gleba;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.ValueOutput;
+import ar.hombrosafio.compat.ValueInput;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.space.RedPlanetWorld;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -15,7 +19,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -35,8 +38,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.portal.DimensionTransition;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 public final class GlebaHeadcrab extends Monster {
@@ -170,7 +171,7 @@ public final class GlebaHeadcrab extends Monster {
                               && other.isAlive()
                               && !other.isCreative()
                               && !other.isSpectator()
-                              && player.isWithinEntityInteractionRange(other, 0.0)
+                              && P.isWithinEntityInteractionRange(player, other, 0.0)
                               && player.hasLineOfSight(other)
                         );
                         if (ally != null) {
@@ -181,7 +182,7 @@ public final class GlebaHeadcrab extends Monster {
 
                      if (--this.biteDelay <= 0) {
                         this.biteDelay = 13;
-                        if (player.hurtServer(l, this.damageSources().mobAttack(this), (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE))) {
+                        if (P.hurtServer(player, l, this.damageSources().mobAttack(this), (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE))) {
                            for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.FEET}) {
                               player.getItemBySlot(slot).hurtAndBreak(2, player, slot);
                            }
@@ -251,7 +252,7 @@ public final class GlebaHeadcrab extends Monster {
       this.setPersistenceRequired();
    }
 
-   protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
+   public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag out$) {
       ValueOutput out = new ValueOutput(out$, this.registryAccess());
       super.addAdditionalSaveData(out$);
       if (this.host != null) {
@@ -261,7 +262,7 @@ public final class GlebaHeadcrab extends Monster {
       out.putInt("BiteDelay", this.biteDelay);
    }
 
-   protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
+   public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag in$) {
       ValueInput in = new ValueInput(in$, this.registryAccess());
       super.readAdditionalSaveData(in$);
 

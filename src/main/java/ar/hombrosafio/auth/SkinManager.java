@@ -1,5 +1,6 @@
 package ar.hombrosafio.auth;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.mixin.PlayerSkinAccessor;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
@@ -161,7 +162,7 @@ public final class SkinManager {
                               try {
                                  Multimap<String, Property> map = ArrayListMultimap.create();
 
-                                 for (Entry<String, Property> entry : player.getGameProfile().properties().entries()) {
+                                 for P.properties((Entry<String, Property> entry : player.getGameProfile()).entries()) {
                                     if (!"textures".equals(entry.getKey())) {
                                        map.put((String)entry.getKey(), (Property)entry.getValue());
                                     }

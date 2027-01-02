@@ -1,5 +1,6 @@
 package ar.hombrosafio.sergio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.auction.AdminAuctions;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -39,10 +40,10 @@ public final class SergioContent implements ModInitializer {
 
    public void onInitialize() {
       ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id("sergio"));
-      TYPE = (EntityType<SergioEntity>)Registry.register(
+      TYPE = (EntityType<SergioEntity>)P.noLootTable(Registry.register(
          BuiltInRegistries.ENTITY_TYPE,
          key,
-         Builder.of(SergioEntity::new, MobCategory.MISC).sized(0.35F, 0.8F).eyeHeight(0.68F).clientTrackingRange(10).noLootTable().build(key)
+         Builder.of(SergioEntity::new, MobCategory.MISC).sized(0.35F, 0.8F).eyeHeight(0.68F).clientTrackingRange(10)).build(key)
       );
       FabricDefaultAttributeRegistry.register(TYPE, SergioEntity.createAttributes());
       ResourceKey<Item> eggKey = ResourceKey.create(Registries.ITEM, id("sergio_spawn_egg"));

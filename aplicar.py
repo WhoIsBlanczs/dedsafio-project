@@ -55,6 +55,10 @@ def main():
         m=re.match(r'(\S+\.java):(\d+):(\d+): compiler\.err\.(\S+?): (.*)',l)
         if m and m.groups()not in V:V.add(m.groups());E[m[1]].append((int(m[2]),int(m[3]),m[4],m[5]))
     hechos=collections.Counter()
+    RUTA={}
+    for r,_,fs in os.walk(S):
+        for n in fs:RUTA.setdefault(n,[]).append(os.path.relpath(os.path.join(r,n),S))
+    E={RUTA[k][0]:v for k,v in E.items() if len(RUTA.get(k,[]))==1}
     for f,L in E.items():
         if not os.path.exists(S+f):continue
         s=open(S+f).read();m=mascara(s);of=[0]

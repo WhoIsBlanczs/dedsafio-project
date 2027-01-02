@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.P;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -88,11 +89,11 @@ public class CubeGunship extends CubeDrone {
    }
 
    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean killedByPlayer) {
-      this.spawnAtLocation(level, new ItemStack(Items.IRON_INGOT, 2 + this.random.nextInt(4)));
-      this.spawnAtLocation(level, new ItemStack(Items.REDSTONE, 3 + this.random.nextInt(5)));
-      this.spawnAtLocation(level, new ItemStack(Spaceflight.STEEL_PLATE, 1 + this.random.nextInt(3)));
+      P.spawnAtLocation(this, level, new ItemStack(Items.IRON_INGOT, 2 + this.random.nextInt(4)));
+      P.spawnAtLocation(this, level, new ItemStack(Items.REDSTONE, 3 + this.random.nextInt(5)));
+      P.spawnAtLocation(this, level, new ItemStack(Spaceflight.STEEL_PLATE, 1 + this.random.nextInt(3)));
       if (this.random.nextInt(6) == 0) {
-         this.spawnAtLocation(level, new ItemStack(Items.DIAMOND));
+         P.spawnAtLocation(this, level, new ItemStack(Items.DIAMOND));
       }
    }
 

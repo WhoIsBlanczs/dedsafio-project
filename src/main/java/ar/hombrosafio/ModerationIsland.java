@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.SavedDataType;
 import ar.hombrosafio.Hombrosafio.PlayerState;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.gulag.Gulag;
@@ -31,7 +33,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.phys.Vec3;
 
 public final class ModerationIsland {
@@ -380,7 +381,7 @@ public final class ModerationIsland {
 
                   if (state.moderatorIslandConfined && (!inside || p.getY() < 208.0)) {
                      p.stopRiding();
-                     p.teleportTo(s.overworld(), d.x + 0.5, 221.0, d.z + 0.5, Set.of(), p.getYRot(), 0.0F, true);
+                     P.teleportTo(p, s.overworld(), d.x + 0.5, 221.0, d.z + 0.5, Set.of(), p.getYRot(), 0.0F, true);
                      p.setDeltaMovement(Vec3.ZERO);
                      p.fallDistance = 0.0;
                   }

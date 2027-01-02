@@ -1,5 +1,6 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
 import ar.hombrosafio.gulag.Gulag;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.EndTick;
@@ -34,7 +35,7 @@ public final class ModeratorMode {
    }
 
    public static boolean active(ServerPlayer p) {
-      return p.entityTags().stream().anyMatch(tag -> tag.startsWith("hs_mod_mode_previous_"));
+      return P.entityTags(p).stream().anyMatch(tag -> tag.startsWith("hs_mod_mode_previous_"));
    }
 
    public static void set(ServerPlayer p, boolean enabled) {
@@ -67,10 +68,10 @@ public final class ModeratorMode {
    }
 
    static void stop(ServerPlayer p, boolean restore, String reason) {
-      String marker = (String)p.entityTags().stream().filter(tag -> tag.startsWith("hs_mod_mode_previous_")).findFirst().orElse(null);
+      String marker = (String)P.entityTags(p).stream().filter(tag -> tag.startsWith("hs_mod_mode_previous_")).findFirst().orElse(null);
       if (marker != null) {
          GameType previous = GameType.byName(marker.substring("hs_mod_mode_previous_".length()));
-         p.entityTags().removeIf(tag -> tag.startsWith("hs_mod_mode_previous_"));
+         P.entityTags(p).removeIf(tag -> tag.startsWith("hs_mod_mode_previous_"));
          if (restore && (p.gameMode.getGameModeForPlayer() == GameType.SURVIVAL || p.gameMode.getGameModeForPlayer() == GameType.ADVENTURE)) {
             p.setGameMode(previous);
          }

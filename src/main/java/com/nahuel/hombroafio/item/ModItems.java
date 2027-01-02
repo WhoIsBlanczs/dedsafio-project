@@ -1,5 +1,8 @@
 package com.nahuel.hombroafio.item;
 
+import ar.hombrosafio.compat.ArmorType;
+import net.minecraft.world.item.ArmorMaterials;
+import net.minecraft.world.item.ArmorMaterial;
 import com.nahuel.hombroafio.HombroafioMod;
 import com.nahuel.hombroafio.block.ModBlocks;
 import com.nahuel.hombroafio.entity.ModEntities;
@@ -18,9 +21,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.Item.Properties;
-import net.minecraft.world.item.equipment.ArmorMaterial;
-import net.minecraft.world.item.equipment.ArmorMaterials;
-import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 
 public class ModItems {

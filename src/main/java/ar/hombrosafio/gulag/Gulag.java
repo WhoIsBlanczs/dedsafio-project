@@ -1,5 +1,8 @@
 package ar.hombrosafio.gulag;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.RespawnData;
+import ar.hombrosafio.compat.Permissions;
 import ar.hombrosafio.EndAccess;
 import ar.hombrosafio.HeartItems;
 import ar.hombrosafio.Hombrosafio;
@@ -101,7 +104,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -133,7 +135,6 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.LevelResource;
-import net.minecraft.world.level.storage.LevelData.RespawnData;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -339,7 +340,7 @@ public final class Gulag {
       } else if (!(player instanceof ServerPlayer p && pillarInteractive(p))) {
          return false;
       } else if (pos.getY() >= 145) {
-         p.sendOverlayMessage(Component.literal("Límite de construcción: 144."));
+         P.sendOverlayMessage(p, Component.literal("Límite de construcción: 144."));
          return false;
       } else {
          return GulagPillarsArena.editable(pos);
@@ -364,7 +365,7 @@ public final class Gulag {
    }
 
    public static boolean allowsCommand(ServerPlayer p, String command) {
-      if (data.returns.containsKey(p.getUUID().toString()) && !p.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
+      if (data.returns.containsKey(p.getUUID().toString()) && !P.permissions(p).hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
          String root = command.stripLeading().replaceFirst("^/", "").split("\\s+", 2)[0];
          return ApuestasGulag.permitido(Set.of("gulag", "login", "register", "msg", "tell", "w"), root);
       } else {
@@ -380,7 +381,7 @@ public final class Gulag {
          raceKey,
          Builder.of(GulagRaceShip::new, MobCategory.MISC).sized(1.4F, 0.6F).clientTrackingRange(16).updateInterval(1).noSummon().build(raceKey)
       );
-      PayloadTypeRegistry.clientboundPlay().register(GulagPayload.TYPE, GulagPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(GulagPayload.TYPE, GulagPayload.CODEC);
       CommandRegistrationCallback.EVENT.register((CommandRegistrationCallback)(d, r, e) -> GulagCommands.register(d));
       ServerLifecycleEvents.SERVER_STARTED.register(Gulag::load);
       ServerLifecycleEvents.SERVER_STOPPING.register((ServerStopping)s -> {
@@ -740,7 +741,7 @@ public final class Gulag {
    private static ReturnState snapshot(ServerPlayer p) {
       ReturnState r = new ReturnState();
       r.edition = data.edition;
-      r.dimension = p.level().dimension().identifier().toString();
+      r.dimension = p.level().dimension().location().toString();
       r.mode = p.gameMode.getGameModeForPlayer().getName();
       r.x = p.getX();
       r.y = p.getY();
@@ -756,7 +757,7 @@ public final class Gulag {
       r.experienceLevel = p.experienceLevel;
       r.experienceProgress = p.experienceProgress;
       r.totalExperience = p.totalExperience;
-      r.selectedSlot = p.getInventory().getSelectedSlot();
+      r.selectedSlot = p.getInventory());
       RegistryOps<JsonElement> ops = p.registryAccess().createSerializationContext(JsonOps.INSTANCE);
 
       for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
@@ -809,7 +810,7 @@ public final class Gulag {
       try {
          p.stopRiding();
          p.setCamera(p);
-         p.teleportTo(level, pos.x, pos.y, pos.z, Set.of(), p.getYRot(), p.getXRot(), true);
+         P.teleportTo(p, level, pos.x, pos.y, pos.z, Set.of(), p.getYRot(), p.getXRot(), true);
          p.setDeltaMovement(Vec3.ZERO);
          p.fallDistance = 0.0;
       } finally {
@@ -829,7 +830,7 @@ public final class Gulag {
       } catch (RuntimeException e) {
          transferRetryAfter.put(p.getUUID(), ticks + 100);
          System.err.println("[Gulag] Traslado pendiente de " + p.getName().getString() + ": " + e.getMessage());
-         p.sendOverlayMessage(Component.literal("§cNo se pudo guardar tu inventario. Tu traslado al gulag quedó pendiente."));
+         P.sendOverlayMessage(p, Component.literal("§cNo se pudo guardar tu inventario. Tu traslado al gulag quedó pendiente."));
          return false;
       }
    }
@@ -886,7 +887,7 @@ public final class Gulag {
             p.getInventory().setItem(i, (ItemStack)items.get(i));
          }
 
-         p.getInventory().setSelectedSlot(r.selectedSlot);
+         p.getInventory(), r.selectedSlot);
          p.experienceLevel = r.experienceLevel;
          p.experienceProgress = r.experienceProgress;
          p.totalExperience = r.totalExperience;
@@ -898,7 +899,7 @@ public final class Gulag {
          boolean dead = Hombrosafio.instance().getPlayerState(p).eliminated;
          p.setGameMode(dead ? GameType.SPECTATOR : GameType.byName(r.mode));
          if (data.pendingRevival.contains(uuid)) {
-            RespawnData spawn = server.overworld().getRespawnData();
+            RespawnData spawn = server.overworld());
             BlockPos safe = p.adjustSpawnLocation(server.overworld(), spawn.pos());
             teleport(p, server.overworld(), Vec3.atBottomCenterOf(safe));
             Hombrosafio.instance().reviveFromGulag(p);
@@ -1037,7 +1038,7 @@ public final class Gulag {
          } else {
             ServerPlayer p = server.getPlayerList().getPlayer(UUID.fromString(id));
             if (p != null && !playing(p)) {
-               p.sendOverlayMessage(Component.literal(ColiseoGulag.sobre("Inscripto: entrarás en la siguiente ronda de pilares cuando haya lugar.")));
+               P.sendOverlayMessage(p, Component.literal(ColiseoGulag.sobre("Inscripto: entrarás en la siguiente ronda de pilares cuando haya lugar.")));
             }
          }
       }
@@ -1325,7 +1326,7 @@ public final class Gulag {
             throw new IllegalArgumentException("Entre 2 y 64 constructores conectados; menos ganadores que participantes.");
          }
 
-         if (players.stream().anyMatch(px -> !managed(px) || !inMap(px.level()) || !px.connection.hasClientLoaded() || px.isChangingDimension())) {
+         if (players.stream().anyMatch(px -> !managed(px) || !inMap(px.level()) || !P.hasClientLoaded(px.connection) || px.isChangingDimension())) {
             throw new IllegalArgumentException("Esperá a que todos carguen el mapa antes de comenzar.");
          }
 
@@ -1730,7 +1731,7 @@ public final class Gulag {
                for (int dz = -radius; dz <= radius; dz++) {
                   if (Math.max(Math.abs(dx), Math.abs(dz)) == radius) {
                      BlockPos pos = new BlockPos(cx + dx, cy + dy, cz + dz);
-                     if (world.getBlockState(pos.below()).isSolidRender() && world.getBlockState(pos).isAir() && world.getBlockState(pos.above()).isAir()) {
+                     if P.isSolidRender((world.getBlockState(pos.below())) && world.getBlockState(pos).isAir() && world.getBlockState(pos.above()).isAir()) {
                         return Vec3.atBottomCenterOf(pos);
                      }
                   }
@@ -1839,7 +1840,7 @@ public final class Gulag {
 
          if (seconds >= 10 && seconds <= 60) {
             List<String> missing = players.stream()
-               .filter(px -> !managed(px) || !inMap(px.level()) || !px.connection.hasClientLoaded() || px.isChangingDimension())
+               .filter(px -> !managed(px) || !inMap(px.level()) || !P.hasClientLoaded(px.connection) || px.isChangingDimension())
                .map(px -> px.getName().getString())
                .toList();
             if (!missing.isEmpty()) {
@@ -1931,7 +1932,7 @@ public final class Gulag {
 
          if (laps >= 1 && laps <= 10) {
             List<String> missing = players.stream()
-               .filter(px -> !managed(px) || !inMap(px.level()) || !px.connection.hasClientLoaded() || px.isChangingDimension())
+               .filter(px -> !managed(px) || !inMap(px.level()) || !P.hasClientLoaded(px.connection) || px.isChangingDimension())
                .map(px -> px.getName().getString())
                .toList();
             if (!missing.isEmpty()) {
@@ -2000,7 +2001,7 @@ public final class Gulag {
       ship.locked(race == null || race.countdown > 0);
       level.addFreshEntity(ship);
       raceShips.put(p.getUUID(), ship);
-      p.startRiding(ship, true, false);
+      P.startRiding(p, ship, true, false);
    }
 
    private static void respawnRacer(ServerPlayer p, Racer r) {
@@ -2012,7 +2013,7 @@ public final class Gulag {
       p.setYRot(GulagRaceArena.yawAt(r.passed == 0 ? 0 : last));
       mountRacer(p, at, color);
       r.last = at;
-      p.sendOverlayMessage(Component.literal("§eTe saliste del circuito: volvés al último aro."));
+      P.sendOverlayMessage(p, Component.literal("§eTe saliste del circuito: volvés al último aro."));
    }
 
    private static void tickRace() {
@@ -2039,7 +2040,7 @@ public final class Gulag {
                GulagRaceShip ship = (GulagRaceShip)raceShips.get(id);
                if (ship != null && !ship.isRemoved()) {
                   if (p.getVehicle() != ship) {
-                     p.startRiding(ship, true, false);
+                     P.startRiding(p, ship, true, false);
                   } else if (race.countdown <= 0) {
                      Vec3 at = ship.position();
                      if (GulagRaceArena.outside(at)) {
@@ -2058,9 +2059,9 @@ public final class Gulag {
                               announce(
                                  p.getName().getString() + " llegó " + r.place + "°" + (race.finishers == 1 ? ". Quedan 45 segundos para el resto." : ".")
                               );
-                              p.sendOverlayMessage(Component.literal("§a¡Llegaste " + r.place + "°!"));
+                              P.sendOverlayMessage(p, Component.literal("§a¡Llegaste " + r.place + "°!"));
                            } else if (gate == 0 && r.passed > 1) {
-                              p.sendOverlayMessage(Component.literal("§bVuelta " + race.lap(r) + "/" + race.laps));
+                              P.sendOverlayMessage(p, Component.literal("§bVuelta " + race.lap(r) + "/" + race.laps));
                            }
                         }
 
@@ -2074,7 +2075,7 @@ public final class Gulag {
                            for (int a = 0; a < 360; a += 30) {
                               double rad = Math.toRadians(a + race.clock * 3);
                               Vec3 pt = c.add(u.scale(Math.cos(rad) * 5.2)).add(v.scale(Math.sin(rad) * 5.2));
-                              level.sendParticles(p, ParticleTypes.END_ROD, true, true, pt.x, pt.y, pt.z, 1, 0.0, 0.0, 0.0, 0.0);
+                              P.sendParticles(level, p, ParticleTypes.END_ROD, true, true, pt.x, pt.y, pt.z, 1, 0.0, 0.0, 0.0, 0.0);
                            }
                         }
 
@@ -2127,7 +2128,7 @@ public final class Gulag {
          } else {
             for (UUID id : runners) {
                ServerPlayer p = server.getPlayerList().getPlayer(id);
-               if (p == null || !p.connection.hasClientLoaded() || p.isChangingDimension()) {
+               if (p == null || !P.hasClientLoaded(p.connection) || p.isChangingDimension()) {
                   return;
                }
             }
@@ -2222,7 +2223,7 @@ public final class Gulag {
 
          if (laps >= 1 && laps <= 5) {
             List<String> missing = players.stream()
-               .filter(px -> !managed(px) || !inMap(px.level()) || !px.connection.hasClientLoaded() || px.isChangingDimension())
+               .filter(px -> !managed(px) || !inMap(px.level()) || !P.hasClientLoaded(px.connection) || px.isChangingDimension())
                .map(px -> px.getName().getString())
                .toList();
             if (!missing.isEmpty()) {
@@ -2297,7 +2298,7 @@ public final class Gulag {
       longRaceShips.put(p.getUUID(), ship);
       p.setYRot(yaw);
       p.setXRot(0.0F);
-      p.startRiding(ship, true, false);
+      P.startRiding(p, ship, true, false);
    }
 
    private static void respawnLongRacer(ServerPlayer p, ar.hombrosafio.gulag.GulagLongRaceRound.Racer r) {
@@ -2308,7 +2309,7 @@ public final class Gulag {
       teleport(p, mapLevel(), GulagLongRaceArena.entityPos(centre));
       mountLongRacer(p, centre, color, GulagLongRaceArena.yawAt(r.passed == 0 ? 0 : last));
       r.last = centre;
-      p.sendOverlayMessage(Component.literal("§eTe alejaste demasiado del circuito: volvés al último aro."));
+      P.sendOverlayMessage(p, Component.literal("§eTe alejaste demasiado del circuito: volvés al último aro."));
    }
 
    private static void tickLongRace() {
@@ -2335,7 +2336,7 @@ public final class Gulag {
                Spaceship ship = (Spaceship)longRaceShips.get(id);
                if (ship != null && !ship.isRemoved()) {
                   if (p.getVehicle() != ship) {
-                     p.startRiding(ship, true, false);
+                     P.startRiding(p, ship, true, false);
                   } else if (longRace.countdown <= 0) {
                      Vec3 at = GulagLongRaceArena.centre(ship.position());
                      int gate = GulagLongRaceRound.nextGate(r);
@@ -2360,13 +2361,13 @@ public final class Gulag {
                                     + time
                                     + (longRace.finishers == 1 ? ". Queda un minuto para el resto." : ".")
                               );
-                              p.sendOverlayMessage(Component.literal("§a¡Llegaste " + r.place + "°! " + time));
+                              P.sendOverlayMessage(p, Component.literal("§a¡Llegaste " + r.place + "°! " + time));
                            } else if (gate == 0 && r.passed > 1) {
-                              p.sendOverlayMessage(
+                              P.sendOverlayMessage(p, 
                                  Component.literal("§bVuelta " + longRace.lap(r) + "/" + longRace.laps + " · " + GulagLongRaceRound.time(longRace.clock))
                               );
                            } else if (gate != 0) {
-                              p.sendOverlayMessage(
+                              P.sendOverlayMessage(p, 
                                  Component.literal(
                                     "§fCheckpoint "
                                        + GulagLongRaceRound.checkpoint(r)
@@ -2394,7 +2395,7 @@ public final class Gulag {
                               p.connection.send(new ClientboundSetTitlesAnimationPacket(0, 14, 6));
                               p.connection.send(new ClientboundSetTitleTextPacket(Component.literal("§c§l⚠ SENTIDO CONTRARIO ⚠")));
                               p.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal("§eDa la vuelta y seguí las flechas")));
-                              p.sendOverlayMessage(Component.literal("§c§l⚠ ¡SENTIDO CONTRARIO! DA LA VUELTA ⚠"));
+                              P.sendOverlayMessage(p, Component.literal("§c§l⚠ ¡SENTIDO CONTRARIO! DA LA VUELTA ⚠"));
                               if (longRace.clock % 20 == 0) {
                                  level.playSound(null, ship.blockPosition(), (SoundEvent)SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 1.0F, 0.6F);
                               }
@@ -2411,7 +2412,7 @@ public final class Gulag {
                            for (int a = 0; a < 360; a += 20) {
                               double rad = Math.toRadians(a + longRace.clock * 2);
                               Vec3 pt = c.add(u.scale(Math.cos(rad) * 13.0)).add(v.scale(Math.sin(rad) * 13.0));
-                              level.sendParticles(p, ParticleTypes.END_ROD, true, true, pt.x, pt.y, pt.z, 1, 0.0, 0.0, 0.0, 0.0);
+                              P.sendParticles(level, p, ParticleTypes.END_ROD, true, true, pt.x, pt.y, pt.z, 1, 0.0, 0.0, 0.0, 0.0);
                            }
                         }
 
@@ -2464,7 +2465,7 @@ public final class Gulag {
          } else {
             for (UUID id : runners) {
                ServerPlayer p = server.getPlayerList().getPlayer(id);
-               if (p == null || !p.connection.hasClientLoaded() || p.isChangingDimension()) {
+               if (p == null || !P.hasClientLoaded(p.connection) || p.isChangingDimension()) {
                   return;
                }
             }
@@ -2570,7 +2571,7 @@ public final class Gulag {
             .toList();
          if (players.size() >= 2 && players.size() <= 60 && winners >= 1 && winners < players.size()) {
             List<String> missing = players.stream()
-               .filter(px -> !managed(px) || !inMap(px.level()) || !px.connection.hasClientLoaded() || px.isChangingDimension())
+               .filter(px -> !managed(px) || !inMap(px.level()) || !P.hasClientLoaded(px.connection) || px.isChangingDimension())
                .map(px -> px.getName().getString())
                .toList();
             if (!missing.isEmpty()) {
@@ -2647,10 +2648,10 @@ public final class Gulag {
       p.getInventory().setItem(0, new ItemStack(Spaceflight.BLASTER));
       p.getInventory().setItem(1, new ItemStack(Spaceflight.SNIPER));
       p.getInventory().setItem(2, new ItemStack(Spaceflight.PISTOL));
-      p.getInventory().setSelectedSlot(0);
+      p.getInventory(), 0);
       floorStarts.put(p.getUUID(), spawn);
       if (isRespawn) {
-         p.sendOverlayMessage(Component.literal("§b¡De vuelta en combate! Escudo 2,5 s"));
+         P.sendOverlayMessage(p, Component.literal("§b¡De vuelta en combate! Escudo 2,5 s"));
       }
    }
 
@@ -2703,7 +2704,7 @@ public final class Gulag {
          victim.setGameMode(GameType.SPECTATOR);
          victim.setHealth(Math.max(1.0F, victim.getMaxHealth()));
          victim.setAbsorptionAmount(0.0F);
-         victim.sendOverlayMessage(Component.literal("§cEliminado · Reaparecés en 3 s…"));
+         P.sendOverlayMessage(victim, Component.literal("§cEliminado · Reaparecés en 3 s…"));
          if (res.killer() != null) {
             Entrant ke = (Entrant)data.entrants.get(res.killer().toString());
             if (ke != null) {
@@ -2750,7 +2751,7 @@ public final class Gulag {
                   if (p != null && authenticated(p)) {
                      Vec3 start = (Vec3)floorStarts.get(id);
                      p.setDeltaMovement(Vec3.ZERO);
-                     if (start != null && p.position().distanceToSqr(start) > 0.04 && p.connection.hasClientLoaded()) {
+                     if (start != null && p.position().distanceToSqr(start) > 0.04 && P.hasClientLoaded(p.connection)) {
                         teleport(p, level, start);
                      }
                   }
@@ -2758,7 +2759,7 @@ public final class Gulag {
 
                for (UUID id : runners) {
                   ServerPlayer p = server.getPlayerList().getPlayer(id);
-                  if (p == null || !p.connection.hasClientLoaded() || p.isChangingDimension()) {
+                  if (p == null || !P.hasClientLoaded(p.connection) || p.isChangingDimension()) {
                      return;
                   }
                }
@@ -2800,7 +2801,7 @@ public final class Gulag {
                      if (GulagDeathmatchArena.outside(p.position())) {
                         teleport(p, level, GulagDeathmatchArena.clampInside(p.position()));
                         p.setDeltaMovement(GulagDeathmatchArena.center().subtract(p.position()).normalize().scale(0.35));
-                        p.sendOverlayMessage(Component.literal("§bCampo de contención orbital"));
+                        P.sendOverlayMessage(p, Component.literal("§bCampo de contención orbital"));
                      }
 
                      Fighter f = (Fighter)deathmatch.fighters.get(id);
@@ -2903,7 +2904,7 @@ public final class Gulag {
 
          if (seconds >= 15 && seconds <= 60) {
             List<String> missing = players.stream()
-               .filter(px -> !managed(px) || !inMap(px.level()) || !px.connection.hasClientLoaded() || px.isChangingDimension())
+               .filter(px -> !managed(px) || !inMap(px.level()) || !P.hasClientLoaded(px.connection) || px.isChangingDimension())
                .map(px -> px.getName().getString())
                .toList();
             if (!missing.isEmpty()) {
@@ -2957,7 +2958,7 @@ public final class Gulag {
          p.setItemSlot(EquipmentSlot.HEAD, token);
          p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, -1, 1, false, false));
          p.addEffect(new MobEffectInstance(MobEffects.GLOWING, -1, 0, false, false));
-         p.sendOverlayMessage(Component.literal("§c¡Tenés la papa! Pegale a alguien."));
+         P.sendOverlayMessage(p, Component.literal("§c¡Tenés la papa! Pegale a alguien."));
       } else {
          p.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
          p.removeEffect(MobEffects.MOVEMENT_SPEED);
@@ -2966,7 +2967,7 @@ public final class Gulag {
    }
 
    static boolean inReach(ServerPlayer attacker, ServerPlayer victim) {
-      return attacker.level() == victim.level() && attacker.isWithinEntityInteractionRange(victim, 1.0);
+      return attacker.level() == victim.level() && P.isWithinEntityInteractionRange(attacker, victim, 1.0);
    }
 
    public static boolean passPotato(ServerPlayer from, ServerPlayer to) {
@@ -2986,7 +2987,7 @@ public final class Gulag {
          potato.receive(to.getUUID());
          setPotato(from, false);
          setPotato(to, true);
-         from.sendOverlayMessage(Component.literal("§a¡Pasaste la papa!"));
+         P.sendOverlayMessage(from, Component.literal("§a¡Pasaste la papa!"));
          to.level().playSound(null, to.blockPosition(), SoundEvents.CHICKEN_EGG, SoundSource.PLAYERS, 1.0F, 1.4F);
          send(from, true);
          send(to, true);
@@ -3141,7 +3142,7 @@ public final class Gulag {
                if (potato.wave == 0) {
                   for (UUID id : runners) {
                      ServerPlayer p = server.getPlayerList().getPlayer(id);
-                     if (p == null || !p.connection.hasClientLoaded() || p.isChangingDimension()) {
+                     if (p == null || !P.hasClientLoaded(p.connection) || p.isChangingDimension()) {
                         return;
                      }
                   }
@@ -3191,7 +3192,7 @@ public final class Gulag {
          if (foundry.stage == ar.hombrosafio.gulag.GulagFoundryRound.Stage.COUNTDOWN) {
             for (UUID id : runners) {
                ServerPlayer p = server.getPlayerList().getPlayer(id);
-               if (p != null && authenticated(p) && (!p.connection.hasClientLoaded() || p.isChangingDimension())) {
+               if (p != null && authenticated(p) && (!P.hasClientLoaded(p.connection) || p.isChangingDimension())) {
                   return;
                }
             }
@@ -3340,7 +3341,7 @@ public final class Gulag {
             );
          }
 
-         if (players.stream().anyMatch(p -> !managed(p) || !inMap(p.level()) || !p.connection.hasClientLoaded() || p.isChangingDimension())) {
+         if (players.stream().anyMatch(p -> !managed(p) || !inMap(p.level()) || !P.hasClientLoaded(p.connection) || p.isChangingDimension())) {
             throw new IllegalArgumentException("Esperá a que todos terminen de cargar el mapa.");
          }
 
@@ -3438,7 +3439,7 @@ public final class Gulag {
             p.setHealth(Math.max(1.0F, p.getMaxHealth()));
             p.setAbsorptionAmount(0.0F);
             teleport(p, server.getLevel(DIMENSION), GulagPillarsArena.observer());
-            p.sendOverlayMessage(Component.literal(ColiseoGulag.sobre("Eliminado: " + reason + ". Volvés a jugar en la siguiente ronda.")));
+            P.sendOverlayMessage(p, Component.literal(ColiseoGulag.sobre("Eliminado: " + reason + ". Volvés a jugar en la siguiente ronda.")));
             save();
          }
       }
@@ -3494,7 +3495,7 @@ public final class Gulag {
                .filter(p -> p != null && authenticated(p) && p.isAlive() && managed(p) && inMap(p.level()))
                .limit(60L)
                .toList();
-            if (!players.stream().anyMatch(p -> !p.connection.hasClientLoaded() || p.isChangingDimension())) {
+            if (!players.stream().anyMatch(p -> !P.hasClientLoaded(p.connection) || p.isChangingDimension())) {
                if (players.size() < 2) {
                   announce("No quedan dos participantes conectados: se cierra la clasificación actual.");
                   finish(data.pillarsWinners);
@@ -3599,7 +3600,7 @@ public final class Gulag {
 
          if (seconds >= 30 && seconds <= 1800) {
             List<String> missing = players.stream()
-               .filter(px -> !managed(px) || !inMap(px.level()) || !px.connection.hasClientLoaded())
+               .filter(px -> !managed(px) || !inMap(px.level()) || !P.hasClientLoaded(px.connection))
                .map(px -> px.getName().getString())
                .toList();
             if (!missing.isEmpty()) {
@@ -3653,7 +3654,7 @@ public final class Gulag {
       if (runners.remove(p.getUUID())) {
          floorStarts.remove(p.getUUID());
          p.setGameMode(GameType.SPECTATOR);
-         p.sendOverlayMessage(Component.literal("Eliminado: " + reason + ". Podés observar hasta que termine la partida."));
+         P.sendOverlayMessage(p, Component.literal("Eliminado: " + reason + ". Podés observar hasta que termine la partida."));
       }
    }
 
@@ -3662,7 +3663,7 @@ public final class Gulag {
       if (floorCountdown > 0) {
          for (UUID id : runners) {
             ServerPlayer p = server.getPlayerList().getPlayer(id);
-            if (p == null || !authenticated(p) || !p.connection.hasClientLoaded() || p.isChangingDimension()) {
+            if (p == null || !authenticated(p) || !P.hasClientLoaded(p.connection) || p.isChangingDimension()) {
                return;
             }
          }
@@ -3746,7 +3747,7 @@ public final class Gulag {
          return true;
       }
 
-      if (!p.connection.hasClientLoaded() || p.isChangingDimension()) {
+      if (!P.hasClientLoaded(p.connection) || p.isChangingDimension()) {
          return false;
       }
 
@@ -3837,7 +3838,7 @@ public final class Gulag {
             data.pendingRoundEntries.remove(id);
             save();
             sync();
-            p.sendOverlayMessage(Component.literal("Te incorporaste al Duelo Orbital."));
+            P.sendOverlayMessage(p, Component.literal("Te incorporaste al Duelo Orbital."));
             return true;
       }
 
@@ -3866,13 +3867,13 @@ public final class Gulag {
       data.pendingRoundEntries.remove(id);
       save();
       sync();
-      p.sendOverlayMessage(Component.literal("Te incorporaste a la ronda en curso."));
+      P.sendOverlayMessage(p, Component.literal("Te incorporaste a la ronda en curso."));
       return true;
    }
 
    private static boolean safeRoundSpawn(ServerLevel level, Vec3 pos) {
       BlockPos feet = BlockPos.containing(pos);
-      return level.getBlockState(feet.below()).isSolidRender() && level.getBlockState(feet).isAir() && level.getBlockState(feet.above()).isAir();
+      return level.getBlockState(feet.below())) && level.getBlockState(feet).isAir() && level.getBlockState(feet.above()).isAir();
    }
 
    private static void setTail(ServerPlayer p, boolean value) {
@@ -3892,7 +3893,7 @@ public final class Gulag {
          p.getInventory().setItem(8, ItemStack.EMPTY);
       }
 
-      p.sendOverlayMessage(Component.literal(value ? "§a¡Tenés la cola! Sumás puntos mientras la conserves." : "§e¡Te robaron la cola!"));
+      P.sendOverlayMessage(p, Component.literal(value ? "§a¡Tenés la cola! Sumás puntos mientras la conserves." : "§e¡Te robaron la cola!"));
    }
 
    public static boolean stealTail(ServerPlayer attacker, ServerPlayer victim) {
@@ -4018,7 +4019,7 @@ public final class Gulag {
          taunts.put(p.getUUID(), now + 300L);
          p.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0, false, false));
          addPoints(p, 30);
-         p.sendOverlayMessage(Component.literal("+30 puntos · visible durante 4 segundos"));
+         P.sendOverlayMessage(p, Component.literal("+30 puntos · visible durante 4 segundos"));
          save();
          return true;
       } else {
@@ -4497,7 +4498,7 @@ public final class Gulag {
                                     teleport(p, s.getLevel(DIMENSION), anchor);
                                  }
                               } else if (phase == Gulag.Phase.PILLARS) {
-                                 if (pillarsRound != null && !pillarsRound.started(System.nanoTime()) && p.connection.hasClientLoaded()) {
+                                 if (pillarsRound != null && !pillarsRound.started(System.nanoTime()) && P.hasClientLoaded(p.connection)) {
                                     Vec3 start = (Vec3)floorStarts.get(p.getUUID());
                                     if (start != null && p.position().distanceToSqr(start) > 0.04) {
                                        teleport(p, s.getLevel(DIMENSION), start);
@@ -4510,14 +4511,14 @@ public final class Gulag {
                               } else if (phase == Gulag.Phase.FOUNDRY) {
                                  if (foundry != null
                                     && foundry.stage == ar.hombrosafio.gulag.GulagFoundryRound.Stage.COUNTDOWN
-                                    && p.connection.hasClientLoaded()) {
+                                    && P.hasClientLoaded(p.connection)) {
                                     Vec3 start = (Vec3)floorStarts.get(p.getUUID());
                                     if (start != null && p.position().distanceToSqr(start) > 0.04) {
                                        teleport(p, s.getLevel(DIMENSION), start);
                                     }
                                  }
                               } else if (phase == Gulag.Phase.POTATO) {
-                                 if (potato != null && potato.wave == 0 && p.connection.hasClientLoaded()) {
+                                 if (potato != null && potato.wave == 0 && P.hasClientLoaded(p.connection)) {
                                     Vec3 start = (Vec3)floorStarts.get(p.getUUID());
                                     if (start != null && p.position().distanceToSqr(start) > 0.04) {
                                        teleport(p, s.getLevel(DIMENSION), start);
@@ -4539,7 +4540,7 @@ public final class Gulag {
                                  double dz = p.getZ() - arena.z;
                                  if (phase == Gulag.Phase.TAILS
                                     ? GulagTailArena.contains(p.position())
-                                    : !(dx * dx + dz * dz > arena.radius * arena.radius) && !(p.getY() < s.getLevel(DIMENSION).getMinY() + 2)) {
+                                    : !(dx * dx + dz * dz > arena.radius * arena.radius) && !P.getMinY((p.getY() < s.getLevel(DIMENSION)) + 2)) {
                                     if (p.onGround()) {
                                        lastSafe.put(p.getUUID(), p.position());
                                     }
@@ -5011,4 +5012,4 @@ public final class Gulag {
       LONG_RACE,
       DEATHMATCH;
    }
-}
+}P.isSolidRender(P.setSelectedSlot(P.getRespawnData(P.setSelectedSlot(P.getSelectedSlot(

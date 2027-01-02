@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.Permissions;
 import ar.hombrosafio.auth.AuthManager;
 import ar.hombrosafio.coliseo.MapacheBoss;
 import ar.hombrosafio.config.Feature;
@@ -18,7 +20,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.Enemy;
@@ -37,12 +38,12 @@ public final class SpawnProtection {
       if (player instanceof ServerPlayer sp && !AuthManager.getInstance().isAuthenticated(sp)) {
          return false;
       } else {
-         if (player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
+         if (P.permissions(player).hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
             return true;
          }
 
          MinecraftServer srv = player.level().getServer();
-         return srv != null && srv.getPlayerList().isOp(player.nameAndId());
+         return srv != null && srv.getPlayerList().isOp(P.nameAndId(player));
       }
    }
 
@@ -65,7 +66,7 @@ public final class SpawnProtection {
             }
          }
 
-         BlockPos spawn = level.getRespawnData().pos();
+         BlockPos spawn = P.getRespawnData(level).pos();
          int dx = Math.abs(pos.getX() - spawn.getX());
          int dz = Math.abs(pos.getZ() - spawn.getZ());
          return Math.max(dx, dz) <= radius;
@@ -75,7 +76,7 @@ public final class SpawnProtection {
    }
 
    public static boolean isPvpAllowed(Level level) {
-      return level instanceof ServerLevel sl ? sl.isPvpAllowed() : true;
+      return level instanceof ServerLevel sl ? P.isPvpAllowed(sl) : true;
    }
 
    public static boolean isSpawnStorage(BlockState state) {

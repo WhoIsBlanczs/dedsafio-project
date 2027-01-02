@@ -1,5 +1,7 @@
 package ar.hombrosafio.jurasico;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.HombrosafioCommandAccess;
 import ar.hombrosafio.ModeratorAccess;
 import ar.hombrosafio.jurasico.JurassicZiggurat.Site;
@@ -13,7 +15,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
@@ -50,7 +51,7 @@ public final class JurassicCommands {
 
                                                                   int top = JurassicEntrance.surfaceY(l, x, z);
                                                                   int bottom = JurassicEntrance.bottomY(l);
-                                                                  player.teleportTo(l, x + 22.5, top + 3, z + 0.5, Set.of(), 90.0F, 0.0F, true);
+                                                                  P.teleportTo(player, l, x + 22.5, top + 3, z + 0.5, Set.of(), 90.0F, 0.0F, true);
                                                                   JurassicEntrance.carve(l, new BlockPos(x, bottom, z), top);
                                                                   ((CommandSourceStack)c.getSource())
                                                                      .sendSuccess(
@@ -89,7 +90,7 @@ public final class JurassicCommands {
                                                                            + " "
                                                                            + p.getZ()
                                                                            + " en "
-                                                                           + l.dimension().identifier()
+                                                                           + l.dimension().location()
                                                                      ),
                                                                      false
                                                                   );
@@ -126,7 +127,7 @@ public final class JurassicCommands {
                                                                         + " "
                                                                         + s.z()
                                                                         + " en "
-                                                                        + l.dimension().identifier()
+                                                                        + l.dimension().location()
                                                                   ),
                                                                   false
                                                                );

@@ -28,7 +28,7 @@ public final class MapacheCutscene {
    }
 
    public static void register() {
-      PayloadTypeRegistry.clientboundPlay().register(MapacheCutscene.Payload.TYPE, MapacheCutscene.Payload.CODEC);
+      PayloadTypeRegistry.playS2C().register(MapacheCutscene.Payload.TYPE, MapacheCutscene.Payload.CODEC);
       ServerLivingEntityEvents.ALLOW_DAMAGE.register((AllowDamage)(entity, source, amount) -> !(entity instanceof ServerPlayer p && watching(p)));
       ServerLifecycleEvents.SERVER_STOPPED.register((ServerStopped)s -> {
          watching.clear();

@@ -1,5 +1,6 @@
 package ar.hombrosafio.auction;
 
+import ar.hombrosafio.compat.P;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,7 +22,7 @@ public final class AuctionPriceMenu extends AbstractContainerMenu {
       super(AuctionHouse.PRICE_MENU, id);
       this.owner = inventory.player;
       this.level = this.owner.level();
-      this.slot = inventory.getSelectedSlot();
+      this.slot = P.getSelectedSlot(inventory);
       this.opening = opening;
    }
 
@@ -34,7 +35,7 @@ public final class AuctionPriceMenu extends AbstractContainerMenu {
          && this.owner == player
          && this.owner.level() == this.level
          && this.owner.containerMenu == this
-         && this.owner.getInventory().getSelectedSlot() == this.slot
+         && this.owner.getInventory()) == this.slot
          && ItemStack.matches(this.owner.getMainHandItem(), this.opening.item())
          && !(this.owner instanceof ServerPlayer p && !AuctionHouse.eligible(p));
    }
@@ -92,4 +93,4 @@ public final class AuctionPriceMenu extends AbstractContainerMenu {
          item = item.copy();
       }
    }
-}
+}P.getSelectedSlot(

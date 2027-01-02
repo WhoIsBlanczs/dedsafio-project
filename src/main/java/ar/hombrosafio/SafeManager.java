@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import ar.hombrosafio.Hombrosafio.PlayerState;
 import ar.hombrosafio.auction.AdminAuctions;
 import ar.hombrosafio.auction.AuctionMoney;
@@ -42,7 +44,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Display.BlockDisplay;
 import net.minecraft.world.entity.player.Player;
@@ -111,12 +112,12 @@ public final class SafeManager {
             BuiltInRegistries.ITEM, atmItem, new BlockItem(PERSONAL_SAFE_BLOCK, new net.minecraft.world.item.Item.Properties())
          );
          PERSONAL_MENU_TYPE = (MenuType<SafeMenu>)Registry.register(BuiltInRegistries.MENU, atmMenu, new MenuType(SafeMenu::personal, FeatureFlagSet.of()));
-         PayloadTypeRegistry.clientboundPlay().register(SafeViewPayload.TYPE, SafeViewPayload.CODEC);
+         PayloadTypeRegistry.playS2C().register(SafeViewPayload.TYPE, SafeViewPayload.CODEC);
          ServerLifecycleEvents.SERVER_STARTING.register((ServerStarting)server -> TEAM_CONTAINERS.clear());
          ServerLifecycleEvents.SERVER_STOPPED.register((ServerStopped)server -> TEAM_CONTAINERS.clear());
-         PayloadTypeRegistry.clientboundPlay().register(SafeBalancePayload.TYPE, SafeBalancePayload.CODEC);
-         PayloadTypeRegistry.clientboundPlay().register(OpenSafePayload.TYPE, OpenSafePayload.CODEC);
-         PayloadTypeRegistry.serverboundPlay().register(SafeActionPayload.TYPE, SafeActionPayload.CODEC);
+         PayloadTypeRegistry.playS2C().register(SafeBalancePayload.TYPE, SafeBalancePayload.CODEC);
+         PayloadTypeRegistry.playS2C().register(OpenSafePayload.TYPE, OpenSafePayload.CODEC);
+         PayloadTypeRegistry.playC2S().register(SafeActionPayload.TYPE, SafeActionPayload.CODEC);
          ServerPlayNetworking.registerGlobalReceiver(SafeActionPayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
             if (AuthManager.getInstance().isAuthenticated(player)) {
@@ -136,7 +137,7 @@ public final class SafeManager {
 
    public static void ensureDisplay(ServerLevel level, BlockPos origin, Direction facing) {
       String tag = displayTag(origin);
-      List<BlockDisplay> existing = level.getEntitiesOfClass(BlockDisplay.class, new AABB(origin).inflate(6.0), e -> e.entityTags().contains(tag));
+      List<BlockDisplay> existing = level.getEntitiesOfClass(BlockDisplay.class, new AABB(origin).inflate(6.0), e -> P.entityTags(e).contains(tag));
       if (existing.isEmpty()) {
          BlockDisplay display = (BlockDisplay)EntityType.BLOCK_DISPLAY.create(level, EntitySpawnReason.COMMAND);
          if (display != null) {
@@ -153,7 +154,7 @@ public final class SafeManager {
 
    public static void removeDisplay(ServerLevel level, BlockPos origin) {
       String tag = displayTag(origin);
-      level.getEntitiesOfClass(BlockDisplay.class, new AABB(origin).inflate(6.0), e -> e.entityTags().contains(tag)).forEach(Entity::discard);
+      level.getEntitiesOfClass(BlockDisplay.class, new AABB(origin).inflate(6.0), e -> P.entityTags(e).contains(tag)).forEach(Entity::discard);
    }
 
    public static void openSafe(ServerPlayer player) {
@@ -163,7 +164,7 @@ public final class SafeManager {
    public static void openTeamSafe(ServerPlayer player, BlockPos anchor) {
       Team team = TeamManager.getInstance().getTeamByPlayer(player.getUUID());
       if (team == null) {
-         player.sendOverlayMessage(Component.literal("Necesitás un equipo para usar esta safe."));
+         P.sendOverlayMessage(player, Component.literal("Necesitás un equipo para usar esta safe."));
       } else {
          open(player, new SafeManager.Account(team, null), anchor);
       }
@@ -281,7 +282,7 @@ public final class SafeManager {
                   if (changed) {
                      feedback(player, "deposit".equals(payload.action()) ? "Fichas depositadas." : "Fichas retiradas.", "deposit".equals(payload.action()));
                   } else {
-                     player.sendOverlayMessage(Component.literal("No se pudo completar: revisá el saldo, las fichas y el espacio libre."));
+                     P.sendOverlayMessage(player, Component.literal("No se pudo completar: revisá el saldo, las fichas y el espacio libre."));
                   }
 
                   return;
@@ -303,7 +304,7 @@ public final class SafeManager {
          Item item = Casino.chip(tier);
          int have = 0;
 
-         for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
+         for P.getNonEquipmentItems((ItemStack stack : player.getInventory())) {
             if (stack.is(item)) {
                have += stack.getCount();
             }
@@ -323,7 +324,7 @@ public final class SafeManager {
 
          int left = take;
 
-         for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
+         for P.getNonEquipmentItems((ItemStack stack : player.getInventory())) {
             if (stack.is(item) && left > 0) {
                int n = Math.min(left, stack.getCount());
                stack.shrink(n);
@@ -353,7 +354,7 @@ public final class SafeManager {
          ItemStack prototype = new ItemStack(Casino.chip(tier));
          int capacity = 0;
 
-         for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
+         for P.getNonEquipmentItems((ItemStack stack : player.getInventory())) {
             if (stack.isEmpty()) {
                capacity += prototype.getMaxStackSize();
             } else if (ItemStack.isSameItemSameComponents(stack, prototype)) {
@@ -370,13 +371,13 @@ public final class SafeManager {
                BigInteger available = session.account.funds().value().subtract(BigInteger.valueOf(reserved)).max(BigInteger.ZERO);
                give = available.divide(BigInteger.valueOf(tier.value)).min(BigInteger.valueOf(wanted)).intValueExact();
                if (give == 0 && reserved > 0L) {
-                  player.sendOverlayMessage(Component.literal("Tenés " + AuctionMoney.format(reserved) + " reservadas por tu puja en la subasta."));
+                  P.sendOverlayMessage(player, Component.literal("Tenés " + AuctionMoney.format(reserved) + " reservadas por tu puja en la subasta."));
                }
             } else {
                give = session.account.funds().available(tier.value, wanted);
             }
          } catch (IllegalStateException e) {
-            player.sendOverlayMessage(Component.literal("Cajero pausado: no se pudo verificar la reserva de la subasta."));
+            P.sendOverlayMessage(player, Component.literal("Cajero pausado: no se pudo verificar la reserva de la subasta."));
             return false;
          }
 
@@ -449,7 +450,7 @@ public final class SafeManager {
          player.level().playSound(null, player.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.7F, 1.2F);
       }
 
-      player.sendOverlayMessage(Component.literal(message));
+      P.sendOverlayMessage(player, Component.literal(message));
    }
 
    static final class Account {
@@ -512,7 +513,7 @@ public final class SafeManager {
       Session(ServerPlayer player, SafeManager.Account account, BlockPos anchor) {
          this.player = player;
          this.account = account;
-         this.level = player.level();
+         this.level = player.level());
          this.anchor = anchor == null ? null : anchor.immutable();
       }
 
@@ -566,4 +567,4 @@ public final class SafeManager {
          }
       }
    }
-}
+}((net.minecraft.server.level.ServerLevel)

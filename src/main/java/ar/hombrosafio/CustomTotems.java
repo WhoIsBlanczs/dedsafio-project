@@ -1,5 +1,7 @@
 package ar.hombrosafio;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.TooltipDisplay;
 import ar.hombrosafio.config.Feature;
 import java.util.List;
 import java.util.function.Consumer;
@@ -38,7 +40,6 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.component.DeathProtection;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.item.component.TooltipDisplay;
 
 public final class CustomTotems {
    public static Item HIERON_GOLLEM;
@@ -59,7 +60,7 @@ public final class CustomTotems {
       GLEBANOIDE = registerItem("totem_glebanoide");
       LIMBO = registerItem("totem_limbo");
       YUNQUE = registerItem("totem_yunque");
-      PayloadTypeRegistry.clientboundPlay().register(TotemActivationPayload.TYPE, TotemActivationPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(TotemActivationPayload.TYPE, TotemActivationPayload.CODEC);
       ServerTickEvents.END_SERVER_TICK.register((EndTick)server -> server.getPlayerList().getPlayers().forEach(CustomTotems::tickPassives));
       ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register((ModifyEntries)output -> items().forEach(output::accept));
       CreativeModeTabEvents.MODIFY_OUTPUT_ALL.register((ModifyOutputAll)(tab, output) -> {
@@ -135,7 +136,7 @@ public final class CustomTotems {
    }
 
    public static ItemStack inventoryEon(Player player) {
-      for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
+      for P.getNonEquipmentItems((ItemStack stack : player.getInventory())) {
          if (stack.is(EON) && stack.has(DataComponents.DEATH_PROTECTION)) {
             return stack;
          }

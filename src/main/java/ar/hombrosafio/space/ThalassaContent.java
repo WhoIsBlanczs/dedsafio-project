@@ -1,5 +1,8 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.P;
+import net.minecraft.world.entity.monster.Drowned;
+import ar.hombrosafio.compat.EntitySpawnReason;
 import java.util.List;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.ModifyEntries;
@@ -24,12 +27,10 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Guardian;
-import net.minecraft.world.entity.monster.zombie.Drowned;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -113,7 +114,7 @@ public final class ThalassaContent {
       ItemStack tank = OxygenTanks.worn(p);
       if (!tank.isEmpty() && OxygenTanks.oxygen(tank) > 0) {
          tank.setDamageValue(Math.min(tank.getMaxDamage(), tank.getDamageValue() + 300));
-         p.sendOverlayMessage(Component.literal("¡Te pincharon el tanque! −" + OxygenTanks.seconds(300) + " s de oxígeno").withStyle(ChatFormatting.RED));
+         P.sendOverlayMessage(p, Component.literal("¡Te pincharon el tanque! −" + OxygenTanks.seconds(300) + " s de oxígeno").withStyle(ChatFormatting.RED));
          p.level().playSound(null, p.blockPosition(), SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_INSIDE, SoundSource.PLAYERS, 0.8F, 1.6F);
       }
    }
@@ -134,7 +135,7 @@ public final class ThalassaContent {
             int total = 0;
 
             for (Entity e : level.getAllEntities()) {
-               if (e.entityTags().contains("thalassa_hunter") && e.isAlive()) {
+               if (P.entityTags(e).contains("thalassa_hunter") && e.isAlive()) {
                   total++;
                }
             }
@@ -144,7 +145,7 @@ public final class ThalassaContent {
                   return;
                }
 
-               int near = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(32.0), m -> m.entityTags().contains("thalassa_hunter")).size();
+               int near = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(32.0), m -> P.entityTags(m).contains("thalassa_hunter")).size();
                if (near < 3 && !(level.getRandom().nextFloat() > 0.45F)) {
                   BlockPos at = spot(level, p);
                   if (at != null) {
@@ -153,7 +154,7 @@ public final class ThalassaContent {
                         ? (Mob)EntityType.GUARDIAN.create(level, EntitySpawnReason.EVENT)
                         : (Mob)EntityType.DROWNED.create(level, EntitySpawnReason.EVENT);
                      if (mob != null) {
-                        mob.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, level.getRandom().nextFloat() * 360.0F, 0.0F);
+                        P.snapTo(mob, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, level.getRandom().nextFloat() * 360.0F, 0.0F);
                         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(at), EntitySpawnReason.EVENT, null);
                         if (!guardian && level.getRandom().nextFloat() < 0.35F) {
                            mob.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.TRIDENT));

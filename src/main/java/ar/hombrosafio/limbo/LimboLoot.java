@@ -1,5 +1,7 @@
 package ar.hombrosafio.limbo;
 
+import ar.hombrosafio.compat.P;
+import ar.hombrosafio.compat.SavedDataType;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.HashMap;
@@ -24,7 +26,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.LootParams.Builder;
@@ -146,7 +147,7 @@ public final class LimboLoot extends ar.hombrosafio.compat.SavedData26 {
       if (l.hasChunkAt(p)) {
          String key = p.getX() + "," + p.getY() + "," + p.getZ();
          if (!this.refills.containsKey(key)) {
-            if (!l.getBlockState(p).isAir() || !l.getBlockState(p.below()).isSolidRender()) {
+            if P.isSolidRender((!l.getBlockState(p).isAir() || !l.getBlockState(p.below()))) {
                return;
             }
 
@@ -156,7 +157,7 @@ public final class LimboLoot extends ar.hombrosafio.compat.SavedData26 {
          }
 
          if (!(l.getBlockEntity(p) instanceof ChestBlockEntity)) {
-            if (!l.getBlockState(p).isAir() || !l.getBlockState(p.below()).isSolidRender()) {
+            if P.isSolidRender((!l.getBlockState(p).isAir() || !l.getBlockState(p.below()))) {
                return;
             }
 

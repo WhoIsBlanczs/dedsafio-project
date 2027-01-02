@@ -1,5 +1,6 @@
 package ar.hombrosafio.space;
 
+import ar.hombrosafio.compat.P;
 import com.github.quiltservertools.ledger.actions.AbstractActionType;
 import com.github.quiltservertools.ledger.api.LedgerApi;
 import com.github.quiltservertools.ledger.registry.ActionRegistry;
@@ -54,7 +55,7 @@ public final class ShipAudit {
       row.put("ship_uuid", ship.getUUID().toString());
       row.put("owner", ship.ownerLabel());
       row.put("owner_uuid", ship.owner == null ? "" : ship.owner.toString());
-      row.put("dimension", ship.level().dimension().identifier().toString());
+      row.put("dimension", ship.level().dimension().location().toString());
       row.put("x", ship.getX());
       row.put("y", ship.getY());
       row.put("z", ship.getZ());
@@ -110,9 +111,9 @@ public final class ShipAudit {
       static void log(ServerPlayer p, Spaceship ship, String event) throws ReflectiveOperationException {
          ShipAudit.Action action = event.equals("place") ? new ShipAudit.Placed() : new ShipAudit.PickedUp();
          action.setPos(ship.blockPosition());
-         action.setWorld(ship.level().dimension().identifier());
+         action.setWorld(ship.level().dimension().location());
          action.setObjectIdentifier(Spaceflight.id("spaceship"));
-         action.setSourceProfile(p.nameAndId());
+         action.setSourceProfile(P.nameAndId(p));
          action.setSourceName(p.getName().getString());
          action.setExtraData("Nave de " + ship.ownerLabel() + " | " + ship.getUUID());
          Object api = Class.forName("com.github.quiltservertools.ledger.Ledger").getMethod("getApi", new Class[0]).invoke(null, new Object[0]);
