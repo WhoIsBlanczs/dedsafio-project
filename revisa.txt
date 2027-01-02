@@ -1,0 +1,733 @@
+ar.hombrosafio.BonfireScreen reply 1
+ar.hombrosafio.Cambista$CambistaMerchant stillValid 1
+ar.hombrosafio.CasinoExchange$ExchangeMerchant stillValid 1
+ar.hombrosafio.ClimbingNavigation pressing 0
+ar.hombrosafio.ClimbingNavigation gripping 0
+ar.hombrosafio.CompressorEntity matches 1
+ar.hombrosafio.CompressorEntity result 1
+ar.hombrosafio.CompressorEntity candidate 0
+ar.hombrosafio.CompressorEntity status 0
+ar.hombrosafio.CompressorEntity owner 1
+ar.hombrosafio.CompressorEntity accepts 1
+ar.hombrosafio.CompressorEntity protect 1
+ar.hombrosafio.CompressorEntity outputRoom 0
+ar.hombrosafio.CompressorEntity outputRoom 1
+ar.hombrosafio.CompressorEntity amberNeeded 0
+ar.hombrosafio.CompressorEntity hasInput 0
+ar.hombrosafio.CompressorEntity hasFuel 0
+ar.hombrosafio.CompressorEntity displayRecipe 0
+ar.hombrosafio.CompressorEntity crystals 0
+ar.hombrosafio.CompressorEntity unprotect 0
+ar.hombrosafio.CompressorMenu status 0
+ar.hombrosafio.CompressorMenu owner 0
+ar.hombrosafio.CompressorMenu duration 0
+ar.hombrosafio.CompressorMenu batch 0
+ar.hombrosafio.CompressorMenu preview 0
+ar.hombrosafio.CompressorMenu required 0
+ar.hombrosafio.CompressorMenu processed 0
+ar.hombrosafio.CompressorMenu progress 0
+ar.hombrosafio.CompressorMenu locked 0
+ar.hombrosafio.CompressorMenu amberUsed 0
+ar.hombrosafio.CompressorMenu unitProgress 1
+ar.hombrosafio.CompressorMenu amberCost 0
+ar.hombrosafio.CompressorRecipe matches 2
+ar.hombrosafio.CompressorRecipe result 0
+ar.hombrosafio.CompressorRecipe input 0
+ar.hombrosafio.CompressorRecipe inputCount 0
+ar.hombrosafio.CompressorRecipe amberCost 0
+ar.hombrosafio.CompressorRecipe durationTicks 0
+ar.hombrosafio.CompressorScreen showsProductPreview 0
+ar.hombrosafio.DeathVoteMenu value 1
+ar.hombrosafio.DisasterBombMenu remaining 0
+ar.hombrosafio.DisasterBombMenu color 1
+ar.hombrosafio.DisasterBombMenu number 0
+ar.hombrosafio.DisasterBombMenu completed 0
+ar.hombrosafio.DisasterBombMenu selected 0
+ar.hombrosafio.DormantMerchantBlock placeFigure 4
+ar.hombrosafio.DormantMerchantBlock affectNeighborsAfterRemoval 4
+ar.hombrosafio.DormantMerchantBlockEntity collectedItem 0
+ar.hombrosafio.DormantMerchantBlockEntity storeFigure 1
+ar.hombrosafio.DormantMerchantEntity pushFromExplosion 1
+!! ar.hombrosafio.DormantMerchantItem$1 java.lang.VerifyError: Bad return type
+Exception Details:
+  Location:
+    ar/hombrosafio/DormantMerchantItem$1.getGeoItemRenderer()Lnet/minecraft/client/renderer/BlockEntityWithoutLevelRenderer; @29: areturn
+  Reason:
+    Type 'software/bernie/geckolib/renderer/GeoItemRenderer' (current frame, stack[0]) is not assignable to 'net/minecraft/client/renderer/BlockEntityWithoutLevelRenderer' (from method signature)
+  Current Frame:
+    bci: @29
+    flags: { }
+    locals: { 'ar/hombrosafio/DormantMerchantItem$1' }
+    stack: { 'software/bernie/geckolib/renderer/GeoItemRenderer' }
+  Bytecode:
+    0000000: 2ab4 0007 c700 152a bb00 0d59 bb00 0f59
+    0000010: b700 11b7 0012 b500 072a b400 07b0     
+  Stackmap Table:
+    same_frame(@25)
+
+ar.hombrosafio.EnderBagItem use26 3
+ar.hombrosafio.FogatasPayload$1 decode 1
+ar.hombrosafio.FogatasPayload$1 encode 2
+ar.hombrosafio.Generador seed 0
+ar.hombrosafio.Generador conSemilla 1
+ar.hombrosafio.GreenMerchantEntity shutdown 1
+ar.hombrosafio.GreenMerchantEntity kind 0
+ar.hombrosafio.GreenMerchantEntity setOwner 1
+ar.hombrosafio.GreenMerchantEntity ownerName 0
+ar.hombrosafio.GreenMerchantEntity stillValid 1
+ar.hombrosafio.GreenMerchantEntity isOwner 1
+ar.hombrosafio.GreenMerchantEntity collectedItem 0
+ar.hombrosafio.GreenMerchantEntity ownerId 0
+ar.hombrosafio.GreenMerchantEntity initializeFromItem 2
+ar.hombrosafio.GreenMerchantEntity restart 1
+ar.hombrosafio.GreenMerchantEntity$1 getDisplayName 0
+ar.hombrosafio.GreenMerchantEntity$1 getScreenOpeningData 1
+ar.hombrosafio.GreenMerchantEntity$1 createMenu 3
+ar.hombrosafio.Hombrosafio sanctuaryData 0
+ar.hombrosafio.Hombrosafio startRevival 3
+ar.hombrosafio.Hombrosafio bonfireView 3
+ar.hombrosafio.Hombrosafio limboReceiptUsed 1
+ar.hombrosafio.Hombrosafio getPlayerState 1
+ar.hombrosafio.Hombrosafio handleSanctuaryAction 2
+ar.hombrosafio.Hombrosafio setPersonalSoul 2
+ar.hombrosafio.Hombrosafio recoverLimboSoul 3
+ar.hombrosafio.Hombrosafio recordRedDisconnectDeath 1
+ar.hombrosafio.Hombrosafio allPlayerStates 0
+ar.hombrosafio.Hombrosafio settleAuctionAccounts 3
+ar.hombrosafio.Hombrosafio auctionBankTransactionSaved 2
+ar.hombrosafio.Hombrosafio getSanctuary 0
+ar.hombrosafio.Hombrosafio reviveFromGulag 1
+ar.hombrosafio.Hombrosafio savedPlayerNames 1
+ar.hombrosafio.Hombrosafio findPlayerState 1
+ar.hombrosafio.Hombrosafio persist 0
+!! ar.hombrosafio.MagicArmorItem$1 java.lang.VerifyError: Bad type on operand stack
+Exception Details:
+  Location:
+    ar/hombrosafio/MagicArmorItem$1.getGeoArmorRenderer(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/client/model/HumanoidModel;)Lnet/minecraft/client/model/HumanoidModel; @22: putfield
+  Reason:
+    Type 'ar/hombrosafio/MagicArmorRenderer' (current frame, stack[1]) is not assignable to 'net/minecraft/client/model/HumanoidModel'
+  Current Frame:
+    bci: @22
+    flags: { }
+    locals: { 'ar/hombrosafio/MagicArmorItem$1', 'net/minecraft/world/entity/LivingEntity', 'net/minecraft/world/item/ItemStack', 'net/minecraft/world/entity/EquipmentSlot', 'net/minecraft/client/model/HumanoidModel' }
+    stack: { 'ar/hombrosafio/MagicArmorItem$1', 'ar/hombrosafio/MagicArmorRenderer' }
+  Bytecode:
+    0000000: 2ab4 000d c700 152a bb00 1159 2ab4 0001
+    0000010: b400 13b7 0019 b500 0d2a b400 0db0     
+  Stackmap Table:
+    same_frame(@25)
+
+ar.hombrosafio.MagicArmorRenderer$ArmorModel getAnimationResource 1
+ar.hombrosafio.ManagedMerchantMenu kind 0
+ar.hombrosafio.ManagedMerchantMenu managementVisible 0
+ar.hombrosafio.ManagedMerchantMenu merchant 0
+ar.hombrosafio.MerchantWorkshopPiece merchantCount 0
+ar.hombrosafio.MeteorClient$MeteorRenderer submit 4
+ar.hombrosafio.MeteorClient$MeteorRenderer extractRenderState 3
+ar.hombrosafio.MeteorClient$MeteorRenderer getBoundingBoxForCulling 2
+ar.hombrosafio.MeteorEntity target 0
+ar.hombrosafio.MeteorEntity start 0
+ar.hombrosafio.MeteorEntity seed 0
+ar.hombrosafio.MeteorEntity flightDirection 0
+ar.hombrosafio.MeteorEntity flightProgress 1
+ar.hombrosafio.MeteorEntity meteorSize 0
+ar.hombrosafio.MeteorEntity impactAge 0
+ar.hombrosafio.MeteorEntity flightTicks 0
+ar.hombrosafio.MeteorEntity forceImpactForTest 0
+ar.hombrosafio.ModerationIsland$Data contains 1
+ar.hombrosafio.ModerationIsland$Data width 0
+ar.hombrosafio.ModerationIsland$Data active 0
+ar.hombrosafio.ModerationIsland$Data ready 0
+ar.hombrosafio.ModerationTools$EditingMenu ledgerChest 0
+ar.hombrosafio.PersonalSafeBlock affectNeighborsAfterRemoval 4
+ar.hombrosafio.PinChestEntity matches 1
+ar.hombrosafio.PinChestEntity initialize 7
+ar.hombrosafio.PinChestEntity owner 0
+ar.hombrosafio.PinChestEntity trapped 0
+ar.hombrosafio.PinChestEntity trapped 1
+ar.hombrosafio.PinChestEntity legacyPin 0
+ar.hombrosafio.PinChestEntity markFourDigits 0
+ar.hombrosafio.PinChestEntity openness 1
+ar.hombrosafio.PinChestEntity viewerCount 0
+ar.hombrosafio.PinChestEntity startViewing 1
+ar.hombrosafio.PinChestEntity stopViewing 1
+ar.hombrosafio.PinChestEntity storedName 0
+ar.hombrosafio.PinChestEntity putItem 2
+ar.hombrosafio.PinChestEntity waitTicks 1
+ar.hombrosafio.PinChestEntity recordFailure 1
+ar.hombrosafio.PinChestEntity resetFailures 0
+ar.hombrosafio.PinChestEntity storedItem 1
+ar.hombrosafio.PinChestEntity removeItem 2
+ar.hombrosafio.PinChestEntity partner 0
+ar.hombrosafio.PinChestEntity takeItem 1
+ar.hombrosafio.PinChestEntity vault 0
+ar.hombrosafio.PinChestMenu canUnprotect 0
+ar.hombrosafio.PinChestRenderer submit 4
+ar.hombrosafio.PinChestRenderer shouldRenderOffScreen 0
+ar.hombrosafio.PinChestRenderer extractRenderState 5
+ar.hombrosafio.PrimitiveBagItem use26 3
+ar.hombrosafio.PrimitiveBagMenu rows 0
+ar.hombrosafio.PrimitiveBags$1 getDisplayName 0
+ar.hombrosafio.PrimitiveBags$1 getScreenOpeningData 1
+ar.hombrosafio.PrimitiveBags$1 createMenu 3
+ar.hombrosafio.RefugeGateEntity closed 0
+ar.hombrosafio.RefugeGateEntity closure 1
+ar.hombrosafio.RefugeGateEntity setClosed 2
+ar.hombrosafio.RefugeGateEntity yaw 0
+ar.hombrosafio.RefugeGateEntity yaw 1
+ar.hombrosafio.RefugeGateRenderer submit 4
+ar.hombrosafio.RefugeGateRenderer shouldRenderOffScreen 0
+ar.hombrosafio.RefugeGateRenderer extractRenderState 5
+ar.hombrosafio.RitualClient$RitualAvatarModel dibuja 7
+ar.hombrosafio.RouletteNoticeScreen update 1
+ar.hombrosafio.RouletteNotices$Data find 1
+ar.hombrosafio.RouletteNotices$Data notices 0
+ar.hombrosafio.SafeBlock affectNeighborsAfterRemoval 4
+ar.hombrosafio.SafeMenu view 0
+ar.hombrosafio.SafeMenu receive 1
+ar.hombrosafio.SafeMenu isTeamSafe 0
+ar.hombrosafio.SafeMenu canEdit 0
+ar.hombrosafio.SafeMenu safeSlotCount 0
+ar.hombrosafio.SafeMenu inventoryY 0
+ar.hombrosafio.SlotMachineBlock affectNeighborsAfterRemoval 4
+ar.hombrosafio.SlotMachineEntity start 1
+ar.hombrosafio.SlotMachineEntity symbol 1
+ar.hombrosafio.SlotMachineEntity animationTicks 1
+ar.hombrosafio.SlotMachineEntity cullBox 0
+ar.hombrosafio.SlotMachineEntity restoreSymbols 1
+ar.hombrosafio.SlotMachineEntity settle 0
+ar.hombrosafio.SlotMachineRenderer submit 4
+ar.hombrosafio.SlotMachineRenderer shouldRenderOffScreen 0
+ar.hombrosafio.SlotMachineRenderer extractRenderState 5
+!! ar.hombrosafio.SulfurArmorItem$1 java.lang.VerifyError: Bad type on operand stack
+Exception Details:
+  Location:
+    ar/hombrosafio/SulfurArmorItem$1.getGeoArmorRenderer(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/client/model/HumanoidModel;)Lnet/minecraft/client/model/HumanoidModel; @22: putfield
+  Reason:
+    Type 'ar/hombrosafio/SulfurArmorRenderer' (current frame, stack[1]) is not assignable to 'net/minecraft/client/model/HumanoidModel'
+  Current Frame:
+    bci: @22
+    flags: { }
+    locals: { 'ar/hombrosafio/SulfurArmorItem$1', 'net/minecraft/world/entity/LivingEntity', 'net/minecraft/world/item/ItemStack', 'net/minecraft/world/entity/EquipmentSlot', 'net/minecraft/client/model/HumanoidModel' }
+    stack: { 'ar/hombrosafio/SulfurArmorItem$1', 'ar/hombrosafio/SulfurArmorRenderer' }
+  Bytecode:
+    0000000: 2ab4 000d c700 152a bb00 1159 2ab4 0001
+    0000010: b400 13b7 0019 b500 0d2a b400 0db0     
+  Stackmap Table:
+    same_frame(@25)
+
+ar.hombrosafio.SulfurArmorRenderer getSegmentsForSlot 2
+ar.hombrosafio.SulfurArmorRenderer$ArmorModel getAnimationResource 1
+ar.hombrosafio.TallPedestalBlock affectNeighborsAfterRemoval 4
+ar.hombrosafio.TallPedestalBlock ensureUpper 2
+ar.hombrosafio.TallPedestalBlock pedestalRemoved 2
+ar.hombrosafio.TornadoClient$TornadoRenderer submit 4
+ar.hombrosafio.TornadoClient$TornadoRenderer extractRenderState 3
+ar.hombrosafio.TornadoClient$TornadoRenderer getBoundingBoxForCulling 2
+ar.hombrosafio.TornadoEntity seed 0
+ar.hombrosafio.TornadoEntity tornadoScale 0
+ar.hombrosafio.TornadoEntity intensity 0
+ar.hombrosafio.TornadoEntity markManual 0
+ar.hombrosafio.TornadoEntity isManual 0
+ar.hombrosafio.TornadoEntity setFullIntensityForTest 0
+ar.hombrosafio.WoodUi$WoodButton icon 1
+ar.hombrosafio.auction.AuctionHouse$1 getDisplayName 0
+ar.hombrosafio.auction.AuctionHouse$1 getScreenOpeningData 1
+ar.hombrosafio.auction.AuctionHouse$1 createMenu 3
+ar.hombrosafio.auction.AuctionPriceMenu publish 5
+ar.hombrosafio.auction.AuctionPriceMenu opening 0
+ar.hombrosafio.colossus.AmberColossus action 0
+ar.hombrosafio.colossus.AmberColossus valid 1
+ar.hombrosafio.colossus.AmberColossus elapsed 0
+ar.hombrosafio.colossus.AmberColossus cooldown 0
+ar.hombrosafio.colossus.AmberColossus enraged 0
+ar.hombrosafio.colossus.AmberColossus startAttack 2
+ar.hombrosafio.colossus.AmberColossus exposed 0
+ar.hombrosafio.colossus.client.AmberColossusClient$Model getAnimationResource 1
+ar.hombrosafio.colossus.client.AmberColossusClient$Renderer addRenderData 4
+ar.hombrosafio.colossus.client.AmberColossusClient$Renderer$1 getTextureResource 1
+ar.hombrosafio.colossus.client.AmberColossusClient$Renderer$1 getRenderType 2
+ar.hombrosafio.config.AdminConfigMenu snapshot 0
+ar.hombrosafio.config.AdminConfigMenu receive 1
+ar.hombrosafio.config.AdminMenu$1 getDisplayName 0
+ar.hombrosafio.config.AdminMenu$1 getScreenOpeningData 1
+ar.hombrosafio.config.AdminMenu$1 createMenu 3
+ar.hombrosafio.config.client.AdminConfigScreen refreshValues 0
+ar.hombrosafio.config.client.AdminConfigScreen selectTab 1
+ar.hombrosafio.crystal.CrystalClient$GeodeModel setupAnim 1
+ar.hombrosafio.crystal.CrystalClient$GolemModel setupAnim 1
+ar.hombrosafio.crystal.CrystalClient$NautilusModel setupAnim 1
+ar.hombrosafio.crystal.CrystalClient$Renderer scale 2
+ar.hombrosafio.crystal.CrystalClient$Renderer getBlockLightLevel 2
+ar.hombrosafio.crystal.CrystalClient$Renderer getModelTint 1
+ar.hombrosafio.crystal.CrystalClient$Renderer getWhiteOverlayProgress 1
+ar.hombrosafio.crystal.CrystalClient$Renderer extractRenderState 3
+ar.hombrosafio.crystal.CrystalClient$Renderer getTextureLocation 1
+ar.hombrosafio.crystal.CrystalClient$WispModel setupAnim 1
+ar.hombrosafio.crystal.CrystalGiant setup 5
+ar.hombrosafio.crystal.CrystalGiant color 0
+ar.hombrosafio.crystal.CrystalGiant seed 0
+ar.hombrosafio.crystal.CrystalGiant lean 0
+ar.hombrosafio.crystal.CrystalGiant giant 0
+ar.hombrosafio.crystal.CrystalGiantRenderer submit 4
+ar.hombrosafio.crystal.CrystalGiantRenderer extractRenderState 3
+ar.hombrosafio.crystal.CrystalGiantRenderer getBoundingBoxForCulling 2
+ar.hombrosafio.dungeon.client.CryptModels$Archer setupAnim 6
+ar.hombrosafio.dungeon.client.CryptModels$Reptile setupAnim 6
+ar.hombrosafio.dungeon.client.CryptModels$Roach setupAnim 1
+ar.hombrosafio.dungeon.client.DungeonClient$ReptileRenderer getTextureLocation 1
+ar.hombrosafio.gleba.GlebaChest$ChestBlock affectNeighborsAfterRemoval 4
+ar.hombrosafio.gleba.GlebaChest$Entity recheckOpen 0
+ar.hombrosafio.gleba.GlebaDevourer action 0
+ar.hombrosafio.gleba.GlebaDevourer valid 1
+ar.hombrosafio.gleba.GlebaDevourer enraged 0
+ar.hombrosafio.gleba.GlebaDevourer pressEscape 2
+ar.hombrosafio.gleba.GlebaDevourer grabSession 0
+ar.hombrosafio.gleba.GlebaDevourer escapePresses 0
+ar.hombrosafio.gleba.GlebaDevourer releaseGrab 0
+ar.hombrosafio.gleba.GlebaDevourer actionTicks 0
+ar.hombrosafio.gleba.GlebaDevourer heldEntityId 0
+ar.hombrosafio.gleba.GlebaDevourer bloodMarks 0
+ar.hombrosafio.gleba.GlebaDevourer startAttack 2
+ar.hombrosafio.gleba.GlebaDevourerClient$Model setupAnim 1
+ar.hombrosafio.gleba.GlebaDevourerClient$Renderer extractRenderState 3
+ar.hombrosafio.gleba.GlebaDevourerClient$Renderer getTextureLocation 1
+ar.hombrosafio.gleba.GlebaHeadcrab attached 0
+ar.hombrosafio.gleba.GlebaHeadcrab attach 1
+ar.hombrosafio.gleba.GlebaHeadcrab waitForHost 0
+ar.hombrosafio.gleba.GlebaHeadcrab hostEntityId 0
+ar.hombrosafio.gleba.GlebaHeadcrab hostUuid 0
+ar.hombrosafio.gleba.GlebaHeadcrab canBePickedFromInside 0
+ar.hombrosafio.gleba.GlebaMobsClient$1 getTextureLocation 1
+ar.hombrosafio.gleba.GlebaMobsClient$HeadcrabModel setupAnim 1
+ar.hombrosafio.gleba.GlebaMobsClient$HeadcrabRenderer extractRenderState 3
+ar.hombrosafio.gleba.GlebaMobsClient$NautilusModel setupAnim 1
+ar.hombrosafio.gleba.GlebaParasite aquatic 0
+ar.hombrosafio.gleba.GlebaParasite tickVariant 0
+ar.hombrosafio.gleba.GlebaParasite biteTicks 0
+ar.hombrosafio.gleba.GlebaParasite canHunt 1
+ar.hombrosafio.gleba.GlebaParasite flying 0
+ar.hombrosafio.gleba.GlebaParasiteRenderer extractRenderState 3
+ar.hombrosafio.gleba.GlebaParasiteRenderer getTextureLocation 1
+ar.hombrosafio.gleba.GlebaParasiteRenderer$Model setupAnim 1
+ar.hombrosafio.gleba.GlebaResources$Heart use26 3
+ar.hombrosafio.gleba.GlebanoidBagRecipe matches 2
+ar.hombrosafio.gleba.GlebanoidBagRecipe assemble 2
+ar.hombrosafio.gleba.nonato.Nonato$ControlItem use26 3
+ar.hombrosafio.gleba.nonato.NonatoBoss cancel 0
+ar.hombrosafio.gleba.nonato.NonatoBoss prepare 0
+ar.hombrosafio.gleba.nonato.NonatoBoss cleanup 0
+ar.hombrosafio.gleba.nonato.NonatoBoss phase 0
+ar.hombrosafio.gleba.nonato.NonatoBoss participants 0
+ar.hombrosafio.gleba.nonato.NonatoBoss rings 0
+ar.hombrosafio.gleba.nonato.NonatoBoss applyHealth 1
+ar.hombrosafio.gleba.nonato.NonatoBoss setPhase 1
+ar.hombrosafio.gleba.nonato.NonatoBoss perform 1
+ar.hombrosafio.gleba.nonato.NonatoBoss puddles 0
+ar.hombrosafio.gleba.nonato.NonatoBoss invulnerableNow 0
+ar.hombrosafio.gleba.nonato.NonatoBoss ownerTag 0
+ar.hombrosafio.gleba.nonato.NonatoBoss barShownTo 1
+ar.hombrosafio.gleba.nonato.NonatoBoss pushFromExplosion 1
+ar.hombrosafio.gleba.nonato.NonatoClient$Model getAnimationResource 1
+ar.hombrosafio.gleba.nonato.NonatoClient$PlacentaModel getAnimationResource 1
+ar.hombrosafio.gleba.nonato.NonatoClient$Renderer addRenderData 4
+ar.hombrosafio.gleba.nonato.NonatoClient$Renderer$1 getRenderType 1
+ar.hombrosafio.gleba.nonato.NonatoEgg origin 0
+ar.hombrosafio.gleba.nonato.NonatoEgg age 1
+ar.hombrosafio.gleba.nonato.NonatoEggRenderer submit 4
+ar.hombrosafio.gleba.nonato.NonatoEggRenderer extractRenderState 3
+ar.hombrosafio.gleba.nonato.NonatoHazard target 1
+ar.hombrosafio.gleba.nonato.NonatoHazard b 0
+ar.hombrosafio.gleba.nonato.NonatoHazard a 0
+ar.hombrosafio.gleba.nonato.NonatoHazard kind 0
+ar.hombrosafio.gleba.nonato.NonatoHazard mask 0
+ar.hombrosafio.gleba.nonato.NonatoHazard mask 1
+ar.hombrosafio.gleba.nonato.NonatoHazard origin 1
+ar.hombrosafio.gleba.nonato.NonatoHazard origin 0
+ar.hombrosafio.gleba.nonato.NonatoHazard targetId 0
+ar.hombrosafio.gleba.nonato.NonatoHazard fuse 0
+ar.hombrosafio.gleba.nonato.NonatoHazard age 1
+ar.hombrosafio.gleba.nonato.NonatoHazard life 0
+ar.hombrosafio.gleba.nonato.NonatoHazard life 1
+ar.hombrosafio.gleba.nonato.NonatoHazardRenderer submit 4
+ar.hombrosafio.gleba.nonato.NonatoHazardRenderer extractRenderState 3
+ar.hombrosafio.gleba.nonato.NonatoHazardRenderer getBoundingBoxForCulling 2
+ar.hombrosafio.gleba.nonato.NonatoPlacenta bind 1
+ar.hombrosafio.gulag.GulagRaceClient$Renderer submit 4
+ar.hombrosafio.gulag.GulagRaceClient$Renderer extractRenderState 3
+ar.hombrosafio.gulag.GulagRaceShip color 0
+ar.hombrosafio.gulag.GulagRaceShip boost 1
+ar.hombrosafio.gulag.GulagRaceShip boost 0
+ar.hombrosafio.gulag.GulagRaceShip locked 0
+ar.hombrosafio.gulag.GulagRaceShip locked 1
+ar.hombrosafio.handbook.HandbookScreen catalogChanged 0
+ar.hombrosafio.juggernaut.PiglinJuggernaut isCharging 0
+ar.hombrosafio.juggernaut.PiglinJuggernaut attackTicks 0
+ar.hombrosafio.juggernaut.PiglinJuggernaut activeAttack 0
+ar.hombrosafio.juggernaut.PiglinJuggernaut isEnraged 0
+ar.hombrosafio.juggernaut.PiglinJuggernaut triggerEnrage 1
+ar.hombrosafio.juggernaut.PiglinJuggernaut startCharge 1
+ar.hombrosafio.juggernaut.PiglinJuggernaut startCleave 1
+ar.hombrosafio.juggernaut.PiglinJuggernaut startSlam 1
+ar.hombrosafio.juggernaut.PiglinJuggernaut dealCalibratedDamage 3
+ar.hombrosafio.juggernaut.PiglinJuggernaut isBusy 0
+ar.hombrosafio.juggernaut.client.PiglinJuggernautClient$Model getAnimationResource 1
+ar.hombrosafio.juggernaut.client.PiglinJuggernautClient$Renderer addRenderData 4
+ar.hombrosafio.jurasico.CarnivorousQueen cancel 0
+ar.hombrosafio.jurasico.CarnivorousQueen prepare 1
+ar.hombrosafio.jurasico.CarnivorousQueen cleanup 1
+ar.hombrosafio.jurasico.CarnivorousQueen participants 0
+ar.hombrosafio.jurasico.CarnivorousQueen perform 1
+ar.hombrosafio.jurasico.CarnivorousQueen ownerTag 0
+ar.hombrosafio.jurasico.CarnivorousQueen applyFixedHealth 1
+ar.hombrosafio.jurasico.CarnivorousQueen secondPhase 0
+ar.hombrosafio.jurasico.CarnivorousQueen clearBossBar 0
+ar.hombrosafio.jurasico.CarnivorousQueen pushFromExplosion 1
+ar.hombrosafio.jurasico.FruitCropBlock grow 3
+!! ar.hombrosafio.jurasico.JungleArmorItem$1 java.lang.VerifyError: Bad type on operand stack
+Exception Details:
+  Location:
+    ar/hombrosafio/jurasico/JungleArmorItem$1.getGeoArmorRenderer(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/client/model/HumanoidModel;)Lnet/minecraft/client/model/HumanoidModel; @22: putfield
+  Reason:
+    Type 'ar/hombrosafio/jurasico/client/JungleArmorRenderer' (current frame, stack[1]) is not assignable to 'net/minecraft/client/model/HumanoidModel'
+  Current Frame:
+    bci: @22
+    flags: { }
+    locals: { 'ar/hombrosafio/jurasico/JungleArmorItem$1', 'net/minecraft/world/entity/LivingEntity', 'net/minecraft/world/item/ItemStack', 'net/minecraft/world/entity/EquipmentSlot', 'net/minecraft/client/model/HumanoidModel' }
+    stack: { 'ar/hombrosafio/jurasico/JungleArmorItem$1', 'ar/hombrosafio/jurasico/client/JungleArmorRenderer' }
+  Bytecode:
+    0000000: 2ab4 000d c700 152a bb00 1159 2ab4 0001
+    0000010: b400 13b7 0019 b500 0d2a b400 0db0     
+  Stackmap Table:
+    same_frame(@25)
+
+ar.hombrosafio.jurasico.JurassicCreeper jurassicExplosion 1
+ar.hombrosafio.jurasico.JurassicDinosaur species 0
+ar.hombrosafio.jurasico.JurassicDinosaur beginMeleeAttack 1
+ar.hombrosafio.jurasico.JurassicDinosaur isChasing 0
+ar.hombrosafio.jurasico.JurassicProjectile isSpike 0
+ar.hombrosafio.jurasico.JurassicRoot configure 2
+ar.hombrosafio.jurasico.JurassicRoot age 0
+ar.hombrosafio.jurasico.QueenAttacks$ControlItem use26 3
+ar.hombrosafio.jurasico.QueenHazard kind 0
+ar.hombrosafio.jurasico.QueenHazard source 1
+ar.hombrosafio.jurasico.QueenHazard origin 0
+ar.hombrosafio.jurasico.QueenHazard age 0
+ar.hombrosafio.jurasico.QueenRegenerator owner 0
+ar.hombrosafio.jurasico.QueenRegenerator bind 1
+ar.hombrosafio.jurasico.QueenRegenerator healer 0
+ar.hombrosafio.jurasico.client.JungleArmorRenderer getSegmentsForSlot 2
+ar.hombrosafio.jurasico.client.JungleArmorRenderer$ArmorModel getAnimationResource 1
+!! ar.hombrosafio.jurasico.client.JurassicClient java.lang.VerifyError: Bad return type
+Exception Details:
+  Location:
+    ar/hombrosafio/jurasico/client/JurassicClient.lambda$onInitializeClient$1(Ljava/lang/String;Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Lnet/minecraft/client/renderer/entity/EntityRenderer; @9: areturn
+  Reason:
+    Type 'ar/hombrosafio/jurasico/client/JurassicClient$Renderer' (current frame, stack[0]) is not assignable to 'net/minecraft/client/renderer/entity/EntityRenderer' (from method signature)
+  Current Frame:
+    bci: @9
+    flags: { }
+    locals: { 'java/lang/String', 'net/minecraft/client/renderer/entity/EntityRendererProvider$Context' }
+    stack: { 'ar/hombrosafio/jurasico/client/JurassicClient$Renderer' }
+  Bytecode:
+    0000000: bb00 7c59 2b2a b700 80b0               
+
+ar.hombrosafio.jurasico.client.JurassicClient$Model getAnimationResource 1
+ar.hombrosafio.jurasico.client.JurassicClient$ProjectileRenderer addRenderData 4
+ar.hombrosafio.jurasico.client.JurassicClient$Renderer$1 getRenderType 1
+ar.hombrosafio.jurasico.client.QueenHazardRenderer submit 4
+ar.hombrosafio.jurasico.client.QueenHazardRenderer extractRenderState 3
+ar.hombrosafio.jurasico.client.QueenHazardRenderer getBoundingBoxForCulling 2
+ar.hombrosafio.jurasico.client.VineTrapScreen update 1
+ar.hombrosafio.jurasico.client.VineTrapScreen session 0
+ar.hombrosafio.jurasico.client.VineTrapScreen freezePlayer 0
+ar.hombrosafio.limbo.LimboChunkGenerator layout 1
+ar.hombrosafio.limbo.LimboClient$GhostModel setupAnim 1
+ar.hombrosafio.limbo.LimboClient$GhostRenderer getBlockLightLevel 2
+ar.hombrosafio.limbo.LimboClient$GhostRenderer getModelTint 1
+ar.hombrosafio.limbo.LimboClient$GhostRenderer extractRenderState 3
+ar.hombrosafio.limbo.LimboClient$GhostRenderer getTextureLocation 1
+ar.hombrosafio.limbo.LimboClient$ReaperModel setupAnim 1
+ar.hombrosafio.limbo.LimboClient$SoulModel setupAnim 1
+ar.hombrosafio.limbo.LimboContent$4 use26 3
+ar.hombrosafio.limbo.LimboData open 0
+ar.hombrosafio.limbo.LimboData open 1
+ar.hombrosafio.limbo.LimboData returnPos 1
+ar.hombrosafio.limbo.LimboData returnPos 0
+ar.hombrosafio.limbo.LimboFlashbang pop 1
+ar.hombrosafio.limbo.LimboFlashbang popped 0
+ar.hombrosafio.limbo.LimboFlashbang asValidTarget 1
+ar.hombrosafio.limbo.LimboGhost owner 2
+ar.hombrosafio.limbo.LimboGhost release 2
+ar.hombrosafio.limbo.LimboGhost color 0
+ar.hombrosafio.limbo.LimboGhost released 0
+ar.hombrosafio.limbo.LimboGhost eye 0
+ar.hombrosafio.limbo.LimboGhost attackAnimation 1
+ar.hombrosafio.limbo.LimboGhost motionPhase 0
+ar.hombrosafio.limbo.LimboGhost phasing 0
+ar.hombrosafio.limbo.LimboGhost lightHit 1
+ar.hombrosafio.limbo.LimboGhost popTotem 1
+ar.hombrosafio.limbo.LimboGhost soul 0
+ar.hombrosafio.limbo.LimboGhost ownedBy 2
+ar.hombrosafio.limbo.LimboGhost motion 0
+ar.hombrosafio.limbo.LimboLoot opened 2
+ar.hombrosafio.limbo.LimboReaper hunt 1
+ar.hombrosafio.limbo.LimboReaper asValidTarget 1
+ar.hombrosafio.limbo.NexoGhostModel setupAnim 1
+ar.hombrosafio.limbo.client.FlashbangClient$Model setupAnim 1
+ar.hombrosafio.limbo.leviatan.Leviatan$ControlItem use26 3
+ar.hombrosafio.limbo.leviatan.LeviatanBoss floor 0
+ar.hombrosafio.limbo.leviatan.LeviatanBoss cancel 0
+ar.hombrosafio.limbo.leviatan.LeviatanBoss targets 0
+ar.hombrosafio.limbo.leviatan.LeviatanBoss prepare 1
+ar.hombrosafio.limbo.leviatan.LeviatanBoss cleanup 0
+ar.hombrosafio.limbo.leviatan.LeviatanBoss phase 0
+ar.hombrosafio.limbo.leviatan.LeviatanBoss busy 0
+ar.hombrosafio.limbo.leviatan.LeviatanBoss participants 0
+ar.hombrosafio.limbo.leviatan.LeviatanBoss applyHealth 1
+ar.hombrosafio.limbo.leviatan.LeviatanBoss jaw 1
+ar.hombrosafio.limbo.leviatan.LeviatanBoss perform 1
+ar.hombrosafio.limbo.leviatan.LeviatanBoss invulnerableNow 0
+ar.hombrosafio.limbo.leviatan.LeviatanBoss ownerTag 0
+ar.hombrosafio.limbo.leviatan.LeviatanBoss barShownTo 1
+ar.hombrosafio.limbo.leviatan.LeviatanBoss wake 0
+ar.hombrosafio.limbo.leviatan.LeviatanBoss grabbed 0
+ar.hombrosafio.limbo.leviatan.LeviatanBoss jawTarget 0
+ar.hombrosafio.limbo.leviatan.LeviatanBoss spitTargets 1
+ar.hombrosafio.limbo.leviatan.LeviatanBoss summonGhosts 2
+ar.hombrosafio.limbo.leviatan.LeviatanBoss alongBody 1
+ar.hombrosafio.limbo.leviatan.LeviatanBoss grabBreak 0
+ar.hombrosafio.limbo.leviatan.LeviatanBoss hurtFromPart 3
+ar.hombrosafio.limbo.leviatan.LeviatanBoss hazards 0
+ar.hombrosafio.limbo.leviatan.LeviatanBoss center 0
+ar.hombrosafio.limbo.leviatan.LeviatanBoss pushFromExplosion 1
+ar.hombrosafio.limbo.leviatan.LeviatanBoss exposed 0
+ar.hombrosafio.limbo.leviatan.LeviatanClient$BossRenderer submit 4
+ar.hombrosafio.limbo.leviatan.LeviatanClient$BossRenderer extractRenderState 3
+ar.hombrosafio.limbo.leviatan.LeviatanClient$BossRenderer getBoundingBoxForCulling 2
+ar.hombrosafio.limbo.leviatan.LeviatanClient$CanoeRenderer render 6
+ar.hombrosafio.limbo.leviatan.LeviatanClient$CanoeRenderer getTextureLocation 1
+ar.hombrosafio.limbo.leviatan.LeviatanClient$HazardRenderer submit 4
+ar.hombrosafio.limbo.leviatan.LeviatanClient$HazardRenderer extractRenderState 3
+ar.hombrosafio.limbo.leviatan.LeviatanClient$HazardRenderer getBoundingBoxForCulling 2
+ar.hombrosafio.limbo.leviatan.LeviatanHazard b 0
+ar.hombrosafio.limbo.leviatan.LeviatanHazard a 0
+ar.hombrosafio.limbo.leviatan.LeviatanHazard kind 0
+ar.hombrosafio.limbo.leviatan.LeviatanHazard origin 0
+ar.hombrosafio.limbo.leviatan.LeviatanHazard origin 1
+ar.hombrosafio.limbo.leviatan.LeviatanHazard fuse 0
+ar.hombrosafio.limbo.leviatan.LeviatanHazard age 1
+ar.hombrosafio.limbo.leviatan.LeviatanHazard angle 0
+ar.hombrosafio.limbo.leviatan.LeviatanHazard life 0
+ar.hombrosafio.limbo.leviatan.LeviatanPart bind 2
+ar.hombrosafio.missions.DailyMissionData publish 1
+ar.hombrosafio.missions.DailyMissionData activeMissions 0
+ar.hombrosafio.missions.DailyMissionData draftForNumber 1
+ar.hombrosafio.missions.DailyMissionData putDraft 1
+ar.hombrosafio.missions.DailyMissionData putClaim 2
+ar.hombrosafio.missions.DailyMissionData observe 3
+ar.hombrosafio.missions.DailyMissionData baseline 4
+ar.hombrosafio.missions.DailyMissionData hasMission 1
+ar.hombrosafio.missions.DailyMissionData putTemplate 2
+ar.hombrosafio.missions.DailyMissionData assignReward 1
+ar.hombrosafio.missions.DailyMissionData forNumber 1
+ar.hombrosafio.missions.DailyMissionData setActive 2
+ar.hombrosafio.missions.DailyMissionData hasRewards 1
+ar.hombrosafio.missions.DailyMissionData putReward 2
+ar.hombrosafio.missions.DailyMissionData byId 1
+ar.hombrosafio.missions.MissionPedestalEntity tick 1
+ar.hombrosafio.missions.MissionRewardMenu editor 0
+ar.hombrosafio.missions.MissionRewardMenu$1 safeClone 1
+ar.hombrosafio.missions.MissionRewards$1 getDisplayName 0
+ar.hombrosafio.missions.MissionRewards$1 getScreenOpeningData 1
+ar.hombrosafio.missions.MissionRewards$1 createMenu 3
+ar.hombrosafio.missions.MissionRewards$2 getDisplayName 0
+ar.hombrosafio.missions.MissionRewards$2 getScreenOpeningData 1
+ar.hombrosafio.missions.MissionRewards$2 createMenu 3
+ar.hombrosafio.missions.MissionSelectionMenu opening 0
+ar.hombrosafio.missions.MissionSelectionScreen$ChoiceRow show 4
+ar.hombrosafio.missions.TokenBlanczs use26 3
+ar.hombrosafio.missions.TokenHombro use26 3
+ar.hombrosafio.nuclear.NuclearCreeper dropRadioactiveSphere 1
+ar.hombrosafio.nuclear.NuclearCreeper nuclearExplosion 1
+ar.hombrosafio.nuclear.NuclearCreeper explosionPower 0
+ar.hombrosafio.nuclear.NuclearCreeper hasExploded 0
+ar.hombrosafio.oil.CrudeOil entityInside 4
+ar.hombrosafio.oil.DistillationEntity status 0
+ar.hombrosafio.oil.DistillationEntity outputRoom 0
+ar.hombrosafio.oil.DistillationMenu status 0
+ar.hombrosafio.oil.DistillationMenu work 0
+ar.hombrosafio.oil.DistillationMenu batch 0
+ar.hombrosafio.oil.DistillationMenu gasoline 0
+ar.hombrosafio.oil.OilPumpEntity status 0
+ar.hombrosafio.oil.OilPumpMenu status 0
+ar.hombrosafio.oil.OilPumpMenu cycle 0
+ar.hombrosafio.oil.OilPumpMenu oil 0
+ar.hombrosafio.oil.OilPumpMenu fuelLeft 0
+ar.hombrosafio.oil.OilPumpMenu fillWork 0
+ar.hombrosafio.oil.OilPumpRenderer submit 4
+ar.hombrosafio.oil.OilPumpRenderer shouldRenderOffScreen 0
+ar.hombrosafio.oil.OilPumpRenderer extractRenderState 5
+ar.hombrosafio.sergio.SergioEntity free 0
+ar.hombrosafio.sergio.SergioEntity order 0
+ar.hombrosafio.sergio.SergioEntity setIcon 1
+ar.hombrosafio.sergio.SergioEntity icon 0
+ar.hombrosafio.sergio.SergioEntity follow 1
+ar.hombrosafio.sergio.SergioEntity stay 0
+ar.hombrosafio.sergio.SergioEntity goTo 1
+ar.hombrosafio.sergio.SergioEntity isTalking 0
+ar.hombrosafio.sergio.SergioEntity listenTo 2
+ar.hombrosafio.sergio.SergioEntity startTalking 1
+ar.hombrosafio.sergio.SergioEntity followingName 0
+ar.hombrosafio.sergio.SergioEntity gotoTarget 0
+ar.hombrosafio.sergio.client.SergioClient$Renderer getNameTag 1
+ar.hombrosafio.sergio.client.SergioClient$Renderer shouldShowName 2
+ar.hombrosafio.space.CubeClient$DroneModel setupAnim 1
+ar.hombrosafio.space.CubeClient$LaserRenderer submit 4
+ar.hombrosafio.space.CubeClient$LaserRenderer extractRenderState 3
+ar.hombrosafio.space.CubeClient$LaserRenderer getBoundingBoxForCulling 2
+ar.hombrosafio.space.CubeClient$ShipModel setupAnim 1
+ar.hombrosafio.space.CubeDrone reload 0
+ar.hombrosafio.space.CubeDrone near 0
+ar.hombrosafio.space.CubeDrone charge 0
+ar.hombrosafio.space.CubeDrone far 0
+ar.hombrosafio.space.CubeDrone burst 0
+ar.hombrosafio.space.CubeDrone damage 0
+ar.hombrosafio.space.CubeDrone thrust 0
+ar.hombrosafio.space.CubeDrone sidestep 0
+ar.hombrosafio.space.CubeDrone sight 0
+ar.hombrosafio.space.CubeDrone beamWidth 0
+ar.hombrosafio.space.CubeDrone beamLife 0
+ar.hombrosafio.space.CubeDrone muzzle 0
+ar.hombrosafio.space.CubeDrone chargeSound 0
+ar.hombrosafio.space.CubeDrone fireSound 0
+ar.hombrosafio.space.CubeDrone hunting 2
+ar.hombrosafio.space.CubeDrone charging 0
+ar.hombrosafio.space.CubeDrone guns 0
+ar.hombrosafio.space.CubeDrone muzzlePos 1
+ar.hombrosafio.space.CubeDrone burstGap 0
+ar.hombrosafio.space.CubeWorld$Data set 1
+ar.hombrosafio.space.GlebaLandingPlatform release 1
+ar.hombrosafio.space.GlebaLandingPlatform center 0
+ar.hombrosafio.space.GlebaLandingPlatform reserve 2
+ar.hombrosafio.space.GlebaLandingPlatform reserveAt 3
+ar.hombrosafio.space.LaserBolt end 1
+ar.hombrosafio.space.LaserBolt end 0
+ar.hombrosafio.space.LaserBolt width 0
+ar.hombrosafio.space.LaserBolt life 0
+ar.hombrosafio.space.PhoraBlaster spec 0
+ar.hombrosafio.space.ShipEngineSound follows 1
+ar.hombrosafio.space.ShipRenderer submit 4
+ar.hombrosafio.space.ShipRenderer extractRenderState 3
+ar.hombrosafio.space.Spaceship color 0
+ar.hombrosafio.space.Spaceship color 1
+ar.hombrosafio.space.Spaceship home 0
+ar.hombrosafio.space.Spaceship home 1
+ar.hombrosafio.space.Spaceship phase 0
+ar.hombrosafio.space.Spaceship control 6
+ar.hombrosafio.space.Spaceship control 2
+ar.hombrosafio.space.Spaceship control 5
+ar.hombrosafio.space.Spaceship owned 1
+ar.hombrosafio.space.Spaceship progress 0
+ar.hombrosafio.space.Spaceship destination 0
+ar.hombrosafio.space.Spaceship aim 0
+ar.hombrosafio.space.Spaceship race 1
+ar.hombrosafio.space.Spaceship boosting 0
+ar.hombrosafio.space.Spaceship raceNitroReady 0
+ar.hombrosafio.space.Spaceship planet 0
+ar.hombrosafio.space.Spaceship tilt 1
+ar.hombrosafio.space.Spaceship tilt 0
+ar.hombrosafio.space.Spaceship flying 0
+ar.hombrosafio.space.Spaceship jumping 0
+ar.hombrosafio.space.Spaceship pushFromExplosion 1
+ar.hombrosafio.space.Spaceship fuel 0
+ar.hombrosafio.space.Spaceship fuel 1
+ar.hombrosafio.space.Spaceship cabinOffset 2
+ar.hombrosafio.space.Spaceship inSpace 0
+ar.hombrosafio.space.Spaceship racing 0
+ar.hombrosafio.space.Spaceship canSkip 0
+ar.hombrosafio.space.Spaceship noseDirection 0
+ar.hombrosafio.space.Spaceship ownerLabel 0
+ar.hombrosafio.space.Spaceship dockable 0
+ar.hombrosafio.space.Spaceship setTilt 1
+ar.hombrosafio.space.Spaceship tickedAt 0
+ar.hombrosafio.space.Spaceship nitro 0
+ar.hombrosafio.space.Spaceship redSite 0
+ar.hombrosafio.space.Spaceship skipHold 0
+ar.hombrosafio.space.Spaceship fueled 0
+ar.hombrosafio.space.Spaceship fueled 1
+ar.hombrosafio.space.Spaceship clearLaunch 0
+ar.hombrosafio.space.Spaceship redPlanet 0
+ar.hombrosafio.space.Spaceship canopyOpen 1
+ar.hombrosafio.space.Spaceship legsOut 1
+ar.hombrosafio.space.Spaceship skipTravel 1
+ar.hombrosafio.space.Spaceship provenance 2
+ar.hombrosafio.space.Spaceship placeOnGleba 2
+ar.hombrosafio.space.ThalassaAnimals$SeaBeast kind 0
+ar.hombrosafio.space.ThalassaAnimalsClient$JellyfishModel setupAnim 1
+ar.hombrosafio.space.ThalassaAnimalsClient$LanternfishModel setupAnim 1
+ar.hombrosafio.space.ThalassaAnimalsClient$MantaModel setupAnim 1
+ar.hombrosafio.space.ThalassaAnimalsClient$Renderer getBlockLightLevel 2
+ar.hombrosafio.space.ThalassaAnimalsClient$Renderer setupRotations 4
+ar.hombrosafio.space.ThalassaAnimalsClient$Renderer extractRenderState 3
+ar.hombrosafio.space.ThalassaAnimalsClient$Renderer getTextureLocation 1
+ar.hombrosafio.space.ThalassaAnimalsClient$WhaleModel setupAnim 1
+ar.hombrosafio.trade.client.TradeScreen receive 1
+ar.hombrosafio.wardenbow.WardenBowItem use26 3
+ar.hombrosafio.wardenbow.WardenEcho lifetime 0
+ar.hombrosafio.wardenbow.WardenEcho setShotDamage 1
+ar.hombrosafio.wardenbow.WardenEcho shotDamage 0
+ar.hombrosafio.wardenbow.WardenEcho echoDamageSource 0
+ar.hombrosafio.wardenbow.client.WardenBowClient$Model getAnimationResource 1
+ar.hombrosafio.wardenbow.client.WardenBowClient$Renderer addRenderData 4
+ar.hombrosafio.wardenbow.client.WardenBowClient$Renderer getBlockLightLevel 2
+com.nahuel.hombroafio.entity.client.ClockworkGolemRenderer getTextureLocation 1
+com.nahuel.hombroafio.entity.client.CustomItemInHandGeoLayer getTransformTypeForStack 3
+com.nahuel.hombroafio.entity.client.CustomItemInHandGeoLayer renderStackForBone 8
+com.nahuel.hombroafio.entity.client.CustomItemInHandGeoLayer getStackForBone 2
+com.nahuel.hombroafio.entity.client.DappledCreeperRenderer$1 getTextureResource 1
+com.nahuel.hombroafio.entity.client.DappledSkeletonRenderer$1 getTextureResource 1
+com.nahuel.hombroafio.entity.client.DappledSpiderRenderer$1 getTextureResource 1
+com.nahuel.hombroafio.entity.client.DappledTreantRenderer$1 getTextureResource 1
+com.nahuel.hombroafio.entity.client.DappledZombieRenderer$1 getTextureResource 1
+com.nahuel.hombroafio.entity.client.SulfurCreeperRenderer getTextureLocation 1
+com.nahuel.hombroafio.entity.client.VoidStalkerRenderer getTextureLocation 1
+com.nahuel.hombroafio.entity.custom.DappledTreantEntity getAttackAnimationTick 0
+!! com.nahuel.hombroafio.item.DappledArmorItem$1 java.lang.VerifyError: Bad type on operand stack
+Exception Details:
+  Location:
+    com/nahuel/hombroafio/item/DappledArmorItem$1.getGeoArmorRenderer(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/client/model/HumanoidModel;)Lnet/minecraft/client/model/HumanoidModel; @15: putfield
+  Reason:
+    Type 'com/nahuel/hombroafio/item/client/DappledArmorRenderer' (current frame, stack[1]) is not assignable to 'net/minecraft/client/model/HumanoidModel'
+  Current Frame:
+    bci: @15
+    flags: { }
+    locals: { 'com/nahuel/hombroafio/item/DappledArmorItem$1', 'net/minecraft/world/entity/LivingEntity', 'net/minecraft/world/item/ItemStack', 'net/minecraft/world/entity/EquipmentSlot', 'net/minecraft/client/model/HumanoidModel' }
+    stack: { 'com/nahuel/hombroafio/item/DappledArmorItem$1', 'com/nahuel/hombroafio/item/client/DappledArmorRenderer' }
+  Bytecode:
+    0000000: 2ab4 0007 c700 0e2a bb00 0d59 b700 0fb5
+    0000010: 0007 2ab4 0007 b0                      
+  Stackmap Table:
+    same_frame(@18)
+
+!! com.nahuel.hombroafio.item.SulfurArmorItem$1 java.lang.VerifyError: Bad type on operand stack
+Exception Details:
+  Location:
+    com/nahuel/hombroafio/item/SulfurArmorItem$1.getGeoArmorRenderer(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/client/model/HumanoidModel;)Lnet/minecraft/client/model/HumanoidModel; @15: putfield
+  Reason:
+    Type 'com/nahuel/hombroafio/item/client/SulfurArmorRenderer' (current frame, stack[1]) is not assignable to 'net/minecraft/client/model/HumanoidModel'
+  Current Frame:
+    bci: @15
+    flags: { }
+    locals: { 'com/nahuel/hombroafio/item/SulfurArmorItem$1', 'net/minecraft/world/entity/LivingEntity', 'net/minecraft/world/item/ItemStack', 'net/minecraft/world/entity/EquipmentSlot', 'net/minecraft/client/model/HumanoidModel' }
+    stack: { 'com/nahuel/hombroafio/item/SulfurArmorItem$1', 'com/nahuel/hombroafio/item/client/SulfurArmorRenderer' }
+  Bytecode:
+    0000000: 2ab4 0007 c700 0e2a bb00 0d59 b700 0fb5
+    0000010: 0007 2ab4 0007 b0                      
+  Stackmap Table:
+    same_frame(@18)
+
+com.nahuel.hombroafio.item.client.DappledArmorModel getAnimationResource 1
+com.nahuel.hombroafio.item.client.DappledArmorRenderer$1 getTextureResource 1
+com.nahuel.hombroafio.item.client.SulfurArmorModel getAnimationResource 1
+com.nahuel.hombroafio.item.client.SulfurArmorRenderer$1 getTextureResource 1

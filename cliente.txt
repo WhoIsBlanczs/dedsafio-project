@@ -1,0 +1,531 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Fabric Loom: 1.10.5
+
+> Task :downloadAssets
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :processIncludeJars
+Cannot remap onStackChanged because it does not exists in any of the targets [net/minecraft/world/inventory/AbstractContainerMenu]
+Cannot remap getInventoryLocation because it does not exists in any of the targets [net/minecraft/world/inventory/Slot]
+> Task :remapJar
+
+> Task :prodClient
+[08:47:46] [main/INFO]: Loading Minecraft 1.21.1 with Fabric Loader 0.16.14
+[08:47:46] [main/INFO]: Fabric is preparing JARs on first launch, this may take a few seconds...
+[08:47:46] [main/INFO]: Loading 56 mods:
+	- fabric-api 0.116.19+1.21.1
+	   |-- fabric-api-base 0.4.42+6573ed8c19
+	   |-- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	   |-- fabric-biome-api-v1 13.0.31+d527f9fd19
+	   |-- fabric-block-api-v1 1.1.0+0bc3503219
+	   |-- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	   |-- fabric-blockrenderlayer-v1 1.1.52+0af3f5a719
+	   |-- fabric-client-tags-api-v1 1.2.1+1eb36c0719
+	   |-- fabric-command-api-v1 1.2.49+f71b366f19
+	   |-- fabric-command-api-v2 2.2.28+6ced4dd919
+	   |-- fabric-commands-v0 0.2.66+df3654b319
+	   |-- fabric-content-registries-v0 8.0.20+b559734419
+	   |-- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	   |-- fabric-convention-tags-v2 2.12.0+c3656daa19
+	   |-- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	   |-- fabric-data-attachment-api-v1 1.4.8+5b36e0f719
+	   |-- fabric-data-generation-api-v1 20.3.2+7439032a19
+	   |-- fabric-dimensions-v1 4.0.1+65213ef819
+	   |-- fabric-entity-events-v1 1.8.0+2b27e0a419
+	   |-- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	   |-- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	   |-- fabric-item-api-v1 11.3.1+467044f319
+	   |-- fabric-item-group-api-v1 4.1.8+def88e3a19
+	   |-- fabric-key-binding-api-v1 1.0.47+0af3f5a719
+	   |-- fabric-keybindings-v0 0.2.45+df3654b319
+	   |-- fabric-lifecycle-events-v1 2.6.0+0865547519
+	   |-- fabric-loot-api-v2 3.0.16+3f89f5a519
+	   |-- fabric-loot-api-v3 1.0.4+3f89f5a519
+	   |-- fabric-message-api-v1 6.0.14+8aaf3aca19
+	   |-- fabric-model-loading-api-v1 2.1.0+b4d813fc19
+	   |-- fabric-networking-api-v1 4.3.1+d30f6a7919
+	   |-- fabric-object-builder-api-v1 15.2.2+40875a9319
+	   |-- fabric-particles-v1 4.0.2+6573ed8c19
+	   |-- fabric-recipe-api-v1 5.0.16+2475392c19
+	   |-- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	   |-- fabric-renderer-api-v1 3.4.1+b4d813fc19
+	   |-- fabric-renderer-indigo 1.7.1+c705a49c19
+	   |-- fabric-renderer-registries-v1 3.2.71+df3654b319
+	   |-- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	   |-- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	   |-- fabric-rendering-v0 1.1.74+df3654b319
+	   |-- fabric-rendering-v1 5.2.1+f44c2eea19
+	   |-- fabric-resource-conditions-api-v1 4.4.0+7439032a19
+	   |-- fabric-resource-loader-v0 1.3.2+c57a902519
+	   |-- fabric-screen-api-v1 2.0.26+639b4c0719
+	   |-- fabric-screen-handler-api-v1 1.3.91+b559734419
+	   |-- fabric-sound-api-v1 1.0.23+6573ed8c19
+	   |-- fabric-tag-api-v1 1.3.1+1eb36c0719
+	   |-- fabric-transfer-api-v1 5.4.5+9eaf054019
+	   \-- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabricloader 0.16.14
+	   \-- mixinextras 0.4.1
+	- geckolib 4.7.5.1
+	- hombrosafio 0.33.13-micosafio.28+1.21.1
+	- java 21
+	- minecraft 1.21.1
+[08:47:46] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.5+mixin.0.8.7/22f9eb729e216a091673a574a5906dc1b9027fb3/sponge-mixin-0.15.5+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+[08:47:46] [main/INFO]: Compatibility level set to JAVA_17
+[08:47:46] [main/INFO]: Compatibility level set to JAVA_21
+[08:47:47] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[08:47:48] [Datafixer Bootstrap/INFO]: 226 Datafixer optimizations took 367 milliseconds
+[08:47:52] [Render thread/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[08:47:52] [Render thread/INFO]: Setting user: Player223
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:spaceship
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:cube_drone
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:cube_gunship
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:cube_carrier
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:cube_reactor
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:abyssal_jellyfish
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:luminous_manta
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:lanternfish
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:abyssal_whale
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:blood_nautilus
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:yellow_creeper
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:gleba_headcrab
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:gleba_red_brain
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:gleba_flesh_worm
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:gleba_flying_parasite
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:gleba_brain_tick
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:gleba_water_parasite
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:gleba_devourer
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:nonato
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:nonato_placenta
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:crystal_wisp
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:crystal_geode
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:crystal_golem
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:crystal_nautilus
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:crystal_giant
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:comerciante
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:comerciante_apagado
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:limbo_ghost_red
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:limbo_ghost_black
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:limbo_ghost_yellow
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:limbo_ghost_white
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:limbo_soul
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:limbo_eye
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:leviatan
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:leviatan_canoe
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:limbo_reaper
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:limbo_flashbang
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:meteor
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:tornado
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:gulag_race_ship
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:crypt_guard
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:crypt_cantor
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:crypt_archer
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:crypt_roach
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:crypt_acid
+[08:47:53] [Render thread/INFO]: Inicializando Micosafío Mod para Minecraft 1.21.1 con GeckoLib!
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombroafio:void_stalker
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombroafio:sulfur_creeper
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombroafio:clockwork_golem
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombroafio:sulfur_zombie
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombroafio:sulfur_skeleton
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombroafio:sulfur_spider
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombroafio:sulfur_golem
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombroafio:dappled_creeper
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombroafio:dappled_zombie
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombroafio:dappled_skeleton
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombroafio:dappled_spider
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombroafio:dappled_treant
+[08:47:53] [Render thread/INFO]: Registrando entidades de Micosafío...
+[08:47:53] [Render thread/INFO]: Registering blocks for hombroafio
+[08:47:53] [Render thread/INFO]: Registrando huevos de spawn y armadura de Sulfuro y Bosque Otoñal de Micosafío...
+[08:47:53] [Render thread/INFO]: Registrando Trunk Placers de Micosafío!
+[08:47:53] [Render thread/INFO]: Registrando Foliage Placers de Micosafío!
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:jurassic_creeper
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:veloxar
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:rexodon
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:toxilofo
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:espinotor
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:titanodon
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:ancient_mosquito
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:plant_minion
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:carnivorous_queen
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:queen_bulb
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:queen_healer
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:boss_root
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:queen_hazard
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:venom_glob
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:spike_dart
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:nuclear_creeper
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:piglin_juggernaut
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:warden_echo
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:amber_colossus
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:amber_shard
+[08:47:53] [Render thread/ERROR]: No data fixer registered for hombrosafio:sergio
+[08:47:54] [Render thread/INFO]: [Indigo] Registering Indigo renderer!
+[08:47:54] [Render thread/INFO]: Backend library: LWJGL version 3.3.3-snapshot
+[08:47:55] [Render thread/ERROR]: Error while loading the narrator
+com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+	at knot/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:69) ~[text2speech-1.17.9.jar:?]
+	at knot/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+	at knot/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) [text2speech-1.17.9.jar:?]
+	at knot/net.minecraft.class_333.<init>(class_333.java:19) [client-intermediary.jar:?]
+	at knot/net.minecraft.class_310.<init>(class_310.java:675) [client-intermediary.jar:?]
+	at knot/net.minecraft.client.main.Main.main(Main.java:239) [client-intermediary.jar:?]
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:480) [fabric-loader-0.16.14.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:74) [fabric-loader-0.16.14.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.16.14.jar:?]
+Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+libflite.so: cannot open shared object file: No such file or directory
+libflite.so: cannot open shared object file: No such file or directory
+Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/0.16.14/5778d47f536bf2c63ed2abc1a56f5a1c129e34a/fabric-loader-0.16.14.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/intermediary/1.21.1/4b96f58657aa282efa6bb8ae9369c2d42cf96e8c/intermediary-1.21.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.8/dc19ecb3f7889b7860697215cae99c0f9b6f6b4b/asm-9.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.8/b9747a320844b6cb1eacd90d8ecfd260a16c01d3/asm-analysis-9.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.8/36e4d212970388e5bd2c5180292012502df461bb/asm-commons-9.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.8/18419ca5b77a2f81097c741e7872e6ab8d2f40d/asm-tree-9.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.8/395f1c1f035258511f27bc9b2583d76e4b143f59/asm-util-9.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.5+mixin.0.8.7/22f9eb729e216a091673a574a5906dc1b9027fb3/sponge-mixin-0.15.5+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.github.llamalad7/mixinextras-fabric/0.4.1/8d1a9e96afb990367fa1f904d17580d164da72e3/mixinextras-fabric-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318/guava-32.1.2-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/73.2/61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9/icu4j-73.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/8.0.16/67d4de6d7f95d89bcf5862995fb854ebaec02a34/datafixerupper-8.0.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.2.7/24cb95ffb0e3433fd6e844c04e68009e504ca1c0/logging-1.2.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.16.0/4e3eb3d79888d76b54e28b350915b5dc3919c9de/commons-codec-1.16.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.15.1/f11560da189ab563a5c8e351941415430e9304ea/commons-io-2.15.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f/netty-buffer-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/384ba4d75670befbedb45c4d3b497a93639c206d/netty-codec-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/7cceacaf11df8dc63f23d0fb58e9d4640fc88404/netty-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.97.Final/abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36/netty-handler-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.97.Final/cec8348108dc76c47cf87c669d514be52c922144/netty-resolver-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.97.Final/795da37ded759e862457a82d9d92c4d39ce8ecee/netty-transport-classes-epoll-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/5514744c588190ffda076b35a9b8c9f24946a960/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/54188f271e388e7f313aea995e82f58ce2cdb809/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.97.Final/d469d84265ab70095b01b40886cabdd433b6e664/netty-transport-native-unix-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.97.Final/f37380d23c9bb079bc702910833b2fd532c9abd0/netty-transport-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/c24946d46824bd528054bface3231d2ecb7e95e8/fastutil-8.5.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.14.0/28934d48aed814f11e4c584da55c49fa7032b31b/jna-platform-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.14.0/67bf3eaea4f0718cb376a181a629e5f88fa1c9dd/jna-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.26.0/659feffdd12280201c8aacb8f7be94f9a883c824/commons-compress-1.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.14.0/1ed471194b02f2c6cb734a0cd6f6f107c673afae/commons-lang3-3.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/51cf043c87253c9f58b539c9f7e44c8894223850/httpcore-4.4.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.22.1/bea6fede6328fabafd7e68363161a7ea6605abd1/log4j-api-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.22.1/7183a25510a02ad00cc6a95d3b3d2a7d3c5a8dc4/log4j-core-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.22.1/d7e6693c2606cb7e7335047d7bb96dec52db5665/log4j-slf4j2-impl-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lz4/lz4-java/1.8.0/4b986a99445e49ea5fbf5d149c4b63f6ed6c6780/lz4-java-1.8.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.9/7cf2726fdcfbc8610f9a71fb3ed639871f315340/slf4j-api-2.0.9.jar)
+	at knot/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:325) ~[jna-5.14.0.jar:?]
+	at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar:?]
+	at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar:?]
+	at knot/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+	... 8 more
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at knot/com.sun.jna.Native.open(Native Method) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:213) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) [text2speech-1.17.9.jar:?]
+		at knot/net.minecraft.class_333.<init>(class_333.java:19) [client-intermediary.jar:?]
+		at knot/net.minecraft.class_310.<init>(class_310.java:675) [client-intermediary.jar:?]
+		at knot/net.minecraft.client.main.Main.main(Main.java:239) [client-intermediary.jar:?]
+		at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:480) [fabric-loader-0.16.14.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:74) [fabric-loader-0.16.14.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.16.14.jar:?]
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at knot/com.sun.jna.Native.open(Native Method) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:226) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) [text2speech-1.17.9.jar:?]
+		at knot/net.minecraft.class_333.<init>(class_333.java:19) [client-intermediary.jar:?]
+		at knot/net.minecraft.class_310.<init>(class_310.java:675) [client-intermediary.jar:?]
+		at knot/net.minecraft.client.main.Main.main(Main.java:239) [client-intermediary.jar:?]
+		at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:480) [fabric-loader-0.16.14.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:74) [fabric-loader-0.16.14.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.16.14.jar:?]
+	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/.gradle/caches/fabric-loom/1.21.1/minecraft-client.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/0.16.14/5778d47f536bf2c63ed2abc1a56f5a1c129e34a/fabric-loader-0.16.14.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/intermediary/1.21.1/4b96f58657aa282efa6bb8ae9369c2d42cf96e8c/intermediary-1.21.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.8/dc19ecb3f7889b7860697215cae99c0f9b6f6b4b/asm-9.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.8/b9747a320844b6cb1eacd90d8ecfd260a16c01d3/asm-analysis-9.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.8/36e4d212970388e5bd2c5180292012502df461bb/asm-commons-9.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.8/18419ca5b77a2f81097c741e7872e6ab8d2f40d/asm-tree-9.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.8/395f1c1f035258511f27bc9b2583d76e4b143f59/asm-util-9.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.5+mixin.0.8.7/22f9eb729e216a091673a574a5906dc1b9027fb3/sponge-mixin-0.15.5+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.github.llamalad7/mixinextras-fabric/0.4.1/8d1a9e96afb990367fa1f904d17580d164da72e3/mixinextras-fabric-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318/guava-32.1.2-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/73.2/61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9/icu4j-73.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/8.0.16/67d4de6d7f95d89bcf5862995fb854ebaec02a34/datafixerupper-8.0.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.2.7/24cb95ffb0e3433fd6e844c04e68009e504ca1c0/logging-1.2.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.16.0/4e3eb3d79888d76b54e28b350915b5dc3919c9de/commons-codec-1.16.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.15.1/f11560da189ab563a5c8e351941415430e9304ea/commons-io-2.15.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f/netty-buffer-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/384ba4d75670befbedb45c4d3b497a93639c206d/netty-codec-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/7cceacaf11df8dc63f23d0fb58e9d4640fc88404/netty-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.97.Final/abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36/netty-handler-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.97.Final/cec8348108dc76c47cf87c669d514be52c922144/netty-resolver-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.97.Final/795da37ded759e862457a82d9d92c4d39ce8ecee/netty-transport-classes-epoll-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/5514744c588190ffda076b35a9b8c9f24946a960/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/54188f271e388e7f313aea995e82f58ce2cdb809/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.97.Final/d469d84265ab70095b01b40886cabdd433b6e664/netty-transport-native-unix-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.97.Final/f37380d23c9bb079bc702910833b2fd532c9abd0/netty-transport-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/c24946d46824bd528054bface3231d2ecb7e95e8/fastutil-8.5.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.14.0/28934d48aed814f11e4c584da55c49fa7032b31b/jna-platform-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.14.0/67bf3eaea4f0718cb376a181a629e5f88fa1c9dd/jna-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.26.0/659feffdd12280201c8aacb8f7be94f9a883c824/commons-compress-1.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.14.0/1ed471194b02f2c6cb734a0cd6f6f107c673afae/commons-lang3-3.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/51cf043c87253c9f58b539c9f7e44c8894223850/httpcore-4.4.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.22.1/bea6fede6328fabafd7e68363161a7ea6605abd1/log4j-api-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.22.1/7183a25510a02ad00cc6a95d3b3d2a7d3c5a8dc4/log4j-core-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.22.1/d7e6693c2606cb7e7335047d7bb96dec52db5665/log4j-slf4j2-impl-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lz4/lz4-java/1.8.0/4b986a99445e49ea5fbf5d149c4b63f6ed6c6780/lz4-java-1.8.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.9/7cf2726fdcfbc8610f9a71fb3ed639871f315340/slf4j-api-2.0.9.jar)
+		at knot/com.sun.jna.Native.extractFromResourcePath(Native.java:1141) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:297) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) [text2speech-1.17.9.jar:?]
+		at knot/net.minecraft.class_333.<init>(class_333.java:19) [client-intermediary.jar:?]
+		at knot/net.minecraft.class_310.<init>(class_310.java:675) [client-intermediary.jar:?]
+		at knot/net.minecraft.client.main.Main.main(Main.java:239) [client-intermediary.jar:?]
+		at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:480) [fabric-loader-0.16.14.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:74) [fabric-loader-0.16.14.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.16.14.jar:?]
+[08:47:55] [Render thread/INFO]: Reloading ResourceManager: vanilla, fabric, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-blockrenderlayer-v1, fabric-client-tags-api-v1, fabric-command-api-v1, fabric-command-api-v2, fabric-commands-v0, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-item-api-v1, fabric-item-group-api-v1, fabric-key-binding-api-v1, fabric-keybindings-v0, fabric-lifecycle-events-v1, fabric-loot-api-v2, fabric-loot-api-v3, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-renderer-registries-v1, fabric-rendering-data-attachment-v1, fabric-rendering-fluids-v1, fabric-rendering-v0, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-screen-api-v1, fabric-screen-handler-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, hombrosafio
+[08:47:55] [Worker-Main-1/INFO]: Found unifont_all_no_pua-15.1.05.hex, loading
+[08:47:56] [Worker-Main-2/WARN]: Texture hombrosafio:block/protected_chest_rivet with size 2x2 limits mip level from 4 to 1
+[08:47:56] [Worker-Main-2/WARN]: Texture hombrosafio:block/protected_chest_lock with size 3x6 limits mip level from 1 to 0
+[08:47:56] [Worker-Main-2/WARN]: minecraft:textures/atlas/blocks.png: dropping miplevel from 4 to 0, because of minimum power of two: 1
+[08:47:56] [Worker-Main-1/INFO]: Found unifont_jp_patch-15.1.05.hex, loading
+[08:47:57] [Render thread/WARN]: Missing sound for event: minecraft:item.goat_horn.play
+[08:47:57] [Render thread/WARN]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[08:47:57] [Render thread/ERROR]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at knot/net.minecraft.class_4225.method_38501(class_4225.java:302) ~[client-intermediary.jar:?]
+	at knot/net.minecraft.class_4225.method_19661(class_4225.java:154) ~[client-intermediary.jar:?]
+	at knot/net.minecraft.class_1140.method_4846(class_1140.java:116) ~[client-intermediary.jar:?]
+	at knot/net.minecraft.class_1140.method_4837(class_1140.java:106) ~[client-intermediary.jar:?]
+	at knot/net.minecraft.class_1144.method_18182(class_1144.java:128) ~[client-intermediary.jar:?]
+	at knot/net.minecraft.class_1144.method_18788(class_1144.java:42) ~[client-intermediary.jar:?]
+	at knot/net.minecraft.class_4080.method_18790(class_4080.java:13) ~[client-intermediary.jar:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at knot/net.minecraft.class_4014.method_18365(class_4014.java:69) ~[client-intermediary.jar:?]
+	at knot/net.minecraft.class_1255.method_18859(class_1255.java:162) [client-intermediary.jar:?]
+	at knot/net.minecraft.class_4093.method_18859(class_4093.java:23) [client-intermediary.jar:?]
+	at knot/net.minecraft.class_1255.method_16075(class_1255.java:136) [client-intermediary.jar:?]
+	at knot/net.minecraft.class_1255.method_5383(class_1255.java:121) [client-intermediary.jar:?]
+	at knot/net.minecraft.class_310.method_1523(class_310.java:1240) [client-intermediary.jar:?]
+	at knot/net.minecraft.class_310.method_1514(class_310.java:882) [client-intermediary.jar:?]
+	at knot/net.minecraft.client.main.Main.main(Main.java:256) [client-intermediary.jar:?]
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:480) [fabric-loader-0.16.14.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:74) [fabric-loader-0.16.14.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.16.14.jar:?]
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+[08:47:57] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/blocks.png-atlas
+[08:47:57] [Render thread/INFO]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[08:47:57] [Render thread/INFO]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[08:47:57] [Render thread/INFO]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[08:47:57] [Render thread/INFO]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[08:47:57] [Render thread/INFO]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[08:47:57] [Render thread/INFO]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[08:47:57] [Render thread/INFO]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[08:47:57] [Render thread/INFO]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[08:47:57] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/particles.png-atlas
+[08:47:58] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[08:47:58] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[08:47:58] [Render thread/INFO]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[08:47:58] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[08:47:58] [Render thread/WARN]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader dedsafio4remake:rift_sky could not find uniform named TextureMat in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:ritual_sky could not find uniform named TextureMat in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:ritual_sky could not find uniform named ModelOffset in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:ritual_sky could not find uniform named GameTime in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:ritual_sky could not find uniform named ScreenSize in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:mission_pedestal_sky could not find uniform named TextureMat in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:mission_pedestal_sky could not find uniform named ModelOffset in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:mission_pedestal_sky could not find uniform named GameTime in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:mission_pedestal_sky could not find uniform named ScreenSize in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:limbo_sky could not find sampler named Sampler0 in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:limbo_sky could not find sampler named Sampler1 in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:limbo_sky could not find uniform named TextureMat in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:limbo_sky could not find uniform named ModelOffset in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:ritual_fx could not find uniform named TextureMat in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:ritual_fx could not find uniform named ModelOffset in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:ritual_fx could not find uniform named ScreenSize in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:ritual_fx_additive could not find uniform named TextureMat in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:ritual_fx_additive could not find uniform named ModelOffset in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:ritual_fx_additive could not find uniform named ScreenSize in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:ritual_fx_additive could not find uniform named FogColor in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:mission_pedestal_fx could not find uniform named TextureMat in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:mission_pedestal_fx could not find uniform named ModelOffset in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:mission_pedestal_fx could not find uniform named ScreenSize in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:mission_pedestal_fx_additive could not find uniform named TextureMat in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:mission_pedestal_fx_additive could not find uniform named ModelOffset in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:mission_pedestal_fx_additive could not find uniform named ScreenSize in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:mission_pedestal_fx_additive could not find uniform named FogColor in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:meteor_trail could not find uniform named TextureMat in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:meteor_trail could not find uniform named ModelOffset in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:meteor_trail could not find uniform named ScreenSize in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:meteor_trail could not find uniform named FogColor in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:tornado_vortex could not find uniform named TextureMat in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:tornado_vortex could not find uniform named ModelOffset in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:tornado_vortex could not find uniform named ScreenSize in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:meteor_core could not find uniform named TextureMat in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:meteor_core could not find uniform named ModelOffset in the specified shader program.
+[08:47:58] [Render thread/WARN]: Shader hombrosafio:meteor_core could not find uniform named ScreenSize in the specified shader program.
+[08:48:05] [Render thread/INFO]: [STDOUT]: FOTO ok menu
+[08:48:05] [Render thread/INFO]: Found new data pack fabric, loading it automatically
+[08:48:05] [Render thread/INFO]: Found new data pack fabric-convention-tags-v2, loading it automatically
+[08:48:05] [Render thread/INFO]: Found new data pack hombrosafio, loading it automatically
+[08:48:05] [Render thread/INFO]: Found new data pack hombrosafio:crafteo_arco_warden, loading it automatically
+[08:48:05] [Render thread/INFO]: Found new data pack hombrosafio:crafteo_cuchara, loading it automatically
+[08:48:05] [Render thread/INFO]: Found new data pack hombrosafio:crafteo_escudo_coloso, loading it automatically
+[08:48:05] [Render thread/INFO]: Found new data pack hombrosafio:crafteo_espacio, loading it automatically
+[08:48:05] [Render thread/INFO]: Found new data pack hombrosafio:crafteo_gleba, loading it automatically
+[08:48:05] [Render thread/INFO]: Found new data pack hombrosafio:crafteo_industria, loading it automatically
+[08:48:05] [Render thread/INFO]: Found new data pack hombrosafio:crafteo_kit_cofres, loading it automatically
+[08:48:05] [Render thread/INFO]: Found new data pack hombrosafio:crafteo_limbo, loading it automatically
+[08:48:05] [Render thread/INFO]: Found new data pack hombrosafio:crafteo_magia, loading it automatically
+[08:48:05] [Render thread/INFO]: Found new data pack hombrosafio:crafteo_martillo, loading it automatically
+[08:48:05] [Render thread/INFO]: Found new data pack hombrosafio:crafteo_pildora, loading it automatically
+[08:48:05] [Render thread/INFO]: Found new data pack hombrosafio:crafteo_selva, loading it automatically
+[08:48:05] [Render thread/INFO]: Found new data pack hombrosafio:netherite_prohibida, loading it automatically
+[08:48:05] [Render thread/INFO]: Found new data pack hombrosafio:sin_mending, loading it automatically
+[08:48:05] [Render thread/INFO]: Found new data pack hombrosafio:totem_vanilla_off, loading it automatically
+[08:48:06] [Render thread/INFO]: Loaded 1383 recipes
+[08:48:06] [Render thread/INFO]: Loaded 1427 advancements
+[08:48:06] [Render thread/INFO]: Applied 17 biome modifications to 3 of 72 new biomes in 6.087 ms
+[08:48:06] [Server thread/INFO]: Starting integrated minecraft server version 1.21.1
+[08:48:06] [Server thread/INFO]: Generating keypair
+[08:48:07] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[08:48:07] [Render thread/INFO]: Preparing spawn area: 2%
+[08:48:08] [Server thread/INFO]: Micosafío: recargando datos de la temporada (4 datapacks)
+[08:48:08] [Render thread/INFO]: Time elapsed: 317 ms
+[08:48:08] [Server thread/INFO]: Loaded 1306 recipes
+[08:48:08] [Server thread/INFO]: Loaded 1413 advancements
+[08:48:08] [Server thread/INFO]: Changing view distance to 6, from 10
+[08:48:08] [Server thread/INFO]: Changing simulation distance to 12, from 0
+[08:48:09] [Server thread/INFO]: Player223[local:E:d0372a6e] logged in with entity id 1 at (7.5, -60.0, -4.5)
+[08:48:09] [Server thread/INFO]:  Player223 joined the game
+[08:48:09] [Render thread/INFO]: Loaded 2 advancements
+[08:48:12] [Micosafio death animation decoder/INFO]: Death animation decoded off-thread: 138 frames, 800x450, 2554 ms; playback uses one GPU texture
+[08:48:13] [Micosafio death animation decoder/INFO]: Death animation decoded off-thread: 162 frames, 512x512, 1548 ms; playback uses one GPU texture
+[08:48:16] [Render thread/INFO]: [STDOUT]: FOTO ok nada
+[08:48:16] [Server thread/INFO]: [STDOUT]: FOTO mob_01: nonato_hazard leviatan_hazard queen_hazard laser_bolt crypt_acid venom_glob
+[08:48:17] [Render thread/INFO]: [STDOUT]: FOTO ok mob_01
+[08:48:17] [Server thread/INFO]: [STDOUT]: FOTO mob_02: spike_dart warden_echo amber_shard lanternfish gleba_brain_tick abyssal_jellyfish
+[08:48:19] [Render thread/INFO]: [STDOUT]: FOTO ok mob_02
+[08:48:19] [Server thread/INFO]: [STDOUT]: FOTO mob_03: sergio gleba_flying_parasite ancient_mosquito crystal_wisp crystal_nautilus queen_healer
+[08:48:20] [Render thread/INFO]: [STDOUT]: FOTO ok mob_03
+[08:48:20] [Server thread/INFO]: [STDOUT]: FOTO mob_04: gleba_headcrab gleba_red_brain crystal_geode limbo_ghost_red limbo_ghost_black limbo_ghost_yellow
+[08:48:22] [Render thread/INFO]: [STDOUT]: FOTO ok mob_04
+[08:48:22] [Server thread/INFO]: [STDOUT]: FOTO mob_05: limbo_ghost_white limbo_reaper plant_minion gleba_water_parasite gleba_flesh_worm yellow_creeper
+[08:48:23] [Render thread/INFO]: [STDOUT]: FOTO ok mob_05
+[08:48:24] [Server thread/INFO]: [STDOUT]: FOTO mob_06: jurassic_creeper gulag_race_ship sulfur_spider dappled_spider sulfur_creeper dappled_creeper
+[08:48:25] [Render thread/INFO]: [STDOUT]: FOTO ok mob_06
+[08:48:25] [Server thread/INFO]: [STDOUT]: FOTO mob_07: comerciante_apagado limbo_soul nuclear_creeper crypt_guard crypt_cantor crypt_archer
+[08:48:27] [Render thread/INFO]: [STDOUT]: FOTO ok mob_07
+[08:48:27] [Server thread/INFO]: [STDOUT]: FOTO mob_08: sulfur_zombie dappled_zombie sulfur_skeleton dappled_skeleton limbo_flashbang crypt_roach
+[08:48:28] [Render thread/INFO]: [STDOUT]: FOTO ok mob_08
+[08:48:28] [Server thread/INFO]: [STDOUT]: FOTO mob_09: veloxar comerciante blood_nautilus crystal_golem luminous_manta cube_drone
+[08:48:30] [Render thread/INFO]: [STDOUT]: FOTO ok mob_09
+[08:48:30] [Server thread/INFO]: [STDOUT]: FOTO mob_10: limbo_eye toxilofo sulfur_golem leviatan_canoe espinotor void_stalker
+[08:48:31] [Render thread/INFO]: [STDOUT]: FOTO ok mob_10
+[08:48:31] [Server thread/INFO]: [STDOUT]: FOTO mob_11: queen_bulb boss_root meteor clockwork_golem dappled_treant abyssal_whale
+[08:48:33] [Render thread/INFO]: [STDOUT]: FOTO ok mob_11
+[08:48:33] [Server thread/INFO]: [STDOUT]: FOTO mob_12: amber_colossus piglin_juggernaut nonato_placenta rexodon nonato_egg cube_gunship
+[08:48:34] [Render thread/INFO]: [STDOUT]: FOTO ok mob_12
+[08:48:34] [Server thread/INFO]: [STDOUT]: FOTO mob_13: gleba_devourer spaceship leviatan_part
+[08:48:36] [Render thread/INFO]: [STDOUT]: FOTO ok mob_13
+[08:48:36] [Server thread/INFO]: [STDOUT]: FOTO mob_14: titanodon cube_carrier cube_reactor
+[08:48:37] [Render thread/INFO]: [STDOUT]: FOTO ok mob_14
+[08:48:37] [Server thread/INFO]: [STDOUT]: FOTO mob_15: leviatan
+[08:48:39] [Render thread/INFO]: [STDOUT]: FOTO ok mob_15
+[08:48:39] [Server thread/INFO]: [STDOUT]: FOTO mob_16: tornado
+[08:48:41] [Render thread/INFO]: [STDOUT]: FOTO ok mob_16
+[08:48:41] [Server thread/INFO]: [STDOUT]: FOTO mob_17: crystal_giant
+[08:48:42] [Render thread/INFO]: [STDOUT]: FOTO ok mob_17
+[08:48:42] [Server thread/INFO]: [STDOUT]: FOTO mob_18: nonato
+[08:48:44] [Render thread/INFO]: [STDOUT]: FOTO ok mob_18
+[08:48:44] [Server thread/INFO]: [STDOUT]: FOTO mob_19: carnivorous_queen
+[08:48:45] [Render thread/INFO]: [STDOUT]: FOTO ok mob_19
+[08:48:46] [Render thread/INFO]: [STDOUT]: FOTO ok cli_crystal_wisp
+[08:48:46] [Render thread/INFO]: [STDOUT]: FOTO ok cli_limbo_eye
+[08:48:47] [Render thread/INFO]: [STDOUT]: FOTO ok cli_cube_reactor
+[08:48:47] [Render thread/INFO]: [STDOUT]: FOTO ok cli_crystal_giant
+[08:48:48] [Render thread/INFO]: [STDOUT]: FOTO ok cli_nonato
+[08:48:48] [Render thread/INFO]: [STDOUT]: FOTO ok cli_laser_bolt
+[08:48:49] [Server thread/INFO]: Saving and pausing game...
+[08:48:49] [Server thread/INFO]: Saving chunks for level 'ServerLevel[prueba]'/minecraft:overworld
+[08:48:49] [Server thread/INFO]: Saving chunks for level 'ServerLevel[prueba]'/hombrosafio:thalassa
+[08:48:49] [Server thread/INFO]: Saving chunks for level 'ServerLevel[prueba]'/hombrosafio:red_planet
+[08:48:49] [Server thread/INFO]: Saving chunks for level 'ServerLevel[prueba]'/hombrosafio:space
+[08:48:49] [Server thread/INFO]: Saving chunks for level 'ServerLevel[prueba]'/hombrosafio:limbo
+[08:48:49] [Server thread/INFO]: Saving chunks for level 'ServerLevel[prueba]'/hombrosafio:space_thalassa
+[08:48:49] [Server thread/INFO]: Saving chunks for level 'ServerLevel[prueba]'/hombrosafio:gulag
+[08:48:49] [Server thread/INFO]: Saving chunks for level 'ServerLevel[prueba]'/hombroafio:jurassic
+[08:48:49] [Server thread/INFO]: Saving chunks for level 'ServerLevel[prueba]'/hombrosafio:space_gleba
+[08:48:49] [Server thread/INFO]: Saving chunks for level 'ServerLevel[prueba]'/minecraft:the_end
+[08:48:49] [Server thread/INFO]: Saving chunks for level 'ServerLevel[prueba]'/minecraft:the_nether
+[08:48:49] [Server thread/INFO]: Saving chunks for level 'ServerLevel[prueba]'/hombrosafio:selva_ancestral
+[08:48:50] [Render thread/INFO]: [STDOUT]: FOTO ok objetos0
+[08:48:51] [Render thread/INFO]: [STDOUT]: FOTO ok objetos1
+[08:48:54] [Render thread/INFO]: [STDOUT]: FOTO ok bloques
+[08:48:54] [Server thread/INFO]: [STDOUT]: FOTO puesto_0 9
+[08:48:56] [Render thread/INFO]: [STDOUT]: FOTO ok puesto_0
+[08:48:56] [Server thread/INFO]: [STDOUT]: FOTO puesto_1 36
+[08:48:58] [Render thread/INFO]: [STDOUT]: FOTO ok puesto_1
+[08:48:59] [Render thread/INFO]: [STDOUT]: FOTO ok mano_phora_blaster
+[08:49:00] [Render thread/INFO]: [STDOUT]: FOTO ok mano_phora_blaster_3
+[08:49:02] [Render thread/INFO]: [STDOUT]: FOTO ok mano_phora_sniper
+[08:49:03] [Render thread/INFO]: [STDOUT]: FOTO ok mano_phora_sniper_3
+[08:49:04] [Render thread/INFO]: [STDOUT]: FOTO ok mano_limbo_trident
+[08:49:06] [Render thread/INFO]: [STDOUT]: FOTO ok mano_limbo_trident_3
+[08:49:07] [Render thread/INFO]: [STDOUT]: FOTO ok mano_colossus_shield
+[08:49:08] [Render thread/INFO]: [STDOUT]: FOTO ok mano_colossus_shield_3
+[08:49:09] [Render thread/INFO]: [STDOUT]: FOTO ok mano_chip_exchange_pedestal
+[08:49:11] [Render thread/INFO]: [STDOUT]: FOTO ok mano_chip_exchange_pedestal_3
+[08:49:12] [Render thread/INFO]: [STDOUT]: FOTO ok mano_glebanoid_bow
+[08:49:13] [Render thread/INFO]: [STDOUT]: FOTO ok mano_glebanoid_bow_3
+[08:49:15] [Render thread/INFO]: [STDOUT]: FOTO ok mano_warden_bow
+[08:49:16] [Render thread/INFO]: [STDOUT]: FOTO ok mano_warden_bow_3
+[08:49:17] [Render thread/INFO]: [STDOUT]: FOTO ok mano_magic_bow
+[08:49:19] [Render thread/INFO]: [STDOUT]: FOTO ok mano_magic_bow_3
+[08:49:20] [Render thread/INFO]: [STDOUT]: FOTO ok mano_comerciante_apagado
+[08:49:21] [Render thread/INFO]: [STDOUT]: FOTO ok mano_comerciante_apagado_3
+[08:49:22] [Render thread/INFO]: [STDOUT]: FOTO ok mano_netherite_hammer
+[08:49:24] [Render thread/INFO]: [STDOUT]: FOTO ok mano_netherite_hammer_3
+[08:49:25] [Server thread/INFO]: [STDOUT]: FOTO dim_thalassa en class_2338{x=-40, y=110, z=-40}
+[08:49:37] [Render thread/INFO]: [STDOUT]: FOTO ok dim_thalassa
+[08:49:38] [Server thread/INFO]: [STDOUT]: FOTO dim_red_planet en class_2338{x=-40, y=125, z=0}
+[08:49:50] [Render thread/INFO]: [STDOUT]: FOTO ok dim_red_planet
+[08:49:51] [Server thread/INFO]: [STDOUT]: FOTO dim_space en class_2338{x=8, y=800, z=8}
+[08:50:04] [Render thread/INFO]: [STDOUT]: FOTO ok dim_space
+[08:50:05] [Server thread/INFO]: [STDOUT]: FOTO dim_limbo en class_2338{x=-40, y=49, z=-24}
+[08:50:17] [Render thread/INFO]: [STDOUT]: FOTO ok dim_limbo
+[08:50:17] [Server thread/INFO]: [STDOUT]: FOTO dim_space_thalassa en class_2338{x=8, y=800, z=8}
+[08:50:30] [Render thread/INFO]: [STDOUT]: FOTO ok dim_space_thalassa
+[08:50:30] [Server thread/INFO]: [STDOUT]: FOTO dim_gulag en class_2338{x=8, y=150, z=8}
+[08:50:43] [Render thread/INFO]: [STDOUT]: FOTO ok dim_gulag
+[08:50:49] [Server thread/INFO]: [STDOUT]: FOTO dim_jurassic en class_2338{x=-40, y=76, z=-16}
+[08:50:49] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 6166ms or 123 ticks behind
+[08:50:56] [Render thread/INFO]: [STDOUT]: FOTO ok dim_jurassic
+[08:50:56] [Server thread/INFO]: [STDOUT]: FOTO dim_space_gleba en class_2338{x=8, y=800, z=8}
+[08:51:09] [Render thread/INFO]: [STDOUT]: FOTO ok dim_space_gleba
+[08:51:11] [Server thread/INFO]: [STDOUT]: FOTO dim_selva_ancestral en class_2338{x=-24, y=80, z=-16}
+[08:51:22] [Render thread/INFO]: [STDOUT]: FOTO ok dim_selva_ancestral
+[08:51:23] [Render thread/INFO]: [STDOUT]: FOTO ok gui_RouletteNoticeScreen
+[08:51:24] [Render thread/INFO]: [STDOUT]: FOTO ok gui_BonfireScreen
+[08:51:24] [Render thread/INFO]: [STDOUT]: FOTO ok gui_handbook.HandbookScreen
+[08:51:25] [Render thread/INFO]: [STDOUT]: FOTO ok gui_missions.MissionAdminScreen
+[08:51:26] [Render thread/INFO]: [STDOUT]: FOTO ok gui_space.FluidHallucinationScreen
+[08:51:27] [Render thread/INFO]: [STDOUT]: FOTO ok gui_HombrosafioTitleScreen
+[08:51:28] [Render thread/INFO]: [STDOUT]: FOTO ok gui_menu_pin_chest_single
+[08:51:28] [Render thread/INFO]: [STDOUT]: FOTO ok gui_menu_pin_chest_double
+[08:51:29] [Render thread/INFO]: [STDOUT]: FOTO ok gui_menu_compressor
+[08:51:30] [Render thread/INFO]: [STDOUT]: FOTO ok gui_menu_oil_extractor
+[08:51:31] [Render thread/INFO]: [STDOUT]: FOTO ok gui_menu_distillation_tower
+[08:51:32] [Render thread/INFO]: [STDOUT]: FOTO ok gui_menu_safe_menu
+[08:51:32] [Render thread/INFO]: [STDOUT]: FOTO ok gui_menu_personal_safe_menu
+[08:51:33] [Render thread/INFO]: [STDOUT]: FOTO ok gui_menu_disaster_bomb
+[08:51:34] [Render thread/INFO]: [STDOUT]: FOTO ok gui_menu_death_vote
+[08:51:35] [Render thread/INFO]: [STDOUT]: FOTO ok gui_menu_trade_menu
+[08:51:35] [Server thread/INFO]: [STDOUT]: FOTO bolsa SUCCESS
+[08:51:36] [Render thread/INFO]: [STDOUT]: FOTO ok gui_srv_bolsa
+[08:51:38] [Render thread/INFO]: [STDOUT]: FOTO ok gui_srv_subasta
+[08:51:38] [Server thread/INFO]: [STDOUT]: FOTO comerciante FAIL
+[08:51:39] [Render thread/INFO]: [STDOUT]: FOTO ok gui_srv_comerciante
+[08:51:41] [Render thread/INFO]: [STDOUT]: FOTO ok gui_srv_bolsa_ender
+[08:51:41] [Server thread/INFO]: [STDOUT]: FOTO compressor SUCCESS
+[08:51:43] [Render thread/INFO]: [STDOUT]: FOTO ok gui_srv_compresor
+[08:51:43] [Server thread/INFO]: [STDOUT]: FOTO daily_mission_pedestal SUCCESS
+[08:51:44] [Render thread/INFO]: [STDOUT]: FOTO ok gui_srv_mision
+[08:51:44] [Server thread/INFO]: [STDOUT]: FOTO sin bloque bonfire
+[08:51:46] [Render thread/INFO]: [STDOUT]: FOTO ok gui_srv_fogata
+[08:51:46] [Server thread/INFO]: [STDOUT]: FOTO safe SUCCESS
+[08:51:47] [Render thread/INFO]: [STDOUT]: FOTO ok gui_srv_caja
+[08:51:47] [Server thread/INFO]: [STDOUT]: FOTO bloques usados 116
+[08:51:47] [Render thread/INFO]: [System] [CHAT] §cHay un cofre u otro bloque con cosas dentro donde va la fogata o su pedestal.
+[08:51:47] [Server thread/INFO]: [STDOUT]: FOTO objetos usados 347
+[08:51:47] [Server thread/INFO]: Player223 has made the advancement [Take Aim]
+[08:51:48] [Render thread/INFO]: [System] [CHAT] Player223 has made the advancement [Take Aim]
+[08:51:48] [Render thread/INFO]: Loaded 7 advancements
+[08:51:50] [Render thread/INFO]: [STDOUT]: FOTO ok usar
+[08:51:56] [Render thread/INFO]: [STDOUT]: FOTO ok pelea_00
+[08:51:56] [Render thread/INFO]: Loaded 40 advancements
+[08:52:05] [Render thread/INFO]: [STDOUT]: FOTO ok pelea_06
+[08:52:14] [Render thread/INFO]: [STDOUT]: FOTO ok pelea_12
+[08:52:22] [Render thread/INFO]: [STDOUT]: FOTO ok pelea_18
+[08:52:22] [Server thread/INFO]: El Nonato murió sin nacer. Un cofre emergió de la carne en el Útero.
+[08:52:22] [Render thread/INFO]: [System] [CHAT] El Nonato murió sin nacer. Un cofre emergió de la carne en el Útero.
+[08:52:31] [Render thread/INFO]: [STDOUT]: FOTO ok pelea_24
+[08:52:39] [Render thread/INFO]: [STDOUT]: FOTO ok pelea_30
+[08:52:48] [Render thread/INFO]: [STDOUT]: FOTO ok pelea_36
+[08:52:57] [Render thread/INFO]: [STDOUT]: FOTO ok pelea_42
+[08:53:05] [Render thread/INFO]: [STDOUT]: FOTO ok pelea_48
+[08:53:14] [Render thread/INFO]: [STDOUT]: FOTO ok pelea_54
+[08:53:22] [Render thread/INFO]: [STDOUT]: FOTO ok pelea_60
+[08:53:31] [Render thread/INFO]: [STDOUT]: FOTO ok pelea_66
+[08:53:40] [Render thread/INFO]: [STDOUT]: FOTO ok pelea_72
+[08:53:42] [Render thread/INFO]: [System] [CHAT] <Sergio> no tengo internet we
+[08:53:45] [Render thread/INFO]: [System] [CHAT] <Sergio> diganle al admin q me ponga las keys pipipi
+[08:53:48] [Render thread/INFO]: [STDOUT]: FOTO ok pelea_78
+[08:53:53] [Render thread/INFO]: [STDOUT]: FOTO FIN mal=0 []
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798879631987.json
+
+BUILD SUCCESSFUL in 6m 44s
+7 actionable tasks: 7 executed

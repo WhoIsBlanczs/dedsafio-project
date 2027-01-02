@@ -1,0 +1,239 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Fabric Loom: 1.9.2
+
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :generateLog4jConfig
+> Task :generateRemapClasspath
+> Task :generateDLIConfig
+> Task :configureLaunch
+
+> Task :runServer
+[08:46:21] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.1 with Fabric Loader 0.16.14
+[08:46:21] [main/INFO] (FabricLoader) Loading 45 mods:
+	- fabric-api 0.116.19+1.21.1
+	- fabric-api-base 0.4.42+6573ed8c19
+	- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	- fabric-biome-api-v1 13.0.31+d527f9fd19
+	- fabric-block-api-v1 1.1.0+0bc3503219
+	- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	- fabric-command-api-v1 1.2.49+f71b366f19
+	- fabric-command-api-v2 2.2.28+6ced4dd919
+	- fabric-commands-v0 0.2.66+df3654b319
+	- fabric-content-registries-v0 8.0.20+b559734419
+	- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	- fabric-convention-tags-v2 2.12.0+c3656daa19
+	- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	- fabric-data-attachment-api-v1 1.4.8+5b36e0f719
+	- fabric-data-generation-api-v1 20.3.2+7439032a19
+	- fabric-dimensions-v1 4.0.1+65213ef819
+	- fabric-entity-events-v1 1.8.0+2b27e0a419
+	- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	- fabric-gametest-api-v1 2.0.6+6fc22b9919
+	- fabric-item-api-v1 11.3.1+467044f319
+	- fabric-item-group-api-v1 4.1.8+def88e3a19
+	- fabric-lifecycle-events-v1 2.6.0+0865547519
+	- fabric-loot-api-v2 3.0.16+3f89f5a519
+	- fabric-loot-api-v3 1.0.4+3f89f5a519
+	- fabric-message-api-v1 6.0.14+8aaf3aca19
+	- fabric-networking-api-v1 4.3.1+d30f6a7919
+	- fabric-object-builder-api-v1 15.2.2+40875a9319
+	- fabric-particles-v1 4.0.2+6573ed8c19
+	- fabric-recipe-api-v1 5.0.16+2475392c19
+	- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	- fabric-resource-conditions-api-v1 4.4.0+7439032a19
+	- fabric-resource-loader-v0 1.3.2+c57a902519
+	- fabric-screen-handler-api-v1 1.3.91+b559734419
+	- fabric-tag-api-v1 1.3.1+1eb36c0719
+	- fabric-transfer-api-v1 5.4.5+9eaf054019
+	- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabricloader 0.16.14
+	- geckolib 4.7.5.1
+	- hombrosafio 0.33.13-micosafio.28+1.21.1
+	- java 21
+	- minecraft 1.21.1
+	- mixinextras 0.4.1
+[08:46:21] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.5+mixin.0.8.7/22f9eb729e216a091673a574a5906dc1b9027fb3/sponge-mixin-0.15.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[08:46:21] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[08:46:21] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_17
+[08:46:21] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[08:46:22] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:spaceship
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:cube_drone
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:cube_gunship
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:cube_carrier
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:cube_reactor
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:abyssal_jellyfish
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:luminous_manta
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:lanternfish
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:abyssal_whale
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:blood_nautilus
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:yellow_creeper
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:gleba_headcrab
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:gleba_red_brain
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:gleba_flesh_worm
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:gleba_flying_parasite
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:gleba_brain_tick
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:gleba_water_parasite
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:gleba_devourer
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:nonato
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:nonato_placenta
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:crystal_wisp
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:crystal_geode
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:crystal_golem
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:crystal_nautilus
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:crystal_giant
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:comerciante
+[08:46:28] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:comerciante_apagado
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:limbo_ghost_red
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:limbo_ghost_black
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:limbo_ghost_yellow
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:limbo_ghost_white
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:limbo_soul
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:limbo_eye
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:leviatan
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:leviatan_canoe
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:limbo_reaper
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:limbo_flashbang
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:meteor
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:tornado
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:gulag_race_ship
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:crypt_guard
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:crypt_cantor
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:crypt_archer
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:crypt_roach
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:crypt_acid
+[08:46:29] [main/INFO] (hombroafio) Inicializando Micosafío Mod para Minecraft 1.21.1 con GeckoLib!
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombroafio:void_stalker
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombroafio:sulfur_creeper
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombroafio:clockwork_golem
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombroafio:sulfur_zombie
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombroafio:sulfur_skeleton
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombroafio:sulfur_spider
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombroafio:sulfur_golem
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombroafio:dappled_creeper
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombroafio:dappled_zombie
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombroafio:dappled_skeleton
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombroafio:dappled_spider
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombroafio:dappled_treant
+[08:46:29] [main/INFO] (hombroafio) Registrando entidades de Micosafío...
+[08:46:29] [main/INFO] (hombroafio) Registering blocks for hombroafio
+[08:46:29] [main/INFO] (hombroafio) Registrando huevos de spawn y armadura de Sulfuro y Bosque Otoñal de Micosafío...
+[08:46:29] [main/INFO] (hombroafio) Registrando Trunk Placers de Micosafío!
+[08:46:29] [main/INFO] (hombroafio) Registrando Foliage Placers de Micosafío!
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:jurassic_creeper
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:veloxar
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:rexodon
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:toxilofo
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:espinotor
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:titanodon
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:ancient_mosquito
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:plant_minion
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:carnivorous_queen
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:queen_bulb
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:queen_healer
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:boss_root
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:queen_hazard
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:venom_glob
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:spike_dart
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:nuclear_creeper
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:piglin_juggernaut
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:warden_echo
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:amber_colossus
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:amber_shard
+[08:46:29] [main/ERROR] (Minecraft) No data fixer registered for hombrosafio:sergio
+[08:46:29] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[08:46:30] [main/INFO] (Minecraft) No existing world data, creating new world
+[08:46:31] [main/INFO] (Minecraft) Loaded 1383 recipes
+[08:46:31] [main/INFO] (Minecraft) Loaded 1427 advancements
+[08:46:31] [main/INFO] (BiomeModificationImpl) Applied 17 biome modifications to 3 of 72 new biomes in 4.130 ms
+[08:46:31] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.1
+[08:46:31] [Server thread/INFO] (Minecraft) Loading properties
+[08:46:31] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[08:46:31] [Server thread/INFO] (Minecraft) Generating keypair
+[08:46:31] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25565
+[08:46:32] [Server thread/INFO] (Minecraft) Using epoll channel type
+[08:46:32] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[08:46:32] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[08:46:32] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[08:46:32] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[08:46:32] [Server thread/INFO] (Minecraft) Preparing level "world"
+[08:46:36] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[08:46:36] [Worker-Main-3/INFO] (Minecraft) Preparing spawn area: 2%
+[08:46:37] [Worker-Main-3/INFO] (Minecraft) Preparing spawn area: 2%
+[08:46:37] [Worker-Main-3/INFO] (Minecraft) Preparing spawn area: 2%
+[08:46:37] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 18%
+[08:46:38] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 18%
+[08:46:39] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 51%
+[08:46:39] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 51%
+[08:46:39] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 51%
+[08:46:40] [Server thread/INFO] (Minecraft) Time elapsed: 3812 ms
+[08:46:40] [Server thread/INFO] (Minecraft) Done (8.142s)! For help, type "help"
+[08:46:40] [Server thread/WARN] (TranslationConventionLogWarnings) 
+	Dev warning - Untranslated Item Tags detected. Please translate your item tags so other mods such as recipe viewers can properly display your tag's name.
+	The format desired is tag.item.<namespace>.<path> for the translation key with slashes in path turned into periods.
+	To disable this message, set this system property in your runs: `-Dfabric-tag-conventions-v2.missingTagTranslationWarning=SILENCED`.
+	To see individual untranslated item tags found, set the system property to `-Dfabric-tag-conventions-v2.missingTagTranslationWarning=VERBOSE`.
+	Default is `SHORT`.
+
+[08:46:43] [Server thread/INFO] (Minecraft) [STDOUT]: PRUEBA dimensiones 9
+[08:46:43] [Server thread/INFO] (Minecraft) [STDOUT]: PRUEBA objetos 347
+[08:46:43] [Server thread/INFO] (Minecraft) [STDOUT]: PRUEBA bloques 116
+[08:46:43] [Server thread/INFO] (Minecraft) [STDOUT]: PRUEBA cofre suelta 0
+[08:46:43] [Server thread/INFO] (Minecraft) [STDOUT]: PRUEBA comerciante dos mitades true
+[08:46:50] [Server thread/INFO] (Minecraft) [STDOUT]: PRUEBA entidades 83
+[08:46:50] [Server thread/INFO] (Minecraft) [STDOUT]: PRUEBA recetas 93 botin 94 logros 28 packs [vanilla, fabric, fabric-convention-tags-v2, fabric-gametest-api-v1, hombrosafio, hombrosafio:crafteo_selva, hombrosafio:crafteo_limbo, hombrosafio:crafteo_cuchara, hombrosafio:crafteo_arco_warden, hombrosafio:crafteo_gleba, hombrosafio:crafteo_magia, hombrosafio:crafteo_martillo, hombrosafio:crafteo_pildora, hombrosafio:crafteo_kit_cofres, hombrosafio:sin_mending, hombrosafio:crafteo_escudo_coloso, hombrosafio:netherite_prohibida, hombrosafio:totem_vanilla_off, hombrosafio:crafteo_espacio, hombrosafio:crafteo_industria]
+[08:46:50] [Server thread/INFO] (FeaturePacks) Micosafío: recargando datos de la temporada (5 datapacks)
+[08:46:51] [Server thread/INFO] (Minecraft) Loaded 1306 recipes
+[08:46:51] [Server thread/INFO] (Minecraft) Loaded 1413 advancements
+[08:46:51] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 11469ms or 229 ticks behind
+[08:47:01] [Server thread/INFO] (Minecraft) [STDOUT]: PRUEBA tras 200 ticks siguen 27 de 83
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.SmithingTrimRecipeBuilder
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.ShapedRecipeBuilder
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.tags.TagBuilder
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.SingleItemRecipeBuilder
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.SmithingTransformRecipeBuilder
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.PlayerAdvancements
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.config.SynchronizeRegistriesTask
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.chunk.LevelChunkSection$1BlockCounter
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.gametest.framework.GameTestRegistry
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.RecipeOutput
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.configuration.ServerboundSelectKnownPacks
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.ShapelessRecipeBuilder
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.storage.loot.LootPool$Builder
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.ai.behavior.GiveGiftToHero
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.loot.BlockLootSubProvider
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.models.ModelProvider
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.VarInt
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.ServerLoginPacketListenerImpl
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.npc.VillagerTrades$EmeraldsForVillagerTypeItem
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.ai.behavior.WorkAtComposter
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.registries.RegistryPatchGenerator
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.ServerGamePacketListenerImpl$1
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.gametest.framework.GameTestServer
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.PlayerChunkSender
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.gametest.framework.TestCommand
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.CompoundContainer
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.commands.arguments.item.ItemInput
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.PacketEncoder
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.codec.IdDispatchCodec
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.tags.TagsProvider
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.SimpleCookingRecipeBuilder
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.DataProvider
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.SpecialRecipeBuilder
+[08:47:01] [Server thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.login.ClientboundCustomQueryPacket
+[08:47:01] [Server thread/INFO] (Minecraft) [STDOUT]: PRUEBA mixins ok
+[08:47:01] [Server thread/INFO] (Minecraft) [STDOUT]: PRUEBA FIN mal=0 []
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798879572896.json
+
+BUILD SUCCESSFUL in 52s
+6 actionable tasks: 6 executed

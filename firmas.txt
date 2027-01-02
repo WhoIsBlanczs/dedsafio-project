@@ -1,0 +1,45 @@
+== software.bernie.geckolib.model.GeoModel
+Compiled from "GeoModel.java"
+public abstract class software.bernie.geckolib.model.GeoModel<T extends software.bernie.geckolib.animatable.GeoAnimatable> {
+  public software.bernie.geckolib.model.GeoModel();
+  public net.minecraft.class_2960 getModelResource(T, software.bernie.geckolib.renderer.GeoRenderer<T>);
+  public abstract net.minecraft.class_2960 getModelResource(T);
+  public net.minecraft.class_2960 getTextureResource(T, software.bernie.geckolib.renderer.GeoRenderer<T>);
+  public abstract net.minecraft.class_2960 getTextureResource(T);
+  public abstract net.minecraft.class_2960 getAnimationResource(T);
+  public net.minecraft.class_2960[] getAnimationResourceFallbacks(T);
+  public boolean crashIfBoneMissing();
+  public net.minecraft.class_1921 getRenderType(T, net.minecraft.class_2960);
+  public software.bernie.geckolib.cache.object.BakedGeoModel getBakedModel(net.minecraft.class_2960);
+  public java.util.Optional<software.bernie.geckolib.cache.object.GeoBone> getBone(java.lang.String);
+  public software.bernie.geckolib.animation.Animation getAnimation(T, java.lang.String);
+  public software.bernie.geckolib.animation.AnimationProcessor<T> getAnimationProcessor();
+  public void addAdditionalStateData(T, long, java.util.function.BiConsumer<software.bernie.geckolib.constant.dataticket.DataTicket<T>, T>);
+  public void handleAnimations(T, long, software.bernie.geckolib.animation.AnimationState<T>, float);
+  public void setCustomAnimations(T, long, software.bernie.geckolib.animation.AnimationState<T>);
+  public void applyMolangQueries(software.bernie.geckolib.animation.AnimationState<T>, double);
+}
+== software.bernie.geckolib.animation.AnimationState
+Compiled from "AnimationState.java"
+public class software.bernie.geckolib.animation.AnimationState<T extends software.bernie.geckolib.animatable.GeoAnimatable> {
+  protected software.bernie.geckolib.animation.AnimationController<T> controller;
+  public double animationTick;
+  public software.bernie.geckolib.animation.AnimationState(T, float, float, float, boolean);
+  public double getAnimationTick();
+  public T getAnimatable();
+  public float getLimbSwing();
+  public float getLimbSwingAmount();
+  public float getPartialTick();
+  public boolean isMoving();
+  public software.bernie.geckolib.animation.AnimationController<T> getController();
+  public software.bernie.geckolib.animation.AnimationState<T> withController(software.bernie.geckolib.animation.AnimationController<T>);
+  public java.util.Map<software.bernie.geckolib.constant.dataticket.DataTicket<?>, ?> getExtraData();
+  public <D> D getData(software.bernie.geckolib.constant.dataticket.DataTicket<D>);
+  public <D> void setData(software.bernie.geckolib.constant.dataticket.DataTicket<D>, D);
+  public void setAnimation(software.bernie.geckolib.animation.RawAnimation);
+  public software.bernie.geckolib.animation.PlayState setAndContinue(software.bernie.geckolib.animation.RawAnimation);
+  public boolean isCurrentAnimation(software.bernie.geckolib.animation.RawAnimation);
+  public boolean isCurrentAnimationStage(java.lang.String);
+  public void resetCurrentAnimation();
+  public void setControllerSpeed(float);
+}
