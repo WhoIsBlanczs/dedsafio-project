@@ -484,11 +484,11 @@ public final class Hombrosafio implements ModInitializer {
                if (entity instanceof ServerPlayer p && !AuthManager.getInstance().isAuthenticated(p.getUUID())) {
                   return false;
                } else {
-                  return damage.getEntity() instanceof ServerPlayer p && !AuthManager.getInstance().isAuthenticated(p.getUUID())
+                  return damage.getEntity() instanceof ServerPlayer atacante && !AuthManager.getInstance().isAuthenticated(atacante.getUUID())
                      ? false
-                     : !(this.state != null && entity instanceof ServerPlayer p)
+                     : !(this.state != null && entity instanceof ServerPlayer quemado)
                         || !Feature.FOGATA.on()
-                        || !this.nearFire(p)
+                        || !this.nearFire(quemado)
                         || !damage.is(DamageTypeTags.IS_FIRE) && !damage.is(DamageTypes.HOT_FLOOR);
                }
             }
