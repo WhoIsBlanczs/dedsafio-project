@@ -144,8 +144,8 @@ public final class RedDisasters {
          BuiltInRegistries.BLOCK,
          id("event_nuclear_bomb"),
          new DisasterBombBlock(
-            P.setId(Properties.of()
-               , ResourceKey.create(Registries.BLOCK, id("event_nuclear_bomb")))
+            Properties.of()
+               
                .strength(-1.0F, 3600000.0F)
                .noLootTable()
                .pushReaction(PushReaction.BLOCK)

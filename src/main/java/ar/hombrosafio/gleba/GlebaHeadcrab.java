@@ -148,7 +148,7 @@ public final class GlebaHeadcrab extends Monster {
                   if (player.level() != this.level()) {
                      ar.hombrosafio.compat.P.teleport(this, 
                         new DimensionTransition(
-                           player.level(), player.getEyePosition().add(0.0, -0.18, 0.0), Vec3.ZERO, player.getYRot(), 0.0F, DimensionTransition.DO_NOTHING
+                           (ServerLevel)player.level(), player.getEyePosition().add(0.0, -0.18, 0.0), Vec3.ZERO, player.getYRot(), 0.0F, DimensionTransition.DO_NOTHING
                         )
                      );
                   } else {

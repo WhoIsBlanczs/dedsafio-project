@@ -178,8 +178,7 @@ public class JurassicPortalBlock extends Block implements Portal {
             ServerLevel serverLevel = (ServerLevel)level;
             DimensionTransition transition = this.getPortalDestination(serverLevel, entity, pos);
             if (transition != null) {
-               P.teleportTo(player, 
-                  transition.newLevel(),
+               player.teleportTo(transition.newLevel(),
                   transition.pos().x(),
                   transition.pos().y(),
                   transition.pos().z(),

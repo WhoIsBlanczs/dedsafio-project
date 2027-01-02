@@ -11,7 +11,7 @@ public final class ItemNameColors {
    public static void register() {
       DefaultItemComponentEvents.MODIFY
          .register((ModifyCallback)context -> context.modify(item -> isModItem(BuiltInRegistries.ITEM.getKey(item)), (builder, item) -> {
-            Component name = (Component)builder.getOrCreate(DataComponents.ITEM_NAME);
+            Component name = (Component)item.components().get(DataComponents.ITEM_NAME);
             if (name == null) {
                name = Component.translatable(item.getDescriptionId());
             }

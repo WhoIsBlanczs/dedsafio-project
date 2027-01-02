@@ -110,7 +110,7 @@ public class JurassicDinosaur extends PathfinderMob implements GeoEntity, Ranged
 
    public void setYBodyRot(float yaw) {
       super.setYBodyRot(yaw);
-      this.setBoundingBox(this.makeBoundingBox(this.position()));
+      this.setBoundingBox(this.makeBoundingBox());
    }
 
    public boolean isChasing() {
@@ -170,7 +170,7 @@ public class JurassicDinosaur extends PathfinderMob implements GeoEntity, Ranged
 
    public void tick() {
       super.tick();
-      this.setBoundingBox(this.makeBoundingBox(this.position()));
+      this.setBoundingBox(this.makeBoundingBox());
       if (this.level() instanceof ServerLevel l) {
          this.entityData.set(CHASING, this.getTarget() != null && this.isAlive());
          if (!this.isAlive()) {

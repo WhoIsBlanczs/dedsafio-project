@@ -114,7 +114,7 @@ public final class GulagRaceShip extends Entity {
          this.boost(this.boost() - 1);
       }
 
-      if (P.isLocalInstanceAuthoritative(this) && this.getControllingPassenger() instanceof Player pilot) {
+      if (this.isControlledByLocalInstance() && this.getControllingPassenger() instanceof Player pilot) {
          this.fly(pilot);
       } else if (!this.level().isClientSide() && this.getControllingPassenger() == null) {
          this.setDeltaMovement(this.getDeltaMovement().scale(0.85));
