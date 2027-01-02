@@ -129,7 +129,7 @@ public final class JurassicLandmarks {
                      next = JurassicTerrain.column(seed, x + d.getStepX(), z + d.getStepZ());
                   } while (!(next.river() > 0.5) || next.water() >= column.water() || next.floor() >= column.water() - 2);
 
-                  c.markPosForPostProcessing(new BlockPos(x, column.water(), z));
+                  c.markPosForPostprocessing(new BlockPos(x, column.water(), z));
                }
             }
          }

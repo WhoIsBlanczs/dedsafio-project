@@ -9,6 +9,8 @@ def comun(s):
     s=s.replace('net.minecraft.resources.Identifier','net.minecraft.resources.ResourceLocation');s=re.sub(r'\bIdentifier\b','ResourceLocation',s)
     s=s.replace('SpeleothemThickness','DripstoneThickness')
     s=re.sub(r'\(Block\)Blocks\.CONCRETE\.pick\(DyeColor\.(\w+)\)',r'Blocks.\1_CONCRETE',s);s=re.sub(r'\(Block\)Blocks\.STAINED_GLASS\.pick\(DyeColor\.(\w+)\)',r'Blocks.\1_STAINED_GLASS',s)
+    s=s.replace('markPosForPostProcessing','markPosForPostprocessing')
+    s=s.replace('.isSolidRender()','.isSolidRender(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO)')
     return s
 for g in G:
     s=comun(open(S+'ar/hombrosafio/'+g+'.java').read())
@@ -32,7 +34,7 @@ for c in 'AraucariaFoliagePlacer AraucariaTrunkPlacer SequoiaFoliagePlacer Sequo
 src=open('mano/Contenido.java').read()
 H=re.findall(r'"([a-z_]+)"',src.split('// BLOQUES')[1].split('// FIN BLOQUES')[0]);H=[h for h in dict.fromkeys(H) if os.path.exists(O+f'assets/hombrosafio/blockstates/{h}.json')]
 A=[f[:-5] for f in os.listdir(O+'assets/hombroafio/blockstates')]
-IT=re.findall(r'"([a-z_]+)"',src.split('// OBJETOS')[1].split('// FIN OBJETOS')[0])
+IT=[x for x in re.findall(r'"([a-z_]+)"',src.split('// OBJETOS')[1].split('// FIN OBJETOS')[0]) if x!='anc']
 for f in glob.glob('mano/**/*.java',recursive=True):
     t=open(f).read();p=re.search(r'package ([\w.]+);',t)[1].replace('.','/');w(D+p+'/'+os.path.basename(f),t)
 for f in glob.glob('mano/res/**',recursive=True):
@@ -106,6 +108,7 @@ REG={f'hombrosafio:{x}' for x in H+IT}|{f'hombroafio:{x}' for x in A}
 def cond(c):
     if isinstance(c,list):return [x for y in c for x in cond(y)]
     if isinstance(c,str):
+        if 'can_shear' in c:return [{'condition':'minecraft:match_tool','predicate':{'items':'minecraft:shears'}}]
         if 'silk' in c:return [{'condition':'minecraft:match_tool','predicate':{'predicates':{'minecraft:enchantments':[{'enchantments':'minecraft:silk_touch','levels':{'min':1}}]}}}]
         if 'shears' in c:return [{'condition':'minecraft:match_tool','predicate':{'items':'minecraft:shears'}}]
         print('condicion',c);return []

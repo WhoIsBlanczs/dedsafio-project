@@ -363,7 +363,7 @@ public final class LimboExterior {
 
    private void addChest(Set<BlockPos> out, int x, int z) {
       int y = this.floor(x, z) + 1;
-      if (this.state(x, y, z).isAir() && this.state(x, y + 1, z).isAir() && this.state(x, y - 1, z).isSolidRender()) {
+      if (this.state(x, y, z).isAir() && this.state(x, y + 1, z).isAir() && this.state(x, y - 1, z).isSolidRender(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO)) {
          out.add(new BlockPos(8192 + x, y, z));
       }
    }

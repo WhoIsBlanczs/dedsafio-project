@@ -9,7 +9,14 @@
       {
        "type": "minecraft:item",
        "name": "minecraft:short_grass",
-       "conditions": []
+       "conditions": [
+        {
+         "condition": "minecraft:match_tool",
+         "predicate": {
+          "items": "minecraft:shears"
+         }
+        }
+       ]
       },
       {
        "type": "minecraft:item",
