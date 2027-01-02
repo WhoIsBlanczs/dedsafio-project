@@ -118,10 +118,37 @@
   "defaultRequire": 1
  },
  "client": [
+  "AvatarHealthRendererMixin",
+  "BlasterAimFovMixin",
+  "BlasterCrosshairMixin",
+  "BlasterFirstPersonMixin",
+  "BlasterInputMixin",
+  "BlasterThirdPersonMixin",
   "ChannelAccessor",
+  "ClientShipTickMixin",
+  "CrystalLightMixin",
+  "CustomTotemPacketMixin",
+  "FadeHiddenGuiMixin",
+  "GuiMixin",
+  "GulagTabMixin",
+  "JurassicBossBarMixin",
+  "JurassicFogMixin",
+  "LimboChestRendererMixin",
+  "LivePlayerInfoMixin",
   "ModeloPorModoMixin",
+  "NonatoCameraMixin",
+  "OrbitSkyMixin",
+  "PrimitivePoisonHeartsMixin",
+  "QueenControlInputMixin",
+  "QueenPullMovementMixin",
+  "QueenSpaceKeyMixin",
+  "RedRoulettePauseMixin",
   "RouletteChatMixin",
+  "SoulInventoryScreenMixin",
   "SoundEngineAccessor",
-  "SoundManagerAccessor"
+  "SoundEngineVolumeMixin",
+  "SoundManagerAccessor",
+  "SpaceTravelLoadingMixin",
+  "SpaceshipPassengerRendererMixin"
  ]
 }

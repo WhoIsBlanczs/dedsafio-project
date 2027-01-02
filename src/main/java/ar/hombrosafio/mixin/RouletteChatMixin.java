@@ -1,19 +1,22 @@
 package ar.hombrosafio.mixin;
 
 import ar.hombrosafio.RouletteChatGlint;
+import com.mojang.blaze3d.vertex.*;
+import java.util.*;
+import java.util.function.*;
+import net.minecraft.client.gui.*;
+import net.minecraft.client.renderer.*;
+import net.minecraft.util.*;
 import net.minecraft.util.FormattedCharSequence;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.phys.*;
+import org.joml.*;
 
-@Mixin(
-   targets = {
-         "net.minecraft.client.gui.components.ChatComponent$DrawingFocusedGraphicsAccess",
-         "net.minecraft.client.gui.components.ChatComponent$DrawingBackgroundGraphicsAccess"
-   }
-)
+//CLIENTE
+@Mixin(net.minecraft.client.gui.components.ChatComponent.class)
 public abstract class RouletteChatMixin {
-   @ModifyVariable(method = "handleMessage", at = @At("HEAD"), argsOnly = true)
+   @ModifyArg(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;drawString(Lnet/minecraft/client/gui/Font;Lnet/minecraft/util/FormattedCharSequence;III)I"), index = 1)
    private FormattedCharSequence hombrosafio$shine(FormattedCharSequence text) {
       return RouletteChatGlint.wrap(text);
    }
