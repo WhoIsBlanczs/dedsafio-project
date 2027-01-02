@@ -1,4 +1,8 @@
 package ar.hombrosafio.compat;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.food.FoodProperties;
+import java.util.Optional;
 
 import java.util.*;
 import java.util.function.*;
@@ -133,4 +137,33 @@ public final class P {
     // --- colores
     private static ColorCollection<Block> bloques(String n) { return new ColorCollection<>(d -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace(d.getName() + "_" + n))); }
     public static final ColorCollection<Block> CONCRETE = bloques("concrete"), DYED_TERRACOTTA = bloques("terracotta"), WOOL = bloques("wool"), CARPET = bloques("carpet"), STAINED_GLASS = bloques("stained_glass"), STAINED_GLASS_PANE = bloques("stained_glass_pane"), GLAZED_TERRACOTTA = bloques("glazed_terracotta"), CONCRETE_POWDER = bloques("concrete_powder"), BED = bloques("bed"), BANNER = bloques("banner"), DYED_CANDLE = bloques("candle");
+
+    // --- tercera tanda ---
+    public static <T extends ParticleOptions> int sendParticles(Level l, T t, double x, double y, double z, int n, double i, double j, double k, double v) { return ((ServerLevel) l).sendParticles(t, x, y, z, n, i, j, k, v); }
+    public static Input getLastClientInput(ServerPlayer p) { net.minecraft.world.phys.Vec3 m = p.getKnownMovement(), f = net.minecraft.world.phys.Vec3.directionFromRotation(0.0F, p.getYRot()); double a = m.x * f.x + m.z * f.z, b = m.x * f.z - m.z * f.x; return new Input(a > 0.03, a < -0.03, b > 0.03, b < -0.03, !p.onGround() && m.y > 0.05, p.isShiftKeyDown(), p.isSprinting()); }
+    public static void setLastClientInput(ServerPlayer p, Input i) { p.setPlayerInput(0.0F, 0.0F, i.jump(), i.shift()); }
+    public static boolean isLocalInstanceAuthoritative(Player p) { return p.isControlledByLocalInstance(); }
+    public static boolean isOp(net.minecraft.server.players.PlayerList l, NameAndId n) { return l.isOp(n.perfil()); }
+    public static int getProfilePermissions(net.minecraft.server.MinecraftServer s, NameAndId n) { return s.getProfilePermissions(n.perfil()); }
+    public static java.util.List<NameAndId> perfiles(java.util.Collection<com.mojang.authlib.GameProfile> c) { return c.stream().map(NameAndId::new).toList(); }
+    public static NameAndId usuario(Object o) { return o instanceof com.mojang.authlib.GameProfile g ? new NameAndId(g) : null; }
+    public static boolean checkSpawnRules(Mob m, LevelAccessor l, EntitySpawnReason r) { return m.checkSpawnRules(l, r.viejo()); }
+    public static long pack(int x, int z) { return ChunkPos.asLong(x, z); }
+    public static void kill(Entity e, Level l) { e.kill(); }
+    public static void setId(Object o) { }
+    public static <T> T getDataOrDefault(software.bernie.geckolib.animation.AnimationState<?> e, software.bernie.geckolib.constant.dataticket.DataTicket<T> t, T d) { T v = e.getData(t); return v == null ? d : v; }
+    public static ItemStack createBook(net.minecraft.world.item.enchantment.EnchantmentInstance i) { return net.minecraft.world.item.EnchantedBookItem.createForEnchantment(i); }
+    public static void setColor(net.minecraft.world.scores.PlayerTeam t, Optional<ChatFormatting> c) { t.setColor(c.orElse(ChatFormatting.RESET)); }
+    public static void saveAllItems(ValueOutput o, NonNullList<ItemStack> l) { net.minecraft.world.ContainerHelper.saveAllItems(o.tag(), l, o.lookup()); }
+    public static void loadAllItems(ValueInput i, NonNullList<ItemStack> l) { net.minecraft.world.ContainerHelper.loadAllItems(i.tag(), l, i.lookup()); }
+    public static void knockback(LivingEntity e, double f, double x, double z, DamageSource s, float d) { e.knockback(f, x, z); }
+    public static FoodProperties comida(FoodProperties f, float seg, MobEffectInstance... ef) { return new FoodProperties(f.nutrition(), f.saturation(), f.canAlwaysEat(), seg, Optional.empty(), java.util.Arrays.stream(ef).map(x -> new FoodProperties.PossibleEffect(x, 1.0F)).toList()); }
+    public static CustomData datosBloque(net.minecraft.world.level.block.entity.BlockEntityType<?> t, CompoundTag n) { n.putString("id", net.minecraft.world.level.block.entity.BlockEntityType.getKey(t).toString()); return CustomData.of(n); }
+    public static TicketType<ChunkPos> boleto(ResourceLocation i, long t) { return TicketType.create(i.toString(), java.util.Comparator.comparingLong(ChunkPos::toLong), (int) t); }
+    public static ServerPlayer teleport(ServerPlayer p, net.minecraft.world.level.portal.DimensionTransition t) { return p.changeDimension(t) instanceof ServerPlayer q ? q : null; }
+    public static Entity teleport(Entity p, net.minecraft.world.level.portal.DimensionTransition t) { return p.changeDimension(t); }
+    public static ParticleOptions destello() { return net.minecraft.core.particles.ParticleTypes.FLASH; }
+    public static int spawnProtectionRadius(net.minecraft.server.MinecraftServer s) { return s.getSpawnProtectionRadius(); }
+    public static void readInventoryFromTag(net.minecraft.world.entity.npc.InventoryCarrier c, ValueInput i) { c.readInventoryFromTag(i.tag(), i.lookup()); }
+    public static void writeInventoryToTag(net.minecraft.world.entity.npc.InventoryCarrier c, ValueOutput o) { c.writeInventoryToTag(o.tag(), o.lookup()); }
 }
