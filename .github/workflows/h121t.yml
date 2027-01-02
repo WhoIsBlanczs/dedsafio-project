@@ -26,8 +26,10 @@ jobs:
           if [ ! -f sal/fallo.txt ]; then cp util/PruebaTodo.java src/main/java/ar/hombrosafio/; sed -i 's/"ar.hombrosafio.compat.Arranque",/"ar.hombrosafio.compat.Arranque","ar.hombrosafio.PruebaTodo",/' src/main/resources/fabric.mod.json; mkdir -p run; echo eula=true > run/eula.txt; printf 'online-mode=false\nmax-tick-time=-1\nlevel-seed=123\n' > run/server.properties
           timeout 600 gradle runServer --no-daemon > sal/servidor.txt 2>&1 || true; cp run/crash-reports/* sal/ 2>/dev/null || true
           rm src/main/java/ar/hombrosafio/PruebaTodo.java; cp util/FotosTodo.java src/main/java/ar/hombrosafio/; sed -i 's/"ar.hombrosafio.PruebaTodo",//;s/"ar.hombrosafio.compat.cliente.ClienteArranque",/"ar.hombrosafio.compat.cliente.ClienteArranque","ar.hombrosafio.FotosTodo",/' src/main/resources/fabric.mod.json
+          sed -i "s/version '1.9-SNAPSHOT'/version '1.10-SNAPSHOT'/" build.gradle
+          cat util/prod.gradle >> build.gradle
           sudo apt-get update -q >/dev/null; sudo apt-get install -yq xvfb libgl1-mesa-dri >/dev/null
-          sudo iptables -A OUTPUT -d 149.202.84.78 -j REJECT; timeout 1500 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClient --no-daemon > sal/cliente.txt 2>&1 || true; mkdir -p sal/fotos; find . -path ./sal -prune -o -name '*.png' -path '*screenshots*' -exec cp {} sal/fotos/ \; ; find . -path ./sal -prune -o -name 'crash-*client*.txt' -exec cp {} sal/ \; ; fi
+          sudo iptables -A OUTPUT -d 149.202.84.78 -j REJECT; timeout 1500 xvfb-run -a -s "-screen 0 1280x720x24" gradle prodClient --no-daemon > sal/cliente.txt 2>&1 || true; mkdir -p sal/fotos; find . -path ./sal -prune -o -name '*.png' -path '*screenshots*' -exec cp {} sal/fotos/ \; ; find . -path ./sal -prune -o -name 'crash-*client*.txt' -exec cp {} sal/ \; ; fi
           cd sal; gzip -f compila.txt; git init -q -b hombrosafio-1.21.1-todo-salida .; git add -A
           git -c user.name=github-actions -c user.email=noreply@github.com commit -qm "salida ${GITHUB_SHA}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" hombrosafio-1.21.1-todo-salida

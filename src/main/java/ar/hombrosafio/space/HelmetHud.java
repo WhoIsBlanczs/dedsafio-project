@@ -27,7 +27,6 @@ public final class HelmetHud {
    private static final int PANEL = 1342575648;
    private static final String[] POINTS = new String[]{"N", "NE", "E", "SE", "S", "SO", "O", "NO"};
    private static int wornSince = -1;
-   private static Field bossEvents;
 
    public static boolean active(Minecraft mc) {
       LocalPlayer p = mc.player;
@@ -120,16 +119,7 @@ public final class HelmetHud {
    }
 
    private static int bossBars(Minecraft mc) {
-      try {
-         if (bossEvents == null) {
-            bossEvents = BossHealthOverlay.class.getDeclaredField("events");
-            bossEvents.setAccessible(true);
-         }
-
-         return Math.min(3, ((Map)bossEvents.get(mc.gui.getBossOverlay())).size());
-      } catch (ReflectiveOperationException | RuntimeException e) {
-         return 0;
-      }
+      return Math.min(3, mc.gui.getBossOverlay().events.size());
    }
 
    private static void compass(GuiGraphicsExtractor g, Font font, int cx, float yaw, float boot, int y) {

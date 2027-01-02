@@ -1,0 +1,12 @@
+
+configurations { productionRuntimeMods { transitive = false } }
+dependencies {
+    productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${System.getenv('FAPI')}"
+    productionRuntimeMods 'software.bernie.geckolib:geckolib-fabric-1.21.1:4.7.5.1'
+}
+tasks.register('prodClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    mods.from(configurations.productionRuntimeMods)
+    jvmArgs.add('-Xmx4G')
+    useXVFB = false
+    runDir = file('runc')
+}
